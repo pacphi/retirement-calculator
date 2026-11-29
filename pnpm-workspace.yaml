@@ -14,7 +14,7 @@ overrides:
   # GHSA-238p-pmpm-9mq7: katex (dev only, via markdownlint > micromark-extension-math) is fixed in 0.18.2,
   # a 0.x minor approved on the dashboard. Markdown linting never renders math. Remove when markdownlint
   # requires katex 0.18.2 or later itself.
-  katex@0.16.47: 0.18.2
+  katex@0.16.47: 0.19.1
   # GHSA-mrhx-c7xc-m3w5: zod < 4.6.6 can exhaust memory on oversized collections. Dev only, via
   # @stryker-mutator/core > mutation-server-protocol 0.4.1, which pins zod 4.4.3 exactly. Same major.
   # Exit: drop once mutation-server-protocol requires zod >= 4.6.6.
