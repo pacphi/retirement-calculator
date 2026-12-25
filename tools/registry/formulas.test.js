@@ -135,7 +135,10 @@ describe("the committed formula records", () => {
     const missing = [];
     for (const dir of ["src/finance", "src/finance/spending"]) {
       for (const name of readdirSync(`${root}${dir}`)) {
-        if (!name.endsWith(".js") || name.endsWith(".test.js") || name === "mcWorker.js") continue;
+        // ruleConstants.js holds named rule figures, not formulas. The formula records already
+        // say these figures are "written in the code"; each record should name the constants it
+        // uses when they move to the registry (docs/constants-in-code.md, issue #111).
+        if (!name.endsWith(".js") || name.endsWith(".test.js") || name === "mcWorker.js" || name === "ruleConstants.js") continue;
         const src = readFileSync(`${root}${dir}/${name}`, "utf8");
         for (const m of src.matchAll(/^export\s+(?:async\s+)?(?:function\*?|const|let|var|class)\s+([A-Za-z0-9_$]+)/gm)) {
           const key = `${dir}/${name}#${m[1]}`;
