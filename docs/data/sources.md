@@ -6,7 +6,7 @@ This is the record of every outside page, file and service the project reads. It
 
 Data version **2026.3**, base year **2026**, released 2026-12-25.
 
-65 sources, 10 of them APIs.
+67 sources, 10 of them APIs.
 
 ## At a glance
 
@@ -23,12 +23,14 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | [Inflation protection](https://calstrs.com/inflation-protection)<br>`calstrs.inflation-protection` | CalSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Social Security: what you need to know](https://www.calstrs.com/social-security-what-you-need-to-know)<br>`calstrs.social-security` | CalSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Cost of Care Survey](https://www.carescout.com/cost-of-care)<br>`carescout.cost-of-care` | CareScout | web-page | B | yearly | none (read by a person) | documented | — |
+| [Income in the United States (yearly report, P60 series)](https://www.census.gov/library/publications/2026/demo/p60-289.html)<br>`census.income-report` | U.S. Census Bureau | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Performance of the 60/40 portfolio](https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio)<br>`cfa.60-40` | CFA Institute | web-page | D | ad-hoc | none (read by a person) | documented | — |
 | [Marketplace API (HealthCare.gov plans and premium estimates)](https://developer.cms.gov/marketplace-api/)<br>`cms.marketplace-api` | Centers for Medicare & Medicaid Services | api | A | yearly | none (read by a person) | verified | 2026-12-25 |
 | [National Health Expenditure projections](https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/projected)<br>`cms.nhe-projections` | Centers for Medicare & Medicaid Services, Office of the Actuary | file | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Medicare Parts A and B premiums and deductibles (yearly fact sheet)](https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles)<br>`cms.part-b-premium` | Centers for Medicare & Medicaid Services | web-page | B | yearly | none (read by a person) | documented | — |
 | [Military retired pay and COLA](https://militarypay.defense.gov/Pay/Retirement/calc)<br>`dod.retired-pay-cola` | US Department of Defense | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Price level indices (dataset prc_ppp_ind)](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data)<br>`eurostat.price-level-indices` | Eurostat | api | A | twice-yearly | `tools/refresh/jobs/eurostat-price-levels.mjs` (fixture-tested) | verified | 2026-12-25 |
+| [Changes in U.S. Family Finances (Survey of Consumer Finances report)](https://www.federalreserve.gov/publications/files/scf26.pdf)<br>`fed.survey-of-consumer-finances` | Federal Reserve Board | file | B | ad-hoc | none (read by a person) | verified | 2026-12-25 |
 | [Catch-up contributions for high earners (explainer)](https://www.fidelity.com/learning-center/personal-finance/401k-catch-up-contributions-high-earners)<br>`fidelity.catch-up` | Fidelity | web-page | B | yearly | none (read by a person) | documented | — |
 | [10-year inflation-indexed Treasury yield (series DFII10)](https://fred.stlouisfed.org/graph/?id=DFII10)<br>`fred.dfii10` | Federal Reserve Bank of St. Louis (FRED); data from the Federal Reserve Board | api | A | daily | none (read by a person) | verified | 2026-12-25 |
 | [Long-Term Services and Supports for Older Americans: Risks and Financing, 2022](https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf)<br>`hhs-aspe.ltss-2022` | HHS ASPE | file | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
@@ -110,12 +112,14 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | `calstrs.inflation-protection` | State agency publication. | — |
 | `calstrs.social-security` | State agency publication. | — |
 | `carescout.cost-of-care` | Copyright CareScout Holdings, Inc. Cite by link. Reuse terms were not read. | — |
+| `census.income-report` | US government work; no licence needed. | — |
 | `cfa.60-40` | Cited by link only. | — |
 | `cms.marketplace-api` | The API is designed for live access by front-end applications. It is not designed to be scraped or used to extract the whole data set. | — |
 | `cms.nhe-projections` | US government work; no licence stated or needed on the pages read. | — |
 | `cms.part-b-premium` | US government work; no licence stated or needed on the pages read. | — |
 | `dod.retired-pay-cola` | US government work; no licence needed. | — |
 | `eurostat.price-level-indices` | Not stated on the pages read. Eurostat links to a separate copyright and re-use notice that was not read. | — |
+| `fed.survey-of-consumer-finances` | US government work; no licence needed. | — |
 | `fidelity.catch-up` | Commercial site; cited by link only. | — |
 | `fred.dfii10` | FRED API Terms of Use (https://fred.stlouisfed.org/docs/api/terms_of_use.html). For third-party series, anything beyond personal use needs the data owner's permission. The series page asks for a citation to the Board of Governors, retrieved from FRED. | This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. |
 | `hhs-aspe.ltss-2022` | US government work; no licence needed. | — |
@@ -438,6 +442,30 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
+### Income in the United States (yearly report, P60 series)
+
+- Id: `census.income-report` (file `data/sources/census.income-report.yaml`)
+- Publisher: U.S. Census Bureau
+- Address: <https://www.census.gov/library/publications/2026/demo/p60-289.html>
+- Published: Each September, for the calendar year before. The 2025 report (P60-289) came out on 15 September 2026.
+- Status: **verified**, checked 2026-12-25. Read the report's own page through a web fetch tool, which answered from a stored copy dated 2026-10-26. The Highlights give median household income of $87,460 for 2025, up 2.6 percent from $85,210 in 2024. Only that figure was compared with the registry. The page prints no figure for married couples or by age, so none is used.
+- Feeds 1 parameter: `example.us.median_household_income`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Income in the United States, the Census Bureau's yearly P60 report, https://www.census.gov/library/publications/2026/demo/p60-289.html
+Find: the median household income for the newest calendar year in the report's Highlights, and the year it applies to. Check whether a newer yearly report has replaced this one (the address changes every year).
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
 ### Performance of the 60/40 portfolio
 
 - Id: `cfa.60-40` (file `data/sources/cfa.60-40.yaml`)
@@ -589,6 +617,30 @@ Rules:
 4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
 5. Say which period each value applies to.
 Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Changes in U.S. Family Finances (Survey of Consumer Finances report)
+
+- Id: `fed.survey-of-consumer-finances` (file `data/sources/fed.survey-of-consumer-finances.yaml`)
+- Publisher: Federal Reserve Board
+- Address: <https://www.federalreserve.gov/publications/files/scf26.pdf>
+- Published: Every three years. The 2025 survey report, "Changes in U.S. Family Finances from 2022 to 2025", is dated October 2026.
+- Status: **verified**, checked 2026-12-25. Read the report PDF through a web fetch tool (stored copy dated 2026-12-25; the tool covered the first 100,000 of about 150,000 characters). Page 16 says the conditional median value of retirement accounts rose to $106,000 in 2025 and that 54.9 percent of families held such accounts. Only those two figures were compared with the registry. The report prints no median by age group for retirement accounts, so none is used.
+- Feeds 1 parameter: `example.us.median_retirement_account_balance`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Changes in U.S. Family Finances, the Federal Reserve's report on its Survey of Consumer Finances, https://www.federalreserve.gov/publications/files/scf26.pdf
+Find: the conditional median value of retirement accounts (the median among families that have one) and the share of families that hold a retirement account, for the newest survey year. Check whether a newer survey report has replaced this one.
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
 ### Catch-up contributions for high earners (explainer)

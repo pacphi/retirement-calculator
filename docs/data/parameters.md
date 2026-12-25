@@ -6,7 +6,7 @@ Each row is one parameter: what it is, the value in effect for the base year, ho
 
 Data version **2026.3**, base year **2026**, released 2026-12-25.
 
-196 parameters.
+199 parameters.
 
 ## Economic series
 
@@ -75,6 +75,14 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | Starting withdrawal rate for a 30-year retirement with steady spending (Morningstar)<br>`model.withdrawal.base_rate_30y` | `0.039` | 2026-01-01 | C | estimate | n/a | [Morningstar](https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026) | 2026-12-25 | 2027-12-31 |
 | Starting withdrawal rate for a 35-year retirement with steady spending (Morningstar)<br>`model.withdrawal.base_rate_35y` | `0.035` | 2026-01-01 | C | estimate | n/a | [Morningstar](https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026) | not verified | 2027-12-31 |
 | Highest starting withdrawal rate for a 30-year retirement when spending is cut in bad years (Morningstar)<br>`model.withdrawal.flexible_rate_30y` | `0.057` | 2026-01-01 | C | estimate | n/a | [Morningstar](https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026) | not verified | 2027-12-31 |
+
+## Other
+
+| Parameter | Value (2026) | In effect from | Tier | Confidence | Moves with | Source | Last verified | Review by |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Example household - the round figures that are not statistics<br>`example.household.plain_choices` | table of 7 | 2026-01-01 | D | assumption | n/a | none (see rationale) | not verified | 2027-12-31 |
+| Median household income in the United States<br>`example.us.median_household_income` | `87460` | 2025-01-01 | B | official | n/a | [U.S. Census Bureau](https://www.census.gov/library/publications/2026/demo/p60-289.html) | 2026-12-25 | 2027-10-31 |
+| Median retirement account balance among US families that have one<br>`example.us.median_retirement_account_balance` | `106000` | 2025-01-01 | B | official | n/a | [Federal Reserve Board](https://www.federalreserve.gov/publications/files/scf26.pdf) | 2026-12-25 | 2029-12-31 |
 
 ## Pension plans
 

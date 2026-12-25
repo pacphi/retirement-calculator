@@ -6,12 +6,13 @@ These numbers are not facts. An **assumption** is a choice this project made. An
 
 Data version **2026.3**, base year **2026**, released 2026-12-25.
 
-23 assumptions, 75 estimates, 0 placeholders, out of 196 parameters.
+24 assumptions, 75 estimates, 0 placeholders, out of 199 parameters.
 
 ## Assumptions: choices this project made
 
 | Parameter | Value (2026) | Why this value | Cited reference | Review by |
 | --- | --- | --- | --- | --- |
+| Example household - the round figures that are not statistics<br>`example.household.plain_choices` | table of 7 | Plain round figures chosen so a beginner can follow the example. They are not statistics and not advice. Two people aged 50 who split the pay evenly, work to 67 (the full Social Security age for people born in 1960 or later), put $5,000 a year into savings, rent at the app's average US cost of living, and aim to live on 60% of their pay in retirement, which is the starting target the app has always used. | none | 2027-12-31 |
 | Target stock and bond mix by risk level and life phase<br>`invest.allocation_split` | table of 3 | House rule-of-thumb mixes. No citation. | none | 2027-12-31 |
 | Yearly investment cost taken off the return, unless you enter your own<br>`model.fees.yearly_default` | `0.004` | What the average mutual-fund dollar paid in 2025: 0.40% in stock funds and 0.36% in bond funds, rounded to 0.4%. Using it for everyone is our choice. Index funds cost far less (0.05%); an adviser or a costly workplace plan can add 1% or more. | [Investment Company Institute](https://www.ici.org/system/files/2026-03/per32-01.pdf) | 2027-12-31 |
 | Simple spending guardrails: band width and step size<br>`model.guardrails` | `{"upperPct":20,"lowerPct":20,"cutPct":10,"raisePct":10}` | One band and one step size, loosely after Guyton and Klinger. | [Kitces](https://www.kitces.com/blog/guyton-klinger-guardrails-retirement-income-rules-risk-based/) | 2027-12-31 |
