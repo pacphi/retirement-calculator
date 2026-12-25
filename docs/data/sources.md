@@ -6,7 +6,7 @@ This is the record of every outside page, file and service the project reads. It
 
 Data version **2026.3**, base year **2026**, released 2026-12-25.
 
-65 sources, 10 of them APIs.
+66 sources, 11 of them APIs.
 
 ## At a glance
 
@@ -70,6 +70,7 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | [Property taxes by state and county](https://taxfoundation.org/data/all/state/property-taxes-by-state-county/)<br>`taxfoundation.property-tax` | Tax Foundation | web-page | C | yearly | none (read by a person) | documented | — |
 | [Average Interest Rates on U.S. Treasury Securities (Fiscal Data API)](https://fiscaldata.treasury.gov/api-documentation/)<br>`treasury.fiscal-data-avg-interest-rates` | U.S. Treasury, Bureau of the Fiscal Service | api | A | monthly | none (read by a person) | verified | 2026-12-25 |
 | [Treasury Reporting Rates of Exchange (Fiscal Data API)](https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange)<br>`treasury.fiscal-data-fx` | U.S. Treasury, Bureau of the Fiscal Service | api | A | quarterly | `tools/refresh/jobs/treasury-fx.mjs` (fixture-tested) | verified | 2026-12-25 |
+| [Daily Treasury Par Real Yield Curve Rates (interest rate XML feed)](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics)<br>`treasury.real-yield-curve` | U.S. Department of the Treasury | api | A | daily | `tools/refresh/jobs/treasury-real-yield.mjs` (fixture-tested) | verified | 2026-12-25 |
 | [International tax and treaties](https://home.treasury.gov/policy-issues/tax-policy/international-tax)<br>`treasury.tax-treaties` | US Treasury | web-page | C | on-law-change | none (read by a person) | documented | — |
 | [Benefit enhancements FAQs](https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx)<br>`tx-trs.benefit-enhancements` | Texas TRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Retirement eligibility requirements](https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements)<br>`tx-trs.eligibility` | Texas TRS | web-page | C | on-law-change | none (read by a person) | documented | — |
@@ -90,10 +91,11 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | Price level indices (dataset prc_ppp_ind)<br>`eurostat.price-level-indices` | `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind` | [docs](https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api) | none needed | — | None stated on the pages read. | fixture-tested |
 | 10-year inflation-indexed Treasury yield (series DFII10)<br>`fred.dfii10` | `https://api.stlouisfed.org/fred/series/observations` | [docs](https://fred.stlouisfed.org/docs/api/fred/series_observations.html) | `FRED_API_KEY` | — | No number given. The API terms say the bank may impose or adjust limits. | no job |
 | Poverty Guidelines API<br>`hhs.poverty-guidelines-api` | `https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/api/` | [docs](https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api) | none needed | — | None stated on the page. | no job |
-| Fair Market Rents<br>`hud.fair-market-rents` | `https://www.huduser.gov/hudapi/public/fmr` | [docs](https://www.huduser.gov/portal/node/8148) | `HUD_API_TOKEN` | — | The terms of service say the limit is 60 queries a minute. | no job |
+| Fair Market Rents<br>`hud.fair-market-rents` | `https://www.huduser.gov/hudapi/public/fmr` | [docs](https://www.huduser.gov/portal/dataset/fmr-api.html) | `HUD_API_TOKEN` | — | The terms of service say the limit is 60 queries a minute. | no job |
 | Public Plans Database API<br>`ppd.public-plans-data` | `https://publicplansdata.org/api/` | [docs](https://publicplansdata.org/public-plans-database/api/) | none needed | — | None stated on the page. | no job |
 | Average Interest Rates on U.S. Treasury Securities (Fiscal Data API)<br>`treasury.fiscal-data-avg-interest-rates` | `https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates` | [docs](https://fiscaldata.treasury.gov/api-documentation/) | none needed | — | No number given. The documentation lists HTTP 429 for rate limiting. | no job |
 | Treasury Reporting Rates of Exchange (Fiscal Data API)<br>`treasury.fiscal-data-fx` | `https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange` | [docs](https://fiscaldata.treasury.gov/api-documentation/) | none needed | — | No number given. The documentation lists HTTP 429 for rate limiting. | fixture-tested |
+| Daily Treasury Par Real Yield Curve Rates (interest rate XML feed)<br>`treasury.real-yield-curve` | `https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml` | [docs](https://home.treasury.gov/treasury-daily-interest-rate-xml-feed) | none needed | — | None stated on the feed pages. | fixture-tested |
 
 ## Terms and required wording
 
@@ -157,6 +159,7 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | `taxfoundation.property-tax` | Cited by link; check the site's reuse terms before copying tables. | — |
 | `treasury.fiscal-data-avg-interest-rates` | The API documentation says the data is free and without restriction, for commercial or non-commercial use. | — |
 | `treasury.fiscal-data-fx` | The API documentation says the data is free and without restriction, for commercial or non-commercial use. | — |
+| `treasury.real-yield-curve` | No terms of use or licence statement is on the feed documentation page or the developer notice. Treasury's site-wide legal notices were not read. | — |
 | `treasury.tax-treaties` | US government work; no licence needed. | — |
 | `tx-trs.benefit-enhancements` | State agency publication. | — |
 | `tx-trs.eligibility` | State agency publication. | — |
@@ -247,8 +250,9 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 - Publisher: U.S. Bureau of Economic Analysis
 - Address: <https://bea.gov/products/regional-price-parities-state-and-metro-area>
 - Published: December. The product page showed the current release as December 10, 2026 and the next as December 15, 2027.
-- Status: **verified**, checked 2026-12-25. Read the product page and the first part of the API user guide. The API was not called: it needs a 36-character UserID. The table names for price parities were not in the part of the guide that was read, so no job is written.
-- Notes: The key is called a UserID and is passed as the UserID query parameter. Regional requests need TableName, LineCode and GeoFips.
+- Status: **verified**, checked 2026-12-25. Read the product page, the sign-up page and the API user guide, including Appendix N for the Regional dataset. The API was not called: it needs a 36-character UserID. The line codes for the price-parity tables are not printed in the guide, so no job is written.
+- Job settings (edit `job_config` in the source file): `{"draft":true,"dataset":"Regional","tables":[{"name":"SARPP","what":"Regional Price Parities by state"},{"name":"MARPP","what":"Regional Price Parities by MSA"},{"name":"PARPP","what":"Regional Price Parities by portion"}],"line_codes":null,"geo_fips":null}`
+- Notes: The key is called a UserID and is passed as the UserID query parameter. Regional requests need TableName, LineCode and GeoFips; Year is optional and defaults to the last five years. job_config is a DRAFT: the table names were read in the user guide (Appendix N), but the line codes and area codes were not, so they are null until a recorded response supplies them.
 - Feeds no parameter yet (reference or cross-check only).
 
 Review prompt:
@@ -623,8 +627,8 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 - Published: Daily, from the H.15 Selected Interest Rates release.
 - Status: **verified**, checked 2026-12-25. Read the series page (latest value 2.86 percent for 2026-12-22, updated 2026-12-23), the API key page and the API terms of use. The API was not called: it needs a key. The value in the registry was typed from the series page, not fetched by a job.
 - Required wording: "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis."
-- Notes: The key is a 32-character string passed as api_key. The companion 10-year breakeven inflation series (T10YIE) was not read in this check. The attribution line is required only if the API is used.
-- Feeds 1 parameter: `econ.us.tips_10y_real_yield`
+- Notes: NOT USED. FRED's API terms say that for third-party series anything beyond personal use needs the data owner's permission, so the project reads this figure from its original publisher instead: see treasury.real-yield-curve. This record is kept so the decision and the terms stay on file. The key is a 32-character string passed as api_key. The companion 10-year breakeven inflation series (T10YIE) was not read. The attribution line is required only if the API is used.
+- Feeds no parameter yet (reference or cross-check only).
 
 Review prompt:
 
@@ -1607,6 +1611,34 @@ Rules:
 3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
 4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
 5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Daily Treasury Par Real Yield Curve Rates (interest rate XML feed)
+
+- Id: `treasury.real-yield-curve` (file `data/sources/treasury.real-yield-curve.yaml`)
+- Publisher: U.S. Department of the Treasury
+- Address: <https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics>
+- Published: Each business day. Treasury's page says the real yields are derived from market quotations obtained at approximately 3:30 PM. The recorded feed entries carry update times between 19:47 and 20:56 UTC.
+- Status: **verified**, checked 2026-12-25. Read the feed documentation page and the developer notice through a web fetch tool, then opened the December 2026 feed in a browser. The 18 entries it showed (2026-12-01 to 2026-12-24) are saved as tools/refresh/fixtures/treasury-real-yield.response.xml, rebuilt from the browser's document tree (see the fixtures README), and the job's parser is tested against that file. The job has not yet run against the live service.
+- Fetch job: `tools/refresh/jobs/treasury-real-yield.mjs`, fixture-tested
+- Job settings (edit `job_config` in the source file): `{"data":"daily_treasury_real_yield_curve","series":[{"field":"TC_10YEAR","param":"econ.us.tips_10y_real_yield"}],"keep":"latest"}`
+- Notes: The request is endpoint?data=daily_treasury_real_yield_curve&field_tdr_date_value_month=YYYYMM. The job asks for the current month and, when that has no entries yet, the month before. Each entry has NEW_DATE and TC_5YEAR, TC_7YEAR, TC_10YEAR, TC_20YEAR and TC_30YEAR, in percent. Treasury calls these "Real Constant Maturity Treasury" rates. The 10-year figure for 2026-12-22 (2.86) equals the figure the FRED series page showed for that day.
+- Feeds 1 parameter: `econ.us.tips_10y_real_yield`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Daily Treasury Par Real Yield Curve Rates (U.S. Department of the Treasury)
+Open: https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics and follow "View the Daily Treasury Par Real Yield Curve Rates" (feed documentation: https://home.treasury.gov/treasury-daily-interest-rate-xml-feed)
+Find: the newest date in the table and its 10-year real yield
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the table row or feed entry it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or feed has moved, changed shape or been replaced, report the new address and stop.
+5. Say which day each value applies to.
 Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
