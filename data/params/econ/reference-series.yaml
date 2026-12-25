@@ -1,0 +1,247 @@
+# Economic reference series, kept current by fetch jobs (tools/refresh) or read by a person.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+#
+# NOTHING in this file is used by the engine yet. These numbers are here so a maintainer can
+# compare the model's assumptions with the market and with official price levels, and so the
+# refresh pipeline has real series to keep current. Each note says what the number is for.
+
+econ.us.tips_10y_real_yield:
+  label: Yield on a 10-year inflation-protected US Treasury bond
+  unit: percent a year
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: daily
+  next_expected: null
+  review_by: 2027-03-31
+  last_verified: 2026-12-25
+  source:
+    id: fred.dfii10
+    title: Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Inflation-Indexed (DFII10)
+    url: https://fred.stlouisfed.org/graph/?id=DFII10
+  bounds: {min: -3, max: 8}
+  notes: Reference only; not yet used by the engine. It is what the market pays above inflation for ten years with no stock risk, so
+    it is a reality check on the low-risk return preset. Typed from the FRED series page on 2026-12-25; there is no fetch job
+    because the FRED API needs a key.
+  values:
+    2026-12-22: 2.86
+
+econ.fx.eur_per_usd:
+  label: Euros per one US dollar (Treasury reporting rate)
+  unit: EUR per USD
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: quarterly
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: treasury.fiscal-data-fx
+  bounds: {min: 0.5, max: 1.5, max_change_pct: 15}
+  notes: Reference only; not yet used by the engine. Place costs are stored in dollars, so this shows how far the euro has moved since
+    a basket was priced. The dataset page does not say which way the rate runs; the peso figure (about 18) shows it is units of
+    foreign currency per dollar.
+  values:
+    2026-03-31: 0.87
+    2026-06-30: 0.877
+    2026-09-30: 0.881
+
+econ.fx.mxn_per_usd:
+  label: Mexican pesos per one US dollar (Treasury reporting rate)
+  unit: MXN per USD
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: quarterly
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: treasury.fiscal-data-fx
+  bounds: {min: 5, max: 60, max_change_pct: 25}
+  notes: Reference only; not yet used by the engine. Shows how far the peso has moved since the Mexico basket was priced.
+  values:
+    2026-03-31: 18.028
+    2026-06-30: 17.454
+    2026-09-30: 18.134
+
+econ.eu.price_level.bg:
+  label: "Bulgaria: consumer price level, EU average = 100"
+  unit: index (EU27 = 100)
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: twice-yearly
+  next_expected: null
+  review_by: 2027-09-30
+  last_verified: 2026-12-25
+  source:
+    id: eurostat.price-level-indices
+  bounds: {min: 20, max: 250, max_change_pct: 15}
+  notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
+    consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
+    countries the way official prices do.
+  values:
+    2023-01-01: 55.8
+    2024-01-01: 56.9
+
+econ.eu.price_level.ro:
+  label: "Romania: consumer price level, EU average = 100"
+  unit: index (EU27 = 100)
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: twice-yearly
+  next_expected: null
+  review_by: 2027-09-30
+  last_verified: 2026-12-25
+  source:
+    id: eurostat.price-level-indices
+  bounds: {min: 20, max: 250, max_change_pct: 15}
+  notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
+    consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
+    countries the way official prices do.
+  values:
+    2023-01-01: 54.7
+    2024-01-01: 57.4
+
+econ.eu.price_level.el:
+  label: "Greece: consumer price level, EU average = 100"
+  unit: index (EU27 = 100)
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: twice-yearly
+  next_expected: null
+  review_by: 2027-09-30
+  last_verified: 2026-12-25
+  source:
+    id: eurostat.price-level-indices
+  bounds: {min: 20, max: 250, max_change_pct: 15}
+  notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
+    consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
+    countries the way official prices do.
+  values:
+    2023-01-01: 82.9
+    2024-01-01: 83.0
+
+econ.eu.price_level.pt:
+  label: "Portugal: consumer price level, EU average = 100"
+  unit: index (EU27 = 100)
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: twice-yearly
+  next_expected: null
+  review_by: 2027-09-30
+  last_verified: 2026-12-25
+  source:
+    id: eurostat.price-level-indices
+  bounds: {min: 20, max: 250, max_change_pct: 15}
+  notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
+    consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
+    countries the way official prices do.
+  values:
+    2023-01-01: 84.6
+    2024-01-01: 85.0
+
+econ.eu.price_level.es:
+  label: "Spain: consumer price level, EU average = 100"
+  unit: index (EU27 = 100)
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: twice-yearly
+  next_expected: null
+  review_by: 2027-09-30
+  last_verified: 2026-12-25
+  source:
+    id: eurostat.price-level-indices
+  bounds: {min: 20, max: 250, max_change_pct: 15}
+  notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
+    consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
+    countries the way official prices do.
+  values:
+    2023-01-01: 91.1
+    2024-01-01: 90.7
+
+econ.eu.price_level.it:
+  label: "Italy: consumer price level, EU average = 100"
+  unit: index (EU27 = 100)
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: twice-yearly
+  next_expected: null
+  review_by: 2027-09-30
+  last_verified: 2026-12-25
+  source:
+    id: eurostat.price-level-indices
+  bounds: {min: 20, max: 250, max_change_pct: 15}
+  notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
+    consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
+    countries the way official prices do.
+  values:
+    2023-01-01: 98.4
+    2024-01-01: 98.1
+
+econ.eu.price_level.fr:
+  label: "France: consumer price level, EU average = 100"
+  unit: index (EU27 = 100)
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: twice-yearly
+  next_expected: null
+  review_by: 2027-09-30
+  last_verified: 2026-12-25
+  source:
+    id: eurostat.price-level-indices
+  bounds: {min: 20, max: 250, max_change_pct: 15}
+  notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
+    consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
+    countries the way official prices do.
+  values:
+    2023-01-01: 109.1
+    2024-01-01: 107.9
+
+econ.eu.price_level.at:
+  label: "Austria: consumer price level, EU average = 100"
+  unit: index (EU27 = 100)
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: twice-yearly
+  next_expected: null
+  review_by: 2027-09-30
+  last_verified: 2026-12-25
+  source:
+    id: eurostat.price-level-indices
+  bounds: {min: 20, max: 250, max_change_pct: 15}
+  notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
+    consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
+    countries the way official prices do.
+  values:
+    2023-01-01: 117.9
+    2024-01-01: 119.7
+
+econ.eu.price_level.nl:
+  label: "Netherlands: consumer price level, EU average = 100"
+  unit: index (EU27 = 100)
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: twice-yearly
+  next_expected: null
+  review_by: 2027-09-30
+  last_verified: 2026-12-25
+  source:
+    id: eurostat.price-level-indices
+  bounds: {min: 20, max: 250, max_change_pct: 15}
+  notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
+    consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
+    countries the way official prices do.
+  values:
+    2023-01-01: 121.1
+    2024-01-01: 121.0

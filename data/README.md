@@ -24,8 +24,14 @@ data/
   meta.yaml              data version and the base year
   params/                the numbers, grouped by topic (one YAML map per file)
   sources/               one file per source: where it is, its terms, and its review prompt
+  sample-households.yaml made-up households the impact report runs before and after a change
+  CHANGELOG.md           every value change: was, now, date, source, evidence
+  .watch/                page hashes written by the page watch (not data; safe to delete)
   README.md              this guide
 ```
+
+How refreshes run, how to add a source or a fetch job, and what to do when one fails is in
+[`docs/data-operations.md`](../docs/data-operations.md).
 
 Generated from these files (do not edit by hand):
 
@@ -136,10 +142,22 @@ API. This is the record of every outside service the project touches.
 | `release_timing` | When in the year it is published.                                                               |
 | `job`            | Path of the fetch job under `tools/refresh/`, or `null` when a person does the reading.         |
 | `job_status`     | `live-tested`, `fixture-tested` or `untested`. Required when `job` is set.                      |
+| `job_config`     | Settings the job reads: which series or countries to fetch and the parameter each one feeds.    |
+| `notes`          | Anything a maintainer should know: quirks, open decisions, what the source is not good for.     |
 | `status`         | `verified` (read and compared on the `checked` date) or `documented` (link recorded, not read). |
 | `checked`        | Date of the last check. Required when `status` is `verified`.                                   |
 | `checked_how`    | One sentence saying what was actually checked. Be exact about what was not.                     |
 | `prompt`         | The instruction to give a research assistant, human or AI, when this source is reviewed.        |
+
+`job_status` says how far a job has been proven, and it must be true:
+
+- `live-tested`: the job itself has run against the real service.
+- `fixture-tested`: its parser is tested against a real response saved in `tools/refresh/fixtures/`.
+- `untested`: neither. Do not schedule it.
+
+To change what a job fetches, edit `job_config` in the source file, not the job's code. For
+example, to follow another currency, add its parameter under `data/params/econ/` and then one
+line under `job_config.series` in `data/sources/treasury.fiscal-data-fx.yaml`.
 
 Keys are never stored here. `auth.env` only names the secret; the value lives in the
 repository's GitHub Actions secrets and never reaches the browser.
@@ -183,4 +201,7 @@ assistant from filling a gap with a plausible number:
 | `pnpm data:docs`   | Regenerate the pages under `docs/data/`.                                 |
 | `pnpm data:stale`  | List numbers past their review date or never verified.                   |
 | `pnpm data:freeze` | Copy today's data to the frozen test fixture. Do this on purpose only.   |
+| `pnpm data:refresh` | Run the fetch jobs, check what they propose, write what passes.         |
+| `pnpm data:impact` | Show what a data change does to the sample households.                   |
+| `pnpm data:watch`  | Report source pages whose wording changed since the last check.          |
 | `pnpm test:data`   | Check the live data: schema, bounds, and that the engine still runs.     |

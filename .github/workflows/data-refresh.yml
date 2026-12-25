@@ -1,0 +1,135 @@
+name: Data refresh
+
+# Runs the fetch jobs under tools/refresh/jobs, checks what they propose, and opens a pull
+# request with the change log and an impact table. It NEVER merges anything by itself.
+# How it works and what to do when it fails: docs/data-operations.md.
+
+on:
+  schedule:
+    # 09:17 UTC on the 3rd of each month. An odd minute avoids the top-of-hour queue.
+    - cron: "17 9 3 * *"
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Run one source id (leave blank for all)"
+        required: false
+        type: string
+      dry_run:
+        description: "Check and report only; open no pull request"
+        required: false
+        type: boolean
+        default: false
+
+# Never run two refreshes at once: they would open competing pull requests.
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the refresh branch
+      pull-requests: write # open the pull request
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # One line per key named in data/sources/*.yaml (auth.env). A source whose secret is not
+      # set is skipped and reported; it does not fail the run. tools/refresh/workflows.test.js
+      # fails if a source record names a secret that is missing from this list.
+      - name: Run fetch jobs
+        id: run
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
+          HUD_API_TOKEN: ${{ secrets.HUD_API_TOKEN }}
+          CMS_MARKETPLACE_API_KEY: ${{ secrets.CMS_MARKETPLACE_API_KEY }}
+          SOURCE: ${{ inputs.source }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(--report "$RUNNER_TEMP/refresh.md")
+          if [ -n "$SOURCE" ]; then args+=(--source "$SOURCE"); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          node tools/refresh/run.mjs "${args[@]}"
+          cat "$RUNNER_TEMP/refresh.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Rebuild the registry and its pages
+        run: pnpm data:build && pnpm data:docs
+
+      - name: Check the data
+        run: pnpm data:check && pnpm data:docs:check && pnpm test:data
+
+      # Pull requests opened with the workflow token do not start the CI workflow, so the
+      # logic tests run here before the pull request is opened.
+      - name: Run the logic tests
+        run: pnpm test
+
+      - name: Impact on sample households
+        run: |
+          node tools/refresh/impact.mjs --base HEAD --report "$RUNNER_TEMP/impact.md"
+          cat "$RUNNER_TEMP/impact.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open a pull request
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGED: ${{ steps.run.outputs.changed }}
+          AUTO: ${{ steps.run.outputs.auto }}
+          VERSION: ${{ steps.run.outputs.version }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing changed. No pull request." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          today="$(date -u +%Y-%m-%d)"
+          branch="data/refresh-$today-${GITHUB_RUN_ID}"
+          if [ "$CHANGED" = "true" ]; then
+            title="data: refresh $today (data version $VERSION)"
+          else
+            title="data: sources re-checked $today, no value changed"
+          fi
+          if [ "$CHANGED" = "true" ] && [ "$AUTO" != "true" ]; then
+            label="data:review"
+            note="**A person must review this.** At least one change is a law, a plan rule, a revision of an earlier value, or a job failed."
+          else
+            label="data:auto"
+            note="Every change is an official data series inside its bounds, or only verification dates moved. It still needs a person to press merge."
+          fi
+          {
+            echo "$note"
+            echo
+            cat "$RUNNER_TEMP/refresh.md"
+            echo
+            cat "$RUNNER_TEMP/impact.md"
+            echo
+            echo "Opened by the Data refresh workflow. Rules: docs/data-operations.md."
+          } > "$RUNNER_TEMP/body.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A data src/data docs/data
+          git commit -m "$title"
+          git push origin "$branch"
+          gh label create "data:auto" --color 0E8A16 --description "Data refresh: official series inside bounds" --force
+          gh label create "data:review" --color D93F0B --description "Data refresh: needs a person to check the source" --force
+          gh pr create --base "${GITHUB_REF_NAME}" --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/body.md" --label "$label"

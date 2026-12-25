@@ -1,0 +1,54 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: treasury.fiscal-data-fx
+publisher: U.S. Treasury, Bureau of the Fiscal Service
+name: Treasury Reporting Rates of Exchange (Fiscal Data API)
+kind: api
+url: https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange
+docs: https://fiscaldata.treasury.gov/api-documentation/
+endpoint: https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: No number given. The documentation lists HTTP 429 for rate limiting.
+terms: The API documentation says the data is free and without restriction, for commercial or non-commercial use.
+attribution: null
+tier: A
+cadence: quarterly
+release_timing: Quarterly. On 2026-12-25 the dataset page showed 'Last Updated 12/15/2026' and 'New Data
+  Expected 01/11/2027'.
+job: tools/refresh/jobs/treasury-fx.mjs
+job_status: fixture-tested
+job_config:
+  lookback_days: 400
+  series:
+    - {match: Euro Zone-Euro, param: econ.fx.eur_per_usd}
+    - {match: Mexico-Peso, param: econ.fx.mxn_per_usd}
+status: verified
+checked: 2026-12-25
+checked_how: Read the dataset page and the API documentation, then called the API once through a browser. The
+  response is saved, unedited, as tools/refresh/fixtures/treasury-fx.response.json and the three 2026
+  quarter-end values for each currency were compared with the registry. The job's parser is tested against
+  that recording; the job has not yet run against the live service.
+notes: job_config.series maps the API's country_currency_desc text, exactly as printed, to a parameter id. To
+  add a currency, add the parameter under data/params/econ/ first, then add a line here. Treasury issues an
+  amended rate as a separate line with a new effective date when a rate moves 10 percent or more; the job uses
+  effective_date for that reason. Treasury says these rates are for government reporting, not for valuing
+  transactions.
+prompt: |
+  You are checking one source for the Nest & Next retirement calculator.
+  Source: Treasury Reporting Rates of Exchange (Fiscal Data API) (U.S. Treasury, Bureau of the Fiscal Service)
+  Open: https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange (documentation: https://fiscaldata.treasury.gov/api-documentation/; endpoint: https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange)
+  Find: the newest exchange_rate and effective_date for each country_currency_desc listed under job_config.series
+  Rules:
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+  2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+  5. Say which period each value applies to.
+  Return a table: parameter id | value | effective date | quoted text | address.

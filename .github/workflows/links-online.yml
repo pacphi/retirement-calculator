@@ -1,0 +1,66 @@
+name: Source links (online)
+
+# Weekly: follow every source address in the registry over the network. The CI workflow's
+# link check is offline and only covers links between local files; this one finds moved or
+# dead source pages. It reports and never changes data. See docs/data-operations.md.
+
+on:
+  schedule:
+    - cron: "41 8 * * 3" # Wednesdays 08:41 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: links-online
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write # open or update the report issue
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      # Same pinned lychee build as the CI workflow.
+      - name: Install lychee
+        run: |
+          LYCHEE_VERSION=v0.24.2
+          curl -fsSL "https://github.com/lycheeverse/lychee/releases/download/lychee-${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz --strip-components=1 lychee-x86_64-unknown-linux-gnu/lychee
+          sudo install -m 0755 lychee /usr/local/bin/lychee
+          rm -f lychee
+          lychee --version
+
+      # 403 and 429 are counted as reachable: several government and pension sites refuse
+      # automated readers but work in a browser. A 404 or a failed lookup is a real finding.
+      - name: Check source links
+        id: lychee
+        run: |
+          set +e
+          lychee --no-progress --max-concurrency 4 --max-retries 2 --timeout 30 \
+            --accept "200..=299,403,429" --format markdown --output "$RUNNER_TEMP/links.md" \
+            docs/data/sources.md docs/data/parameters.md 'data/sources/*.yaml'
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/links.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the report issue
+        if: ${{ steps.lychee.outputs.status != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Updated $(date -u +%Y-%m-%d) by the Source links workflow. A broken link changes no data: find where the page moved, update the address in data/sources, and re-read the source (docs/data-operations.md)."
+            echo
+            cat "$RUNNER_TEMP/links.md"
+          } > "$RUNNER_TEMP/body.md"
+          gh label create "data:links" --color FBCA04 --description "Broken or moved source links" --force
+          number="$(gh issue list --label "data:links" --state open --json number --jq '.[0].number')"
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --title "Source links need attention" --label "data:links" --body-file "$RUNNER_TEMP/body.md"
+          fi

@@ -1,0 +1,57 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: bea.regional-price-parities
+publisher: U.S. Bureau of Economic Analysis
+name: Regional Price Parities by state and metro area
+kind: api
+url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+docs: https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf
+endpoint: https://apps.bea.gov/api/data
+auth:
+  type: api-key
+  env: BEA_API_KEY
+  renewal: null
+limits: 100 requests a minute, 100 MB of data a minute, and 30 errors a minute. Going over returns HTTP 429
+  with a RETRY-AFTER header; the timeout is currently one minute.
+terms: Users agree to BEA's published terms of service when registering. The terms text was not read.
+attribution: null
+tier: A
+cadence: yearly
+release_timing: December. The product page showed the current release as December 10, 2026 and the next as December 15, 2027.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read the product page and the first part of the API user guide. The API was not called: it needs
+  a 36-character UserID. The table names for price parities were not in the part of the guide that was read,
+  so no job is written."
+notes: The key is called a UserID and is passed as the UserID query parameter. Regional requests need
+  TableName, LineCode and GeoFips.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Regional Price Parities by state and metro area (U.S. Bureau of Economic Analysis)
+
+  Open: https://bea.gov/products/regional-price-parities-state-and-metro-area (documentation:
+  https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf; endpoint: https://apps.bea.gov/api/data)
+
+  Find: the newest all-items regional price parity for each state in the registry, and the TableName and
+  LineCode that return it from the Regional dataset
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's
+  date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | address.

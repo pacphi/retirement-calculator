@@ -1,0 +1,57 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: hud.fair-market-rents
+publisher: U.S. Department of Housing and Urban Development (HUD User)
+name: Fair Market Rents
+kind: api
+url: https://www.huduser.gov/portal/datasets/fmr.html
+docs: https://www.huduser.gov/portal/node/8148
+endpoint: https://www.huduser.gov/hudapi/public/fmr
+auth:
+  type: token
+  env: HUD_API_TOKEN
+  renewal: null
+limits: The terms of service say the limit is 60 queries a minute.
+terms: HUD User API Terms of Service (https://huduser.gov/portal/node/9108).
+attribution: This product uses the HUD User Data API but is not endorsed or certified by HUD User.
+tier: A
+cadence: yearly
+release_timing: Each federal fiscal year. Rents take effect October 1 and must be posted at least 30 days
+  earlier; some areas are revised mid-year.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read the dataset page, the API page (endpoints and token use) and the terms of service. The API
+  was not called: it needs a token. No job is written."
+notes: "The token is sent as 'Authorization: Bearer <token>'. Endpoints under the base address include
+  fmr/listStates, fmr/statedata/{statecode} and fmr/data/{entityid}, with an optional year. The attribution
+  line must be shown prominently in any product that uses the API."
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Fair Market Rents (U.S. Department of Housing and Urban Development (HUD User))
+
+  Open: https://www.huduser.gov/portal/datasets/fmr.html (documentation:
+  https://www.huduser.gov/portal/node/8148; endpoint: https://www.huduser.gov/hudapi/public/fmr)
+
+  Find: the newest fiscal year's fair market rent for a one-bedroom and a two-bedroom home in each US area the
+  registry covers
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's
+  date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | address.

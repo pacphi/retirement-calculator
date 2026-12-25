@@ -2,7 +2,7 @@
  "dataVersion": "2026.1",
  "baseYear": 2026,
  "released": "2026-12-25",
- "contentHash": "09814c86d9ac",
+ "contentHash": "6fc0a5ef99b9",
  "sources": {
   "army.retired-pay": {
    "publisher": "US Army",
@@ -13,6 +13,28 @@
    "cadence": "on-law-change",
    "status": "documented",
    "checked": null,
+   "attribution": null
+  },
+  "bea.regional-price-parities": {
+   "publisher": "U.S. Bureau of Economic Analysis",
+   "name": "Regional Price Parities by state and metro area",
+   "kind": "api",
+   "url": "https://bea.gov/products/regional-price-parities-state-and-metro-area",
+   "tier": "A",
+   "cadence": "yearly",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "bls.public-data-api": {
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "name": "BLS Public Data API (consumer price indexes)",
+   "kind": "api",
+   "url": "https://www.bls.gov/developers/api_faqs.htm",
+   "tier": "A",
+   "cadence": "monthly",
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "calpers.benefit-factors": {
@@ -37,6 +59,17 @@
    "checked": null,
    "attribution": null
   },
+  "carescout.cost-of-care": {
+   "publisher": "CareScout",
+   "name": "Cost of Care Survey",
+   "kind": "web-page",
+   "url": "https://www.carescout.com/cost-of-care",
+   "tier": "B",
+   "cadence": "yearly",
+   "status": "documented",
+   "checked": null,
+   "attribution": null
+  },
   "cfa.60-40": {
    "publisher": "CFA Institute",
    "name": "Performance of the 60/40 portfolio",
@@ -46,6 +79,50 @@
    "cadence": "ad-hoc",
    "status": "documented",
    "checked": null,
+   "attribution": null
+  },
+  "cms.marketplace-api": {
+   "publisher": "Centers for Medicare & Medicaid Services",
+   "name": "Marketplace API (HealthCare.gov plans and premium estimates)",
+   "kind": "api",
+   "url": "https://developer.cms.gov/marketplace-api/",
+   "tier": "A",
+   "cadence": "yearly",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "cms.nhe-projections": {
+   "publisher": "Centers for Medicare & Medicaid Services, Office of the Actuary",
+   "name": "National Health Expenditure projections",
+   "kind": "file",
+   "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/projected",
+   "tier": "B",
+   "cadence": "yearly",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "cms.part-b-premium": {
+   "publisher": "Centers for Medicare & Medicaid Services",
+   "name": "Medicare Parts A and B premiums and deductibles (yearly fact sheet)",
+   "kind": "web-page",
+   "url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+   "tier": "B",
+   "cadence": "yearly",
+   "status": "documented",
+   "checked": null,
+   "attribution": null
+  },
+  "eurostat.price-level-indices": {
+   "publisher": "Eurostat",
+   "name": "Price level indices (dataset prc_ppp_ind)",
+   "kind": "api",
+   "url": "https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data",
+   "tier": "A",
+   "cadence": "twice-yearly",
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "fidelity.catch-up": {
@@ -59,6 +136,17 @@
    "checked": null,
    "attribution": null
   },
+  "fred.dfii10": {
+   "publisher": "Federal Reserve Bank of St. Louis (FRED); data from the Federal Reserve Board",
+   "name": "10-year inflation-indexed Treasury yield (series DFII10)",
+   "kind": "api",
+   "url": "https://fred.stlouisfed.org/graph/?id=DFII10",
+   "tier": "A",
+   "cadence": "daily",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis."
+  },
   "hhs-aspe.ltss-2022": {
    "publisher": "HHS ASPE",
    "name": "Long-Term Services and Supports for Older Americans: Risks and Financing, 2022",
@@ -69,6 +157,28 @@
    "status": "verified",
    "checked": "2026-12-25",
    "attribution": null
+  },
+  "hhs.poverty-guidelines-api": {
+   "publisher": "U.S. Department of Health and Human Services (ASPE)",
+   "name": "Poverty Guidelines API",
+   "kind": "api",
+   "url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api",
+   "tier": "A",
+   "cadence": "yearly",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "hud.fair-market-rents": {
+   "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
+   "name": "Fair Market Rents",
+   "kind": "api",
+   "url": "https://www.huduser.gov/portal/datasets/fmr.html",
+   "tier": "A",
+   "cadence": "yearly",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": "This product uses the HUD User Data API but is not endorsed or certified by HUD User."
   },
   "irs.inflation-adjustments": {
    "publisher": "IRS",
@@ -136,6 +246,28 @@
    "checked": null,
    "attribution": null
   },
+  "nber.taxsim": {
+   "publisher": "National Bureau of Economic Research",
+   "name": "Internet TAXSIM",
+   "kind": "manual",
+   "url": "https://taxsim.nber.org/taxsim35",
+   "tier": "B",
+   "cadence": "ad-hoc",
+   "status": "documented",
+   "checked": null,
+   "attribution": null
+  },
+  "numbeo.cost-of-living": {
+   "publisher": "Numbeo",
+   "name": "Cost of living data (licence terms)",
+   "kind": "web-page",
+   "url": "https://www.numbeo.com/premium/commercial-license",
+   "tier": "C",
+   "cadence": "ad-hoc",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
   "nystrs.tier6": {
    "publisher": "NYSTRS",
    "name": "Tier 6 overview",
@@ -158,6 +290,61 @@
    "checked": null,
    "attribution": null
   },
+  "policyengine.us": {
+   "publisher": "PolicyEngine",
+   "name": "PolicyEngine US (open-source tax and benefit model)",
+   "kind": "manual",
+   "url": "https://pypi.org/project/policyengine-us/",
+   "tier": "B",
+   "cadence": "ad-hoc",
+   "status": "documented",
+   "checked": null,
+   "attribution": null
+  },
+  "ppd.public-plans-data": {
+   "publisher": "Public Plans Data (Center for Retirement Research at Boston College and partners)",
+   "name": "Public Plans Database API",
+   "kind": "api",
+   "url": "https://publicplansdata.org/public-plans-database/api/",
+   "tier": "C",
+   "cadence": "yearly",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "sec.mutual-fund-risk-return": {
+   "publisher": "U.S. Securities and Exchange Commission",
+   "name": "Mutual fund prospectus risk/return summary data sets",
+   "kind": "file",
+   "url": "https://www.sec.gov/data-research/sec-markets-data/mutual-fund-prospectus-riskreturn-summary-data-sets",
+   "tier": "A",
+   "cadence": "monthly",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "shiller.stock-market-data": {
+   "publisher": "Robert Shiller (Yale), as packaged by DataHub",
+   "name": "U.S. stock market data since 1871",
+   "kind": "file",
+   "url": "https://datahub.io/core/s-and-p-500",
+   "tier": "C",
+   "cadence": "ad-hoc",
+   "status": "documented",
+   "checked": null,
+   "attribution": null
+  },
+  "ssa.automatic-determinations": {
+   "publisher": "SSA",
+   "name": "Automatic determinations (COLA, wage base and bend points for the coming year)",
+   "kind": "web-page",
+   "url": "https://www.ssa.gov/oact/cola/autoAdj.html",
+   "tier": "B",
+   "cadence": "yearly",
+   "status": "documented",
+   "checked": null,
+   "attribution": null
+  },
   "ssa.bend-points": {
    "publisher": "SSA",
    "name": "Benefit formula bend points",
@@ -176,6 +363,28 @@
    "url": "https://www.ssa.gov/policy/docs/research-summaries/income-taxes-on-benefits.html",
    "tier": "B",
    "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "ssa.detailed-calculator": {
+   "publisher": "SSA, Office of the Chief Actuary",
+   "name": "Social Security Detailed Calculator (AnyPIA)",
+   "kind": "manual",
+   "url": "https://www.ssa.gov/oact/anypia/anypia.html",
+   "tier": "B",
+   "cadence": "twice-yearly",
+   "status": "documented",
+   "checked": null,
+   "attribution": null
+  },
+  "ssa.period-life-table": {
+   "publisher": "SSA, Office of the Chief Actuary",
+   "name": "Actuarial (period) life table",
+   "kind": "web-page",
+   "url": "https://www.ssa.gov/oact/STATS/table4c6.html",
+   "tier": "B",
+   "cadence": "yearly",
    "status": "verified",
    "checked": "2026-12-25",
    "attribution": null
@@ -246,6 +455,28 @@
    "checked": null,
    "attribution": null
   },
+  "treasury.fiscal-data-avg-interest-rates": {
+   "publisher": "U.S. Treasury, Bureau of the Fiscal Service",
+   "name": "Average Interest Rates on U.S. Treasury Securities (Fiscal Data API)",
+   "kind": "api",
+   "url": "https://fiscaldata.treasury.gov/api-documentation/",
+   "tier": "A",
+   "cadence": "monthly",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "treasury.fiscal-data-fx": {
+   "publisher": "U.S. Treasury, Bureau of the Fiscal Service",
+   "name": "Treasury Reporting Rates of Exchange (Fiscal Data API)",
+   "kind": "api",
+   "url": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+   "tier": "A",
+   "cadence": "quarterly",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
   "treasury.tax-treaties": {
    "publisher": "US Treasury",
    "name": "International tax and treaties",
@@ -281,6 +512,429 @@
   }
  },
  "params": {
+  "econ.eu.price_level.at": {
+   "label": "Austria: consumer price level, EU average = 100",
+   "unit": "index (EU27 = 100)",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "twice-yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-09-30",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "eurostat.price-level-indices",
+    "publisher": "Eurostat",
+    "title": "Price level indices (dataset prc_ppp_ind)",
+    "url": "https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data"
+   },
+   "rationale": null,
+   "notes": "Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European countries the way official prices do.",
+   "bounds": {
+    "min": 20,
+    "max": 250,
+    "max_change_pct": 15
+   },
+   "file": "params/econ/reference-series.yaml",
+   "values": [
+    [
+     "2023-01-01",
+     117.9
+    ],
+    [
+     "2024-01-01",
+     119.7
+    ]
+   ]
+  },
+  "econ.eu.price_level.bg": {
+   "label": "Bulgaria: consumer price level, EU average = 100",
+   "unit": "index (EU27 = 100)",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "twice-yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-09-30",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "eurostat.price-level-indices",
+    "publisher": "Eurostat",
+    "title": "Price level indices (dataset prc_ppp_ind)",
+    "url": "https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data"
+   },
+   "rationale": null,
+   "notes": "Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European countries the way official prices do.",
+   "bounds": {
+    "min": 20,
+    "max": 250,
+    "max_change_pct": 15
+   },
+   "file": "params/econ/reference-series.yaml",
+   "values": [
+    [
+     "2023-01-01",
+     55.8
+    ],
+    [
+     "2024-01-01",
+     56.9
+    ]
+   ]
+  },
+  "econ.eu.price_level.el": {
+   "label": "Greece: consumer price level, EU average = 100",
+   "unit": "index (EU27 = 100)",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "twice-yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-09-30",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "eurostat.price-level-indices",
+    "publisher": "Eurostat",
+    "title": "Price level indices (dataset prc_ppp_ind)",
+    "url": "https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data"
+   },
+   "rationale": null,
+   "notes": "Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European countries the way official prices do.",
+   "bounds": {
+    "min": 20,
+    "max": 250,
+    "max_change_pct": 15
+   },
+   "file": "params/econ/reference-series.yaml",
+   "values": [
+    [
+     "2023-01-01",
+     82.9
+    ],
+    [
+     "2024-01-01",
+     83
+    ]
+   ]
+  },
+  "econ.eu.price_level.es": {
+   "label": "Spain: consumer price level, EU average = 100",
+   "unit": "index (EU27 = 100)",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "twice-yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-09-30",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "eurostat.price-level-indices",
+    "publisher": "Eurostat",
+    "title": "Price level indices (dataset prc_ppp_ind)",
+    "url": "https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data"
+   },
+   "rationale": null,
+   "notes": "Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European countries the way official prices do.",
+   "bounds": {
+    "min": 20,
+    "max": 250,
+    "max_change_pct": 15
+   },
+   "file": "params/econ/reference-series.yaml",
+   "values": [
+    [
+     "2023-01-01",
+     91.1
+    ],
+    [
+     "2024-01-01",
+     90.7
+    ]
+   ]
+  },
+  "econ.eu.price_level.fr": {
+   "label": "France: consumer price level, EU average = 100",
+   "unit": "index (EU27 = 100)",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "twice-yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-09-30",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "eurostat.price-level-indices",
+    "publisher": "Eurostat",
+    "title": "Price level indices (dataset prc_ppp_ind)",
+    "url": "https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data"
+   },
+   "rationale": null,
+   "notes": "Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European countries the way official prices do.",
+   "bounds": {
+    "min": 20,
+    "max": 250,
+    "max_change_pct": 15
+   },
+   "file": "params/econ/reference-series.yaml",
+   "values": [
+    [
+     "2023-01-01",
+     109.1
+    ],
+    [
+     "2024-01-01",
+     107.9
+    ]
+   ]
+  },
+  "econ.eu.price_level.it": {
+   "label": "Italy: consumer price level, EU average = 100",
+   "unit": "index (EU27 = 100)",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "twice-yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-09-30",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "eurostat.price-level-indices",
+    "publisher": "Eurostat",
+    "title": "Price level indices (dataset prc_ppp_ind)",
+    "url": "https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data"
+   },
+   "rationale": null,
+   "notes": "Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European countries the way official prices do.",
+   "bounds": {
+    "min": 20,
+    "max": 250,
+    "max_change_pct": 15
+   },
+   "file": "params/econ/reference-series.yaml",
+   "values": [
+    [
+     "2023-01-01",
+     98.4
+    ],
+    [
+     "2024-01-01",
+     98.1
+    ]
+   ]
+  },
+  "econ.eu.price_level.nl": {
+   "label": "Netherlands: consumer price level, EU average = 100",
+   "unit": "index (EU27 = 100)",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "twice-yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-09-30",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "eurostat.price-level-indices",
+    "publisher": "Eurostat",
+    "title": "Price level indices (dataset prc_ppp_ind)",
+    "url": "https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data"
+   },
+   "rationale": null,
+   "notes": "Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European countries the way official prices do.",
+   "bounds": {
+    "min": 20,
+    "max": 250,
+    "max_change_pct": 15
+   },
+   "file": "params/econ/reference-series.yaml",
+   "values": [
+    [
+     "2023-01-01",
+     121.1
+    ],
+    [
+     "2024-01-01",
+     121
+    ]
+   ]
+  },
+  "econ.eu.price_level.pt": {
+   "label": "Portugal: consumer price level, EU average = 100",
+   "unit": "index (EU27 = 100)",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "twice-yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-09-30",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "eurostat.price-level-indices",
+    "publisher": "Eurostat",
+    "title": "Price level indices (dataset prc_ppp_ind)",
+    "url": "https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data"
+   },
+   "rationale": null,
+   "notes": "Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European countries the way official prices do.",
+   "bounds": {
+    "min": 20,
+    "max": 250,
+    "max_change_pct": 15
+   },
+   "file": "params/econ/reference-series.yaml",
+   "values": [
+    [
+     "2023-01-01",
+     84.6
+    ],
+    [
+     "2024-01-01",
+     85
+    ]
+   ]
+  },
+  "econ.eu.price_level.ro": {
+   "label": "Romania: consumer price level, EU average = 100",
+   "unit": "index (EU27 = 100)",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "twice-yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-09-30",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "eurostat.price-level-indices",
+    "publisher": "Eurostat",
+    "title": "Price level indices (dataset prc_ppp_ind)",
+    "url": "https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data"
+   },
+   "rationale": null,
+   "notes": "Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European countries the way official prices do.",
+   "bounds": {
+    "min": 20,
+    "max": 250,
+    "max_change_pct": 15
+   },
+   "file": "params/econ/reference-series.yaml",
+   "values": [
+    [
+     "2023-01-01",
+     54.7
+    ],
+    [
+     "2024-01-01",
+     57.4
+    ]
+   ]
+  },
+  "econ.fx.eur_per_usd": {
+   "label": "Euros per one US dollar (Treasury reporting rate)",
+   "unit": "EUR per USD",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "quarterly",
+   "nextExpected": null,
+   "reviewBy": "2027-06-30",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "treasury.fiscal-data-fx",
+    "publisher": "U.S. Treasury, Bureau of the Fiscal Service",
+    "title": "Treasury Reporting Rates of Exchange (Fiscal Data API)",
+    "url": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange"
+   },
+   "rationale": null,
+   "notes": "Reference only; not yet used by the engine. Place costs are stored in dollars, so this shows how far the euro has moved since a basket was priced. The dataset page does not say which way the rate runs; the peso figure (about 18) shows it is units of foreign currency per dollar.",
+   "bounds": {
+    "min": 0.5,
+    "max": 1.5,
+    "max_change_pct": 15
+   },
+   "file": "params/econ/reference-series.yaml",
+   "values": [
+    [
+     "2026-03-31",
+     0.87
+    ],
+    [
+     "2026-06-30",
+     0.877
+    ],
+    [
+     "2026-09-30",
+     0.881
+    ]
+   ]
+  },
+  "econ.fx.mxn_per_usd": {
+   "label": "Mexican pesos per one US dollar (Treasury reporting rate)",
+   "unit": "MXN per USD",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "quarterly",
+   "nextExpected": null,
+   "reviewBy": "2027-06-30",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "treasury.fiscal-data-fx",
+    "publisher": "U.S. Treasury, Bureau of the Fiscal Service",
+    "title": "Treasury Reporting Rates of Exchange (Fiscal Data API)",
+    "url": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange"
+   },
+   "rationale": null,
+   "notes": "Reference only; not yet used by the engine. Shows how far the peso has moved since the Mexico basket was priced.",
+   "bounds": {
+    "min": 5,
+    "max": 60,
+    "max_change_pct": 25
+   },
+   "file": "params/econ/reference-series.yaml",
+   "values": [
+    [
+     "2026-03-31",
+     18.028
+    ],
+    [
+     "2026-06-30",
+     17.454
+    ],
+    [
+     "2026-09-30",
+     18.134
+    ]
+   ]
+  },
+  "econ.us.tips_10y_real_yield": {
+   "label": "Yield on a 10-year inflation-protected US Treasury bond",
+   "unit": "percent a year",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "daily",
+   "nextExpected": null,
+   "reviewBy": "2027-03-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "fred.dfii10",
+    "publisher": "Federal Reserve Bank of St. Louis (FRED); data from the Federal Reserve Board",
+    "title": "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Inflation-Indexed (DFII10)",
+    "url": "https://fred.stlouisfed.org/graph/?id=DFII10"
+   },
+   "rationale": null,
+   "notes": "Reference only; not yet used by the engine. It is what the market pays above inflation for ten years with no stock risk, so it is a reality check on the low-risk return preset. Typed from the FRED series page on 2026-12-25; there is no fetch job because the FRED API needs a key.",
+   "bounds": {
+    "min": -3,
+    "max": 8
+   },
+   "file": "params/econ/reference-series.yaml",
+   "values": [
+    [
+     "2026-12-22",
+     2.86
+    ]
+   ]
+  },
   "invest.allocation_split": {
    "label": "Target stock and bond mix by risk level and life phase",
    "unit": "percent",
