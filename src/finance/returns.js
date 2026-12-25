@@ -1,4 +1,31 @@
-import { RETURN_PRESETS, RETURN_MODEL_DEFAULTS } from "../retirementData.js";
+import {
+  DEFAULT_ANNUAL_FEE, DEFAULT_VOLATILITY, GLIDEPATH_DEFAULTS, RETURN_PRESETS, RETURN_MODEL_DEFAULTS,
+} from "../retirementData.js";
+
+/**
+ * The yearly swing in returns the what-if simulation samples with. A number the user typed
+ * wins; otherwise each preset carries the swing measured for its own stock share, so a
+ * higher-return choice also gets more risk. A custom return with no swing uses the default.
+ * @param {string} preset "conservative" | "balanced" | "growth" | "custom"
+ * @param {number|null|""} custom the user's own figure, as a decimal; null or "" means not set
+ */
+export function resolveVolatility(preset, custom) {
+  if (custom != null && custom !== "") return Math.max(0, Number(custom) || 0);
+  return RETURN_PRESETS[preset]?.volatility ?? DEFAULT_VOLATILITY;
+}
+
+/**
+ * The yearly investment cost taken off the return, as a decimal. The user's own figure wins,
+ * including 0; null or "" means "not entered" and uses the registry default.
+ */
+export function resolveAnnualFee(fee) {
+  if (fee == null || fee === "") return DEFAULT_ANNUAL_FEE;
+  return Math.max(0, Number(fee) || 0);
+}
+
+/** The return after costs. Inputs with no annualFee (unit callers) pay none. */
+export const netOfFee = (i, grossReturn) => grossReturn - (Number(i?.annualFee) || 0);
+
 
 /**
  * Resolve the central real return. A known preset key wins; otherwise the
@@ -36,9 +63,9 @@ export function blendedMean(i) {
 
   if (mode === "glidepath") {
     // Use midpoint progress (0.5) as the representative blend for MC sampling.
-    const equityPct = ((rm.equityPctNow ?? 80) + (rm.equityPctAtRetire ?? 40)) / 2 / 100;
+    const equityPct = ((rm.equityPctNow ?? GLIDEPATH_DEFAULTS.equityPctNow) + (rm.equityPctAtRetire ?? GLIDEPATH_DEFAULTS.equityPctAtRetire)) / 2 / 100;
     const bondPct = 1 - equityPct;
-    return equityPct * (rm.equityReal ?? 0.065) + bondPct * (rm.bondReal ?? 0.02);
+    return equityPct * (rm.equityReal ?? GLIDEPATH_DEFAULTS.equityReal) + bondPct * (rm.bondReal ?? GLIDEPATH_DEFAULTS.bondReal);
   }
 
   if (mode === "byBucket") {
@@ -83,9 +110,9 @@ export function resolveYearReturn(i, y, ctx) {
     const total = ctx.totalAccumYears ?? 0;
     // progress: 0 at start (full equity tilt), 1 at retirement (bond tilt).
     const progress = total > 0 ? Math.max(0, Math.min(1, (total - (ctx.yearsToRetire ?? 0)) / total)) : 1;
-    const equityPct = ((rm.equityPctNow ?? 80) * (1 - progress) + (rm.equityPctAtRetire ?? 40) * progress) / 100;
+    const equityPct = ((rm.equityPctNow ?? GLIDEPATH_DEFAULTS.equityPctNow) * (1 - progress) + (rm.equityPctAtRetire ?? GLIDEPATH_DEFAULTS.equityPctAtRetire) * progress) / 100;
     const bondPct = 1 - equityPct;
-    return equityPct * (rm.equityReal ?? 0.065) + bondPct * (rm.bondReal ?? 0.02);
+    return equityPct * (rm.equityReal ?? GLIDEPATH_DEFAULTS.equityReal) + bondPct * (rm.bondReal ?? GLIDEPATH_DEFAULTS.bondReal);
   }
 
   if (mode === "byBucket") {

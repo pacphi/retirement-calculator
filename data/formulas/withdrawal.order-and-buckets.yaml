@@ -6,7 +6,8 @@
 id: withdrawal.order-and-buckets
 name: Three kinds of savings and the order they are spent
 statement: "Savings are split into three buckets: taxable, pre-tax and Roth. By default the app spends the taxable
-  bucket first, then pre-tax, then Roth. Only the pre-tax part of a withdrawal counts as income for tax."
+  bucket first, then pre-tax, then Roth. The pre-tax part of a withdrawal counts as income for tax, the growth part of a
+  taxable-account withdrawal counts as a capital gain, and Roth money is not taxed."
 code:
   - file: src/finance/buckets.js
     exports: [seedBuckets, derivedTradFrac, splitWithdrawal]
@@ -17,20 +18,18 @@ inputs:
 parameters: []
 basis: assumption
 rationale: The default order (taxable, then pre-tax, then Roth) and the default split (70% pre-tax, 30% taxable, no
-  Roth) are common rules of thumb chosen by this project. Both are written in the code, not in the registry, and
-  neither has a citation.
+  Roth) are common rules of thumb chosen by this project. Both are written in the code, not in the registry, and neither
+  has a citation.
 simplifications:
-  - Money taken from the taxable bucket is never taxed, and neither is its growth. There is no cost basis and no
-    capital-gains tax (audit issue 7).
+  - The taxable bucket's growth is taxed only when money is taken out, as a long-term capital gain, using one average
+    share of growth for the whole account. Yearly tax on its dividends and interest is not modeled.
   - All three buckets earn the same return unless the by-bucket return model is switched on.
   - Roth conversions are not modeled.
-tests: [src/finance/buckets.test.js, src/calculatorCore.test.js]
+tests: [src/finance/buckets.test.js, src/calculatorCore.test.js, src/finance/audit-regressions.test.js]
 referee:
   name: null
   status: none-exists
   note: These are this project's choices.
 last_verified: null
 verified_how: null
-known_issues:
-  - audit: issue 7
-    summary: The taxable account is tax-free.
+known_issues: []

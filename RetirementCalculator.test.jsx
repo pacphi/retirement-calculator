@@ -207,18 +207,19 @@ describe("Monte Carlo trigger", () => {
     const btn = screen.getByRole("button", { name: /run monte carlo/i });
     expect(btn).toBeInTheDocument();
     // No percentile result is shown until the user runs it.
-    expect(screen.queryByText(/success probability/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/made-up futures \(give or take/i)).not.toBeInTheDocument();
   });
 });
 
 describe("Monte Carlo summary formatting", () => {
   it("formats success, income, and worst-case age", () => {
     const lines = mcSummaryLines({
-      successProb: 0.87,
+      successProb: 0.87, paths: 1000, successMargin: 0.0208,
       sustainableIncome: { p10: 90000, p50: 110000, p90: 140000 },
       depletionAge: { p10: 91, p50: 96 },
     });
-    expect(lines[0]).toBe("Success probability: 87%");
+    // Audit issue 14: a share of made-up futures with its sampling range, not a bare "probability".
+    expect(lines[0]).toBe("Savings lasted in 87% of 1,000 made-up futures (give or take 2 points)");
     expect(lines[2]).toContain("91");
   });
 
@@ -347,7 +348,7 @@ describe("Strategy & assumptions controls update the projection", () => {
     const before = headlineText();
     await editInputs(user);
     await gotoStep(user, /assumptions/i);
-    await user.click(screen.getAllByText(/Conservative ~3\.5%/i)[0]);
+    await user.click(screen.getAllByText(/Conservative 3\.6%/i)[0]);
     await openReport(user);
     expect(headlineText()).not.toBe(before);
   });
@@ -359,7 +360,11 @@ describe("Strategy & assumptions controls update the projection", () => {
     const before = headlineText();
     await editInputs(user);
     await gotoStep(user, /assumptions/i);
-    await user.click(screen.getByRole("button", { name: "5.7%" }));
+    // The default is the research estimate for the plan's length (3.9% for 30 years); "My own"
+    // switches to the user's own rate, which starts at 4%. The 5.7% flexible-spending figure
+    // is not offered unless spending guardrails are on (audit claim 11).
+    expect(screen.queryByRole("button", { name: /Flexible spending/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "My own" }));
     await openReport(user);
     expect(headlineText()).not.toBe(before);
   });
@@ -423,8 +428,8 @@ describe("Strategy & assumptions controls update the projection", () => {
     const user = userEvent.setup();
     render(<RetirementCalculator />);
     await gotoStep(user, /assumptions/i);
-    expect(screen.getByRole("button", { name: "4%" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("button", { name: "5.7%" })).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("button", { name: "Research estimate 3.9%" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "My own" })).toHaveAttribute("aria-pressed", "false");
   });
 });
 
@@ -433,7 +438,8 @@ describe("deterministic headline caveat", () => {
     const user = userEvent.setup();
     render(<RetirementCalculator />);
     await openReport(user);
-    expect(screen.getByText(/assumes the same 5\.0% return above inflation every single year/i)).toBeInTheDocument();
+    // Balanced preset 4.6% less 0.4% of yearly costs.
+    expect(screen.getByText(/assumes the same 4\.2% return above inflation every single year \(4\.6% before investment costs\)/i)).toBeInTheDocument();
     expect(screen.queryByText(/not a median outcome/i)).not.toBeInTheDocument();
     expect(screen.getByText(/Run Monte Carlo \(below\) for the realistic range/i)).toBeInTheDocument();
   });
@@ -587,16 +593,18 @@ describe("B1 return preset and variability controls", () => {
     const user = userEvent.setup();
     render(<RetirementCalculator />);
     await gotoStep(user, /assumptions/i);
-    expect(screen.getByText(/Variability/i)).toBeInTheDocument();
+    expect(screen.getByText(/Yearly swing in returns/i)).toBeInTheDocument();
+    // The swing follows the preset: Balanced uses the figure measured for a 60% stock mix.
+    expect(screen.getByText(/Using ±11\.6% a year/)).toBeInTheDocument();
   });
 
   it("preset buttons are accessible and balanced is active by default", async () => {
     const user = userEvent.setup();
     render(<RetirementCalculator />);
     await gotoStep(user, /assumptions/i);
-    const balanced = screen.getAllByText(/Balanced ~5%/i)[0].closest("button");
-    const conservative = screen.getAllByText(/Conservative ~3\.5%/i)[0].closest("button");
-    const growth = screen.getAllByText(/Growth ~6\.5%/i)[0].closest("button");
+    const balanced = screen.getAllByText(/Balanced 4\.6%/i)[0].closest("button");
+    const conservative = screen.getAllByText(/Conservative 3\.6%/i)[0].closest("button");
+    const growth = screen.getAllByText(/Growth 5\.6%/i)[0].closest("button");
     expect(balanced).toHaveAttribute("aria-pressed", "true");
     expect(conservative).toHaveAttribute("aria-pressed", "false");
     expect(growth).toHaveAttribute("aria-pressed", "false");
@@ -605,19 +613,19 @@ describe("B1 return preset and variability controls", () => {
   it("the headline return caption tracks the selected preset, not the raw slider", async () => {
     const user = userEvent.setup();
     render(<RetirementCalculator />);
-    // Default preset is Balanced (5.0%); the caption lives in the report headline.
+    // Default preset is Balanced (4.6% before costs, 4.2% after); the caption lives in the report headline.
     await openReport(user);
-    expect(screen.getByText(/assumes the same 5\.0% return above inflation every single year/i)).toBeInTheDocument();
+    expect(screen.getByText(/assumes the same 4\.2% return above inflation every single year/i)).toBeInTheDocument();
     await editInputs(user);
     await gotoStep(user, /assumptions/i);
-    await user.click(screen.getAllByText(/Growth ~6\.5%/i)[0].closest("button"));
+    await user.click(screen.getAllByText(/Growth 5\.6%/i)[0].closest("button"));
     await openReport(user);
-    expect(screen.getByText(/assumes the same 6\.5% return above inflation every single year/i)).toBeInTheDocument();
+    expect(screen.getByText(/assumes the same 5\.2% return above inflation every single year/i)).toBeInTheDocument();
     await editInputs(user);
     await gotoStep(user, /assumptions/i);
-    await user.click(screen.getAllByText(/Conservative ~3\.5%/i)[0].closest("button"));
+    await user.click(screen.getAllByText(/Conservative 3\.6%/i)[0].closest("button"));
     await openReport(user);
-    expect(screen.getByText(/assumes the same 3\.5% return above inflation every single year/i)).toBeInTheDocument();
+    expect(screen.getByText(/assumes the same 3\.2% return above inflation every single year/i)).toBeInTheDocument();
   });
 
   it("switching to Custom reveals the custom real return input", async () => {
@@ -1124,7 +1132,7 @@ describe("data provenance in the app", () => {
     const user = userEvent.setup();
     render(<RetirementCalculator />);
     await openReport(user);
-    expect(screen.getByText(/Not counted yet: tax on money taken from a regular \(taxable\) investment account/)).toBeInTheDocument();
+    expect(screen.getAllByText(/the growth part is taxed as a long-term capital gain at the federal 0%, 15% and 20% rates\. Not counted: yearly tax on its dividends and interest/).length).toBeGreaterThan(0);
     await user.click(screen.getByRole("button", { name: "Where the federal tax rules come from" }));
     const panel = screen.getByRole("region", { name: "Where the federal tax rules come from" });
     expect(within(panel).getAllByRole("link", { name: /IRS/ })[0]).toHaveAttribute("href", expect.stringContaining("irs.gov"));

@@ -1,4 +1,5 @@
 import {
+  CAPITAL_GAINS,
   FED,
   PROV,
   SENIOR_ADDON_MARRIED_PER_PERSON,
@@ -22,6 +23,7 @@ const IDS = {
   seniorBonus: "us.fed.senior_bonus.amount",
   seniorBonusStart: { single: "us.fed.senior_bonus.phaseout_start.single", married: "us.fed.senior_bonus.phaseout_start.married" },
   ssLines: { single: "us.fed.ss_benefit_tax.thresholds.single", married: "us.fed.ss_benefit_tax.thresholds.married" },
+  gainsLines: { single: "us.fed.capital_gains.thresholds.single", married: "us.fed.capital_gains.thresholds.married" },
 };
 
 /**
@@ -49,6 +51,26 @@ export const fedTax = (taxableIncome, status, real = null) => {
     if (taxableIncome > lo) tax += (Math.min(taxableIncome, hi) - lo) * brackets[i][1];
   }
   return tax;
+};
+
+/**
+ * Tax on long-term capital gains. Gains sit on top of ordinary taxable income: the part that
+ * fits under the first line is taxed at 0%, the part up to the second line at 15%, and the rest
+ * at 20%. Not included: the 3.8% net investment income tax, and state tax on gains.
+ * @param {number} taxableGains  gains left after any unused standard deduction
+ * @param {number} taxableOrdinary ordinary taxable income (already after the deduction)
+ */
+export const capitalGainsTax = (taxableGains, taxableOrdinary, status, real = null) => {
+  const gains = Math.max(0, Number(taxableGains) || 0);
+  if (gains === 0) return 0;
+  const base = Math.max(0, Number(taxableOrdinary) || 0);
+  const f = realFactorFor(IDS.gainsLines[status], real);
+  const [zeroMax, fifteenMax] = CAPITAL_GAINS.thresholds[status].map((x) => x * f);
+  const [r0, r15, r20] = CAPITAL_GAINS.rates;
+  const at0 = Math.min(gains, Math.max(0, zeroMax - base));
+  const at15 = Math.min(gains - at0, Math.max(0, fifteenMax - Math.max(base, zeroMax)));
+  const at20 = gains - at0 - at15;
+  return at0 * r0 + at15 * r15 + at20 * r20;
 };
 
 export const taxableSS = (otherIncome, socialSecurity, status, real = null) => {
@@ -98,6 +120,10 @@ export const calculateFederalTaxYear = ({
   grossWithdrawal = 0,
   tradFrac = 0.7,
   socialSecurity = 0,
+  // Long-term capital gains realized this year (the growth part of money taken from a taxable
+  // account). They count toward the Social Security test and adjusted gross income, and are
+  // taxed at the capital gains rates instead of the ordinary brackets.
+  capitalGains = 0,
   year,
   // The plan's inflation rate. With `year`, it shrinks the fixed-dollar lines of the tax code
   // (see realFactorFor). Omit it to apply today's lines unchanged.
@@ -106,13 +132,22 @@ export const calculateFederalTaxYear = ({
 }) => {
   const real = { year, inflation };
   const ordinary = wages + pension + rental + grossWithdrawal * tradFrac;
-  const taxableSocialSecurity = taxableSS(ordinary, socialSecurity, status, real);
-  const agi = ordinary + taxableSocialSecurity;
+  const gains = Math.max(0, Number(capitalGains) || 0);
+  const taxableSocialSecurity = taxableSS(ordinary + gains, socialSecurity, status, real);
+  const ordinaryAgi = ordinary + taxableSocialSecurity;
+  const agi = ordinaryAgi + gains;
   const deduction = standardDeduction({ status, ageA, ageB, agi, year, inflation });
-  const taxableIncome = Math.max(0, agi - deduction);
-  const federalTax = fedTax(taxableIncome, status, real);
-  // Additional effective state (US) / net-of-treaty foreign income tax on the
-  // same taxable base. See docs/sources.md for the per-location rates.
+  // The deduction is used against ordinary income first; anything left over shelters gains.
+  const taxableIncome = Math.max(0, ordinaryAgi - deduction);
+  const taxableGains = Math.max(0, gains - Math.max(0, deduction - ordinaryAgi));
+  const ordinaryTax = fedTax(taxableIncome, status, real);
+  const gainsTax = capitalGainsTax(taxableGains, taxableIncome, status, real);
+  const federalTax = ordinaryTax + gainsTax;
+  // Additional effective state (US) / net-of-treaty foreign income tax on the ordinary
+  // taxable base. State and foreign tax on capital gains is not modeled.
   const stateTax = residenceTaxForYear(null, { taxableIncome, flatRate: stateRate });
-  return { ordinary, taxableSocialSecurity, agi, deduction, taxableIncome, federalTax, stateTax, tax: federalTax + stateTax };
+  return {
+    ordinary, taxableSocialSecurity, agi, deduction, taxableIncome, taxableGains, gainsTax,
+    federalTax, stateTax, tax: federalTax + stateTax,
+  };
 };

@@ -10,25 +10,33 @@ statement: "From age 73 (75 for people born in 1960 or later) the law makes you 
   age."
 code:
   - file: src/finance/rmd.js
-    exports: [rmdStartAge, uniformLifetimeFactor, requiredMinimum]
+    exports: [rmdStartAge, uniformLifetimeFactor, requiredMinimum, pretaxShareOfA, householdRequiredMinimum]
 inputs:
   - pre-tax balance at the end of the prior year
   - age
   - birth year
-parameters: [us.ret.rmd.start_age, us.ret.rmd.uniform_lifetime, us.ret.rmd.penalty]
+  - each person's share of the couple's pre-tax savings
+parameters:
+  - us.ret.rmd.start_age
+  - us.ret.rmd.uniform_lifetime
+  - us.ret.rmd.penalty
+  - model.rmd.pretax_split
 basis: rule
 rule_source:
   id: irs.rmd
   url: https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8c3724b50e44d/section-1.401(a)(9)-9
 simplifications:
-  - The older spouse's age sets the start and the divisor for the household's whole pre-tax pool (audit issue 11).
+  - "The app does not track each person's account. It keeps one pre-tax pool and gives each person a fixed share of it:
+    the share the user enters, or by default each person's share of pay (half each with no pay). Each person's required
+    withdrawal uses their own share, age and starting age. When one spouse dies the survivor is treated as owning the
+    whole pool."
   - The registry table stops at age 100. Above that the age-100 divisor is reused, which understates the required
     amount; the regulation's table runs to 120.
   - The separate table for an owner whose spouse is more than 10 years younger is not used.
   - The option to delay the first withdrawal to the next April is not modeled.
   - Money forced out beyond what the household needs is taxed and the rest is moved into the taxable account.
   - The penalty for a missed withdrawal is shown for information; the model always takes the withdrawal.
-tests: [src/calculatorCore.test.js, test/oracles/rmd.test.js]
+tests: [src/calculatorCore.test.js, test/oracles/rmd.test.js, src/finance/audit-regressions.test.js]
 referee:
   name: 26 CFR 1.401(a)(9)-9, Uniform Lifetime Table
   status: run
@@ -38,6 +46,4 @@ referee:
 last_verified: 2026-12-25
 verified_how: Every divisor from 72 to 100 was compared with the regulation's table as transcribed on this date. The
   starting age and penalty were compared with the IRS page in the December 2026 audit.
-known_issues:
-  - audit: issue 11
-    summary: One spouse's age drives all required withdrawals.
+known_issues: []

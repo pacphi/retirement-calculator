@@ -35,7 +35,10 @@ describe("README claims", () => {
 
   it("does not oversell the tax, guardrail and spending-shape features", () => {
     expect(readme).not.toMatch(/taxed right/);
-    expect(readme).toMatch(/Not counted yet: tax on money taken from the taxable account/);
+    // The README and the in-app note must describe the taxable account the same way.
+    expect(readme).toMatch(/taxed as a long-term capital gain at the federal 0%, 15% and 20% rates/);
+    expect(readme).toMatch(/Not counted: yearly tax on its dividends and interest, the 3\.8% investment-income surtax/);
+    expect(readme).not.toMatch(/Not counted yet: tax on money taken from the taxable account/);
     expect(readme).toMatch(/simple spending guardrails/);
     expect(readme).toMatch(/spending that eases with age/);
   });

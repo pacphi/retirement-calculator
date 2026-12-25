@@ -91,8 +91,8 @@ describe("ReferenceSection long-term care wording (HHS figures from the registry
     expect(screen.queryByText(/70% of retirees/)).not.toBeInTheDocument();
   });
 
-  it("says plainly that tax on the regular investment account is not counted yet", () => {
+  it("says plainly how the regular investment account is taxed and what is left out", () => {
     renderReference();
-    expect(screen.getByText(/Not counted yet: tax on money taken from a regular \(taxable\) investment account/)).toBeInTheDocument();
+    expect(screen.getByText(/the growth part is taxed as a long-term capital gain at the federal 0%, 15% and 20% rates\. Not counted: yearly tax on its dividends and interest/)).toBeInTheDocument();
   });
 });

@@ -4,9 +4,9 @@
 
 Each row is one parameter: what it is, the value in effect for the base year, how far to trust it, where it came from, and when someone must look at it again. "Not verified" means nobody has compared the value with its source on a recorded date.
 
-Data version **2026.2**, base year **2026**, released 2026-12-25.
+Data version **2026.3**, base year **2026**, released 2026-12-25.
 
-180 parameters.
+196 parameters.
 
 ## Economic series
 
@@ -23,6 +23,8 @@ Data version **2026.2**, base year **2026**, released 2026-12-25.
 | Romania: consumer price level, EU average = 100<br>`econ.eu.price_level.ro` | `57.4` | 2024-01-01 | A | official | n/a | [Eurostat](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data) | 2026-12-25 | 2027-09-30 |
 | Euros per one US dollar (Treasury reporting rate)<br>`econ.fx.eur_per_usd` | `0.881` | 2026-09-30 | A | official | n/a | [U.S. Treasury, Bureau of the Fiscal Service](https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange) | 2026-12-25 | 2027-06-30 |
 | Mexican pesos per one US dollar (Treasury reporting rate)<br>`econ.fx.mxn_per_usd` | `18.134` | 2026-09-30 | A | official | n/a | [U.S. Treasury, Bureau of the Fiscal Service](https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange) | 2026-12-25 | 2027-06-30 |
+| What US government bonds returned a year above inflation, 1900 to 2025<br>`econ.us.real_return.bonds` | `0.016` | 2026-03-03 | C | estimate | n/a | [UBS (Dimson, Marsh and Staunton)](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf) | 2026-12-25 | 2027-04-30 |
+| What US stocks returned a year above inflation, 1900 to 2025<br>`econ.us.real_return.stocks` | `0.066` | 2026-03-03 | C | estimate | n/a | [UBS (Dimson, Marsh and Staunton)](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf) | 2026-12-25 | 2027-04-30 |
 | Yield on a 10-year inflation-protected US Treasury bond<br>`econ.us.tips_10y_real_yield` | `2.86` | 2026-12-22 | A | official | n/a | [Federal Reserve Bank of St. Louis (FRED); data from the Federal Reserve Board](https://fred.stlouisfed.org/graph/?id=DFII10) | 2026-12-25 | 2027-03-31 |
 
 ## Health costs
@@ -47,21 +49,32 @@ Data version **2026.2**, base year **2026**, released 2026-12-25.
 
 | Parameter | Value (2026) | In effect from | Tier | Confidence | Moves with | Source | Last verified | Review by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Yearly investment cost taken off the return, unless you enter your own<br>`model.fees.yearly_default` | `0.004` | 2026-03-01 | D | assumption | n/a | [Investment Company Institute](https://www.ici.org/system/files/2026-03/per32-01.pdf) | 2026-12-25 | 2027-12-31 |
 | Simple spending guardrails: band width and step size<br>`model.guardrails` | `{"upperPct":20,"lowerPct":20,"cutPct":10,"raisePct":10}` | 2026-01-01 | D | assumption | n/a | [Kitces](https://www.kitces.com/blog/guyton-klinger-guardrails-retirement-income-rules-risk-based/) | not verified | 2027-12-31 |
+| How much faster than prices health and care costs rise each year<br>`model.health.extra_cost_growth` | `0.028` | 2026-12-25 | D | assumption | n/a | [24/7 Wall St](https://247wallst.com/investing/2026/02/28/medicare-premium-growth-often-exceeds-inflation/) | 2026-12-25 | 2027-12-31 |
 | Net yearly rent from a kept home as a share of its value<br>`model.housing.home_rent_yield` | `0.035` | 2026-01-01 | D | assumption | n/a | none (see rationale) | not verified | 2027-12-31 |
 | Share of a home's price kept after selling costs<br>`model.housing.home_sell_net` | `0.93` | 2026-01-01 | D | assumption | n/a | none (see rationale) | not verified | 2027-12-31 |
 | Inherited foreign home: sale proceeds kept, net rent, and yearly carrying cost<br>`model.inheritance.foreign` | `{"sellNet":0.9,"rentYield":0.02,"ownRate":0.012}` | 2026-01-01 | D | assumption | n/a | none (see rationale) | not verified | 2027-12-31 |
 | Inherited US home: sale proceeds kept, net rent, and yearly carrying cost<br>`model.inheritance.us` | `{"sellNet":0.93,"rentYield":0.035,"ownRate":0.027}` | 2026-01-01 | D | assumption | n/a | none (see rationale) | not verified | 2027-12-31 |
-| Glide path: stock share now and at retirement, and the return of each part<br>`model.returns.glidepath` | `{"equityPctNow":80,"equityPctAtRetire":40,"equityReal":0.065,"bondReal":0.02}` | 2026-01-01 | D | assumption | n/a | [CFA Institute](https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio) | not verified | 2027-12-31 |
-| Yearly return above inflation, Balanced preset<br>`model.returns.real.balanced` | `0.05` | 2026-01-01 | D | assumption | n/a | [CFA Institute](https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio) | not verified | 2027-12-31 |
-| Yearly return above inflation, Conservative preset<br>`model.returns.real.conservative` | `0.035` | 2026-01-01 | D | assumption | n/a | [CFA Institute](https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio) | not verified | 2027-12-31 |
-| Yearly return above inflation, Growth preset<br>`model.returns.real.growth` | `0.065` | 2026-01-01 | D | assumption | n/a | [CFA Institute](https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio) | not verified | 2027-12-31 |
-| Yearly swing in returns used by the what-if simulation<br>`model.returns.volatility` | `0.12` | 2026-01-01 | D | assumption | n/a | none (see rationale) | not verified | 2027-12-31 |
+| Glide path: stock share now and at retirement, and the return of each part<br>`model.returns.glidepath` | `{"equityPctNow":80,"equityPctAtRetire":40,"equityReal":0.066,"bondReal":0.016}` | 2026-12-25 | D | assumption | n/a | [UBS (Dimson, Marsh and Staunton)](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf) | not verified | 2027-12-31 |
+| Yearly return above inflation, Balanced preset<br>`model.returns.real.balanced` | `0.046` | 2026-12-25 | D | assumption | n/a | [UBS (Dimson, Marsh and Staunton)](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf) | not verified | 2027-12-31 |
+| Yearly return above inflation, Conservative preset<br>`model.returns.real.conservative` | `0.036` | 2026-12-25 | D | assumption | n/a | [UBS (Dimson, Marsh and Staunton)](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf) | not verified | 2027-12-31 |
+| Yearly return above inflation, Growth preset<br>`model.returns.real.growth` | `0.056` | 2026-12-25 | D | assumption | n/a | [UBS (Dimson, Marsh and Staunton)](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf) | not verified | 2027-12-31 |
+| Share of the portfolio in stocks behind each return preset<br>`model.returns.stock_share` | `{"conservative":0.4,"balanced":0.6,"growth":0.8}` | 2026-12-25 | D | assumption | n/a | none (see rationale) | not verified | 2027-12-31 |
+| Yearly swing in returns used by the what-if simulation when you type in your own return<br>`model.returns.volatility` | `0.116` | 2026-12-25 | D | assumption | n/a | none (see rationale) | not verified | 2027-12-31 |
+| Yearly swing in returns, Balanced preset<br>`model.returns.volatility.balanced` | `0.116` | 2026-12-25 | D | estimate | n/a | [Robert Shiller (Yale), as packaged by DataHub](https://datahub.io/core/s-and-p-500) | 2026-12-25 | 2027-12-31 |
+| Yearly swing in returns, Conservative preset<br>`model.returns.volatility.conservative` | `0.093` | 2026-12-25 | D | estimate | n/a | [Robert Shiller (Yale), as packaged by DataHub](https://datahub.io/core/s-and-p-500) | 2026-12-25 | 2027-12-31 |
+| Yearly swing in returns, Growth preset<br>`model.returns.volatility.growth` | `0.145` | 2026-12-25 | D | estimate | n/a | [Robert Shiller (Yale), as packaged by DataHub](https://datahub.io/core/s-and-p-500) | 2026-12-25 | 2027-12-31 |
+| How a couple's pre-tax savings are split between the two people, when you have not said<br>`model.rmd.pretax_split` | `pay-share` | 2026-12-25 | D | assumption | n/a | none (see rationale) | not verified | 2027-12-31 |
 | Smallest share of non-housing spending the plan will cut to<br>`model.spending.essential_floor` | `0.35` | 2026-01-01 | D | assumption | n/a | none (see rationale) | not verified | 2027-12-31 |
 | Cost of a one-person household as a share of a couple's<br>`model.spending.single_cost_factor` | `0.64` | 2026-01-01 | D | assumption | n/a | none (see rationale) | not verified | 2027-12-31 |
 | Spending that eases with age: yearly decline, floor, and late-life upturn<br>`model.spending.smile` | `{"earlyDecline":0.01,"upturnAge":85,"lateUpturn":0.01,"floor":0.75}` | 2026-01-01 | D | assumption | n/a | [Kitces](https://www.kitces.com/blog/estimating-changes-in-retirement-expenditures-and-the-retirement-spending-smile/) | not verified | 2027-12-31 |
 | Starting answer to 'Does this job pay into Social Security?' for jobs not flagged otherwise<br>`model.ss.job_covered_by_default` | `true` | 2026-01-01 | D | assumption | n/a | none (see rationale) | not verified | 2027-12-31 |
 | Market drop applied in the first retirement years of the stress test<br>`model.stress.early_drop` | `-0.1` | 2026-01-01 | D | assumption | n/a | none (see rationale) | not verified | 2027-12-31 |
+| Share of a regular (taxable) investment account that is your own contributions, when you have not said<br>`model.tax.taxable_basis_share` | `0.5` | 2026-12-25 | D | assumption | n/a | none (see rationale) | not verified | 2027-12-31 |
+| Starting withdrawal rate for a 30-year retirement with steady spending (Morningstar)<br>`model.withdrawal.base_rate_30y` | `0.039` | 2026-01-01 | C | estimate | n/a | [Morningstar](https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026) | 2026-12-25 | 2027-12-31 |
+| Starting withdrawal rate for a 35-year retirement with steady spending (Morningstar)<br>`model.withdrawal.base_rate_35y` | `0.035` | 2026-01-01 | C | estimate | n/a | [Morningstar](https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026) | not verified | 2027-12-31 |
+| Highest starting withdrawal rate for a 30-year retirement when spending is cut in bad years (Morningstar)<br>`model.withdrawal.flexible_rate_30y` | `0.057` | 2026-01-01 | C | estimate | n/a | [Morningstar](https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026) | not verified | 2027-12-31 |
 
 ## Pension plans
 
@@ -203,6 +216,9 @@ Data version **2026.2**, base year **2026**, released 2026-12-25.
 
 | Parameter | Value (2026) | In effect from | Tier | Confidence | Moves with | Source | Last verified | Review by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Long-term capital gains tax rates<br>`us.fed.capital_gains.rates` | `[0,0.15,0.2]` | 2013-01-01 | B | law | n/a | [IRS](https://www.irs.gov/irb/2025-45_irb) | 2026-12-25 | 2027-12-31 |
+| Taxable income where the 0% and the 15% long-term capital gains rates end (married filing jointly)<br>`us.fed.capital_gains.thresholds.married` | `[98900,613700]` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/irb/2025-45_irb) | 2026-12-25 | 2026-12-31 |
+| Taxable income where the 0% and the 15% long-term capital gains rates end (single)<br>`us.fed.capital_gains.thresholds.single` | `[49450,545500]` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/irb/2025-45_irb) | 2026-12-25 | 2026-12-31 |
 | Federal income tax brackets (married filing jointly)<br>`us.fed.income_tax.brackets.married` | list of 7 | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) | 2026-12-25 | 2026-12-31 |
 | Federal income tax brackets (single)<br>`us.fed.income_tax.brackets.single` | list of 7 | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) | 2026-12-25 | 2026-12-31 |
 | Temporary senior deduction, per eligible person<br>`us.fed.senior_bonus.amount` | `6000` | 2025-01-01 | B | law | none | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) | 2026-12-25 | 2027-12-31 |

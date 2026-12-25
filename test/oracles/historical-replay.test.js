@@ -11,6 +11,7 @@
 // replay asserts invariants, never a specific dollar figure or success rate.
 import { describe, expect, it } from "vitest";
 import history from "./historical-returns/annual-real-stock-returns.json" with { type: "json" };
+import mixes from "./historical-returns/mix-real-returns.json" with { type: "json" };
 import { makeDefaultPlan } from "../../src/defaultPlan.js";
 import { buildPlanInputs } from "../../src/finance/plan.js";
 import { simulate } from "../../src/finance/simulate.js";
@@ -86,5 +87,37 @@ describe("replaying every historical stretch through the engine", () => {
     const base = windows[0];
     const better = base.map((r) => r + 0.01);
     expect(endBalance(simulate(inp, { ...ss, returns: better }))).toBeGreaterThanOrEqual(endBalance(simulate(inp, { ...ss, returns: base })));
+  });
+});
+
+// The yearly swing behind each return preset (model.returns.volatility.<preset>) is measured
+// from the same Shiller file by tools/oracles/shiller_mix_returns.mjs. These checks keep that
+// second generated file honest; src/finance/audit-regressions.test.js keeps the registry equal
+// to it.
+describe("stock and bond mixes measured from the Shiller data", () => {
+  it("is generated from the same input file as the stock series", () => {
+    expect(mixes.generator).toBe("tools/oracles/shiller_mix_returns.mjs");
+    expect(mixes.inputSha256).toBe(history.inputSha256);
+    expect(mixes.firstYear).toBe(1900);
+    expect(mixes.lastYear).toBe(history.lastYear);
+  });
+
+  it("its all-stock figures agree with the stock series", () => {
+    const since1900 = history.years.filter((r) => r.year >= 1900).map((r) => r.realTotalReturn);
+    expect(mixes.byStockShare["1"].yearlyReturn).toBeCloseTo(geometricMean(since1900), 4);
+  });
+
+  it("more in stocks has meant a higher return and a bigger yearly swing", () => {
+    const order = ["0", "0.4", "0.6", "0.8", "1"].map((w) => mixes.byStockShare[w]);
+    for (let k = 1; k < order.length; k++) {
+      expect(order[k].yearlyReturn).toBeGreaterThan(order[k - 1].yearlyReturn);
+      expect(order[k].yearlySwing).toBeGreaterThan(order[k - 1].yearlySwing);
+    }
+  });
+
+  it("its bond figure is in the neighborhood of the published long-run record", () => {
+    // UBS Yearbook 2026: US bonds 1.6% a year above inflation, 1900 to 2025. This file's bond
+    // returns are approximated from 10-year yields, so only rough agreement is expected.
+    expect(Math.abs(mixes.byStockShare["0"].yearlyReturn - 0.016)).toBeLessThan(0.005);
   });
 });

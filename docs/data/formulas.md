@@ -4,16 +4,16 @@
 
 Each entry is one calculation the app performs: what it does in plain words, where the rule comes from, what it leaves out, and whether an outside referee has checked it. A **referee** is an independent calculator or a published worked example. "Not verified" means nobody has compared the code with its rule source on a recorded date.
 
-Data version **2026.2**, base year **2026**, released 2026-12-25.
+Data version **2026.3**, base year **2026**, released 2026-12-25.
 
-33 calculations. Referee run: 10. Partly run: 6. Not run: 2. No referee exists: 15. Verified on a recorded date: 15. Known issues still open: 14.
+33 calculations. Referee run: 10. Partly run: 6. Not run: 2. No referee exists: 15. Verified on a recorded date: 15. Known issues still open: 2.
 
 ## At a glance
 
 | Calculation | Based on | Referee | Referee status | Last verified | Open issues |
 | --- | --- | --- | --- | --- | --- |
-| Saving while working, and the yearly limits<br>`contributions.limits` | An outside rule | — | None exists | not verified | 2 |
-| The headline income number<br>`headline.steady-state` | Our own arithmetic | — | None exists | not verified | 1 |
+| Saving while working, and the yearly limits<br>`contributions.limits` | An outside rule | — | None exists | not verified | none |
+| The headline income number<br>`headline.steady-state` | Our own arithmetic | — | None exists | not verified | none |
 | Housing: rent, mortgage and owning<br>`housing.costs` | Our own arithmetic | — | None exists | 2026-12-25 | none |
 | An inherited home: sell it, rent it out, or live in it<br>`inheritance.property` | Our assumption | — | None exists | not verified | 1 |
 | California public employees' pension (CalPERS)<br>`pension.calpers` | An outside rule | Worked example in CalPERS PERSpective | Partly run | not verified | none |
@@ -27,75 +27,70 @@ Data version **2026.2**, base year **2026**, released 2026-12-25.
 | Texas teachers' pension (TRS)<br>`pension.tx-trs` | An outside rule | Worked examples printed by Texas TRS | Partly run | not verified | none |
 | Washington DRS pension (TRS Plans 2 and 3)<br>`pension.wa-drs` | An outside rule | Worked examples and tables on the DRS TRS Plan 2 page | Run | 2026-12-25 | none |
 | Monthly view and year milestones<br>`report.monthly-breakdown` | Our own arithmetic | — | None exists | not verified | none |
-| Investment returns<br>`returns.model` | Our assumption | Shiller US stock market data, 1871 to 2025 | Partly run | not verified | 2 |
-| The "1,000 made-up futures" simulation<br>`returns.monte-carlo` | Our assumption | Replay of real market history (Shiller data) | Partly run | not verified | 2 |
+| Investment returns<br>`returns.model` | Our assumption | Shiller US stock market data, 1871 to 2025 | Partly run | not verified | none |
+| The "1,000 made-up futures" simulation<br>`returns.monte-carlo` | Our assumption | Replay of real market history (Shiller data) | Partly run | not verified | none |
 | Travel, one-time events and long-term care<br>`spending.events` | Our own arithmetic | — | None exists | not verified | none |
 | Simple spending guardrails<br>`spending.guardrails` | Our assumption | — | None exists | not verified | none |
-| Health costs before and after 65<br>`spending.healthcare-by-age` | Our assumption | CMS Marketplace API and Medicare premium notices | Not run | not verified | 1 |
-| How much the household needs to spend<br>`spending.need` | Our assumption | — | None exists | not verified | 2 |
+| Health costs before and after 65<br>`spending.healthcare-by-age` | Our assumption | CMS Marketplace API and Medicare premium notices | Not run | not verified | none |
+| How much the household needs to spend<br>`spending.need` | Our assumption | — | None exists | not verified | 1 |
 | Spending that eases with age<br>`spending.smile` | Our assumption | — | None exists | not verified | none |
 | State tax, or tax where you live abroad<br>`tax.residence` | Our assumption | PolicyEngine US state models | Not run | not verified | none |
-| Federal income tax<br>`us.federal-income-tax` | An outside rule | PolicyEngine US | Run | 2026-12-25 | 1 |
-| Required withdrawals from pre-tax accounts<br>`us.rmd` | An outside rule | 26 CFR 1.401(a)(9)-9, Uniform Lifetime Table | Run | 2026-12-25 | 1 |
+| Federal income tax<br>`us.federal-income-tax` | An outside rule | PolicyEngine US | Run | 2026-12-25 | none |
+| Required withdrawals from pre-tax accounts<br>`us.rmd` | An outside rule | 26 CFR 1.401(a)(9)-9, Uniform Lifetime Table | Run | 2026-12-25 | none |
 | Claiming Social Security early or late<br>`us.ss.claiming-age` | An outside rule | SSA published table (born 1960 or later) | Run | 2026-12-25 | none |
 | Social Security full benefit, estimated from income<br>`us.ss.primary-insurance-amount` | An outside rule | SSA published worked examples | Partly run | 2026-12-25 | none |
 | Social Security for a spouse, and for a survivor<br>`us.ss.spousal-benefit` | An outside rule | SSA published table (born 1960 or later) | Run | 2026-12-25 | none |
 | Social Security if the trust funds run short<br>`us.ss.trust-fund-shortfall` | An outside rule | — | None exists | 2026-12-25 | none |
 | Standard deduction and the deductions for people 65 or older<br>`us.standard-deduction` | An outside rule | PolicyEngine US | Run | 2026-12-25 | none |
 | How much of Social Security is taxed<br>`us.taxable-social-security` | An outside rule | PolicyEngine US | Run | 2026-12-25 | none |
-| Three kinds of savings and the order they are spent<br>`withdrawal.order-and-buckets` | Our assumption | — | None exists | not verified | 1 |
+| Three kinds of savings and the order they are spent<br>`withdrawal.order-and-buckets` | Our assumption | — | None exists | not verified | none |
 | How much to take from savings each year<br>`withdrawal.solver` | Our own arithmetic | — | None exists | 2026-12-25 | none |
 
 ## Each calculation
 
 ### Saving while working, and the yearly limits
 
-Money saved each year goes into the buckets. In detailed mode each account is held to the IRS limit for its type and the saver's age, and an employer match is added.
+Money saved each year goes into the buckets. In simple mode the yearly amount follows the pay that funds it: each working spouse's share of household pay, so one person's savings stop when that person stops working. In detailed mode each person's accounts of one type share that type's IRS limit for the saver's age, the Roth IRA income test is applied, and an employer match is added.
 
 - Id: `contributions.limits` (file `data/formulas/contributions.limits.yaml`)
-- Code: `src/finance/contributions.js` (`vehicleLimit`, `rothIraAllowed`, `contributionPlan`, `realRaiseFactor`)
+- Code: `src/finance/contributions.js` (`vehicleLimit`, `rothIraAllowed`, `contributionPlan`, `realRaiseFactor`, `simpleSavingsShare`, `savingsGrowthFactor`)
 - Based on: an outside rule. [IRS, Retirement plan contribution limits (yearly news release)](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500) (source `irs.retirement-plan-limits`)
-- Inputs: yearly savings, or a list of accounts; each saver's age; employer match terms
+- Inputs: yearly savings, or a list of accounts; each saver's age and pay; employer match terms; whether savings keep pace with prices or stay the same dollar amount
 - Reads 6 registry values: `us.ret.limits.401k`, `us.ret.limits.ira`, `us.ret.limits.hsa_self`, `us.ret.limits.hsa_family`, `us.ret.roth_ira_phaseout`, `us.ret.high_earner_roth_catchup_wage_floor`
 - Referee: **None exists**. The limits are data, compared with the IRS release in the December 2026 audit. No outside calculator applies them the same way.
-- Tests: `src/finance/contributions.test.js`
+- Tests: `src/finance/contributions.test.js`, `src/finance/audit-regressions.test.js`
 - Not verified against its rule source on a recorded date.
 
 What it leaves out:
 
-- The limit applies to each account line on its own. Two 401(k) lines for one person each get the full limit (audit issue 13).
-- The income test for Roth IRA contributions exists in the code but is never applied (audit issue 13).
+- A traditional and a Roth 401(k) share one limit per person, and so do a traditional and a Roth IRA. Lines are filled in the order entered. Limits that span employers or plan types beyond this (for example 403(b) with 401(k)) are not modeled.
+- The Roth IRA income test uses the year's wages, pension and rental income as a stand-in for the modified income figure the law uses. Social Security and withdrawals are left out of it.
 - Health savings accounts are treated as pre-tax savings; there is no separate bucket.
-- In simple mode yearly savings are split between the buckets by the starting mix, and between spouses evenly whoever earns the money (audit issue 10).
+- In simple mode the yearly amount is split between the buckets by the starting mix, and between spouses by pay. With no pay on file it is split half per working spouse.
 - The base year's limits are used for every future year.
-
-Known issues:
-
-- Audit issue 13: Limits apply per line, and the Roth income test is unused.
-- Audit issue 10: Simple mode splits savings evenly between spouses.
+- Savings keep pace with prices by default (flat in today's dollars). The user can choose the same dollar amount every year instead, which shrinks with inflation.
+- The rule that high earners' 401(k) catch-up contributions must be Roth is shown as a flag, not enforced.
 
 ### The headline income number
 
 The headline is one year's income once everyone has retired and every benefit has started: pensions and Social Security, plus a set share of the savings left at that point, minus tax.
 
 - Id: `headline.steady-state` (file `data/formulas/headline.steady-state.yaml`)
-- Code: `src/finance/simulate.js` (`steadyState`, `steadyStartAgeA`); `src/finance/headroom.js` (`spendingHeadroom`); `src/finance/accumulation.js` (`accumulationSummary`)
-- Based on: our own arithmetic. Savings at the first fully retired year, times the chosen withdrawal rate, is a common way to turn a balance into a yearly income. The withdrawal rate is the user's choice.
-- Inputs: the year-by-year projection; the withdrawal rate you choose
-- Reads no registry value.
+- Code: `src/finance/simulate.js` (`steadyState`, `steadyStartAgeA`); `src/finance/headroom.js` (`spendingHeadroom`); `src/finance/accumulation.js` (`accumulationSummary`); `src/finance/plan.js` (`resolveWithdrawalRate`, `planDrawdownYears`)
+- Based on: our own arithmetic. Savings at the first fully retired year, times a starting withdrawal rate, is a common way to turn a balance into a yearly income. By default the rate is Morningstar's research estimate for the plan's length (30 years, or 35 for anything longer). Those are estimates that change every year, not rules.
+- Inputs: the year-by-year projection; the withdrawal rate: a research estimate matched to the plan's length, or your own
+- Reads 4 registry values: `model.withdrawal.base_rate_30y`, `model.withdrawal.base_rate_35y`, `model.withdrawal.flexible_rate_30y`, `model.fees.yearly_default`
 - Referee: **None exists**. A summary of this app's own projection.
-- Tests: `src/calculatorCore.test.js`, `src/finance/headroom.test.js`, `src/finance/accumulation.test.js`
+- Tests: `src/calculatorCore.test.js`, `src/finance/headroom.test.js`, `src/finance/accumulation.test.js`, `src/finance/audit-regressions.test.js`
 - Not verified against its rule source on a recorded date.
 
 What it leaves out:
 
 - It is one path at a steady return, not a middle outcome of the simulation.
-- The withdrawal-rate choices are not tied to the length of the plan. A published 3.9% figure is for 30 years with a 90% chance of success (audit claim 11).
-- Money from a later home sale is discounted back at the chosen return.
-
-Known issues:
-
-- Audit claim 11: Withdrawal-rate choices are not tied to plan length.
+- The research estimate has only two lengths on file, 30 and 35 years. A plan shorter than 30 years uses the 30-year figure (too cautious); a plan longer than 35 uses the 35-year figure (possibly too generous). The 35-year and flexible-spending figures were read in search excerpts of Morningstar's pages, not on the pages, and are not marked verified.
+- Money from a later home sale is discounted back at the chosen return after investment costs.
+- The higher flexible-spending rate is offered only when spending guardrails are on. The app's guardrails are simpler than the methods Morningstar tested, so the rate is borrowed, not matched.
+- Morningstar's estimates assume 30% to 50% in stocks and its own forecasts; the app applies them whatever return preset is chosen.
 
 ### Housing: rent, mortgage and owning
 
@@ -376,55 +371,47 @@ What it leaves out:
 
 ### Investment returns
 
-Savings grow each year by a return above inflation that you choose: a preset or your own number. Optional models shift the mix from stocks toward bonds as retirement nears, or give each bucket its own return. A stress test puts a market drop in the first years.
+Savings grow each year by a return above inflation, less yearly investment costs. Each preset is a mix of stocks and bonds earning what each earned in the US from 1900 to 2025. Optional models shift the mix from stocks toward bonds as retirement nears, or give each bucket its own return. A stress test puts a market drop in the first years.
 
 - Id: `returns.model` (file `data/formulas/returns.model.yaml`)
-- Code: `src/finance/returns.js` (`resolveReturn`, `blendedMean`, `resolveYearReturn`); `src/finance/seams.js` (`yearReturn`, `stressReturnForYear`)
-- Based on: our assumption. Future returns are unknown. The presets are this project's choices, meant to bracket the long-run record of a mixed portfolio.
-- Inputs: chosen preset or custom return; return model settings; year of the plan
-- Reads 5 registry values: `model.returns.real.conservative`, `model.returns.real.balanced`, `model.returns.real.growth`, `model.returns.glidepath`, `model.stress.early_drop`
-- Referee: **Partly run** (Shiller US stock market data, 1871 to 2025). A real yearly return series for US stocks is generated and agrees with an independent long-run figure. It is not yet used to set or test the presets: it has no bonds and no fees.
+- Code: `src/finance/returns.js` (`resolveReturn`, `blendedMean`, `resolveYearReturn`, `resolveVolatility`, `resolveAnnualFee`, `netOfFee`); `src/finance/seams.js` (`yearReturn`, `stressReturnForYear`)
+- Based on: our assumption. Future returns are unknown. Each preset is this project's assumption that the future looks like the US record: stock share times 6.6% plus the rest times 1.6% a year above inflation (1900 to 2025). The stock shares (40%, 60%, 80%) and the default yearly cost (0.4%, the average mutual-fund expense) are choices.
+- Inputs: chosen preset or custom return; yearly investment costs; return model settings; year of the plan
+- Reads 13 registry values: `model.returns.real.conservative`, `model.returns.real.balanced`, `model.returns.real.growth`, `model.returns.stock_share`, `econ.us.real_return.stocks`, `econ.us.real_return.bonds`, `model.returns.volatility`, `model.returns.volatility.conservative`, `model.returns.volatility.balanced`, `model.returns.volatility.growth`, `model.fees.yearly_default`, `model.returns.glidepath`, `model.stress.early_drop`
+- Referee: **Partly run** (Shiller US stock market data, 1871 to 2025). A real yearly return series for US stocks is generated from the Shiller data and gives 6.64% a year above inflation for 1900 to 2025, against the 6.6% the presets are built on. A second generator (tools/oracles/shiller_mix_returns.mjs) measures the yearly swing of 40%, 60% and 80% stock mixes; a test keeps the registry's swing figures equal to it. The same file gives higher returns for those mixes (3.9%, 4.9%, 5.9%) than the presets use (3.6%, 4.6%, 5.6%); its bond returns are approximated from yields, so it is not used to set the returns.
 - Referee answers: `test/oracles/historical-returns/annual-real-stock-returns.json`, checked by `test/oracles/historical-replay.test.js`
-- Tests: `src/finance/returns.test.js`, `test/oracles/historical-replay.test.js`
+- Tests: `src/finance/returns.test.js`, `test/oracles/historical-replay.test.js`, `src/finance/audit-regressions.test.js`
 - Not verified against its rule source on a recorded date.
 
 What it leaves out:
 
-- No investment fees are taken off (audit issue 5).
+- Investment costs are one flat percentage of the balance every year. Advice fees, plan fees and trading costs are counted only if the user adds them to that percentage.
 - The same return every year unless a stress test or simulation is running.
-- The presets sit above the long-run record the audit found: a 60/40 mix of US stocks and bonds earned about 4.6% above inflation from 1900 to 2025, before fees (audit claim 10).
+- A weighted average of the stock and bond figures is used; a mix that is rebalanced every year has historically earned slightly more than that. The US record is one country's history and one of the best; other countries earned less.
 - The stress test's later-years haircut (2 points for three years) is written in the code, not in the registry.
-
-Known issues:
-
-- Audit issue 5: No fees.
-- Audit claim 10: Presets above the long-run record.
+- By-bucket returns and the glide path are before costs too; the same yearly cost comes off them.
 
 ### The "1,000 made-up futures" simulation
 
-The app replays the plan 1,000 times. Each time, every year's return is drawn at random around the chosen return. The share of runs in which the money lasts is the headline odds.
+The app replays the plan 1,000 times. Each time, every year's return is drawn at random around the chosen return, with bigger swings when more is in stocks. The share of these made-up futures in which the money lasts is reported with its give-or-take range.
 
 - Id: `returns.monte-carlo` (file `data/formulas/returns.monte-carlo.yaml`)
 - Code: `src/finance/monteCarlo.js` (`runMonteCarlo`)
-- Based on: our assumption. Random yearly returns with one fixed spread. The number of runs (1,000) and the seed are written in the code so results repeat exactly.
+- Based on: our assumption. Random yearly returns around the plan's return, with the yearly swing measured from history for the preset's own stock share (or typed in by the user). The number of runs (1,000) and the seed are written in the code so results repeat exactly.
 - Inputs: the plan; number of runs; random seed; yearly swing in returns
-- Reads 1 registry value: `model.returns.volatility`
+- Reads 4 registry values: `model.returns.volatility`, `model.returns.volatility.conservative`, `model.returns.volatility.balanced`, `model.returns.volatility.growth`
 - Referee: **Partly run** (Replay of real market history (Shiller data)). Every full-length stretch of history since 1871 is played through the engine and checked for sane behavior. The odds themselves are NOT refereed: the series is stocks only, and no published success rate uses the same plan.
 - Referee answers: `test/oracles/historical-returns/annual-real-stock-returns.json`, checked by `test/oracles/historical-replay.test.js`
-- Tests: `src/calculatorCore.test.js`, `test/oracles/historical-replay.test.js`
+- Tests: `src/calculatorCore.test.js`, `test/oracles/historical-replay.test.js`, `src/finance/audit-regressions.test.js`
 - Not verified against its rule source on a recorded date.
 
 What it leaves out:
 
 - Each year's return is independent of the last. Real markets cluster good and bad years.
-- The swing is the same (12%) for every return preset, so a high-return choice gets too little risk (audit issue 6).
-- Inflation, fees and tax rules do not vary between runs.
-- With 1,000 runs a 70% result carries about 3 points of sampling error either way, which the app does not show (audit issue 14).
-
-Known issues:
-
-- Audit issue 6: Risk does not rise with return.
-- Audit issue 14: No error bar on the odds.
+- The swing for each preset is an estimate from US history since 1900 (stocks and 10-year Treasury bonds, with bond returns approximated from yields). A custom return uses the Balanced figure unless the user types a swing.
+- Inflation, investment costs, health-cost growth and tax rules are fixed in every run. Only returns vary.
+- The give-or-take range shown (about 3 points either way at 70% with 1,000 runs) covers only the wobble from using a finite number of runs. It does not cover the chance that the return, swing, inflation or cost assumptions are wrong, which is the larger uncertainty.
+- Returns are drawn from a bell-shaped curve on a log scale. Real markets have more extreme years than that.
 
 ### Travel, one-time events and long-term care
 
@@ -444,6 +431,7 @@ What it leaves out:
 - One care episode, tied to the first person's age.
 - Care costs for four places are low-confidence placeholders (see docs/data/assumptions.md).
 - All amounts are in today's dollars and rise exactly with inflation.
+- The yearly cost of long-term care rises faster than prices by the same health-cost growth setting as other health costs.
 
 ### Simple spending guardrails
 
@@ -465,27 +453,24 @@ What it leaves out:
 
 ### Health costs before and after 65
 
-Before 65 a retired person pays the place's pre-Medicare cost. From 65 they pay its Medicare-age cost. A person who is still working is assumed to be covered by their employer.
+Before 65 a retired person pays the place's pre-Medicare cost. From 65 they pay its Medicare-age cost. A person who is still working is assumed to be covered by their employer. Health costs can rise faster than prices: by default 2.8% a year faster, which roughly doubles them in today's dollars over 25 years.
 
 - Id: `spending.healthcare-by-age` (file `data/formulas/spending.healthcare-by-age.yaml`)
-- Code: `src/finance/seams.js` (`spendingComponents`)
-- Based on: our assumption. The costs are curated estimates stored with each place (hcPre and hcPost in its profile). Splitting a couple's figure in half per person and switching at 65 are this project's simplifications.
+- Code: `src/finance/seams.js` (`spendingComponents`, `healthCostFactor`)
+- Based on: our assumption. The costs are curated estimates stored with each place (hcPre and hcPost in its profile). Splitting a couple's figure in half per person and switching at 65 are this project's simplifications. The default growth above prices extrapolates one fact: Medicare Part B premiums rose 5.5% a year from 2005 to 2024 against 2.6% for Social Security raises.
 - Inputs: each person's age; whether each person is working; the chosen place's health costs
-- Reads 1 registry value: `places.index`
+- Reads 2 registry values: `places.index`, `model.health.extra_cost_growth`
 - Referee: **Not run** (CMS Marketplace API and Medicare premium notices). Planned as a data cross-check for the per-place health costs. No job exists yet.
-- Tests: `src/calculatorCore.test.js`
+- Tests: `src/calculatorCore.test.js`, `src/finance/audit-regressions.test.js`
 - Not verified against its rule source on a recorded date.
 
 What it leaves out:
 
-- Health costs rise only with general inflation (audit issue 4).
+- One growth rate, taken from the history of one US premium, is applied to every health and long-term care cost, in every country, for the whole plan. Health costs outside the US may rise more slowly; no separate figure was verified. The user can change it or set it to 0.
 - No income-based Medicare surcharge.
 - No marketplace subsidy is calculated for the years before 65; the extra subsidies ended after 2025 (audit claim 15).
 - The switch at 65 is written in the code, not in the registry.
-
-Known issues:
-
-- Audit issue 4: Health costs never outrun inflation.
+- When spending is set as a share of income, today's health costs are assumed to be inside that share; only the growth above prices is added on top.
 
 ### How much the household needs to spend
 
@@ -502,14 +487,13 @@ The yearly need is either a share of today's income or the cost of living in the
 
 What it leaves out:
 
-- Every cost rises exactly with general inflation. Nothing outruns it, including health care (audit issue 4).
+- Every cost except health and long-term care rises exactly with general inflation. Health and care costs rise faster by the health-cost growth setting.
 - One place applies for the whole plan. Moving twice is not modeled.
 - The one-person share (0.64) sits below the 0.67 to 0.71 that standard equivalence scales give (audit claim 1).
 - The two spending bases apply the floor to different amounts; see the notes at the top of src/finance/seams.js.
 
 Known issues:
 
-- Audit issue 4: Health costs never outrun inflation.
 - Audit claim 1: The floor and the one-person share are uncited.
 
 ### Spending that eases with age
@@ -554,57 +538,50 @@ What it leaves out:
 
 ### Federal income tax
 
-Add up the year's taxable income. Take off the deduction. Then tax each slice of what is left at its bracket rate, from 10% up to 37%.
+Add up the year's taxable income. Take off the deduction. Then tax each slice of what is left at its bracket rate, from 10% up to 37%. Growth taken out of a regular investment account is a long-term capital gain: it sits on top of the other income and is taxed at 0%, 15% or 20%.
 
 - Id: `us.federal-income-tax` (file `data/formulas/us.federal-income-tax.yaml`)
-- Code: `src/finance/tax.js` (`fedTax`, `calculateFederalTaxYear`)
+- Code: `src/finance/tax.js` (`fedTax`, `calculateFederalTaxYear`, `capitalGainsTax`)
 - Based on: an outside rule. [IRS, Tax inflation adjustments (yearly news release and revenue procedure)](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) (source `irs.inflation-adjustments`)
-- Inputs: filing status (single or married filing jointly); wages; pension; rental income; withdrawals from pre-tax accounts; Social Security
-- Reads 2 registry values: `us.fed.income_tax.brackets.single`, `us.fed.income_tax.brackets.married`
-- Referee: **Run** (PolicyEngine US). 204 retiree households for tax year 2026. Income tax matches within $1 for all 204.
+- Inputs: filing status (single or married filing jointly); wages; pension; rental income; withdrawals from pre-tax accounts; Social Security; long-term capital gains realized by withdrawals from a taxable account
+- Reads 6 registry values: `us.fed.income_tax.brackets.single`, `us.fed.income_tax.brackets.married`, `us.fed.capital_gains.thresholds.single`, `us.fed.capital_gains.thresholds.married`, `us.fed.capital_gains.rates`, `model.tax.taxable_basis_share`
+- Referee: **Run** (PolicyEngine US). 204 retiree households for tax year 2026: income tax matches within $1 for all 204. A second set of 64 households with long-term capital gains (all below the net investment income tax level) also matches within $1 on adjusted gross income, taxable Social Security, taxable income, tax on the gains and total tax.
 - Referee answers: `test/oracles/federal-tax/vectors.json`, checked by `test/oracles/federal-tax.test.js`
-- Tests: `src/calculatorCore.test.js`, `test/oracles/federal-tax.test.js`
-- Verified 2026-12-25: Read line by line and run directly in the December 2026 audit. Bracket math also matches PolicyEngine US 2.276.19 on 186 of 204 households; the other 18 differ only through the senior deduction (see us.standard-deduction).
+- Tests: `src/calculatorCore.test.js`, `test/oracles/federal-tax.test.js`, `src/finance/audit-regressions.test.js`
+- Verified 2026-12-25: Read line by line and run directly in the December 2026 audit. The result matches PolicyEngine US 2.276.19 on all 204 ordinary-income households and all 64 capital-gains households. The 2026 capital gains lines were read from the IRS bulletin on 2026-12-25.
 
 What it leaves out:
 
 - Only two filing statuses: single and married filing jointly.
-- All income is taxed at ordinary rates. There are no capital-gains or dividend rates.
-- Money taken from the taxable account is treated as untaxed, and its growth is never taxed (audit issue 7).
-- No tax credits, no itemized deductions, no alternative minimum tax, no net investment income tax.
+- Long-term capital gains get their own rates. Dividends and interest are not taxed year by year, and there are no short-term gains.
+- The app does not know what the user paid for their investments. It assumes a share of the taxable account is the owner's own money (50% unless the user says otherwise), tracks money added later, and treats the rest as gain, averaged over the whole account. Losses are not used to offset gains.
+- No tax credits, no itemized deductions, no alternative minimum tax, and no 3.8% net investment income tax on investment income above $200,000 (single) or $250,000 (joint).
 - Payroll taxes on wages (Social Security and Medicare tax) are not modeled.
 - The base year's brackets are used for every future year. In today's dollars that is right for inflation-indexed brackets and assumes Congress leaves the rates alone.
-
-Known issues:
-
-- Audit issue 7: Withdrawals from the taxable account are tax-free in the model.
+- State and foreign tax on capital gains is not modeled. The step-up in basis at death is not modeled.
 
 ### Required withdrawals from pre-tax accounts
 
 From age 73 (75 for people born in 1960 or later) the law makes you take out at least a set share of your pre-tax savings each year: last year's ending balance divided by a number from an IRS table that gets smaller as you age.
 
 - Id: `us.rmd` (file `data/formulas/us.rmd.yaml`)
-- Code: `src/finance/rmd.js` (`rmdStartAge`, `uniformLifetimeFactor`, `requiredMinimum`)
+- Code: `src/finance/rmd.js` (`rmdStartAge`, `uniformLifetimeFactor`, `requiredMinimum`, `pretaxShareOfA`, `householdRequiredMinimum`)
 - Based on: an outside rule. [IRS, Required minimum distribution FAQs and Publication 590-B](https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8c3724b50e44d/section-1.401(a)(9)-9) (source `irs.rmd`)
-- Inputs: pre-tax balance at the end of the prior year; age; birth year
-- Reads 3 registry values: `us.ret.rmd.start_age`, `us.ret.rmd.uniform_lifetime`, `us.ret.rmd.penalty`
+- Inputs: pre-tax balance at the end of the prior year; age; birth year; each person's share of the couple's pre-tax savings
+- Reads 4 registry values: `us.ret.rmd.start_age`, `us.ret.rmd.uniform_lifetime`, `us.ret.rmd.penalty`, `model.rmd.pretax_split`
 - Referee: **Run** (26 CFR 1.401(a)(9)-9, Uniform Lifetime Table). All 29 registry rows (ages 72 to 100) equal the regulation's rows. One published worked example reproduces.
 - Referee answers: `test/oracles/rmd/published.json`, checked by `test/oracles/rmd.test.js`
-- Tests: `src/calculatorCore.test.js`, `test/oracles/rmd.test.js`
+- Tests: `src/calculatorCore.test.js`, `test/oracles/rmd.test.js`, `src/finance/audit-regressions.test.js`
 - Verified 2026-12-25: Every divisor from 72 to 100 was compared with the regulation's table as transcribed on this date. The starting age and penalty were compared with the IRS page in the December 2026 audit.
 
 What it leaves out:
 
-- The older spouse's age sets the start and the divisor for the household's whole pre-tax pool (audit issue 11).
+- The app does not track each person's account. It keeps one pre-tax pool and gives each person a fixed share of it: the share the user enters, or by default each person's share of pay (half each with no pay). Each person's required withdrawal uses their own share, age and starting age. When one spouse dies the survivor is treated as owning the whole pool.
 - The registry table stops at age 100. Above that the age-100 divisor is reused, which understates the required amount; the regulation's table runs to 120.
 - The separate table for an owner whose spouse is more than 10 years younger is not used.
 - The option to delay the first withdrawal to the next April is not modeled.
 - Money forced out beyond what the household needs is taxed and the rest is moved into the taxable account.
 - The penalty for a missed withdrawal is shown for information; the model always takes the withdrawal.
-
-Known issues:
-
-- Audit issue 11: One spouse's age drives all required withdrawals.
 
 ### Claiming Social Security early or late
 
@@ -733,7 +710,7 @@ What it leaves out:
 
 ### Three kinds of savings and the order they are spent
 
-Savings are split into three buckets: taxable, pre-tax and Roth. By default the app spends the taxable bucket first, then pre-tax, then Roth. Only the pre-tax part of a withdrawal counts as income for tax.
+Savings are split into three buckets: taxable, pre-tax and Roth. By default the app spends the taxable bucket first, then pre-tax, then Roth. The pre-tax part of a withdrawal counts as income for tax, the growth part of a taxable-account withdrawal counts as a capital gain, and Roth money is not taxed.
 
 - Id: `withdrawal.order-and-buckets` (file `data/formulas/withdrawal.order-and-buckets.yaml`)
 - Code: `src/finance/buckets.js` (`seedBuckets`, `derivedTradFrac`, `splitWithdrawal`)
@@ -741,18 +718,14 @@ Savings are split into three buckets: taxable, pre-tax and Roth. By default the 
 - Inputs: total savings; how savings are split between the buckets; withdrawal order
 - Reads no registry value.
 - Referee: **None exists**. These are this project's choices.
-- Tests: `src/finance/buckets.test.js`, `src/calculatorCore.test.js`
+- Tests: `src/finance/buckets.test.js`, `src/calculatorCore.test.js`, `src/finance/audit-regressions.test.js`
 - Not verified against its rule source on a recorded date.
 
 What it leaves out:
 
-- Money taken from the taxable bucket is never taxed, and neither is its growth. There is no cost basis and no capital-gains tax (audit issue 7).
+- The taxable bucket's growth is taxed only when money is taken out, as a long-term capital gain, using one average share of growth for the whole account. Yearly tax on its dividends and interest is not modeled.
 - All three buckets earn the same return unless the by-bucket return model is switched on.
 - Roth conversions are not modeled.
-
-Known issues:
-
-- Audit issue 7: The taxable account is tax-free.
 
 ### How much to take from savings each year
 

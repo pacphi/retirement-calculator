@@ -22,7 +22,8 @@ import { DataAsOf, StaleBanner } from "./src/components/provenance/index.jsx";
 /* ------------------------ Format + tiers ------------------------ */
 
 export const mcSummaryLines = (mc, horizon = 95) => mc ? [
-  `Success probability: ${Math.round(mc.successProb * 100)}%`,
+  // A share of made-up futures, with its sampling range when the run reports one. Not a prediction.
+  `Savings lasted in ${Math.round(mc.successProb * 100)}% of ${mc.paths ? `${mc.paths.toLocaleString("en-US")} ` : ""}made-up futures${mc.successMargin != null ? ` (give or take ${Math.max(1, Math.round(mc.successMargin * 100))} points)` : ""}`,
   `Median sustainable income: ${mc.sustainableIncome.p50.toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0})}`,
   `Worst-case (10th pct) savings run out at age: ${mc.depletionAge.p10 > horizon ? `beyond ${horizon}` : mc.depletionAge.p10}`,
 ] : [];

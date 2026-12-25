@@ -19,6 +19,8 @@ simplifications:
   - One care episode, tied to the first person's age.
   - Care costs for four places are low-confidence placeholders (see docs/data/assumptions.md).
   - All amounts are in today's dollars and rise exactly with inflation.
+  - The yearly cost of long-term care rises faster than prices by the same health-cost growth setting as other health
+    costs.
 tests: [src/finance/events.test.js]
 referee:
   name: null

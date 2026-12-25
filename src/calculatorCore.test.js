@@ -460,9 +460,9 @@ describe("DRS joint-survivor option pricing", () => {
     const { steady } = calculatePlan(makeDefaultPlan());
     // golden pin re-baselined for pension-location-data phase 2: DEFAULT_PLAN.pensionOn
     // flipped true→false (see defaultPlan.js and docs/research/pension-systems-data.md §1).
-    // Re-baselined for the December 2026 audit fixes; see src/defaultPlan.test.js for the
-    // two causes (fixed-dollar Social Security tax lines; 2026 Trustees report).
-    expect(Math.round(steady.net)).toBe(89381);
+    // Re-baselined for the December 2026 audit fixes; see src/defaultPlan.test.js for every
+    // cause, in order (data versions 2026.2 and 2026.3).
+    expect(Math.round(steady.net)).toBe(82037);
   });
 });
 
@@ -1449,7 +1449,9 @@ describe("required minimum distributions", () => {
   });
 
   it("exposes the bucket and flow fields the investments chart reads", () => {
-    const r = calculatePlan({ ...rmdBase, tradFrac: 1 }).simChosen.rows.find((r) => r.cal === 2026);
+    // annualFee: 0 keeps this a true zero-return case (the default yearly cost would show as
+    // a small negative growth).
+    const r = calculatePlan({ ...rmdBase, tradFrac: 1, annualFee: 0 }).simChosen.rows.find((r) => r.cal === 2026);
     // Total draw splits into the spending portion plus the forced RMD.
     expect(r.wd).toBe(r.wdSpend + r.forcedRmd);
     // The tax-deferred bucket is tracked and never exceeds the total balance.
@@ -1598,7 +1600,9 @@ describe("location-cost spending basis", () => {
   it("flows the location basis through calculatePlan into row.need", () => {
     const us = LOCATIONS.find((l) => l.name === "US -- national average");
     const basket = Object.values(us.m).reduce((a, b) => a + b, 0) * 12;
-    const plan = calculatePlan({ ...baseState, spendBasis: "location", retireLoc: us.name });
+    // healthCostGrowth: 0 keeps health costs level with prices, so the row is the plain basket
+    // (the growth setting has its own tests in src/finance/audit-regressions.test.js).
+    const plan = calculatePlan({ ...baseState, spendBasis: "location", retireLoc: us.name, healthCostGrowth: 0 });
     // Task 8: 2032 (age 51) is a WORKING year — both spouses carry employer insurance, so the
     // pre-65 ACA bridge is gated OFF and healthcare uses the post-65/Medicare figure (hcPost).
     // (Pre-Task-8 this wrongly billed hcPre while still employed.)
@@ -1612,7 +1616,7 @@ describe("location-cost spending basis", () => {
     const us = LOCATIONS.find((l) => l.name === "US -- national average");
     const basket = Object.values(us.m).reduce((a, b) => a + b, 0) * 12;
     const plan = calculatePlan({
-      ...baseState, spendBasis: "location", retireLoc: us.name,
+      ...baseState, spendBasis: "location", retireLoc: us.name, healthCostGrowth: 0,
       ageA: 50, ageB: 50, stopA: 51, stopB: 51, savings: 3_000_000, pensionOn: false,
       tx: { ...baseState.tx, on: false }, at: { ...baseState.at, on: false },
     });

@@ -6,8 +6,8 @@
 id: spending.need
 name: How much the household needs to spend
 statement: The yearly need is either a share of today's income or the cost of living in the chosen place. Housing,
-  health costs, travel and one-time events are added on top. A single person or a survivor is assumed to need less
-  than a couple.
+  health costs, travel and one-time events are added on top. A single person or a survivor is assumed to need less than
+  a couple.
 code:
   - file: src/finance/seams.js
     exports: [spendingComponents, composeNeed]
@@ -26,7 +26,8 @@ basis: assumption
 rationale: "Spending is the user's target, shaped by a few house rules: a one-person household costs a set share of a
   couple's, and non-housing spending is never cut below a floor. Both figures are assumptions with no citation."
 simplifications:
-  - Every cost rises exactly with general inflation. Nothing outruns it, including health care (audit issue 4).
+  - Every cost except health and long-term care rises exactly with general inflation. Health and care costs rise faster
+    by the health-cost growth setting.
   - One place applies for the whole plan. Moving twice is not modeled.
   - The one-person share (0.64) sits below the 0.67 to 0.71 that standard equivalence scales give (audit claim 1).
   - The two spending bases apply the floor to different amounts; see the notes at the top of src/finance/seams.js.
@@ -38,7 +39,5 @@ referee:
 last_verified: null
 verified_how: null
 known_issues:
-  - audit: issue 4
-    summary: Health costs never outrun inflation.
   - audit: claim 1
     summary: The floor and the one-person share are uncited.

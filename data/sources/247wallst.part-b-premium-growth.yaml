@@ -1,0 +1,40 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: 247wallst.part-b-premium-growth
+publisher: "24/7 Wall St"
+name: "Medicare Premium Growth Often Exceeds Inflation (reporting an analysis by Mary Johnson)"
+kind: web-page
+url: https://247wallst.com/investing/2026/02/28/medicare-premium-growth-often-exceeds-inflation/
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: "Commercial news site; cited by link only."
+attribution: null
+tier: D
+cadence: ad-hoc
+release_timing: "One-off article, published 28 February 2026."
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read the article through a web fetch tool on 2026-12-25. It says Part B premiums rose an average of 5.5% a year from 2005 to 2024 while Social Security cost-of-living adjustments averaged 2.6%, and credits the figures to Mary Johnson, an independent Social Security and Medicare policy analyst. This is a secondary report of her analysis; the analysis itself and the CMS premium history were not read."
+notes: "A secondary source. A stronger basis would be the CMS premium history and the SSA COLA history, computed directly."
+prompt: |
+  You are checking one source for the Nest & Next retirement calculator.
+  Source: Medicare Premium Growth Often Exceeds Inflation (reporting an analysis by Mary Johnson) (24/7 Wall St)
+  Open: https://247wallst.com/investing/2026/02/28/medicare-premium-growth-often-exceeds-inflation/
+  Find: the average yearly growth of the Medicare Part B premium and of the Social Security cost-of-living adjustment, the years covered, and who made the calculation
+  Rules:
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+  2. For each value give the sentence, table row or chart label it came from, the address, and today's date.
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+  4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+  5. Say which period each value applies to.
+  Return a table: parameter id | value | effective date | quoted text | address.

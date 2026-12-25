@@ -94,7 +94,18 @@ export function planParamIds(s = {}) {
   if (s.housing && s.housing.tenure && s.housing.tenure !== "rent") add("model.housing.home_sell_net", "model.housing.home_rent_yield");
 
   // Modeling choices in play.
-  add(returnPresetId(s.returnPreset), "model.returns.volatility", "model.spending.essential_floor");
+  const preset = returnPresetId(s.returnPreset);
+  add(preset);
+  if (preset) add("model.returns.stock_share", "econ.us.real_return.stocks", "econ.us.real_return.bonds", `model.returns.volatility.${s.returnPreset}`);
+  else add("model.returns.volatility");
+  // Defaults the plan falls back on when the user has not entered their own figure.
+  if (s.annualFee == null || s.annualFee === "") add("model.fees.yearly_default");
+  if (s.healthCostGrowth == null || s.healthCostGrowth === "") add("model.health.extra_cost_growth");
+  if (s.taxableBasisShare == null || s.taxableBasisShare === "") add("model.tax.taxable_basis_share");
+  if (s.status !== "single" && (s.pretaxShareA == null || s.pretaxShareA === "")) add("model.rmd.pretax_split");
+  if ((s.swrMode ?? "auto") !== "custom") add("model.withdrawal.base_rate_30y", "model.withdrawal.base_rate_35y");
+  if (s.swrMode === "flexible" && s.spendingStrategy === "guardrails") add("model.withdrawal.flexible_rate_30y");
+  add("model.spending.essential_floor");
   if (s.returnModel?.mode === "glidepath") add("model.returns.glidepath");
   if (s.showStress) add("model.stress.early_drop");
   if (s.spendingShape?.mode === "smile") add("model.spending.smile");

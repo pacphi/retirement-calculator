@@ -73,6 +73,21 @@ export function Saving({ s, set }) {
               step={500}
             />
           </Field>
+          <Field label="Each year, your savings…" hint="Choose what happens to the amount above over time. The app splits it between spouses by pay, so one person's savings stop when that person stops working.">
+            <Segmented
+              value={s.contribGrowth ?? "prices"}
+              onChange={set("contribGrowth")}
+              options={[
+                { value: "prices", label: "Keep up with prices" },
+                { value: "flat",   label: "Stay the same dollar amount" },
+              ]}
+            />
+          </Field>
+          <p style={{ margin: "-8px 0 14px", fontSize: 11.5, color: C.mut, lineHeight: 1.5 }}>
+            {(s.contribGrowth ?? "prices") === "prices"
+              ? "You save a little more each year, just enough to match rising prices. This is the starting choice."
+              : "You save the same number of dollars every year. As prices rise, that buys a little less each year."}
+          </p>
           <Field label="Pre-tax share (%)" hint="Portion going into tax-deferred accounts (matches the deferred split below)">
             <NumberInput
               value={split.deferredPct ?? 70}

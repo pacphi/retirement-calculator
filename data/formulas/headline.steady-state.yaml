@@ -14,26 +14,40 @@ code:
     exports: [spendingHeadroom]
   - file: src/finance/accumulation.js
     exports: [accumulationSummary]
-inputs: [the year-by-year projection, the withdrawal rate you choose]
-parameters: []
+  - file: src/finance/plan.js
+    exports: [resolveWithdrawalRate, planDrawdownYears]
+inputs:
+  - the year-by-year projection
+  - "the withdrawal rate: a research estimate matched to the plan's length, or your own"
+parameters:
+  - model.withdrawal.base_rate_30y
+  - model.withdrawal.base_rate_35y
+  - model.withdrawal.flexible_rate_30y
+  - model.fees.yearly_default
 basis: method
-rationale: Savings at the first fully retired year, times the chosen withdrawal rate, is a common way to turn a balance
-  into a yearly income. The withdrawal rate is the user's choice.
+rationale: Savings at the first fully retired year, times a starting withdrawal rate, is a common way to turn a balance
+  into a yearly income. By default the rate is Morningstar's research estimate for the plan's length (30 years, or 35
+  for anything longer). Those are estimates that change every year, not rules.
 simplifications:
   - It is one path at a steady return, not a middle outcome of the simulation.
-  - The withdrawal-rate choices are not tied to the length of the plan. A published 3.9% figure is for 30 years with a
-    90% chance of success (audit claim 11).
-  - Money from a later home sale is discounted back at the chosen return.
+  - The research estimate has only two lengths on file, 30 and 35 years. A plan shorter than 30 years uses the 30-year
+    figure (too cautious); a plan longer than 35 uses the 35-year figure (possibly too generous). The 35-year and
+    flexible-spending figures were read in search excerpts of Morningstar's pages, not on the pages, and are not marked
+    verified.
+  - Money from a later home sale is discounted back at the chosen return after investment costs.
+  - The higher flexible-spending rate is offered only when spending guardrails are on. The app's guardrails are simpler
+    than the methods Morningstar tested, so the rate is borrowed, not matched.
+  - Morningstar's estimates assume 30% to 50% in stocks and its own forecasts; the app applies them whatever return
+    preset is chosen.
 tests:
   - src/calculatorCore.test.js
   - src/finance/headroom.test.js
   - src/finance/accumulation.test.js
+  - src/finance/audit-regressions.test.js
 referee:
   name: null
   status: none-exists
   note: A summary of this app's own projection.
 last_verified: null
 verified_how: null
-known_issues:
-  - audit: claim 11
-    summary: Withdrawal-rate choices are not tied to plan length.
+known_issues: []

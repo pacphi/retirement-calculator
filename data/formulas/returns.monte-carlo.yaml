@@ -6,22 +6,31 @@
 id: returns.monte-carlo
 name: The "1,000 made-up futures" simulation
 statement: The app replays the plan 1,000 times. Each time, every year's return is drawn at random around the chosen
-  return. The share of runs in which the money lasts is the headline odds.
+  return, with bigger swings when more is in stocks. The share of these made-up futures in which the money lasts is
+  reported with its give-or-take range.
 code:
   - file: src/finance/monteCarlo.js
     exports: [runMonteCarlo]
 inputs: [the plan, number of runs, random seed, yearly swing in returns]
-parameters: [model.returns.volatility]
+parameters:
+  - model.returns.volatility
+  - model.returns.volatility.conservative
+  - model.returns.volatility.balanced
+  - model.returns.volatility.growth
 basis: assumption
-rationale: Random yearly returns with one fixed spread. The number of runs (1,000) and the seed are written in the
-  code so results repeat exactly.
+rationale: Random yearly returns around the plan's return, with the yearly swing measured from history for the preset's
+  own stock share (or typed in by the user). The number of runs (1,000) and the seed are written in the code so results
+  repeat exactly.
 simplifications:
   - Each year's return is independent of the last. Real markets cluster good and bad years.
-  - The swing is the same (12%) for every return preset, so a high-return choice gets too little risk (audit issue 6).
-  - Inflation, fees and tax rules do not vary between runs.
-  - With 1,000 runs a 70% result carries about 3 points of sampling error either way, which the app does not show
-    (audit issue 14).
-tests: [src/calculatorCore.test.js, test/oracles/historical-replay.test.js]
+  - The swing for each preset is an estimate from US history since 1900 (stocks and 10-year Treasury bonds, with bond
+    returns approximated from yields). A custom return uses the Balanced figure unless the user types a swing.
+  - Inflation, investment costs, health-cost growth and tax rules are fixed in every run. Only returns vary.
+  - The give-or-take range shown (about 3 points either way at 70% with 1,000 runs) covers only the wobble from using a
+    finite number of runs. It does not cover the chance that the return, swing, inflation or cost assumptions are wrong,
+    which is the larger uncertainty.
+  - Returns are drawn from a bell-shaped curve on a log scale. Real markets have more extreme years than that.
+tests: [src/calculatorCore.test.js, test/oracles/historical-replay.test.js, src/finance/audit-regressions.test.js]
 referee:
   name: Replay of real market history (Shiller data)
   status: partly-run
@@ -31,8 +40,4 @@ referee:
     odds themselves are NOT refereed: the series is stocks only, and no published success rate uses the same plan."
 last_verified: null
 verified_how: null
-known_issues:
-  - audit: issue 6
-    summary: Risk does not rise with return.
-  - audit: issue 14
-    summary: No error bar on the odds.
+known_issues: []

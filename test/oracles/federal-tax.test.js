@@ -102,3 +102,57 @@ describe("registry values agree with the referee's 2026 parameters", () => {
     expect(PROV.married).toEqual([p.socialSecurityBaseThresholdJoint, p.socialSecurityAdjustedBaseThresholdJoint]);
   });
 });
+
+// ---- Long-term capital gains (audit issue 7) -------------------------------------------------
+// Answers from tools/oracles/policyengine_capital_gains.py. Every household is below the level
+// where the 3.8% net investment income tax starts, because the app does not model that tax.
+import gainsDoc from "./federal-tax/capital-gains-vectors.json" with { type: "json" };
+import { CAPITAL_GAINS } from "../../src/retirementData.js";
+
+const gainsAnswer = (c) =>
+  calculateFederalTaxYear({
+    status: c.status,
+    ageA: c.ages[0],
+    ageB: c.ages[1] ?? c.ages[0],
+    pension: c.pension,
+    grossWithdrawal: c.iraWithdrawal,
+    tradFrac: 1,
+    socialSecurity: c.socialSecurity,
+    capitalGains: c.longTermCapitalGains,
+    year: gainsDoc.taxYear,
+  });
+
+describe(`long-term capital gains vs ${gainsDoc.referee} ${gainsDoc.packageVersion} (tax year ${gainsDoc.taxYear})`, () => {
+  it("has a described set of vectors, none with a tax the app does not model", () => {
+    expect(gainsDoc.cases.length).toBeGreaterThanOrEqual(60);
+    expect(gainsDoc.generator).toBe("tools/oracles/policyengine_capital_gains.py");
+    for (const c of gainsDoc.cases) {
+      expect(c.expected.netInvestmentIncomeTax, c.id).toBe(0);
+      expect(c.expected.alternativeMinimumTax, c.id).toBe(0);
+    }
+  });
+
+  it("the registry's capital gains lines and rates equal PolicyEngine's own 2026 parameters", () => {
+    const p = gainsDoc.policyengineParameters2026;
+    expect(CAPITAL_GAINS.thresholds.single).toEqual([p.zeroRateMaxSingle, p.fifteenRateMaxSingle]);
+    expect(CAPITAL_GAINS.thresholds.married).toEqual([p.zeroRateMaxJoint, p.fifteenRateMaxJoint]);
+    expect(CAPITAL_GAINS.rates).toEqual(p.rates);
+  });
+
+  const gainsChecks = [
+    ["adjusted gross income (gains included)", (r) => r.agi, (e) => e.agi],
+    ["taxable Social Security (gains count toward the test)", (r) => r.taxableSocialSecurity, (e) => e.taxableSocialSecurity],
+    ["taxable income, ordinary plus gains", (r) => r.taxableIncome + r.taxableGains, (e) => e.taxableIncome],
+    ["tax on the gains", (r) => r.gainsTax, (e) => e.capitalGainsTax],
+    ["income tax before credits", (r) => r.federalTax, (e) => e.incomeTaxBeforeCredits],
+  ];
+  for (const [name, app, referee] of gainsChecks) {
+    it(`${name} matches for all ${gainsDoc.cases.length} households`, () => {
+      for (const c of gainsDoc.cases) {
+        const got = app(gainsAnswer(c));
+        const want = referee(c.expected);
+        expect(Math.abs(got - want), `${c.id} ${c.status} ages ${c.ages} gains ${c.longTermCapitalGains}: app ${got}, referee ${want}`).toBeLessThanOrEqual(TOLERANCE);
+      }
+    });
+  }
+});

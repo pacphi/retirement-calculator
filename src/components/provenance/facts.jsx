@@ -3,11 +3,10 @@ import { C } from "../theme.js";
 
 /**
  * The one place that says how the model treats the regular (taxable) investment account.
- * Shown in the report and repeated in the README. Update it here when capital-gains tax
- * is added to the engine.
+ * Shown in the report and repeated in the README (src/data/readme.test.js keeps them in step).
  */
 export const TAXABLE_ACCOUNT_NOTE =
-  "Not counted yet: tax on money taken from a regular (taxable) investment account, and tax on its yearly growth. Tax may be higher than shown in the years you draw on that account.";
+  "Money taken from a regular (taxable) investment account: the growth part is taxed as a long-term capital gain at the federal 0%, 15% and 20% rates. Not counted: yearly tax on its dividends and interest, the 3.8% investment-income surtax, and state or foreign tax on the gain.";
 
 const usd = (x) => `$${Math.round(x).toLocaleString("en-US")}`;
 

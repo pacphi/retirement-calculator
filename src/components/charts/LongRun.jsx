@@ -74,10 +74,13 @@ export function LongRun({
       </button>
       {mc && (
         <div style={{ marginTop:10, padding:"10px 12px", background:C.paper, border:`1px solid ${C.line}`, borderRadius:8, fontSize:12.5, color:C.ink }}>
-          <div style={{ fontWeight:700, marginBottom:4 }}>Monte Carlo · {mc.paths.toLocaleString()} paths</div>
+          <div style={{ fontWeight:700, marginBottom:4 }}>What-if range · {mc.paths.toLocaleString()} made-up futures</div>
           {mcSummaryLines(mc, horizon).map((line, i) => <div key={i}>{line}</div>)}
           <div style={{ color:C.slate, marginTop:4 }}>
             Sustainable income range: {usd0(mc.sustainableIncome.p10)} – {usd0(mc.sustainableIncome.p90)}/yr (10th–90th pct).
+          </div>
+          <div style={{ color:C.slate, marginTop:4 }}>
+            Each future draws a random return for every year, with no memory of the year before. Inflation, costs and tax rules stay fixed. The "give or take" is only the wobble from using {mc.paths.toLocaleString()} futures; it does not cover the chance that the assumptions are wrong.
           </div>
         </div>
       )}

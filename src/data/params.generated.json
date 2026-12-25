@@ -1,9 +1,20 @@
 {
- "dataVersion": "2026.2",
+ "dataVersion": "2026.3",
  "baseYear": 2026,
  "released": "2026-12-25",
- "contentHash": "20214ce20858",
+ "contentHash": "8256cdf3d79f",
  "sources": {
+  "247wallst.part-b-premium-growth": {
+   "publisher": "24/7 Wall St",
+   "name": "Medicare Premium Growth Often Exceeds Inflation (reporting an analysis by Mary Johnson)",
+   "kind": "web-page",
+   "url": "https://247wallst.com/investing/2026/02/28/medicare-premium-growth-often-exceeds-inflation/",
+   "tier": "D",
+   "cadence": "ad-hoc",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
   "aarp.state-social-security-tax": {
    "publisher": "AARP",
    "name": "Which states tax Social Security benefits",
@@ -235,6 +246,17 @@
    "checked": "2026-12-25",
    "attribution": "This product uses the HUD User Data API but is not endorsed or certified by HUD User."
   },
+  "ici.expense-trends": {
+   "publisher": "Investment Company Institute",
+   "name": "Trends in the Expenses and Fees of Funds (ICI Research Perspective)",
+   "kind": "file",
+   "url": "https://www.ici.org/system/files/2026-03/per32-01.pdf",
+   "tier": "C",
+   "cadence": "yearly",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
   "irs.inflation-adjustments": {
    "publisher": "IRS",
    "name": "Tax inflation adjustments (yearly news release and revenue procedure)",
@@ -299,6 +321,17 @@
    "cadence": "ad-hoc",
    "status": "documented",
    "checked": null,
+   "attribution": null
+  },
+  "morningstar.state-of-retirement-income": {
+   "publisher": "Morningstar",
+   "name": "The State of Retirement Income (yearly research on starting withdrawal rates)",
+   "kind": "web-page",
+   "url": "https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026",
+   "tier": "C",
+   "cadence": "yearly",
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "ms-dor.general-information": {
@@ -649,6 +682,17 @@
    "url": "https://www.trs.texas.gov/learning-resources/life-and-job-changes/job-changes/new-hire",
    "tier": "C",
    "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "ubs.global-investment-returns-yearbook": {
+   "publisher": "UBS (Dimson, Marsh and Staunton)",
+   "name": "Global Investment Returns Yearbook, summary edition",
+   "kind": "file",
+   "url": "https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf",
+   "tier": "C",
+   "cadence": "yearly",
    "status": "verified",
    "checked": "2026-12-25",
    "attribution": null
@@ -1070,6 +1114,68 @@
     ]
    ]
   },
+  "econ.us.real_return.bonds": {
+   "label": "What US government bonds returned a year above inflation, 1900 to 2025",
+   "unit": "rate",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": "2027-03-15",
+   "reviewBy": "2027-04-30",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "ubs.global-investment-returns-yearbook",
+    "publisher": "UBS (Dimson, Marsh and Staunton)",
+    "title": "Global Investment Returns Yearbook 2026, summary edition, Figure 12",
+    "url": "https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf"
+   },
+   "rationale": "A measured historical record, not a forecast. Bond returns over this period include a long stretch of falling interest rates after 1981 that cannot repeat from today's level.",
+   "notes": null,
+   "bounds": {
+    "min": 0,
+    "max": 0.05,
+    "max_change_pct": 25
+   },
+   "file": "params/econ/historical-returns.yaml",
+   "values": [
+    [
+     "2026-03-03",
+     0.016
+    ]
+   ]
+  },
+  "econ.us.real_return.stocks": {
+   "label": "What US stocks returned a year above inflation, 1900 to 2025",
+   "unit": "rate",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": "2027-03-15",
+   "reviewBy": "2027-04-30",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "ubs.global-investment-returns-yearbook",
+    "publisher": "UBS (Dimson, Marsh and Staunton)",
+    "title": "Global Investment Returns Yearbook 2026, summary edition, Figure 12",
+    "url": "https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf"
+   },
+   "rationale": "A measured historical record, not a forecast. It is one research team's series (Dimson, Marsh and Staunton). The Shiller data in this repository gives 6.64% for the same years (test/oracles/historical-returns).",
+   "notes": null,
+   "bounds": {
+    "min": 0.03,
+    "max": 0.1,
+    "max_change_pct": 10
+   },
+   "file": "params/econ/historical-returns.yaml",
+   "values": [
+    [
+     "2026-03-03",
+     0.066
+    ]
+   ]
+  },
   "econ.us.tips_10y_real_yield": {
    "label": "Yield on a 10-year inflation-protected US Treasury bond",
    "unit": "percent a year",
@@ -1333,6 +1439,36 @@
     ]
    ]
   },
+  "model.fees.yearly_default": {
+   "label": "Yearly investment cost taken off the return, unless you enter your own",
+   "unit": "rate",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "ici.expense-trends",
+    "publisher": "Investment Company Institute",
+    "title": "Trends in the Expenses and Fees of Funds, 2025",
+    "url": "https://www.ici.org/system/files/2026-03/per32-01.pdf"
+   },
+   "rationale": "What the average mutual-fund dollar paid in 2025: 0.40% in stock funds and 0.36% in bond funds, rounded to 0.4%. Using it for everyone is our choice. Index funds cost far less (0.05%); an adviser or a costly workplace plan can add 1% or more.",
+   "notes": "Fund expense ratios only. Advice fees, plan administration fees and trading costs are not in this figure. Enter your own number if you know it; enter 0 to count none.",
+   "bounds": {
+    "min": 0,
+    "max": 0.03
+   },
+   "file": "params/model/assumptions.yaml",
+   "values": [
+    [
+     "2026-03-01",
+     0.004
+    ]
+   ]
+  },
   "model.guardrails": {
    "label": "Simple spending guardrails: band width and step size",
    "unit": "percent settings",
@@ -1362,6 +1498,36 @@
       "cutPct": 10,
       "raisePct": 10
      }
+    ]
+   ]
+  },
+  "model.health.extra_cost_growth": {
+   "label": "How much faster than prices health and care costs rise each year",
+   "unit": "rate",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "247wallst.part-b-premium-growth",
+    "publisher": "24/7 Wall St",
+    "title": "Medicare Premium Growth Often Exceeds Inflation",
+    "url": "https://247wallst.com/investing/2026/02/28/medicare-premium-growth-often-exceeds-inflation/"
+   },
+   "rationale": "An extrapolation of the past, and our choice to apply it: Medicare Part B premiums rose 5.5% a year from 2005 to 2024 while Social Security raises, which track prices, averaged 2.6%. (1.055 / 1.026) - 1 = 2.8% a year faster than prices. The app applies that to all health and long-term care costs.",
+   "notes": "One premium's history stands in for every health cost, in every country, for the whole plan. Costs may rise more slowly than this, especially outside the US; no separate figure for long-term care or for other countries was verified. Set it to 0 to keep health costs level with prices.",
+   "bounds": {
+    "min": 0,
+    "max": 0.06
+   },
+   "file": "params/model/assumptions.yaml",
+   "values": [
+    [
+     "2026-12-25",
+     0.028
     ]
    ]
   },
@@ -1478,12 +1644,12 @@
    "reviewBy": "2027-12-31",
    "lastVerified": null,
    "source": {
-    "id": "cfa.60-40",
-    "publisher": "CFA Institute",
-    "title": "Performance of the 60/40 portfolio",
-    "url": "https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio"
+    "id": "ubs.global-investment-returns-yearbook",
+    "publisher": "UBS (Dimson, Marsh and Staunton)",
+    "title": "Global Investment Returns Yearbook 2026, summary edition",
+    "url": "https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf"
    },
-   "rationale": "Anchored to the same long-run record as the return presets.",
+   "rationale": "The stock and bond returns are the same historical figures the presets use (6.6% and 1.6% a year above inflation). The stock shares, 80% now falling to 40% at retirement, are a round illustration with no citation.",
    "notes": null,
    "bounds": null,
    "file": "params/model/assumptions.yaml",
@@ -1495,6 +1661,15 @@
       "equityPctAtRetire": 40,
       "equityReal": 0.065,
       "bondReal": 0.02
+     }
+    ],
+    [
+     "2026-12-25",
+     {
+      "equityPctNow": 80,
+      "equityPctAtRetire": 40,
+      "equityReal": 0.066,
+      "bondReal": 0.016
      }
     ]
    ]
@@ -1510,13 +1685,13 @@
    "reviewBy": "2027-12-31",
    "lastVerified": null,
    "source": {
-    "id": "cfa.60-40",
-    "publisher": "CFA Institute",
-    "title": "Performance of the 60/40 portfolio",
-    "url": "https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio"
+    "id": "ubs.global-investment-returns-yearbook",
+    "publisher": "UBS (Dimson, Marsh and Staunton)",
+    "title": "Global Investment Returns Yearbook 2026, summary edition",
+    "url": "https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf"
    },
-   "rationale": "Brackets the long-run record of a mixed stock and bond portfolio.",
-   "notes": null,
+   "rationale": "An assumption about the future built from the past: 60% in stocks at 6.6% a year above inflation and 40% in bonds at 1.6% (US record, 1900 to 2025) gives 4.6%. Before fees. The future may be lower or higher.",
+   "notes": "Until December 2026 this preset was 5.0%, a round figure above what the record supports. The stock share is model.returns.stock_share; the two historical figures are econ.us.real_return.stocks and econ.us.real_return.bonds. If either changes, redo the arithmetic here.",
    "bounds": {
     "min": 0,
     "max": 0.1
@@ -1526,6 +1701,10 @@
     [
      "2026-01-01",
      0.05
+    ],
+    [
+     "2026-12-25",
+     0.046
     ]
    ]
   },
@@ -1540,13 +1719,13 @@
    "reviewBy": "2027-12-31",
    "lastVerified": null,
    "source": {
-    "id": "cfa.60-40",
-    "publisher": "CFA Institute",
-    "title": "Performance of the 60/40 portfolio",
-    "url": "https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio"
+    "id": "ubs.global-investment-returns-yearbook",
+    "publisher": "UBS (Dimson, Marsh and Staunton)",
+    "title": "Global Investment Returns Yearbook 2026, summary edition",
+    "url": "https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf"
    },
-   "rationale": "Brackets the long-run record of a mixed stock and bond portfolio.",
-   "notes": null,
+   "rationale": "An assumption about the future built from the past: 40% in stocks at 6.6% a year above inflation and 60% in bonds at 1.6% (US record, 1900 to 2025) gives 3.6%. Before fees. The future may be lower or higher.",
+   "notes": "Until December 2026 this preset was 3.5%, a round figure above what the record supports. The stock share is model.returns.stock_share; the two historical figures are econ.us.real_return.stocks and econ.us.real_return.bonds. If either changes, redo the arithmetic here.",
    "bounds": {
     "min": 0,
     "max": 0.1
@@ -1556,6 +1735,10 @@
     [
      "2026-01-01",
      0.035
+    ],
+    [
+     "2026-12-25",
+     0.036
     ]
    ]
   },
@@ -1570,13 +1753,13 @@
    "reviewBy": "2027-12-31",
    "lastVerified": null,
    "source": {
-    "id": "cfa.60-40",
-    "publisher": "CFA Institute",
-    "title": "Performance of the 60/40 portfolio",
-    "url": "https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio"
+    "id": "ubs.global-investment-returns-yearbook",
+    "publisher": "UBS (Dimson, Marsh and Staunton)",
+    "title": "Global Investment Returns Yearbook 2026, summary edition",
+    "url": "https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf"
    },
-   "rationale": "Brackets the long-run record of a mixed stock and bond portfolio.",
-   "notes": null,
+   "rationale": "An assumption about the future built from the past: 80% in stocks at 6.6% a year above inflation and 20% in bonds at 1.6% (US record, 1900 to 2025) gives 5.6%. Before fees. The future may be lower or higher.",
+   "notes": "Until December 2026 this preset was 6.5%, a round figure above what the record supports. The stock share is model.returns.stock_share; the two historical figures are econ.us.real_return.stocks and econ.us.real_return.bonds. If either changes, redo the arithmetic here.",
    "bounds": {
     "min": 0,
     "max": 0.1
@@ -1586,11 +1769,41 @@
     [
      "2026-01-01",
      0.065
+    ],
+    [
+     "2026-12-25",
+     0.056
+    ]
+   ]
+  },
+  "model.returns.stock_share": {
+   "label": "Share of the portfolio in stocks behind each return preset",
+   "unit": "share by preset",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": null,
+   "source": null,
+   "rationale": "Round, widely used mixes: 40% stocks for Conservative, 60% for Balanced, 80% for Growth. A choice, not a measurement. The rest is treated as bonds.",
+   "notes": null,
+   "bounds": null,
+   "file": "params/model/assumptions.yaml",
+   "values": [
+    [
+     "2026-12-25",
+     {
+      "conservative": 0.4,
+      "balanced": 0.6,
+      "growth": 0.8
+     }
     ]
    ]
   },
   "model.returns.volatility": {
-   "label": "Yearly swing in returns used by the what-if simulation",
+   "label": "Yearly swing in returns used by the what-if simulation when you type in your own return",
    "unit": "rate",
    "tier": "D",
    "confidence": "assumption",
@@ -1600,8 +1813,8 @@
    "reviewBy": "2027-12-31",
    "lastVerified": null,
    "source": null,
-   "rationale": "A round figure for a balanced portfolio. No citation.",
-   "notes": null,
+   "rationale": "The Balanced preset's figure (model.returns.volatility.balanced), used when a custom return is entered and no swing is typed in.",
+   "notes": "Until December 2026 one round figure (12%) was used for every preset.",
    "bounds": {
     "min": 0.02,
     "max": 0.3
@@ -1611,6 +1824,122 @@
     [
      "2026-01-01",
      0.12
+    ],
+    [
+     "2026-12-25",
+     0.116
+    ]
+   ]
+  },
+  "model.returns.volatility.balanced": {
+   "label": "Yearly swing in returns, Balanced preset",
+   "unit": "rate",
+   "tier": "D",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "shiller.stock-market-data",
+    "publisher": "Robert Shiller (Yale), as packaged by DataHub",
+    "title": "US stock market data (monthly, since 1871)",
+    "url": "https://datahub.io/core/s-and-p-500"
+   },
+   "rationale": "Measured from history, not chosen: how much the yearly return of a mix of 60% US shares and 40% 10-year Treasury bonds swung, 1900 to 2025 (standard deviation of log returns). Computed by tools/oracles/shiller_mix_returns.mjs; a test keeps this figure equal to its output.",
+   "notes": "The bond returns in that calculation are approximated from the yield series, and Shiller's monthly figures are averages, which smooth swings a little. Treat it as an estimate. The simulation also assumes each year is independent of the last.",
+   "bounds": {
+    "min": 0.02,
+    "max": 0.3
+   },
+   "file": "params/model/assumptions.yaml",
+   "values": [
+    [
+     "2026-12-25",
+     0.116
+    ]
+   ]
+  },
+  "model.returns.volatility.conservative": {
+   "label": "Yearly swing in returns, Conservative preset",
+   "unit": "rate",
+   "tier": "D",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "shiller.stock-market-data",
+    "publisher": "Robert Shiller (Yale), as packaged by DataHub",
+    "title": "US stock market data (monthly, since 1871)",
+    "url": "https://datahub.io/core/s-and-p-500"
+   },
+   "rationale": "Measured from history, not chosen: how much the yearly return of a mix of 40% US shares and 60% 10-year Treasury bonds swung, 1900 to 2025 (standard deviation of log returns). Computed by tools/oracles/shiller_mix_returns.mjs; a test keeps this figure equal to its output.",
+   "notes": "The bond returns in that calculation are approximated from the yield series, and Shiller's monthly figures are averages, which smooth swings a little. Treat it as an estimate. The simulation also assumes each year is independent of the last.",
+   "bounds": {
+    "min": 0.02,
+    "max": 0.3
+   },
+   "file": "params/model/assumptions.yaml",
+   "values": [
+    [
+     "2026-12-25",
+     0.093
+    ]
+   ]
+  },
+  "model.returns.volatility.growth": {
+   "label": "Yearly swing in returns, Growth preset",
+   "unit": "rate",
+   "tier": "D",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "shiller.stock-market-data",
+    "publisher": "Robert Shiller (Yale), as packaged by DataHub",
+    "title": "US stock market data (monthly, since 1871)",
+    "url": "https://datahub.io/core/s-and-p-500"
+   },
+   "rationale": "Measured from history, not chosen: how much the yearly return of a mix of 80% US shares and 20% 10-year Treasury bonds swung, 1900 to 2025 (standard deviation of log returns). Computed by tools/oracles/shiller_mix_returns.mjs; a test keeps this figure equal to its output.",
+   "notes": "The bond returns in that calculation are approximated from the yield series, and Shiller's monthly figures are averages, which smooth swings a little. Treat it as an estimate. The simulation also assumes each year is independent of the last.",
+   "bounds": {
+    "min": 0.02,
+    "max": 0.3
+   },
+   "file": "params/model/assumptions.yaml",
+   "values": [
+    [
+     "2026-12-25",
+     0.145
+    ]
+   ]
+  },
+  "model.rmd.pretax_split": {
+   "label": "How a couple's pre-tax savings are split between the two people, when you have not said",
+   "unit": "method",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": null,
+   "source": null,
+   "rationale": "Required withdrawals depend on whose account the money is in. The app does not ask for each person's balance, so by default it splits the pre-tax total in proportion to each person's pay (half each when there is no pay). Our choice; enter the split if you know it.",
+   "notes": null,
+   "bounds": null,
+   "file": "params/model/assumptions.yaml",
+   "values": [
+    [
+     "2026-12-25",
+     "pay-share"
     ]
    ]
   },
@@ -1740,6 +2069,125 @@
     [
      "2026-01-01",
      -0.1
+    ]
+   ]
+  },
+  "model.tax.taxable_basis_share": {
+   "label": "Share of a regular (taxable) investment account that is your own contributions, when you have not said",
+   "unit": "share",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": null,
+   "source": null,
+   "rationale": "Unknown for a new user, so this is a neutral starting point and not a measured figure: half of the account is money you put in (not taxed again) and half is growth (taxed as a capital gain when taken out). Enter your own share if you know it.",
+   "notes": null,
+   "bounds": {
+    "min": 0,
+    "max": 1
+   },
+   "file": "params/model/assumptions.yaml",
+   "values": [
+    [
+     "2026-12-25",
+     0.5
+    ]
+   ]
+  },
+  "model.withdrawal.base_rate_30y": {
+   "label": "Starting withdrawal rate for a 30-year retirement with steady spending (Morningstar)",
+   "unit": "rate",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": "2027-12-15",
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "morningstar.state-of-retirement-income",
+    "publisher": "Morningstar",
+    "title": "The State of Retirement Income",
+    "url": "https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026"
+   },
+   "rationale": "Morningstar's research estimate, not a rule: the highest starting rate that left money at the end of 30 years in 90% of its simulations, with 30% to 50% in stocks, raising the dollar amount with inflation each year. It changes every year with Morningstar's own forecasts.",
+   "notes": "Dated by the retirement year each figure is for: 3.9% for people retiring in 2026 and 4.1% for people retiring in 2027. Both were read on Morningstar's pages on 2026-12-25.",
+   "bounds": {
+    "min": 0.02,
+    "max": 0.07
+   },
+   "file": "params/model/assumptions.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     0.039
+    ],
+    [
+     "2027-01-01",
+     0.041
+    ]
+   ]
+  },
+  "model.withdrawal.base_rate_35y": {
+   "label": "Starting withdrawal rate for a 35-year retirement with steady spending (Morningstar)",
+   "unit": "rate",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": "2027-12-15",
+   "reviewBy": "2027-12-31",
+   "lastVerified": null,
+   "source": {
+    "id": "morningstar.state-of-retirement-income",
+    "publisher": "Morningstar",
+    "title": "The State of Retirement Income",
+    "url": "https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026"
+   },
+   "rationale": "Morningstar's research estimate for people retiring in 2026: stretching the plan from 30 to 35 years lowers the starting rate from 3.9% to 3.5%. The app uses it for any plan longer than 30 years.",
+   "notes": "Read in the December 2026 audit and again on 2026-12-25 in a search-result excerpt of Morningstar's own page, not on the page itself, so it is not marked verified. No 2027 figure and no 40-year figure were found; plans longer than 35 years still use this rate and it may be too generous for them.",
+   "bounds": {
+    "min": 0.02,
+    "max": 0.07
+   },
+   "file": "params/model/assumptions.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     0.035
+    ]
+   ]
+  },
+  "model.withdrawal.flexible_rate_30y": {
+   "label": "Highest starting withdrawal rate for a 30-year retirement when spending is cut in bad years (Morningstar)",
+   "unit": "rate",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": "2027-12-15",
+   "reviewBy": "2027-12-31",
+   "lastVerified": null,
+   "source": {
+    "id": "morningstar.state-of-retirement-income",
+    "publisher": "Morningstar",
+    "title": "The State of Retirement Income",
+    "url": "https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026"
+   },
+   "rationale": "Morningstar's research estimate for people retiring in 2026: flexible spending methods supported a starting rate of up to 5.7%. It applies only to people who really do cut spending after bad years, so the app offers it only when spending guardrails are on.",
+   "notes": "Read in the December 2026 audit and again on 2026-12-25 in search-result excerpts of Morningstar's own report and pages, not on the pages themselves, so it is not marked verified. Morningstar tested several flexible methods; the app's simple guardrails are not the same as any one of them. No 2027 figure was found.",
+   "bounds": {
+    "min": 0.02,
+    "max": 0.08
+   },
+   "file": "params/model/assumptions.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     0.057
     ]
    ]
   },
@@ -5482,6 +5930,97 @@
       "colombia",
       "new-zealand",
       "japan"
+     ]
+    ]
+   ]
+  },
+  "us.fed.capital_gains.rates": {
+   "label": "Long-term capital gains tax rates",
+   "unit": "rates",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "n/a",
+   "cadence": "on-law-change",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "irs.inflation-adjustments",
+    "publisher": "IRS",
+    "title": "Rev. Proc. 2025-32, section 4.03 (Internal Revenue Bulletin 2025-45)",
+    "url": "https://www.irs.gov/irb/2025-45_irb"
+   },
+   "rationale": null,
+   "notes": "The 3.8% net investment income tax and the 25% and 28% special rates are separate and not modeled.",
+   "bounds": null,
+   "file": "params/us/federal-income-tax.yaml",
+   "values": [
+    [
+     "2013-01-01",
+     [
+      0,
+      0.15,
+      0.2
+     ]
+    ]
+   ]
+  },
+  "us.fed.capital_gains.thresholds.married": {
+   "label": "Taxable income where the 0% and the 15% long-term capital gains rates end (married filing jointly)",
+   "unit": "USD pair",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "cpi",
+   "cadence": "yearly",
+   "nextExpected": "2026-11-15",
+   "reviewBy": "2026-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "irs.inflation-adjustments",
+    "publisher": "IRS",
+    "title": "Rev. Proc. 2025-32, section 4.03 (Internal Revenue Bulletin 2025-45)",
+    "url": "https://www.irs.gov/irb/2025-45_irb"
+   },
+   "rationale": null,
+   "notes": "Read on 2026-12-25 through a web fetch tool from a stored copy of the IRS bulletin page. The same figures are in PolicyEngine US's parameter file, which cites the revenue procedure.",
+   "bounds": null,
+   "file": "params/us/federal-income-tax.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     [
+      98900,
+      613700
+     ]
+    ]
+   ]
+  },
+  "us.fed.capital_gains.thresholds.single": {
+   "label": "Taxable income where the 0% and the 15% long-term capital gains rates end (single)",
+   "unit": "USD pair",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "cpi",
+   "cadence": "yearly",
+   "nextExpected": "2026-11-15",
+   "reviewBy": "2026-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "irs.inflation-adjustments",
+    "publisher": "IRS",
+    "title": "Rev. Proc. 2025-32, section 4.03 (Internal Revenue Bulletin 2025-45)",
+    "url": "https://www.irs.gov/irb/2025-45_irb"
+   },
+   "rationale": null,
+   "notes": "Read on 2026-12-25 through a web fetch tool from a stored copy of the IRS bulletin page. The same figures are in PolicyEngine US's parameter file, which cites the revenue procedure. First number is the \"maximum zero rate amount\", second the \"maximum 15 percent rate amount\".",
+   "bounds": null,
+   "file": "params/us/federal-income-tax.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     [
+      49450,
+      545500
      ]
     ]
    ]

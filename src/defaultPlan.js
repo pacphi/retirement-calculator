@@ -24,7 +24,15 @@ export const DEFAULT_PLAN = {
   // "Does this job pay into Social Security?" per person. null = not answered: the engine
   // starts from the pension plan's flag in the registry (see ssJobCovered).
   ssCoveredA:null, ssCoveredB:null,
-  realReturn:0.05, swr:0.04, tradFrac:0.9, inflation:0.025,
+  // realReturn is used only when returnPreset is "custom"; swr only when swrMode is "custom".
+  // swrMode "auto" takes the research estimate for the plan's length from the registry.
+  realReturn:0.05, swr:0.04, swrMode:"auto", tradFrac:0.9, inflation:0.025,
+  // null = "not entered": the engine uses the labeled default from the registry
+  // (model.fees.yearly_default, model.health.extra_cost_growth, model.tax.taxable_basis_share,
+  // model.rmd.pretax_split). See plan.js buildPlanInputs and rmd.js pretaxShareOfA.
+  annualFee:null, healthCostGrowth:null, taxableBasisShare:null, pretaxShareA:null,
+  // Whether yearly savings keep pace with prices ("prices") or stay the same dollar amount ("flat").
+  contribGrowth:"prices",
   ssMode:"trustees", ssHaircut:Math.round(SS_PAYABLE_SHARE * 100), ssCutYear:SS_SHORTFALL_YEAR,
   retireLoc:"Austria", spendBasis:"income", lifestyle:100,
   // Inherited/owned real estate — an editable list of properties in any location. Economics
@@ -42,7 +50,8 @@ export const DEFAULT_PLAN = {
   ltc: { on:false, startAge:80, years:3, annual:null },
   horizonAge: 95,
   stateRate: null,
-  returnPreset: "balanced", volatility: 0.12, showStress: false,
+  // volatility null = follow the return preset's measured swing.
+  returnPreset: "balanced", volatility: null, showStress: false,
   spendingShape: { mode: "flat", earlyDecline: 0.01, upturnAge: 85, lateUpturn: 0.01 },
   lifestyleSteps: [],
   workLoc: "WA", relocationYear: 2035, stateCode: null,

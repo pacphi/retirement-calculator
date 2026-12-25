@@ -138,8 +138,13 @@ describe("SourcesAndAssumptions", () => {
     expect(within(sources).getAllByText(/link on file, not re-checked yet/).length).toBeGreaterThan(0);
 
     const soft = screen.getByRole("list", { name: "Assumptions and estimates used by this plan" });
-    expect(within(soft).getByText(paramMeta("model.returns.volatility").label)).toBeInTheDocument();
-    expect(within(soft).getByText(paramMeta("model.returns.volatility").rationale)).toBeInTheDocument();
+    // The default plan uses the Balanced preset, so it lists that preset's own swing, plus the
+    // labeled defaults it falls back on (costs, health-cost growth, basis share, pre-tax split).
+    expect(within(soft).getByText(paramMeta("model.returns.volatility.balanced").label)).toBeInTheDocument();
+    expect(within(soft).getByText(paramMeta("model.returns.volatility.balanced").rationale)).toBeInTheDocument();
+    for (const id of ["model.fees.yearly_default", "model.health.extra_cost_growth", "model.tax.taxable_basis_share", "model.rmd.pretax_split", "model.withdrawal.base_rate_30y"]) {
+      expect(within(soft).getByText(paramMeta(id).label), id).toBeInTheDocument();
+    }
     expect(within(soft).getAllByText("Our assumption").length).toBeGreaterThan(0);
     expect(within(soft).getAllByText("Estimate").length).toBeGreaterThan(0);
     // The default plan has no pension switched on, so no pension source is listed.

@@ -4,14 +4,15 @@
 
 This is the record of every outside page, file and service the project reads. It says how each one is reached, what terms apply, whether a job fetches it, and how far that job has been proven. A source marked **documented** has its link on file but was not re-read on a recorded date.
 
-Data version **2026.2**, base year **2026**, released 2026-12-25.
+Data version **2026.3**, base year **2026**, released 2026-12-25.
 
-61 sources, 10 of them APIs.
+65 sources, 10 of them APIs.
 
 ## At a glance
 
 | Source | Publisher | Kind | Tier | Changes | Fetch job | Status | Checked |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Medicare Premium Growth Often Exceeds Inflation (reporting an analysis by Mary Johnson)](https://247wallst.com/investing/2026/02/28/medicare-premium-growth-often-exceeds-inflation/)<br>`247wallst.part-b-premium-growth` | 24/7 Wall St | web-page | D | ad-hoc | none (read by a person) | verified | 2026-12-25 |
 | [Which states tax Social Security benefits](https://www.aarp.org/social-security/faq/which-states-do-not-tax-benefits/)<br>`aarp.state-social-security-tax` | AARP | web-page | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Retired pay benefit fact sheet](https://myarmybenefits.us.army.mil/Benefit-Library/Federal-Benefits/Retired-Pay?serv=122)<br>`army.retired-pay` | US Army | web-page | C | on-law-change | none (read by a person) | documented | — |
 | [Regional Price Parities by state and metro area](https://bea.gov/products/regional-price-parities-state-and-metro-area)<br>`bea.regional-price-parities` | U.S. Bureau of Economic Analysis | api | A | yearly | none (read by a person) | verified | 2026-12-25 |
@@ -33,12 +34,14 @@ Data version **2026.2**, base year **2026**, released 2026-12-25.
 | [Long-Term Services and Supports for Older Americans: Risks and Financing, 2022](https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf)<br>`hhs-aspe.ltss-2022` | HHS ASPE | file | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
 | [Poverty Guidelines API](https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api)<br>`hhs.poverty-guidelines-api` | U.S. Department of Health and Human Services (ASPE) | api | A | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Fair Market Rents](https://www.huduser.gov/portal/datasets/fmr.html)<br>`hud.fair-market-rents` | U.S. Department of Housing and Urban Development (HUD User) | api | A | yearly | none (read by a person) | verified | 2026-12-25 |
+| [Trends in the Expenses and Fees of Funds (ICI Research Perspective)](https://www.ici.org/system/files/2026-03/per32-01.pdf)<br>`ici.expense-trends` | Investment Company Institute | file | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Tax inflation adjustments (yearly news release and revenue procedure)](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill)<br>`irs.inflation-adjustments` | IRS | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Retirement plan contribution limits (yearly news release)](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500)<br>`irs.retirement-plan-limits` | IRS | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Required minimum distribution FAQs and Publication 590-B](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs)<br>`irs.rmd` | IRS | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [What We Know So Far About 2026 ACA Marketplace Enrollment, Premiums, and Deductibles](https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/)<br>`kff.aca-2026` | KFF | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Guyton-Klinger guardrails](https://www.kitces.com/blog/guyton-klinger-guardrails-retirement-income-rules-risk-based/)<br>`kitces.guardrails` | Kitces | web-page | D | ad-hoc | none (read by a person) | documented | — |
 | [The retirement spending smile](https://www.kitces.com/blog/estimating-changes-in-retirement-expenditures-and-the-retirement-spending-smile/)<br>`kitces.spending-smile` | Kitces | web-page | D | ad-hoc | none (read by a person) | documented | — |
+| [The State of Retirement Income (yearly research on starting withdrawal rates)](https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026)<br>`morningstar.state-of-retirement-income` | Morningstar | web-page | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Individual income tax: general information](https://www.dor.ms.gov/general-information)<br>`ms-dor.general-information` | Mississippi Department of Revenue | web-page | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Internet TAXSIM](https://taxsim.nber.org/taxsim35)<br>`nber.taxsim` | National Bureau of Economic Research | manual | B | ad-hoc | none (read by a person) | documented | — |
 | [Cost of living data (licence terms)](https://www.numbeo.com/premium/commercial-license)<br>`numbeo.cost-of-living` | Numbeo | web-page | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
@@ -71,6 +74,7 @@ Data version **2026.2**, base year **2026**, released 2026-12-25.
 | [Benefit enhancements FAQs](https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx)<br>`tx-trs.benefit-enhancements` | Texas TRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Retirement eligibility requirements](https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements)<br>`tx-trs.eligibility` | Texas TRS | web-page | C | on-law-change | none (read by a person) | documented | — |
 | [New hire information (Social Security participation)](https://www.trs.texas.gov/learning-resources/life-and-job-changes/job-changes/new-hire)<br>`tx-trs.social-security` | Texas TRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [Global Investment Returns Yearbook, summary edition](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf)<br>`ubs.global-investment-returns-yearbook` | UBS (Dimson, Marsh and Staunton) | file | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Administrative factors (early-retirement and survivor option tables)](https://www.drs.wa.gov/sitemap/adminfactors/)<br>`wa-drs.admin-factors` | Washington DRS | file | C | yearly | none (read by a person) | documented | 2026-07-09 |
 | [Cost-of-living adjustments (COLA)](https://www.drs.wa.gov/life/retired/cola/)<br>`wa-drs.cola` | Washington DRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 
@@ -95,6 +99,7 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 
 | Source | Terms | Required attribution |
 | --- | --- | --- |
+| `247wallst.part-b-premium-growth` | Commercial news site; cited by link only. | — |
 | `aarp.state-social-security-tax` | Commercial site; cited by link only. | — |
 | `army.retired-pay` | US government work; no licence needed. | — |
 | `bea.regional-price-parities` | Users agree to BEA's published terms of service when registering. The terms text was not read. | — |
@@ -116,12 +121,14 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | `hhs-aspe.ltss-2022` | US government work; no licence needed. | — |
 | `hhs.poverty-guidelines-api` | None stated on the page. | — |
 | `hud.fair-market-rents` | HUD User API Terms of Service (https://huduser.gov/portal/node/9108). | This product uses the HUD User Data API but is not endorsed or certified by HUD User. |
+| `ici.expense-trends` | Trade-association research report; cited by link only. | — |
 | `irs.inflation-adjustments` | US government work; no licence needed. | — |
 | `irs.retirement-plan-limits` | US government work; no licence needed. | — |
 | `irs.rmd` | US government work; no licence needed. | — |
 | `kff.aca-2026` | Non-profit publisher; cited by link only. | — |
 | `kitces.guardrails` | Cited by link only. | — |
 | `kitces.spending-smile` | Cited by link only. | — |
+| `morningstar.state-of-retirement-income` | Commercial research; cited by link only. Do not copy its tables. | — |
 | `ms-dor.general-information` | State agency publication. | — |
 | `nber.taxsim` | Not read. Older TAXSIM pages ask that the paper and address be cited when results are published. | — |
 | `numbeo.cost-of-living` | Free for personal, academic and journalistic use with appropriate credit. The page says commercial use, including internal business applications, requires a paid subscription. Plans shown on 2026-12-25: 3,000 USD a year (single user) and 6,400 USD a year (multiple users), before VAT. The data API is a separate subscription. | — |
@@ -154,10 +161,37 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | `tx-trs.benefit-enhancements` | State agency publication. | — |
 | `tx-trs.eligibility` | State agency publication. | — |
 | `tx-trs.social-security` | State agency publication. | — |
+| `ubs.global-investment-returns-yearbook` | Commercial publication; cited by link only. Do not copy its tables or charts. | — |
 | `wa-drs.admin-factors` | State government publication. | — |
 | `wa-drs.cola` | State agency publication. | — |
 
 ## Each source in detail
+
+### Medicare Premium Growth Often Exceeds Inflation (reporting an analysis by Mary Johnson)
+
+- Id: `247wallst.part-b-premium-growth` (file `data/sources/247wallst.part-b-premium-growth.yaml`)
+- Publisher: 24/7 Wall St
+- Address: <https://247wallst.com/investing/2026/02/28/medicare-premium-growth-often-exceeds-inflation/>
+- Published: One-off article, published 28 February 2026.
+- Status: **verified**, checked 2026-12-25. Read the article through a web fetch tool on 2026-12-25. It says Part B premiums rose an average of 5.5% a year from 2005 to 2024 while Social Security cost-of-living adjustments averaged 2.6%, and credits the figures to Mary Johnson, an independent Social Security and Medicare policy analyst. This is a secondary report of her analysis; the analysis itself and the CMS premium history were not read.
+- Notes: A secondary source. A stronger basis would be the CMS premium history and the SSA COLA history, computed directly.
+- Feeds 1 parameter: `model.health.extra_cost_growth`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Medicare Premium Growth Often Exceeds Inflation (reporting an analysis by Mary Johnson) (24/7 Wall St)
+Open: https://247wallst.com/investing/2026/02/28/medicare-premium-growth-often-exceeds-inflation/
+Find: the average yearly growth of the Medicare Part B premium and of the Social Security cost-of-living adjustment, the years covered, and who made the calculation
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or chart label it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
 
 ### Which states tax Social Security benefits
 
@@ -411,7 +445,7 @@ Return a table: parameter id | value | effective date | quoted text | address.
 - Address: <https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio>
 - Published: One-off research report
 - Status: **documented**. Link carried over from the earlier source list. The December 2026 audit found the presets sit above the long-run record this kind of source reports; see the audit.
-- Feeds 4 parameters: `model.returns.glidepath`, `model.returns.real.balanced`, `model.returns.real.conservative`, `model.returns.real.growth`
+- Feeds no parameter yet (reference or cross-check only).
 
 Review prompt:
 
@@ -685,6 +719,32 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
+### Trends in the Expenses and Fees of Funds (ICI Research Perspective)
+
+- Id: `ici.expense-trends` (file `data/sources/ici.expense-trends.yaml`)
+- Publisher: Investment Company Institute
+- Address: <https://www.ici.org/system/files/2026-03/per32-01.pdf>
+- Published: Published each March for the year before.
+- Status: **verified**, checked 2026-12-25. Read the report PDF through a web fetch tool that returns text from a stored copy (retrieved 2026-12-24). Asset-weighted average expense ratios for 2025: equity mutual funds 0.40%, bond mutual funds 0.36%, hybrid 0.57%, index equity mutual funds 0.05%, index equity ETFs 0.14%, index bond ETFs 0.09%, target date mutual funds 0.27%. ICI's own news release repeats the first two.
+- Notes: These are fund expense ratios only. They leave out advice fees, retirement-plan administration fees and trading costs.
+- Feeds 1 parameter: `model.fees.yearly_default`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Trends in the Expenses and Fees of Funds (ICI Research Perspective) (Investment Company Institute)
+Open: https://www.ici.org/system/files/2026-03/per32-01.pdf
+Find: the asset-weighted average expense ratio of equity mutual funds, bond mutual funds, index equity mutual funds, index equity ETFs and target date mutual funds for the newest year
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or chart label it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
 ### Tax inflation adjustments (yearly news release and revenue procedure)
 
 - Id: `irs.inflation-adjustments` (file `data/sources/irs.inflation-adjustments.yaml`)
@@ -692,7 +752,7 @@ Return a table: parameter id | value | effective date | quoted text | address.
 - Address: <https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill>
 - Published: October or November, for the next tax year
 - Status: **verified**, checked 2026-12-25. Read the release and compared every 2026 bracket threshold, the standard deduction and the senior deduction rules with the registry.
-- Feeds 11 parameters: `us.fed.income_tax.brackets.married`, `us.fed.income_tax.brackets.single`, `us.fed.senior_bonus.amount`, `us.fed.senior_bonus.last_year`, `us.fed.senior_bonus.phaseout_rate`, `us.fed.senior_bonus.phaseout_start.married`, `us.fed.senior_bonus.phaseout_start.single`, `us.fed.std_deduction.married`, `us.fed.std_deduction.senior_addon.married_per_person`, `us.fed.std_deduction.senior_addon.single`, `us.fed.std_deduction.single`
+- Feeds 14 parameters: `us.fed.capital_gains.rates`, `us.fed.capital_gains.thresholds.married`, `us.fed.capital_gains.thresholds.single`, `us.fed.income_tax.brackets.married`, `us.fed.income_tax.brackets.single`, `us.fed.senior_bonus.amount`, `us.fed.senior_bonus.last_year`, `us.fed.senior_bonus.phaseout_rate`, `us.fed.senior_bonus.phaseout_start.married`, `us.fed.senior_bonus.phaseout_start.single`, `us.fed.std_deduction.married`, `us.fed.std_deduction.senior_addon.married_per_person`, `us.fed.std_deduction.senior_addon.single`, `us.fed.std_deduction.single`
 
 Review prompt:
 
@@ -827,6 +887,32 @@ Rules:
 4. If the page has moved or a newer edition has replaced it, report the new address and stop.
 5. Say which year each value applies to.
 Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### The State of Retirement Income (yearly research on starting withdrawal rates)
+
+- Id: `morningstar.state-of-retirement-income` (file `data/sources/morningstar.state-of-retirement-income.yaml`)
+- Publisher: Morningstar
+- Address: <https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026>
+- Published: Published each December for people retiring the next year.
+- Status: **verified**, checked 2026-12-25. Read two Morningstar pages through a web fetch tool on 2026-12-25. The page for 2026 retirees gives 3.9% for a 30-year horizon at a 90% chance of success with 30% to 50% in stocks. The page for 2027 retirees (https://www.morningstar.com/retirement/why-starting-safe-withdrawal-rates-are-looking-better-2027-retirees) gives 4.1% for 30 years, 90%, 40% in stocks. The tables on both pages are images and could not be read. Two more figures for 2026 retirees were read only in search-result excerpts of Morningstar's own pages, not on the pages themselves: up to 5.7% with a flexible spending method, and 3.5% when the horizon is 35 years instead of 30. No 35-year or flexible figure was found for 2027 retirees.
+- Notes: These are Morningstar's research estimates from its own forecasts of returns and inflation. They are not rules, and they change every year.
+- Feeds 3 parameters: `model.withdrawal.base_rate_30y`, `model.withdrawal.base_rate_35y`, `model.withdrawal.flexible_rate_30y`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: The State of Retirement Income (yearly research on starting withdrawal rates) (Morningstar)
+Open: https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026
+Find: the base-case starting withdrawal rate for a 30-year horizon, its success probability and stock share; the rate for 35- and 40-year horizons; and the highest rate from a flexible spending method, with the method's name
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or chart label it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
 ### Individual income tax: general information
@@ -1135,7 +1221,7 @@ Return a table: parameter id | value | effective date | quoted text | address.
 - Published: Not checked.
 - Status: **documented**. Not opened in this session. A search result described the DataHub copy as monthly price, dividend, earnings and CPI data from 1871, with Shiller's own file ending 2023-06 and later months filled from other price data.
 - Notes: Intended for replaying history as a cross-check on the what-if simulation. Read the terms and confirm how the later months are built before using it.
-- Feeds no parameter yet (reference or cross-check only).
+- Feeds 3 parameters: `model.returns.volatility.balanced`, `model.returns.volatility.conservative`, `model.returns.volatility.growth`
 
 Review prompt:
 
@@ -1618,6 +1704,32 @@ Rules:
 4. If the page has moved or a newer edition has replaced it, report the new address and stop.
 5. Say which year each value applies to.
 Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### Global Investment Returns Yearbook, summary edition
+
+- Id: `ubs.global-investment-returns-yearbook` (file `data/sources/ubs.global-investment-returns-yearbook.yaml`)
+- Publisher: UBS (Dimson, Marsh and Staunton)
+- Address: <https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf>
+- Published: Published once a year, around the start of March (the 2026 edition on 3 March 2026).
+- Status: **verified**, checked 2026-12-25. Read the public summary PDF through a web fetch tool that returns text from a stored copy (retrieved 2026-12-24). Figure 12 on page 7 labels US equities 6.6% a year and bonds 1.6% a year above inflation, 1900 to 2025. The same PDF gives no standard deviation for the US alone and no US stock-bond correlation as a figure. The full 310-page Yearbook was not read.
+- Notes: As a cross-check, the Yearbook's statement that one dollar in US equities in 1900 grew to 3,296 dollars in real terms by the end of 2025 works out to 6.6% a year over 126 years.
+- Feeds 6 parameters: `econ.us.real_return.bonds`, `econ.us.real_return.stocks`, `model.returns.glidepath`, `model.returns.real.balanced`, `model.returns.real.conservative`, `model.returns.real.growth`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Global Investment Returns Yearbook, summary edition (UBS (Dimson, Marsh and Staunton))
+Open: https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf
+Find: the yearly return above inflation of US equities and of US government bonds since 1900, and the period covered
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or chart label it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
 ### Administrative factors (early-retirement and survivor option tables)

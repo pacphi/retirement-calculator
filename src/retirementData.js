@@ -53,17 +53,51 @@ export const MC_DEFAULTS = { paths: 1000, seed: 12345, volatility: param("model.
 
 // --- Wave 1 constants ---------------------------------------------------------
 
-// Return presets: central real return anchored to long-run 60/40-style history.
-// A diversified 60/40 portfolio has historically delivered ~5% real over long
-// horizons, with meaningful dispersion (Japan ~3% real; US higher). The presets
-// bracket that empirical range. Sources: SOURCES.cfa6040, SOURCES.carson6040.
+// What US stocks and government bonds returned a year above inflation, 1900 to 2025, as
+// published (data/params/econ/historical-returns.yaml). A record of the past, not a forecast.
+export const HISTORICAL_REAL_RETURN = {
+  stocks: param("econ.us.real_return.stocks"),
+  bonds: param("econ.us.real_return.bonds"),
+};
+
+// Return presets. Each one is a stock share applied to the two historical figures above
+// (stock share x stocks + the rest x bonds), before fees, and a yearly swing measured for the
+// same mix from the Shiller data (tools/oracles/shiller_mix_returns.mjs). They are assumptions
+// about the future built from the past; the registry records the arithmetic.
+const STOCK_SHARE = param("model.returns.stock_share");
+const preset = (key, label) => ({
+  label,
+  realReturn: param(`model.returns.real.${key}`),
+  stockShare: STOCK_SHARE[key],
+  volatility: param(`model.returns.volatility.${key}`),
+});
 export const RETURN_PRESETS = {
-  conservative: { label: "Conservative", realReturn: param("model.returns.real.conservative") },
-  balanced: { label: "Balanced", realReturn: param("model.returns.real.balanced") },
-  growth: { label: "Growth", realReturn: param("model.returns.real.growth") },
+  conservative: preset("conservative", "Conservative"),
+  balanced: preset("balanced", "Balanced"),
+  growth: preset("growth", "Growth"),
 };
 export const DEFAULT_RETURN_PRESET = "balanced";
-export const DEFAULT_VOLATILITY = MC_DEFAULTS.volatility; // 0.12
+// The swing used when a custom return is typed in and no swing is entered.
+export const DEFAULT_VOLATILITY = MC_DEFAULTS.volatility;
+
+// Yearly investment cost taken off the return unless the user enters their own.
+export const DEFAULT_ANNUAL_FEE = param("model.fees.yearly_default");
+
+// How much faster than prices health and long-term care costs rise each year, by default.
+export const HEALTH_EXTRA_COST_GROWTH = param("model.health.extra_cost_growth");
+
+// Share of a taxable account that is the owner's own contributions, when they have not said.
+export const TAXABLE_BASIS_SHARE_DEFAULT = param("model.tax.taxable_basis_share");
+
+// How a couple's pre-tax savings are split between them when they have not said ("pay-share").
+export const PRETAX_SPLIT_DEFAULT = param("model.rmd.pretax_split");
+
+// Morningstar's research estimates of a starting withdrawal rate. Not rules; see the registry.
+export const WITHDRAWAL_RATES = {
+  base30: param("model.withdrawal.base_rate_30y"),
+  base35: param("model.withdrawal.base_rate_35y"),
+  flexible30: param("model.withdrawal.flexible_rate_30y"),
+};
 
 // Retirement spending smile (Blanchett). Real discretionary spending declines
 // through the go-go/slow-go years — roughly a 25% real decline by the mid-80s —
@@ -90,9 +124,9 @@ export const CONTRIB_LIMITS_2026 = CONTRIB_LIMITS;
 // Return model defaults (Wave 3 Task 5).
 // "blended" is the opt-in default — resolveYearReturn returns i.realReturn unchanged,
 // so every existing result is byte-identical. "glidepath" and "byBucket" are opt-in.
-// Glidepath defaults anchored to long-run 60/40 history: 80% equity now → 40% at
-// retirement, using Growth (~6.5% real) and Conservative (~2% real bond) endpoints.
-// Sources: SOURCES.cfa6040, SOURCES.carson6040.
+// Glidepath defaults: 80% in stocks now, falling to 40% at retirement, with the same historical
+// stock and bond returns the presets use (see HISTORICAL_REAL_RETURN). The shares are an
+// illustration with no citation; the registry says so.
 export const RETURN_MODEL_DEFAULTS = { mode: "blended" };
 export const GLIDEPATH_DEFAULTS = param("model.returns.glidepath");
 
@@ -138,6 +172,15 @@ export const SOURCES = {
 export const FED = {
   single: param("us.fed.income_tax.brackets.single"),
   married: param("us.fed.income_tax.brackets.married"),
+};
+
+// Long-term capital gains: the taxable-income lines where the 0% and 15% rates end, and the rates.
+export const CAPITAL_GAINS = {
+  thresholds: {
+    single: param("us.fed.capital_gains.thresholds.single"),
+    married: param("us.fed.capital_gains.thresholds.married"),
+  },
+  rates: param("us.fed.capital_gains.rates"),
 };
 
 export const STD = { single: param("us.fed.std_deduction.single"), married: param("us.fed.std_deduction.married") };

@@ -34,11 +34,11 @@
  * @module seams
  */
 
-import { SINGLE_COST_FACTOR, STRESS_EARLY_DROP, ESSENTIAL_SPENDING_FLOOR } from "../retirementData.js";
+import { TAX_YEAR, SINGLE_COST_FACTOR, STRESS_EARLY_DROP, ESSENTIAL_SPENDING_FLOOR } from "../retirementData.js";
 import { smileMultiplier } from "./spending/smile.js";
 import { lifestyleStepDelta } from "./spending/lifestyle.js";
 import { housingCostForYear } from "./housing.js";
-import { resolveYearReturn } from "./returns.js";
+import { netOfFee, resolveYearReturn } from "./returns.js";
 
 /**
  * ctx shape accepted by spendingComponents:
@@ -64,6 +64,16 @@ import { resolveYearReturn } from "./returns.js";
  *   _floorBase:     number,   // internal: the correct base for the 35 % floor
  * }}
  */
+/**
+ * How much health and care costs have outrun prices by calendar year `cal`:
+ * (1 + i.healthCostGrowth) ^ (years since the base year). 1 when there is no year or no growth.
+ */
+export function healthCostFactor(i, cal) {
+  const g = Number(i?.healthCostGrowth) || 0;
+  if (cal == null || g === 0) return 1;
+  return Math.pow(1 + g, Math.max(0, cal - TAX_YEAR));
+}
+
 export function spendingComponents(i, ageA, ageB, ctx = {}) {
   const {
     isSurvivor = false,
@@ -85,6 +95,10 @@ export function spendingComponents(i, ageA, ageB, ctx = {}) {
 
   // Preserve the survivor-age fallback from the original spendingNeed.
   const survAge = survivorAge != null ? survivorAge : Math.min(ageA, ageB);
+
+  // Health costs that rise faster than prices: every health figure below is in today's
+  // dollars, so it grows by i.healthCostGrowth for each year after the base year.
+  const healthFactor = healthCostFactor(i, cal);
 
   // Housing cost — computed once regardless of basis (Wave 2, Task 4).
   // Uses cal from the simulation loop; zero when cal is null (pre-sim contexts).
@@ -117,7 +131,7 @@ export function spendingComponents(i, ageA, ageB, ctx = {}) {
     const hcPer = (age, working) => ((age < 65 && !working) ? L.hcPre : L.hcPost) / 2; // couple figures ÷ 2
     const healthcare = (isSurvivor
       ? hcPer(survAge, false)
-      : single ? hcPer(ageA, workingA) : hcPer(ageA, workingA) + hcPer(ageB, workingB)) * 12;
+      : single ? hcPer(ageA, workingA) : hcPer(ageA, workingA) + hcPer(ageB, workingB)) * 12 * healthFactor;
 
     // Location basis: floor applies to living + healthcare together (housing excluded — Wave 2).
     const _floorBase = nonHousingBase + healthcare;
@@ -136,7 +150,15 @@ export function spendingComponents(i, ageA, ageB, ctx = {}) {
   const under65 = isSurvivor
     ? (survAge < 65 ? 1 : 0)
     : ((ageA < 65 && !workingA) ? 1 : 0) + ((ageB < 65 && !workingB) ? 1 : 0);
-  const healthcare = perPersonHC * under65 * 12;
+  // The income target already holds today's health costs. What is added on top is (a) the
+  // before-65 insurance bridge, as before, and (b) the part of every health cost that outruns
+  // prices: the household's health costs today times (growth factor - 1).
+  const single = isSurvivor || i.status === "single";
+  const hcToday = (age, working) => ((age < 65 && !working) ? i.hcPre : i.hcPost) / 2; // couple figures / 2
+  const healthToday = (isSurvivor
+    ? hcToday(survAge, false)
+    : single ? hcToday(ageA, workingA) : hcToday(ageA, workingA) + hcToday(ageB, workingB)) * 12;
+  const healthcare = perPersonHC * under65 * 12 + (Number(healthToday) || 0) * (healthFactor - 1);
 
   // Income basis: floor applies to income*targetPct ONLY (not healthcare, not housing).
   const _floorBase = nonHousingBase;
@@ -213,11 +235,12 @@ export function stressReturnForYear(realReturn, yearIndex) {
  * @returns {number}
  */
 export function yearReturn(i, y, ssOpt, ctx = {}) {
+  // Investment costs (i.annualFee) come off every path: sampled, stressed or modeled.
   if (ssOpt.returns) {
-    return ssOpt.returns[y] ?? i.realReturn;
+    return netOfFee(i, ssOpt.returns[y] ?? i.realReturn);
   }
   if (ssOpt.stress) {
-    return stressReturnForYear(i.realReturn, y);
+    return netOfFee(i, stressReturnForYear(i.realReturn, y));
   }
-  return resolveYearReturn(i, y, ctx);
+  return netOfFee(i, resolveYearReturn(i, y, ctx));
 }

@@ -1,0 +1,41 @@
+# The long-run record of US stock and bond returns, as published. The return presets are built from these two
+# figures (see model.returns.real.* in data/params/model/assumptions.yaml).
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+econ.us.real_return.stocks:
+  label: What US stocks returned a year above inflation, 1900 to 2025
+  unit: rate
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-03-15
+  review_by: 2027-04-30
+  last_verified: 2026-12-25
+  source:
+    id: ubs.global-investment-returns-yearbook
+    title: Global Investment Returns Yearbook 2026, summary edition, Figure 12
+  rationale: A measured historical record, not a forecast. It is one research team's series (Dimson, Marsh and
+    Staunton). The Shiller data in this repository gives 6.64% for the same years (test/oracles/historical-returns).
+  bounds: {min: 0.03, max: 0.1, max_change_pct: 10}
+  values:
+    2026-03-03: 0.066
+
+econ.us.real_return.bonds:
+  label: What US government bonds returned a year above inflation, 1900 to 2025
+  unit: rate
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-03-15
+  review_by: 2027-04-30
+  last_verified: 2026-12-25
+  source:
+    id: ubs.global-investment-returns-yearbook
+    title: Global Investment Returns Yearbook 2026, summary edition, Figure 12
+  rationale: A measured historical record, not a forecast. Bond returns over this period include a long stretch of
+    falling interest rates after 1981 that cannot repeat from today's level.
+  bounds: {min: 0, max: 0.05, max_change_pct: 25}
+  values:
+    2026-03-03: 0.016

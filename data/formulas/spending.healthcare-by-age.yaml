@@ -5,28 +5,35 @@
 
 id: spending.healthcare-by-age
 name: Health costs before and after 65
-statement: Before 65 a retired person pays the place's pre-Medicare cost. From 65 they pay its Medicare-age cost. A
-  person who is still working is assumed to be covered by their employer.
+statement: "Before 65 a retired person pays the place's pre-Medicare cost. From 65 they pay its Medicare-age cost. A
+  person who is still working is assumed to be covered by their employer. Health costs can rise faster than prices: by
+  default 2.8% a year faster, which roughly doubles them in today's dollars over 25 years."
 code:
   - file: src/finance/seams.js
-    exports: [spendingComponents]
+    exports: [spendingComponents, healthCostFactor]
 inputs: [each person's age, whether each person is working, the chosen place's health costs]
-parameters: [places.index]
+parameters:
+  - places.index
+  - model.health.extra_cost_growth
 basis: assumption
-rationale: The costs are curated estimates stored with each place (hcPre and hcPost in its profile). Splitting a
-  couple's figure in half per person and switching at 65 are this project's simplifications.
+rationale: "The costs are curated estimates stored with each place (hcPre and hcPost in its profile). Splitting a
+  couple's figure in half per person and switching at 65 are this project's simplifications. The default growth above
+  prices extrapolates one fact: Medicare Part B premiums rose 5.5% a year from 2005 to 2024 against 2.6% for Social
+  Security raises."
 simplifications:
-  - Health costs rise only with general inflation (audit issue 4).
+  - One growth rate, taken from the history of one US premium, is applied to every health and long-term care cost, in
+    every country, for the whole plan. Health costs outside the US may rise more slowly; no separate figure was
+    verified. The user can change it or set it to 0.
   - No income-based Medicare surcharge.
   - No marketplace subsidy is calculated for the years before 65; the extra subsidies ended after 2025 (audit claim 15).
   - The switch at 65 is written in the code, not in the registry.
-tests: [src/calculatorCore.test.js]
+  - When spending is set as a share of income, today's health costs are assumed to be inside that share; only the growth
+    above prices is added on top.
+tests: [src/calculatorCore.test.js, src/finance/audit-regressions.test.js]
 referee:
   name: CMS Marketplace API and Medicare premium notices
   status: not-run
   note: Planned as a data cross-check for the per-place health costs. No job exists yet.
 last_verified: null
 verified_how: null
-known_issues:
-  - audit: issue 4
-    summary: Health costs never outrun inflation.
+known_issues: []

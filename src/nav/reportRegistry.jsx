@@ -19,6 +19,7 @@ import { RiskTable } from "../components/results/RiskTable.jsx";
 import { Inheritance as InheritanceResult } from "../components/results/Inheritance.jsx";
 import { DualTaxExposure } from "../components/results/DualTaxExposure.jsx";
 import { InvestmentRecommendations } from "../components/results/InvestmentRecommendations.jsx";
+import { resolveWithdrawalRate } from "../finance/plan.js";
 
 /**
  * buildReportSections(ctx) — single source of truth for the generated report. Groups the
@@ -34,7 +35,7 @@ export function buildReportSections(ctx) {
       render: () => (
         <>
           <HeadroomCard headroom={ctx.headroom} horizon={ctx.horizon} />
-          <Stats steady={ctx.steady} simSS={ctx.simSS} simNo={ctx.simNo} horizon={ctx.horizon} swr={s.swr} />
+          <Stats steady={ctx.steady} simSS={ctx.simSS} simNo={ctx.simNo} horizon={ctx.horizon} swr={resolveWithdrawalRate(s).rate} />
         </>
       ),
     },

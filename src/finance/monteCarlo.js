@@ -8,10 +8,12 @@ import { blendedMean } from "./returns.js";
 export function runMonteCarlo(s, mcOpt = {}) {
   const paths = mcOpt.paths ?? MC_DEFAULTS.paths;
   const seed = mcOpt.seed ?? MC_DEFAULTS.seed;
-  const volatility = mcOpt.volatility ?? MC_DEFAULTS.volatility;
   if (paths <= 0) throw new RangeError("runMonteCarlo: paths must be > 0");
 
   const inp = buildPlanInputs(s);
+  // The swing follows the plan (its return preset, or the user's own figure) unless the caller
+  // overrides it.
+  const volatility = mcOpt.volatility ?? inp.volatility ?? MC_DEFAULTS.volatility;
   const { effHaircut, effCutYear } = resolveSocialSecurityScenario(s);
 
   const rng = randomLcg(seed);                       // seeded, reproducible
@@ -79,9 +81,20 @@ export function runMonteCarlo(s, mcOpt = {}) {
     };
   }
 
+  // With a finite number of made-up futures the success share is itself an estimate. Its
+  // standard error is sqrt(p(1-p)/paths); 1.96 of those is the usual 95% range (about 3 points
+  // either way at 70% with 1,000 paths). This is sampling error only: it says nothing about
+  // whether the return, inflation and cost assumptions are right.
+  const successProb = lasted / paths;
+  const successStdError = Math.sqrt((successProb * (1 - successProb)) / paths);
+  const successMargin = 1.96 * successStdError;
+
   return {
     paths, seed,
-    successProb: lasted / paths,
+    successProb,
+    successStdError,
+    successMargin,
+    successRange: { low: Math.max(0, successProb - successMargin), high: Math.min(1, successProb + successMargin) },
     balanceFan,
     sustainableIncome: {
       p10: Math.round(quantile(incSorted, 0.1)),
