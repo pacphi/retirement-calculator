@@ -87,7 +87,7 @@ export function Household({ s, set, deferredMode, onDeferredModeChange, incomeHH
         <Field label="Your age now"><NumberInput value={s.ageA} onChange={set("ageA")} /></Field>
         <Field label="Spouse age now"><NumberInput value={s.ageB} onChange={set("ageB")} /></Field>
         <Field label="Your annual income"><NumberInput value={s.incomeA} onChange={set("incomeA")} prefix="$" /></Field>
-        <Field label="Spouse income" hint="Spouse's teaching salary."><NumberInput value={s.incomeB} onChange={set("incomeB")} prefix="$" /></Field>
+        <Field label="Spouse income" hint="Before tax, for the year."><NumberInput value={s.incomeB} onChange={set("incomeB")} prefix="$" /></Field>
         <Field label="Combined savings now"><NumberInput value={s.savings} onChange={set("savings")} prefix="$" /></Field>
         <Field label="Saved per year" hint="Stops as each of you retires."><NumberInput value={s.contrib} onChange={set("contrib")} prefix="$" /></Field>
       </div>

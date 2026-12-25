@@ -59,6 +59,7 @@
   - [6.39 Generalized Surplus Reinvest (Wave 3 — D2)](#639-generalized-surplus-reinvest-wave-3--d2)
   - [6.40 Opt-In Glidepath and By-Bucket Return Model (Wave 3 — Advanced)](#640-opt-in-glidepath-and-by-bucket-return-model-wave-3--advanced)
   - [6.41 Opt-In Guyton-Klinger Guardrails (Wave 3 — E2)](#641-opt-in-guyton-klinger-guardrails-wave-3--e2)
+  - [6.42 Profiles and the Example Household](#642-profiles-and-the-example-household)
 - [7. Reference Data and Assumptions](#7-reference-data-and-assumptions)
 - [8. UX and Design Requirements](#8-ux-and-design-requirements)
 - [9. Non-Functional Requirements](#9-non-functional-requirements)
@@ -113,7 +114,7 @@ The product is intentionally **planning‑grade, not advice‑grade**: it is tra
 
 - **NG1** — Not a tax return, filing tool, or a substitute for a CPA, attorney, or financial advisor.
 - **NG2** — ~~Not a Monte‑Carlo / sequence‑of‑returns simulator~~ — Monte Carlo with p10–p90 bands is now built (B1); sequence-of-returns stress is also built (B2). A single deterministic steady-state path remains the default entry point.
-- **NG3** — Not a multi‑household or multi‑scenario saver; it models one household at a time and holds no persistent storage.
+- **NG3** — Not a cloud service: it models one household at a time. Saved profiles (§6.42) stay in the browser on the user's device, or in a file the user exports; nothing is synced or sent.
 - **NG4** — Not a state‑income‑tax engine. State income tax is read from tables computed with the open‑source PolicyEngine US model for standard households (46 states and DC filled as of data version 2026.3; see `test/oracles/state-tax/README.md` for the states not filled and why). Every state figure is an estimate; international rates remain planning‑grade, treaty‑aware flat rates.
 - **NG5** — Not an estate‑planning or probate tool; it covers the tax economics of inherited real estate, not the legal mechanics of transfer.
 
@@ -133,7 +134,7 @@ The product is intentionally **planning‑grade, not advice‑grade**: it is tra
 - **P2 — Show the math's shape.** Every headline is decomposable: the user can see the income mix, the per‑year staircase, and per‑location line items.
 - **P3 — Name the uncertainty.** Where a figure is a planning estimate (SS run slightly high, ACA unsubsidized, Austrian sale tax dependent on acquisition date), the UI says so.
 - **P4 — One income, many futures.** A single sustainable‑income number is computed once, then tested against many places and many risks.
-- **P5 — No dark patterns, no lock‑in.** No persistence, no account, no engagement mechanics; the tool is a calculator, not a service.
+- **P5 — No dark patterns, no lock‑in.** No account, no engagement mechanics; the tool is a calculator, not a service. A saved profile is the user's own file-shaped data on their own device, and can be exported at any time.
 
 ---
 
@@ -567,6 +568,21 @@ Each capability area below lists functional requirements (FR‑*) and, where use
 - **FR‑GUARD‑05** — When `spendingStrategy = "swr"` (default) the guardrail engine is inert; all prior SWR behavior is preserved exactly.
 - **AC** — Switching to guardrails with a 5.7% initial rate shows the engine cutting spending in bad years and raising it in good years; the realized-spending band is wider than the fixed-SWR band in the same scenario.
 
+### 6.42 Profiles and the Example Household
+
+**Description.** Open on a labeled example, keep the fuller sample, and let people keep their own plans on their device.
+
+- **FR‑PROFILE‑01** — The app opens on the built-in **Example household** and says in one line that it is an example to learn from, not a typical result and not advice, and that every number can be changed.
+- **FR‑PROFILE‑02** — The Example's pay and savings are published figures read from the registry (Census Bureau median household income; Federal Reserve median retirement account balance among families that have one), each with a source record and a last-verified date. Its other starting figures are plain round choices recorded in the registry as an assumption with a rationale. No figure is typed into the component.
+- **FR‑PROFILE‑03** — A second built-in profile, **Sample: couple retiring abroad**, keeps the previous default household unchanged. Engine golden tests stay pinned to it.
+- **FR‑PROFILE‑04** — Users can save the plan on screen under a name, save changes, save a copy under a new name, rename, delete and switch profiles. Built-in profiles can be edited on screen but never overwritten, renamed or deleted.
+- **FR‑PROFILE‑05** — Saved profiles are kept in the browser's `localStorage` on the device under one key. Nothing is sent anywhere. If the browser refuses storage, or a write fails, the app keeps working and tells the user the profile will last only until the page closes and that "Export file" keeps it.
+- **FR‑PROFILE‑06** — Export writes a JSON file: `{ format: "nest-and-next-profile", formatVersion, name, savedAt, appVersion, dataVersion, baseYear, plan }`. Import reads such a file, never runs anything from it, drops fields the app does not know, replaces missing or wrong values with the Example's and reports each replacement, and refuses files that are not profiles or that come from a newer format.
+- **FR‑PROFILE‑07** — When a profile was saved under an older data version the app says so in one plain sentence and changes none of the user's answers.
+- **FR‑PROFILE‑08** — Unsaved changes are shown next to the profile name. Anything that would replace them (opening another profile, importing a file, deleting) asks first, in an in-page dialog. The browser's own alert and confirm boxes are not used.
+- **FR‑PROFILE‑09** — The printed report names the profile next to the data version.
+- **AC** — A first visit shows "Example household" in the header and the example note; "Save as" stores one record carrying the current data version; exporting then importing that file on another device reproduces the same answers.
+
 ---
 
 ## 7. Reference Data and Assumptions
@@ -608,7 +624,7 @@ All constants are 2026 values. The companion Sources document links each to its 
 ## 9. Non-Functional Requirements
 
 - **NFR‑01 — Self‑contained.** A single `.jsx` file with no external state services; renders in the target artifact environment.
-- **NFR‑02 — No browser storage.** No `localStorage`/`sessionStorage`; all state is in‑memory for the session.
+- **NFR‑02 — Storage only on the device, only when asked.** The plan on screen lives in memory. The one thing the app stores is a profile the user chooses to save, kept in the browser's `localStorage` on that device under a single key (§6.42). No server, no account, no network call carries the user's numbers. When the browser refuses storage the app keeps working in memory and says so.
 - **NFR‑03 — Deterministic.** The default (non-MC) simulation path is fully deterministic: identical inputs always produce identical outputs. Monte Carlo paths use a seeded PRNG so the p10–p90 band is also reproducible; guardrail MC uses the same seeded approach. Randomness is confined to `monteCarlo.js`.
 - **NFR‑04 — Performant.** All projections (multiple full‑life simulations) recompute within an interaction frame on a typical device.
 - **NFR‑05 — Maintainable.** 2026 constants are centralized and labeled with their source domain for annual updates.

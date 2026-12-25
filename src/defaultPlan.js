@@ -1,9 +1,16 @@
 import { DEFAULT_TRAVEL, DEFAULT_LIFE_EVENTS, DEFAULT_LIFE, RETURN_MODEL_DEFAULTS, GUARDRAIL_DEFAULTS, SS_PAYABLE_SHARE, SS_SHORTFALL_YEAR, TAX_YEAR } from "./retirementData.js";
 import { GENERIC_COLA_DEFAULT } from "./pensionData.js";
 
-// The single source of truth for the app's default scenario. Imported by
-// RetirementCalculator.jsx (initial useState) and pinned by a golden regression
-// test so any deliberate re-baseline shows up as an explicit literal diff.
+// The built-in SAMPLE household: a couple with two homes who retire abroad. It is the plan the
+// app used to open on. The app now opens on the "Example household" (src/profiles/builtin.js);
+// this one is kept, unchanged, as the second built-in profile ("Sample: couple retiring abroad")
+// and as the baseline every engine golden test is pinned to. Do not change a value here without
+// re-baselining those tests (src/defaultPlan.test.js lists each past cause).
+//
+// Names: DEFAULT_PLAN / makeDefaultPlan are the long-standing names the tests import, so they
+// stay. SAMPLE_ABROAD_PLAN / makeSampleAbroadPlan (bottom of this file) are the same thing under
+// the name the profile code uses. Every plan field must have a starting value here: the profile
+// code treats this object as the list of fields a saved plan may hold.
 export const DEFAULT_PLAN = {
   ageA:57, ageB:48, stopA:65, stopB:56, claimA:65, claimB:65, pensionAge:65,
   // targetPct is the NON-housing replacement share; the slider DISPLAYS the total (non-housing
@@ -103,3 +110,7 @@ export const makeDefaultPlan = () => ({
   guardrails: { ...DEFAULT_PLAN.guardrails },
   investmentAccounts: DEFAULT_PLAN.investmentAccounts.map((a) => ({ ...a })),
 });
+
+// The same sample under the name the profile code uses (see the comment at the top).
+export const SAMPLE_ABROAD_PLAN = DEFAULT_PLAN;
+export const makeSampleAbroadPlan = makeDefaultPlan;

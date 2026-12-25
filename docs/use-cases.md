@@ -71,6 +71,8 @@
   - [UC-43 Opt-In Glidepath and By-Bucket Return Model (Advanced)](#uc-43-opt-in-glidepath-and-by-bucket-return-model-advanced)
   - [UC-44 Opt-In Guyton-Klinger Guardrails (E2)](#uc-44-opt-in-guyton-klinger-guardrails-e2)
   - [UC-45 Austria Net-of-Treaty Rate (T7)](#uc-45-austria-net-of-treaty-rate-t7)
+- [11. Profiles](#11-profiles)
+  - [UC-46 Example Household and Saved Profiles](#uc-46-example-household-and-saved-profiles)
 
 ---
 
@@ -804,6 +806,8 @@ Figures are private-pay, pre-subsidy, in today's dollars; public LTC programs (A
 ---
 
 ## 5. Worked Example: The Default Scenario
+
+> The app now opens on the **Example household** (UC-46). The scenario worked through below is an older version of the household that ships today as the built-in profile "Sample: couple retiring abroad"; its figures have not been re-derived for the current sample.
 
 Using the shipped defaults (both spouses 45; incomes $90k and $75k; savings $300k; saving $18k/yr; 30% spending goal; stop work at 62/60; claim Social Security at 67; Plan 2 pension, 20 years, AFC $78k, start 65; Social Security modeled at the Trustees' 81% from 2034; Texas home rented, Klagenfurt home lived‑in; U.S.‑national healthcare basis):
 
@@ -1731,3 +1735,35 @@ The `LOCATIONS` array's `addlTaxRate: 0.05` for Austria is unchanged; this chang
 **Scenario.** *"The couple sets `retireLoc = 'Austria'` and `relocationYear = 2040` (before the steady-state year of 2043). From 2040 onward, each IRA draw incurs a 5% residence-layer charge on top of US federal tax. In the steady-state year, with $56,000 of portfolio draw and `ordinaryShare = 0.7`, the Austria residence tax adds 0.05 × $39,200 = $1,960/yr to the headline tax — visible as `stateTax` in `taxDetails`."*
 
 **Edge cases.** Plans where `startCal < relocationYear` are unaffected (typed profile not yet active at steady state). Plans using `stateRate` override bypass the typed profile entirely (flat path, `addlTaxRate = 0.05` unchanged). The WA DRS pension remains fully excluded under `pensionExclusion: "full"` regardless of this change.
+
+---
+
+## 11. Profiles
+
+### UC-46 Example Household and Saved Profiles
+
+**Purpose.** Give a first-time user a starting point that is plainly an example, keep the fuller sample available, and let people keep their own plans on their own device.
+
+**Implements.** FR‑PROFILE‑01 to FR‑PROFILE‑09, NFR‑02.
+
+**Inputs.** Registry parameters `example.us.median_household_income`, `example.us.median_retirement_account_balance` and `example.household.plain_choices` (`data/params/model/example-household.yaml`); the place's cost basket; the plan on screen; a profile file chosen by the user.
+
+**Logic** (`src/profiles/builtin.js`, `src/profiles/profileFile.js`, `src/profiles/storage.js`).
+
+```js
+// The Example household (makeExamplePlan)
+income    = param("example.us.median_household_income")            // Census Bureau
+savings   = param("example.us.median_retirement_account_balance")  // Federal Reserve
+choices   = param("example.household.plain_choices")               // our assumption: round figures
+incomeA   = incomeB = round(income / 2)
+rent      = LOCATIONS[choices.place].m.rent                        // registry cost basket
+targetPct = choices.targetTotalReplacement - rent * 12 / (incomeA + incomeB)
+```
+
+A profile file is JSON: `{ format, formatVersion, name, savedAt, appVersion, dataVersion, baseYear, plan }`. `sanitizePlan()` checks every field of a loaded plan against the app's own field list: unknown fields are dropped, missing ones are filled from the Example, a value of the wrong kind or a choice that is not on its list is replaced by the Example's value and reported. `dataVersionNotice()` compares the profile's data version with the app's.
+
+**Outputs.** The header shows the open profile and whether it has unsaved changes. A note under the header says when the user is looking at the example or the sample. Saved profiles appear under "Saved on this device".
+
+**Scenario.** *"Dana opens the app, sees the Example household, types in her own pay and savings, and chooses Save as → 'Our plan'. Next month she opens the app, picks 'Our plan' from the profile menu, and exports it as a file to open on her tablet."*
+
+**Edge cases.** The app always opens on the Example, even when profiles were saved before. Built-in profiles cannot be overwritten; "Save" on one asks for a name. If the browser refuses storage, saving still works for the visit and the app says the profile will be gone when the page closes. A file from a newer format is refused; a file saved under older data opens with a one-line notice and unchanged answers. The Example opens short of its own spending goal; nothing in it was tuned to pass or fail.

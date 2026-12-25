@@ -2,7 +2,7 @@
  "dataVersion": "2026.3",
  "baseYear": 2026,
  "released": "2026-12-25",
- "contentHash": "dfdaff4e8cb8",
+ "contentHash": "2483d1ac873f",
  "sources": {
   "247wallst.part-b-premium-growth": {
    "publisher": "24/7 Wall St",
@@ -134,6 +134,17 @@
    "cadence": "yearly",
    "status": "documented",
    "checked": null,
+   "attribution": null
+  },
+  "census.income-report": {
+   "publisher": "U.S. Census Bureau",
+   "name": "Income in the United States (yearly report, P60 series)",
+   "kind": "web-page",
+   "url": "https://www.census.gov/library/publications/2026/demo/p60-289.html",
+   "tier": "B",
+   "cadence": "yearly",
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "cfa.60-40": {
@@ -277,6 +288,17 @@
    "cadence": "ad-hoc",
    "status": "documented",
    "checked": null,
+   "attribution": null
+  },
+  "fed.survey-of-consumer-finances": {
+   "publisher": "Federal Reserve Board",
+   "name": "Changes in U.S. Family Finances (Survey of Consumer Finances report)",
+   "kind": "file",
+   "url": "https://www.federalreserve.gov/publications/files/scf26.pdf",
+   "tier": "B",
+   "cadence": "ad-hoc",
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "fidelity.catch-up": {
@@ -3440,6 +3462,98 @@
     [
      "2025-01-01",
      43.2671911563941
+    ]
+   ]
+  },
+  "example.household.plain_choices": {
+   "label": "Example household - the round figures that are not statistics",
+   "unit": "settings",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": null,
+   "source": null,
+   "rationale": "Plain round figures chosen so a beginner can follow the example. They are not statistics and not advice. Two people aged 50 who split the pay evenly, work to 67 (the full Social Security age for people born in 1960 or later), put $5,000 a year into savings, rent at the app's average US cost of living, and aim to live on 60% of their pay in retirement, which is the starting target the app has always used.",
+   "notes": "age, stopWorkAge and claimAge apply to both people. yearlySavings is dollars a year. targetTotalReplacement is the share of today's pay the household aims to spend in retirement, housing included. place and workState are names the app already uses - Pennsylvania's flat 3.07% wage tax is close to the 3% the app uses for an average state.",
+   "bounds": null,
+   "file": "params/model/example-household.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "age": 50,
+      "stopWorkAge": 67,
+      "claimAge": 67,
+      "yearlySavings": 5000,
+      "targetTotalReplacement": 0.6,
+      "place": "US -- national average",
+      "workState": "PA"
+     }
+    ]
+   ]
+  },
+  "example.us.median_household_income": {
+   "label": "Median household income in the United States",
+   "unit": "USD per year",
+   "tier": "B",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": "2027-09-30",
+   "reviewBy": "2027-10-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "census.income-report",
+    "publisher": "U.S. Census Bureau",
+    "title": "Income in the United States: 2025",
+    "url": "https://www.census.gov/library/publications/2026/demo/p60-289.html"
+   },
+   "rationale": null,
+   "notes": "Half of households have more and half have less. This is income before tax for calendar year 2025, in 2025 dollars. The Example household uses it as the couple's combined pay.",
+   "bounds": {
+    "min": 40000,
+    "max": 200000,
+    "max_change_pct": 15
+   },
+   "file": "params/model/example-household.yaml",
+   "values": [
+    [
+     "2025-01-01",
+     87460
+    ]
+   ]
+  },
+  "example.us.median_retirement_account_balance": {
+   "label": "Median retirement account balance among US families that have one",
+   "unit": "USD",
+   "tier": "B",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "ad-hoc",
+   "nextExpected": "2029-10-31",
+   "reviewBy": "2029-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "fed.survey-of-consumer-finances",
+    "publisher": "Federal Reserve Board",
+    "title": "Changes in U.S. Family Finances from 2022 to 2025",
+    "url": "https://www.federalreserve.gov/publications/files/scf26.pdf"
+   },
+   "rationale": null,
+   "notes": "A median among families of every age that hold a retirement account (54.9% of families did in 2025). It is not a figure for people aged 50; the report prints no median by age for these accounts. The Example household uses it as the couple's savings today.",
+   "bounds": {
+    "min": 10000,
+    "max": 1000000,
+    "max_change_pct": 40
+   },
+   "file": "params/model/example-household.yaml",
+   "values": [
+    [
+     "2025-01-01",
+     106000
     ]
    ]
   },

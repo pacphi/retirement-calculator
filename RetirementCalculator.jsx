@@ -1,7 +1,10 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { Sun, Moon } from "lucide-react";
-import { makeDefaultPlan } from "./src/defaultPlan.js";
+import { BUILTIN_PROFILES, EXAMPLE_PROFILE_ID, builtinProfile } from "./src/profiles/builtin.js";
+import { useProfiles } from "./src/profiles/useProfiles.js";
+import { defaultProfileStorage } from "./src/profiles/storage.js";
+import { ProfileControl, ProfileNote } from "./src/profiles/ProfileControl.jsx";
 import { C, THEME_CSS, FONTS } from "./src/components/theme.js";
 import { Chevron, NestLogo } from "./src/components/atoms/index.jsx";
 import { afcIsAuto, resolveAfc } from "./src/calculatorCore.js";
@@ -18,6 +21,7 @@ import { useReportExport } from "./src/report/useReportExport.js";
 import { ReportDocument } from "./src/report/ReportDocument.jsx";
 import { LOCATIONS, TAX_YEAR } from "./src/retirementData.js";
 import { DataAsOf, StaleBanner } from "./src/components/provenance/index.jsx";
+import { currentTimestampISO } from "./src/components/provenance/today.js";
 
 /* ------------------------ Format + tiers ------------------------ */
 
@@ -28,9 +32,33 @@ export const mcSummaryLines = (mc, horizon = 95) => mc ? [
   `Worst-case (10th pct) savings run out at age: ${mc.depletionAge.p10 > horizon ? `beyond ${horizon}` : mc.depletionAge.p10}`,
 ] : [];
 
+/** Hand a text file to the user through the browser's own download. Nothing leaves the device. */
+function downloadTextFile(fileName, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+// The place the comparison views start on: the plan's own place, and a second one to compare.
+const compareWith = (place) => (place === "US -- Texas / Florida" ? "US -- national average" : "US -- Texas / Florida");
+
 /* ---------------------------- Main ---------------------------- */
-export default function RetirementCalculator() {
-  const [s, setS] = useState(makeDefaultPlan);
+/**
+ * @param {object} [props]
+ * @param {string} [props.initialProfileId]  built-in profile to open on (default: the Example household)
+ * @param {object} [props.profileStorage]    where saved profiles are kept (default: this browser; in-memory under test)
+ * @param {(fileName: string, text: string) => void} [props.download]  how an exported file reaches the user
+ * @param {() => string} [props.now]         the save time as an ISO string
+ */
+export default function RetirementCalculator({ initialProfileId = EXAMPLE_PROFILE_ID, profileStorage, download = downloadTextFile, now = currentTimestampISO } = {}) {
+  const firstProfile = builtinProfile(initialProfileId) ?? BUILTIN_PROFILES[0];
+  const [s, setS] = useState(() => firstProfile.make());
+  const [storage] = useState(() => profileStorage ?? defaultProfileStorage());
   const [couple, setCouple] = useState(true);
   const [stage, setStage] = useState("post");
   const [deferredMode, setDeferredMode] = useState("pct"); // "pct" | "amt" -- view for the pre-tax share
@@ -39,11 +67,25 @@ export default function RetirementCalculator() {
   const [playing, setPlaying] = useState(false); // auto-advance the year navigator
   const [ybyView, setYbyView] = useState("month"); // "month" (annual ÷ 12) | "year" (annual totals)
   const [ybyOpen, setYbyOpen] = useState(true); // collapse the year-by-year section
-  const [openLoc, setOpenLoc] = useState("Austria");
-  const [cmpA, setCmpA] = useState("Austria");
-  const [cmpB, setCmpB] = useState("US -- Texas / Florida");
+  const [openLoc, setOpenLoc] = useState(() => s.retireLoc);
+  const [cmpA, setCmpA] = useState(() => s.retireLoc);
+  const [cmpB, setCmpB] = useState(() => compareWith(s.retireLoc));
   const set = (k) => (v) => setS(p => ({ ...p, [k]: v }));
   const setProp = (key, field) => (v) => setS(p => ({ ...p, [key]: { ...p[key], [field]: v } }));
+
+  // Opening a profile replaces the whole plan and resets the views that point at one place or year.
+  const loadPlan = useCallback((plan) => {
+    setS(plan);
+    setOpenLoc(plan.retireLoc);
+    setCmpA(plan.retireLoc);
+    setCmpB(compareWith(plan.retireLoc));
+    setSelYear(null);
+    setPlaying(false);
+  }, []);
+  const profiles = useProfiles({
+    plan: s, onLoadPlan: loadPlan, initialProfileId: firstProfile.id, storage, now, download,
+    appVersion: import.meta.env.VITE_APP_VERSION,
+  });
 
   const headerRef = useRef(null);
   const [headerH, setHeaderH] = useState(0);
@@ -224,6 +266,17 @@ export default function RetirementCalculator() {
         .rc-inputs { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; }
         @media (max-width:560px){ .rc-inputs { grid-template-columns:1fr; } .nn-card { padding:18px 16px 6px !important; } }
         @media (pointer:coarse){ button { min-height:44px; } nav button { min-height:40px; } }
+        /* Profile button: on a narrow phone the name gives way to the title beside it. The full
+           name stays in the button's label for screen readers and at the top of the profile menu. */
+        .nn-profile-edited-short, .nn-profile-strip { display:none; }
+        @media (max-width:520px){
+          .nn-profile-btn { padding:0 8px !important; gap:4px !important; }
+          .nn-profile-name, .nn-profile-edited-long { display:none; }
+          .nn-profile-edited-short { display:inline; }
+          .nn-profile-strip { display:block; }
+          .nn-profile-panel { position:fixed !important; left:8px !important; right:8px !important; width:auto !important;
+            top:var(--nn-profile-top, 64px) !important; max-height:calc(100vh - var(--nn-profile-top, 64px) - 64px) !important; }
+        }
         .rc-yby-grid { grid-template-columns:1fr; }
         @media (min-width:620px){ .rc-yby-grid { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); } }
         .rc-stat { animation:rise .5s ease both; }
@@ -272,6 +325,7 @@ export default function RetirementCalculator() {
               </p>
             </>}
           </div>
+          <ProfileControl profiles={profiles} compact={headerCollapsed} />
           <button onClick={toggleTheme}
             aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"} aria-pressed={isDark}
             title={isDark ? "Switch to light theme" : "Switch to dark theme"}
@@ -291,6 +345,7 @@ export default function RetirementCalculator() {
       </header>
 
       <div style={{ maxWidth:1160, margin:"0 auto", padding:"24px 22px 60px", paddingTop:headerH + 24 }}>
+        <ProfileNote profiles={profiles} />
         <StaleBanner onShowSources={() => { nav.goToReport(); nav.goToSection("reference"); }} />
         {nav.mode === "wizard"
           ? <WizardShell steps={steps} nav={nav} />
@@ -302,7 +357,7 @@ export default function RetirementCalculator() {
           overlap or clip. Mounted only while printing. */}
       {printing && createPortal(
         <div id="nn-print" ref={reportRef}>
-          <ReportDocument verdict={verdict} sections={printSections} />
+          <ReportDocument verdict={verdict} sections={printSections} profileName={`${profiles.current.name}${profiles.dirty ? " (edited, not saved)" : ""}`} />
         </div>,
         document.body,
       )}

@@ -15,7 +15,9 @@ The app is still planning-grade, not advice-grade. Keep the in-app disclaimer an
 - `src/retirementData.js` - the names the app imports; every sourced value is read from the registry. UI defaults (travel, life events, housing) still live here.
 - `tools/registry/` - build, validation, generated docs (`docs/data/`), and the staleness report.
 - `tools/oracles/` - scripts that ask outside calculators for answers. `policyengine_state.py` computes the state income tax tables (settings in `state_tax_grid.yaml`); `state_tax_to_registry.mjs` (`pnpm data:state-tax`) turns its saved answers into the generated state files. The other scripts produce referee test vectors under `test/oracles/`.
-- `src/components/provenance/` - what the user sees about the data: the "Data version" line (`DataAsOf`), the "where this number comes from" control (`WhereFrom`), the estimate / assumption / placeholder label (`TrustBadge`), the stale-data notice (`StaleBanner`), and the report's "Sources" and "Assumptions and estimates in this plan" lists (`SourcesAndAssumptions`, driven by `planParamIds(s)`). The only place the app reads the clock is `currentDateISO()` in `today.js` (it returns the data release date under test).
+- `src/components/provenance/` - what the user sees about the data: the "Data version" line (`DataAsOf`), the "where this number comes from" control (`WhereFrom`), the estimate / assumption / placeholder label (`TrustBadge`), the stale-data notice (`StaleBanner`), and the report's "Sources" and "Assumptions and estimates in this plan" lists (`SourcesAndAssumptions`, driven by `planParamIds(s)`). The only place the app reads the clock is `today.js`: `currentDateISO()` for the stale-data check and `currentTimestampISO()` for the time a profile was saved (both return a fixed value built from the data release date under test).
+- `src/profiles/` - saved profiles. `builtin.js` holds the two built-in households: the **Example household** the app opens on (its pay and savings are published medians read from the registry, `data/params/model/example-household.yaml`; its other figures are plain choices recorded there as our assumption) and the **sample** couple retiring abroad. `profileFile.js` is the pure part (the profile file format, the check every loaded plan goes through, the data-version notice); `storage.js` is the device store (browser `localStorage` under one key, guarded so the app still runs when storage is refused); `useProfiles.js` and `ProfileControl.jsx` are the header control and its in-page dialogs. Nothing is sent anywhere.
+- `src/defaultPlan.js` - the sample household (`DEFAULT_PLAN` / `makeDefaultPlan`, also exported as `SAMPLE_ABROAD_PLAN` / `makeSampleAbroadPlan`). It is no longer what the app opens on, but every engine golden test is pinned to it, and it is the list of fields a saved plan may hold: every new plan field needs a starting value here.
 - `src/calculatorCore.js` - pure calculation engine.
 - `src/investmentData.js` - curated, source-cited investment fund dataset (no runtime network calls); refresh process in `docs/investment-data-refresh.md`.
 - `src/investmentAdvisor.js` - pure fund-recommendation logic (phase derivation, allocation, per-account split).
@@ -29,6 +31,7 @@ The app is still planning-grade, not advice-grade. Keep the in-app disclaimer an
 - Published facts quoted in UI text (long-term care odds, the marketplace income limit) live in the registry (`data/params/us/health-facts.yaml`) and are read with `param()`; do not type them into components.
 - Planner's notes are built from the user's answers (`buildPlannerNotes` in `src/components/provenance/plannerNotes.js`); a note appears only when its condition is true for the plan.
 - The model does not yet tax withdrawals from the taxable account. The one sentence that says so is `TAXABLE_ACCOUNT_NOTE` in `src/components/provenance/facts.jsx`; update it there when that changes.
+- The household on screen at first is an example. Say so (`ProfileNote`), and do not write UI text that assumes one particular household ("her pension", "your Texas home"); build such text from the plan.
 - Call the features what they are: "simple guardrails" (not Guyton-Klinger) and "spending that eases with age" (not the Blanchett equation).
 
 ## Calculation rules
@@ -72,6 +75,8 @@ The test suite follows the current Vitest and Testing Library guidance:
 - Pure financial logic is tested directly in `src/calculatorCore.test.js`.
 - UI behavior is tested through accessible labels, links, and buttons, not component internals.
 - Tests should remain deterministic: no dates, randomness, storage, live network calls, or dependency on chart layout.
+- Profiles are the one feature that stores anything, so storage is passed in: `RetirementCalculator` takes `profileStorage`, `now` and `download` props, and under test the default store is a fresh in-memory one (`defaultProfileStorage()`), never the real `localStorage`. Profile tests pass `createMemoryStorage()` and a fixed `now`.
+- `RetirementCalculator.test.jsx` renders the app on the built-in sample (`initialProfileId="sample-abroad"`) because that household exercises the most features; `src/profiles/profiles.ui.test.jsx` covers the Example household the app really opens on and everything about saving, switching, exporting and importing.
 
 Run:
 
