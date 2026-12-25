@@ -106,7 +106,7 @@ export const SOURCES = {
   ssaPia: "https://www.ssa.gov/oact/progdata/retirebenefit2.html",
   ssaWageBase: "https://www.ssa.gov/oact/cola/cbb.html",
   ssaRetirement: "https://www.ssa.gov/pubs/EN-05-10035.pdf",
-  ssaTrustees: "https://www.ssa.gov/news/en/press/releases/2025-06-18.html",
+  ssaTrustees: "https://www.ssa.gov/oact/TRSUM/",
   drsTrs2: "https://www.drs.wa.gov/plan/trs2/",
   kffAca: "https://www.kff.org/interactive/subsidy-calculator/",
   cmsMedicare: "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-and-deductibles",

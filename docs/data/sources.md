@@ -4,37 +4,52 @@
 
 This is the record of every outside page, file and service the project reads. It says how each one is reached, what terms apply, whether a job fetches it, and how far that job has been proven. A source marked **documented** has its link on file but was not re-read on a recorded date.
 
-Data version **2026.1**, base year **2026**, released 2026-12-25.
+Data version **2026.2**, base year **2026**, released 2026-12-25.
 
-23 sources, 0 of them APIs.
+38 sources, 0 of them APIs.
 
 ## At a glance
 
 | Source | Publisher | Kind | Tier | Changes | Fetch job | Status | Checked |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Which states tax Social Security benefits](https://www.aarp.org/social-security/faq/which-states-do-not-tax-benefits/)<br>`aarp.state-social-security-tax` | AARP | web-page | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Retired pay benefit fact sheet](https://myarmybenefits.us.army.mil/Benefit-Library/Federal-Benefits/Retired-Pay?serv=122)<br>`army.retired-pay` | US Army | web-page | C | on-law-change | none (read by a person) | documented | — |
 | [Benefit factor charts](https://www.calpers.ca.gov/members/retirement-benefits/benefit-factor-charts)<br>`calpers.benefit-factors` | CalPERS | web-page | C | on-law-change | none (read by a person) | documented | — |
+| [Cost-of-living adjustment (COLA)](https://calpers.ca.gov/retirees/cost-of-living/cola)<br>`calpers.cola` | CalPERS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [The Age Factor](https://www.calstrs.com/files/27c793b44/theagefactor.pdf)<br>`calstrs.age-factor` | CalSTRS | file | C | on-law-change | none (read by a person) | documented | — |
+| [Inflation protection](https://calstrs.com/inflation-protection)<br>`calstrs.inflation-protection` | CalSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [Social Security: what you need to know](https://www.calstrs.com/social-security-what-you-need-to-know)<br>`calstrs.social-security` | CalSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Performance of the 60/40 portfolio](https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio)<br>`cfa.60-40` | CFA Institute | web-page | D | ad-hoc | none (read by a person) | documented | — |
+| [Military retired pay and COLA](https://militarypay.defense.gov/Pay/Retirement/calc)<br>`dod.retired-pay-cola` | US Department of Defense | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Catch-up contributions for high earners (explainer)](https://www.fidelity.com/learning-center/personal-finance/401k-catch-up-contributions-high-earners)<br>`fidelity.catch-up` | Fidelity | web-page | B | yearly | none (read by a person) | documented | — |
 | [Tax inflation adjustments (yearly news release and revenue procedure)](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill)<br>`irs.inflation-adjustments` | IRS | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Retirement plan contribution limits (yearly news release)](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500)<br>`irs.retirement-plan-limits` | IRS | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Required minimum distribution FAQs and Publication 590-B](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs)<br>`irs.rmd` | IRS | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Guyton-Klinger guardrails](https://www.kitces.com/blog/guyton-klinger-guardrails-retirement-income-rules-risk-based/)<br>`kitces.guardrails` | Kitces | web-page | D | ad-hoc | none (read by a person) | documented | — |
 | [The retirement spending smile](https://www.kitces.com/blog/estimating-changes-in-retirement-expenditures-and-the-retirement-spending-smile/)<br>`kitces.spending-smile` | Kitces | web-page | D | ad-hoc | none (read by a person) | documented | — |
+| [Individual income tax: general information](https://www.dor.ms.gov/general-information)<br>`ms-dor.general-information` | Mississippi Department of Revenue | web-page | C | yearly | none (read by a person) | verified | 2026-12-25 |
+| [Cost-of-living adjustment](https://nystrs.org/Retirees/Cost-of-Living-Adjustment)<br>`nystrs.cola` | NYSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Tier 6 overview](https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf)<br>`nystrs.tier6` | NYSTRS | file | C | on-law-change | none (read by a person) | documented | — |
+| [Tier 6 early-retirement reduction and the 2026 law change](https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/)<br>`nystrs.tier6-early-retirement` | NYSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [FERS computation and eligibility](https://www.opm.gov/retirement-center/fers-information/computation/)<br>`opm.fers` | OPM | web-page | C | on-law-change | none (read by a person) | documented | — |
+| [How the cost-of-living adjustment is determined](https://opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined)<br>`opm.fers-cola` | OPM | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [Minimum wage announcement for 2026](https://portugal.gov.pt/en/gc25/communication/news/government-increases-minimum-wage-to-920-euros-in-2026)<br>`portugal-gov.minimum-wage` | Government of Portugal | web-page | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Benefit formula bend points](https://www.ssa.gov/oact/cola/bendpoints.html)<br>`ssa.bend-points` | SSA | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Income taxes on Social Security benefits](https://www.ssa.gov/policy/docs/research-summaries/income-taxes-on-benefits.html)<br>`ssa.benefit-taxation` | SSA | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Primary insurance amount formula](https://www.ssa.gov/oact/progdata/retirebenefit2.html)<br>`ssa.pia-formula` | SSA | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Retirement Benefits booklet](https://www.ssa.gov/pubs/EN-05-10035.pdf)<br>`ssa.retirement-age` | SSA | web-page | B | on-law-change | none (read by a person) | documented | — |
-| [Social Security Trustees report](https://www.ssa.gov/news/en/press/releases/2025-06-18.html)<br>`ssa.trustees-report` | SSA | web-page | B | yearly | none (read by a person) | documented | — |
+| [Social Security Trustees report (summary of the annual reports)](https://www.ssa.gov/oact/TRSUM/)<br>`ssa.trustees-report` | SSA | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Contribution and benefit base](https://www.ssa.gov/oact/cola/cbb.html)<br>`ssa.wage-base` | SSA | web-page | B | yearly | none (read by a person) | documented | — |
+| [Why there is no repeating COLA (newsroom update, 2024)](https://strsoh.org/newsroom/2024/strs-ohio-update-from-acting-executive-director-lynn-hoover-4.html)<br>`strs-ohio.cola` | STRS Ohio | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Eligibility requirements](https://www.strsoh.org/during-your-career/eligibility-requirements.html)<br>`strs-ohio.eligibility` | STRS Ohio | web-page | C | on-law-change | none (read by a person) | documented | — |
+| [Social Security and your pension](https://strsoh.org/resources/newsroom/2024/social-security-and-your-pension.html)<br>`strs-ohio.social-security` | STRS Ohio | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Property taxes by state and county](https://taxfoundation.org/data/all/state/property-taxes-by-state-county/)<br>`taxfoundation.property-tax` | Tax Foundation | web-page | C | yearly | none (read by a person) | documented | — |
 | [International tax and treaties](https://home.treasury.gov/policy-issues/tax-policy/international-tax)<br>`treasury.tax-treaties` | US Treasury | web-page | C | on-law-change | none (read by a person) | documented | — |
+| [Benefit enhancements FAQs](https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx)<br>`tx-trs.benefit-enhancements` | Texas TRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Retirement eligibility requirements](https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements)<br>`tx-trs.eligibility` | Texas TRS | web-page | C | on-law-change | none (read by a person) | documented | — |
+| [New hire information (Social Security participation)](https://www.trs.texas.gov/learning-resources/life-and-job-changes/job-changes/new-hire)<br>`tx-trs.social-security` | Texas TRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Administrative factors (early-retirement and survivor option tables)](https://www.drs.wa.gov/sitemap/adminfactors/)<br>`wa-drs.admin-factors` | Washington DRS | file | C | yearly | none (read by a person) | documented | 2026-07-09 |
+| [Cost-of-living adjustments (COLA)](https://www.drs.wa.gov/life/retired/cola/)<br>`wa-drs.cola` | Washington DRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 
 ## APIs and keys
 
@@ -44,31 +59,70 @@ No API is called yet. Every source is read by a person.
 
 | Source | Terms | Required attribution |
 | --- | --- | --- |
+| `aarp.state-social-security-tax` | Commercial site; cited by link only. | — |
 | `army.retired-pay` | US government work; no licence needed. | — |
 | `calpers.benefit-factors` | State agency publication. | — |
+| `calpers.cola` | State agency publication. | — |
 | `calstrs.age-factor` | State agency publication. | — |
+| `calstrs.inflation-protection` | State agency publication. | — |
+| `calstrs.social-security` | State agency publication. | — |
 | `cfa.60-40` | Cited by link only. | — |
+| `dod.retired-pay-cola` | US government work; no licence needed. | — |
 | `fidelity.catch-up` | Commercial site; cited by link only. | — |
 | `irs.inflation-adjustments` | US government work; no licence needed. | — |
 | `irs.retirement-plan-limits` | US government work; no licence needed. | — |
 | `irs.rmd` | US government work; no licence needed. | — |
 | `kitces.guardrails` | Cited by link only. | — |
 | `kitces.spending-smile` | Cited by link only. | — |
+| `ms-dor.general-information` | State agency publication. | — |
+| `nystrs.cola` | State agency publication. | — |
 | `nystrs.tier6` | State agency publication. | — |
+| `nystrs.tier6-early-retirement` | State agency publication. | — |
 | `opm.fers` | US government work; no licence needed. | — |
+| `opm.fers-cola` | US government work; no licence needed. | — |
+| `portugal-gov.minimum-wage` | Government publication; cited by link. | — |
 | `ssa.bend-points` | US government work; no licence needed. | — |
 | `ssa.benefit-taxation` | US government work; no licence needed. | — |
 | `ssa.pia-formula` | US government work; no licence needed. | — |
 | `ssa.retirement-age` | US government work; no licence needed. | — |
 | `ssa.trustees-report` | US government work; no licence needed. | — |
 | `ssa.wage-base` | US government work; no licence needed. | — |
+| `strs-ohio.cola` | State agency publication. | — |
 | `strs-ohio.eligibility` | State agency publication. | — |
+| `strs-ohio.social-security` | State agency publication. | — |
 | `taxfoundation.property-tax` | Cited by link; check the site's reuse terms before copying tables. | — |
 | `treasury.tax-treaties` | US government work; no licence needed. | — |
+| `tx-trs.benefit-enhancements` | State agency publication. | — |
 | `tx-trs.eligibility` | State agency publication. | — |
+| `tx-trs.social-security` | State agency publication. | — |
 | `wa-drs.admin-factors` | State government publication. | — |
+| `wa-drs.cola` | State agency publication. | — |
 
 ## Each source in detail
+
+### Which states tax Social Security benefits
+
+- Id: `aarp.state-social-security-tax` (file `data/sources/aarp.state-social-security-tax.yaml`)
+- Publisher: AARP
+- Address: <https://www.aarp.org/social-security/faq/which-states-do-not-tax-benefits/>
+- Published: Updated as state laws change
+- Status: **verified**, checked 2026-12-25. The December 2026 audit read the Colorado entry: residents 65 and older can deduct all of their federally taxed Social Security. This is a secondary source; replace it with the Colorado Department of Revenue page when next reviewed. Rules for Coloradans under 65 were not checked.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Which states tax Social Security benefits (AARP), https://www.aarp.org/social-security/faq/which-states-do-not-tax-benefits/
+Find: for each state in the registry, whether it taxes Social Security benefits and any age or income condition
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
 
 ### Retired pay benefit fact sheet
 
@@ -118,6 +172,30 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
+### Cost-of-living adjustment (COLA)
+
+- Id: `calpers.cola` (file `data/sources/calpers.cola.yaml`)
+- Publisher: CalPERS
+- Address: <https://calpers.ca.gov/retirees/cost-of-living/cola>
+- Published: Changes only when the law or plan rules change
+- Status: **verified**, checked 2026-12-25. Read the page: the COLA is the lower of compounded inflation and the compounded percentage in the employer's contract, applied to the base allowance, beginning the second calendar year after retirement. Most state and all school agencies contract for 2% a year; public agencies can contract for 2%, 3%, 4% or 5%. The purchasing power protection allowance was not read in full.
+- Feeds 1 parameter: `pension.calpers.cola`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Cost-of-living adjustment (COLA) (CalPERS), https://calpers.ca.gov/retirees/cost-of-living/cola
+Find: how the COLA is calculated, when it begins, and the contracted COLA percentages
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
 ### The Age Factor
 
 - Id: `calstrs.age-factor` (file `data/sources/calstrs.age-factor.yaml`)
@@ -142,6 +220,54 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
+### Inflation protection
+
+- Id: `calstrs.inflation-protection` (file `data/sources/calstrs.inflation-protection.yaml`)
+- Publisher: CalSTRS
+- Address: <https://calstrs.com/inflation-protection>
+- Published: Changes only when the law or plan rules change
+- Status: **verified**, checked 2026-12-25. Read the page: a 2% annual benefit adjustment on the initial benefit, not compounded, starting 1 September after the first retirement anniversary; purchasing power protection currently set at 85% of the initial benefit, with supplemental payments not guaranteed and paid only while funds are available.
+- Feeds 1 parameter: `pension.calstrs.cola`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Inflation protection (CalSTRS), https://calstrs.com/inflation-protection
+Find: the annual benefit adjustment (percent, simple or compound, when it starts) and the purchasing power protection level
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### Social Security: what you need to know
+
+- Id: `calstrs.social-security` (file `data/sources/calstrs.social-security.yaml`)
+- Publisher: CalSTRS
+- Address: <https://www.calstrs.com/social-security-what-you-need-to-know>
+- Published: Changes only with legislation
+- Status: **verified**, checked 2026-12-25. Read a stored copy of the page: California teachers and administrators in a CalSTRS-covered position do not pay into Social Security for that work.
+- Feeds 1 parameter: `pension.calstrs.social_security_covered`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Social Security: what you need to know (CalSTRS), https://www.calstrs.com/social-security-what-you-need-to-know
+Find: whether members pay into Social Security for CalSTRS-covered work
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
 ### Performance of the 60/40 portfolio
 
 - Id: `cfa.60-40` (file `data/sources/cfa.60-40.yaml`)
@@ -157,6 +283,30 @@ Review prompt:
 You are checking one source for the Nest & Next retirement calculator.
 Source: Performance of the 60/40 portfolio (CFA Institute), https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio
 Find: the long-run real return of a 60/40 portfolio and the period it covers
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### Military retired pay and COLA
+
+- Id: `dod.retired-pay-cola` (file `data/sources/dod.retired-pay-cola.yaml`)
+- Publisher: US Department of Defense
+- Address: <https://militarypay.defense.gov/Pay/Retirement/calc>
+- Published: Changes only when the law or plan rules change
+- Status: **verified**, checked 2026-12-25. The page could not be opened directly on 25 December 2026. Read as an excerpt returned by a web search of the same page: under the Final Pay, High-36 and Blended Retirement System plans the annual COLA equals the percentage increase in the CPI; under REDUX it is reduced.
+- Feeds 1 parameter: `pension.military.cola`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Military retired pay and COLA (US Department of Defense), https://militarypay.defense.gov/Pay/Retirement/calc
+Find: the annual COLA rule for the High-36 and Blended Retirement System plans and for REDUX
 Rules:
 1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
 2. For each value give the sentence or table row it came from, the page address, and today's date.
@@ -310,6 +460,54 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
+### Individual income tax: general information
+
+- Id: `ms-dor.general-information` (file `data/sources/ms-dor.general-information.yaml`)
+- Publisher: Mississippi Department of Revenue
+- Address: <https://www.dor.ms.gov/general-information>
+- Published: Rate changes take effect 1 January
+- Status: **verified**, checked 2026-12-25. The December 2026 audit read the page: the individual income tax rate for 2026 is 4% (it was 4.4% for 2025).
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Individual income tax: general information (Mississippi Department of Revenue), https://www.dor.ms.gov/general-information
+Find: the individual income tax rate for the current tax year and any scheduled later change
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### Cost-of-living adjustment
+
+- Id: `nystrs.cola` (file `data/sources/nystrs.cola.yaml`)
+- Publisher: NYSTRS
+- Address: <https://nystrs.org/Retirees/Cost-of-Living-Adjustment>
+- Published: Changes only when the law or plan rules change
+- Status: **verified**, checked 2026-12-25. Read the page: the COLA is 50% of the CPI increase from one March to the next, rounded up to the nearest tenth, no less than 1% and no more than 3%, applied only to the first $18,000 of the retirement benefit. Eligible: at least 62 and retired five years, or at least 55 and retired ten years (also some disability and survivor cases).
+- Feeds 1 parameter: `pension.nystrs.cola`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Cost-of-living adjustment (NYSTRS), https://nystrs.org/Retirees/Cost-of-Living-Adjustment
+Find: how the COLA percentage is calculated, its minimum and maximum, the benefit amount it applies to, and who is eligible
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
 ### Tier 6 overview
 
 - Id: `nystrs.tier6` (file `data/sources/nystrs.tier6.yaml`)
@@ -317,7 +515,7 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 - Address: <https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf>
 - Published: Changes only with legislation
 - Status: **documented**. Link carried over from the earlier research brief. The December 2026 audit found the early-retirement figures in the registry do not match the published rule; see the correction in the change log.
-- Feeds 7 parameters: `pension.nystrs.early_retirement_anchors`, `pension.nystrs.long_service_unreduced_age`, `pension.nystrs.long_service_years`, `pension.nystrs.min_age`, `pension.nystrs.min_years`, `pension.nystrs.tier6_factor`, `pension.nystrs.unreduced_age`
+- Feeds 6 parameters: `pension.nystrs.long_service_unreduced_age`, `pension.nystrs.long_service_years`, `pension.nystrs.min_age`, `pension.nystrs.min_years`, `pension.nystrs.tier6_factor`, `pension.nystrs.unreduced_age`
 
 Review prompt:
 
@@ -325,6 +523,30 @@ Review prompt:
 You are checking one source for the Nest & Next retirement calculator.
 Source: Tier 6 overview (NYSTRS), https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf
 Find: the pension factor by years of service, the unreduced retirement ages, and the reduction for each year of early retirement
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### Tier 6 early-retirement reduction and the 2026 law change
+
+- Id: `nystrs.tier6-early-retirement` (file `data/sources/nystrs.tier6-early-retirement.yaml`)
+- Publisher: NYSTRS
+- Address: <https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/>
+- Published: Changes only with legislation (last changed May 2026)
+- Status: **verified**, checked 2026-12-25. The December 2026 audit read this NYSTRS notice and the regulation at https://regulations.justia.com/states/new-york/title-21/chapter-lviii/part-5005/section-5005-6: a Tier 6 pension is reduced 6.5% for each year retirement comes before age 63, and a member with 30 years can retire unreduced at 58. How the reduction works below 58 for a 30-year member was not confirmed.
+- Feeds 1 parameter: `pension.nystrs.early_reduction_per_year`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Tier 6 early-retirement reduction and the 2026 law change (NYSTRS), https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/
+Find: the percent reduction for each year a Tier 6 member retires before age 63, whether it is prorated by month, and the age at which a member with 30 years of service can retire without reduction
 Rules:
 1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
 2. For each value give the sentence or table row it came from, the page address, and today's date.
@@ -349,6 +571,54 @@ Review prompt:
 You are checking one source for the Nest & Next retirement calculator.
 Source: FERS computation and eligibility (OPM), https://www.opm.gov/retirement-center/fers-information/computation/
 Find: the pension multiplier, when the 1.1% multiplier applies, and the minimum retirement age by birth year
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### How the cost-of-living adjustment is determined
+
+- Id: `opm.fers-cola` (file `data/sources/opm.fers-cola.yaml`)
+- Publisher: OPM
+- Address: <https://opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined>
+- Published: Changes only when the law or plan rules change
+- Status: **verified**, checked 2026-12-25. Read the page: the FERS COLA equals the CPI increase when that is 2% or less, is 2% when the increase is more than 2% but no more than 3%, and is the increase minus 1 point when it is more than 3%. FERS COLAs are not provided until age 62, with exceptions for disability, survivor and special-provision retirements.
+- Feeds 1 parameter: `pension.fers.cola`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: How the cost-of-living adjustment is determined (OPM), https://opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined
+Find: the FERS COLA for each range of CPI increase and the age FERS COLAs begin
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### Minimum wage announcement for 2026
+
+- Id: `portugal-gov.minimum-wage` (file `data/sources/portugal-gov.minimum-wage.yaml`)
+- Publisher: Government of Portugal
+- Address: <https://portugal.gov.pt/en/gc25/communication/news/government-increases-minimum-wage-to-920-euros-in-2026>
+- Published: Announced late in the year for the next year
+- Status: **verified**, checked 2026-12-25. The December 2026 audit read the announcement: the national minimum wage is 920 euros a month in 2026. The D7 visa income floor is tied to the minimum wage; twelve months is 11,040 euros. The visa rule itself was not re-read at the immigration authority.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Minimum wage announcement for 2026 (Government of Portugal), https://portugal.gov.pt/en/gc25/communication/news/government-increases-minimum-wage-to-920-euros-in-2026
+Find: the monthly national minimum wage for the coming year
 Rules:
 1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
 2. For each value give the sentence or table row it came from, the page address, and today's date.
@@ -454,21 +724,21 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
-### Social Security Trustees report
+### Social Security Trustees report (summary of the annual reports)
 
 - Id: `ssa.trustees-report` (file `data/sources/ssa.trustees-report.yaml`)
 - Publisher: SSA
-- Address: <https://www.ssa.gov/news/en/press/releases/2025-06-18.html>
-- Published: Usually spring or early summer
-- Status: **documented**. This link is the 2025 press release the app has used. The registry still holds the 2025 figures.
-- Feeds 2 parameters: `us.ss.trust_fund.payable_share`, `us.ss.trust_fund.shortfall_year`
+- Address: <https://www.ssa.gov/oact/TRSUM/>
+- Published: Usually spring or early summer (the 2026 report came out on 9 June 2026)
+- Status: **verified**, checked 2026-12-25. Read the summary of the 2026 reports: retirement (OASI) fund reserves last until the fourth quarter of 2032, then 78% of scheduled benefits is payable; the combined funds last until the third quarter of 2034, then 83%. The 2025 values in the registry came from the 2025 press release (https://www.ssa.gov/news/en/press/releases/2025-06-18.html) and were not re-read.
+- Feeds 4 parameters: `us.ss.trust_fund.oasi_payable_share`, `us.ss.trust_fund.oasi_shortfall_year`, `us.ss.trust_fund.payable_share`, `us.ss.trust_fund.shortfall_year`
 
 Review prompt:
 
 ```text
 You are checking one source for the Nest & Next retirement calculator.
-Source: Social Security Trustees report (SSA), https://www.ssa.gov/news/en/press/releases/2025-06-18.html
-Find: the year the combined trust funds are projected to run short, the share of scheduled benefits payable at that point, and the same two facts for the retirement (OASI) fund alone
+Source: Social Security Trustees report (summary of the annual reports) (SSA), https://www.ssa.gov/oact/TRSUM/
+Find: the year and quarter the retirement (OASI) fund reserves are projected to run out and the share of scheduled benefits payable then, and the same two facts for the combined OASI and DI funds
 Rules:
 1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
 2. For each value give the sentence or table row it came from, the page address, and today's date.
@@ -502,6 +772,30 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
+### Why there is no repeating COLA (newsroom update, 2024)
+
+- Id: `strs-ohio.cola` (file `data/sources/strs-ohio.cola.yaml`)
+- Publisher: STRS Ohio
+- Address: <https://strsoh.org/newsroom/2024/strs-ohio-update-from-acting-executive-director-lynn-hoover-4.html>
+- Published: Changes only when the law or plan rules change
+- Status: **verified**, checked 2026-12-25. Read a stored copy of the page: the fund cannot afford an annual repeating COLA; benefit changes need the board actuary's approval; the board granted a permanent 3% COLA for fiscal 2023 and 1% for fiscal 2024 after reducing COLAs to zero in 2017. Later board actions were seen only in news reports and are not recorded here.
+- Feeds 1 parameter: `pension.ohio-strs.cola`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Why there is no repeating COLA (newsroom update, 2024) (STRS Ohio), https://strsoh.org/newsroom/2024/strs-ohio-update-from-acting-executive-director-lynn-hoover-4.html
+Find: whether a cost-of-living adjustment is automatic, and the most recent adjustment the board granted
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
 ### Eligibility requirements
 
 - Id: `strs-ohio.eligibility` (file `data/sources/strs-ohio.eligibility.yaml`)
@@ -517,6 +811,30 @@ Review prompt:
 You are checking one source for the Nest & Next retirement calculator.
 Source: Eligibility requirements (STRS Ohio), https://www.strsoh.org/during-your-career/eligibility-requirements.html
 Find: the pension multiplier and the age and service needed for an unreduced benefit
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### Social Security and your pension
+
+- Id: `strs-ohio.social-security` (file `data/sources/strs-ohio.social-security.yaml`)
+- Publisher: STRS Ohio
+- Address: <https://strsoh.org/resources/newsroom/2024/social-security-and-your-pension.html>
+- Published: Changes only with legislation
+- Status: **verified**, checked 2026-12-25. Read as an excerpt returned by a web search of the page: Ohio public employees do not contribute to Social Security. The page was not opened in full.
+- Feeds 1 parameter: `pension.ohio-strs.social_security_covered`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Social Security and your pension (STRS Ohio), https://strsoh.org/resources/newsroom/2024/social-security-and-your-pension.html
+Find: whether STRS Ohio members contribute to Social Security for their public employment
 Rules:
 1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
 2. For each value give the sentence or table row it came from, the page address, and today's date.
@@ -574,6 +892,30 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
+### Benefit enhancements FAQs
+
+- Id: `tx-trs.benefit-enhancements` (file `data/sources/tx-trs.benefit-enhancements.yaml`)
+- Publisher: Texas TRS
+- Address: <https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx>
+- Published: Changes only when the law or plan rules change
+- Status: **verified**, checked 2026-12-25. Read a stored copy of the page: the plan does not currently provide an ongoing or automatic COLA; one needs legislation.
+- Feeds 1 parameter: `pension.tx-trs.cola`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Benefit enhancements FAQs (Texas TRS), https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx
+Find: whether the plan provides an automatic cost-of-living adjustment and what is needed to grant one
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
 ### Retirement eligibility requirements
 
 - Id: `tx-trs.eligibility` (file `data/sources/tx-trs.eligibility.yaml`)
@@ -598,6 +940,30 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
+### New hire information (Social Security participation)
+
+- Id: `tx-trs.social-security` (file `data/sources/tx-trs.social-security.yaml`)
+- Publisher: Texas TRS
+- Address: <https://www.trs.texas.gov/learning-resources/life-and-job-changes/job-changes/new-hire>
+- Published: Each employer decides
+- Status: **verified**, checked 2026-12-25. Read as an excerpt returned by a web search of the page: most TRS-covered employers do not pay into Social Security. A second TRS page says about 96% of public-school employees do not pay in and tells members to confirm with their district. So this is 'mostly no', not 'never'.
+- Feeds 1 parameter: `pension.tx-trs.social_security_covered`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: New hire information (Social Security participation) (Texas TRS), https://www.trs.texas.gov/learning-resources/life-and-job-changes/job-changes/new-hire
+Find: whether TRS-covered employers pay into Social Security, and what share do not
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
 ### Administrative factors (early-retirement and survivor option tables)
 
 - Id: `wa-drs.admin-factors` (file `data/sources/wa-drs.admin-factors.yaml`)
@@ -613,6 +979,30 @@ Review prompt:
 You are checking one source for the Nest & Next retirement calculator.
 Source: Administrative factors (early-retirement and survivor option tables) (Washington DRS), https://www.drs.wa.gov/sitemap/adminfactors/
 Find: the TRS Plan 2/3 early-retirement factors by age for members with under 30 and with 30 or more years, and the TRS 2/3 joint-and-survivor option factors by age difference
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### Cost-of-living adjustments (COLA)
+
+- Id: `wa-drs.cola` (file `data/sources/wa-drs.cola.yaml`)
+- Publisher: Washington DRS
+- Address: <https://www.drs.wa.gov/life/retired/cola/>
+- Published: Changes only when the law or plan rules change
+- Status: **verified**, checked 2026-12-25. Read the page (a stored copy dated 19 December 2026): Plan 2 and 3 COLAs follow the Seattle-area consumer price index, are capped at 3% a year, start after one full year of retirement by 1 July, and inflation above 3% is banked for later years.
+- Feeds 1 parameter: `pension.wa-drs.cola`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Cost-of-living adjustments (COLA) (Washington DRS), https://www.drs.wa.gov/life/retired/cola/
+Find: the index the Plan 2 and Plan 3 COLA follows, the yearly maximum, when a retiree first becomes eligible, and how the COLA bank works
 Rules:
 1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
 2. For each value give the sentence or table row it came from, the page address, and today's date.

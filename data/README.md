@@ -113,6 +113,45 @@ view; a number fixed in law shrinks.
 | `statute` | Changes only on dates written in law                       | Follows the dated list |
 | `n/a`     | Not a dollar amount, or a table that does not scale        | Flat                   |
 
+## Value shapes worth knowing
+
+Most values are a number or a small table. Three kinds carry a rule instead, and the engine
+reads these exact field names.
+
+**A pension's cost-of-living rule** (`pension.<system>.cola`): what happens to the pension's
+buying power after it starts.
+
+| Field                  | Used by             | Meaning                                                                                   |
+| ---------------------- | ------------------- | ----------------------------------------------------------------------------------------- |
+| `type`                 | all                 | `full`, `none`, `compound`, `simple`, `fers` or `user` (see below).                       |
+| `summary`              | all                 | One or two plain sentences. Shown to users in the Pension step.                           |
+| `cap`                  | `compound`, `simple`| The most the yearly adjustment can be (0.03 = 3%).                                        |
+| `floor`                | `compound`, `simple`| The least it can be.                                                                      |
+| `share`                | `compound`, `simple`| The part of inflation passed through (0.5 = half). Default 1.                             |
+| `fixedRate`            | `compound`, `simple`| A fixed yearly percent that ignores inflation.                                            |
+| `firstYear`            | `compound`, `simple`| Whole years after the pension starts when the first adjustment shows up. Default 1.       |
+| `baseLimit`            | `simple`            | Only this many dollars of the starting benefit earn the adjustment.                       |
+| `eligibility`          | `simple`            | List of `{ minAge, minYearsRetired }`. Any one being met is enough.                       |
+| `purchasingPowerFloor` | `simple`            | The pension never buys less than this share of its first year. Set `null` to turn it off. |
+| `startAge` and tiers   | `fers`              | No adjustment before `startAge`; then `fullUpTo`, `flatUpTo`, `flatRate`, `reduction`.    |
+
+- `full`: keeps pace with prices. `none`: never rises.
+- `compound`: each adjustment builds on the last. `simple`: each adjustment is a share of the
+  *starting* benefit, so the pension rises by the same dollars each year.
+- `user`: the yearly increase the user types into the app.
+
+To tune a plan, change the numbers, not the code. For example, a CalPERS agency that contracts
+for a 3% adjustment is `cap: 0.03`. Anything a rule leaves out goes in the record's `notes`.
+
+**A job that does not pay into Social Security** (`pension.<system>.social_security_covered`):
+`true` or `false`. It is only the starting answer to a question the app asks; the user can
+change it. Add a record only for a plan you have checked at the source.
+
+**A state or country tax profile** (`us.state.<xx>.tax_profile`, `place.<slug>.residence_tax`):
+`wageRate`, `retireRate`, `taxesSS`, `pensionExclusion` (`full` or a dollar amount),
+`taxesTradWithdrawal`, `propertyTaxRate`, and the optional `ssExemptFromAge` (Social Security
+is not taxed for a person at or over this age).
+
 ## A source, field by field
 
 Each file in `data/sources/` describes one place numbers come from: a web page, a file or an

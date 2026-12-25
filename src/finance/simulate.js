@@ -782,7 +782,11 @@ export function steadyState(i, sim) {
   const targetNeed = row.need; // sourced from the simulated row so events/healthcare flow through
   const net = gross - taxDetails.tax;
   return {
-    FV, wd, ssA, ssB, pension, erf: i.pensionOn ? b.erf : null, pensionNote: b.pensionNote,
+    FV, wd, ssA, ssB, pension,
+    // The pension in its first year, before any loss of buying power (pension is the amount
+    // in the steady-state year, which a plan without a full COLA has already eroded).
+    pensionAtStart: row.pensionCola > 0 ? pension / row.pensionCola : pension,
+    erf: i.pensionOn ? b.erf : null, pensionNote: b.pensionNote,
     ssHouse, guaranteed, recurring, rentInc, liveSav: 0, gross,
     net,
     sustainableCapacity: net,
