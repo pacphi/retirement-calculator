@@ -21,6 +21,8 @@ export const DEFAULT_PLAN = {
   pensionOn:false, pensionType:"drs", system:"TRS", plan:3, pYears:22, afc:170000,
   calstrsTier:"2at60", calpersTier:"classic2at55", militaryPlan:"highThree",
   genericPensionMonthly:0, genericCola:GENERIC_COLA_DEFAULT,
+  // CalSTRS only: count the 85% purchasing-power payments, which CalSTRS does not guarantee.
+  calstrsFloorOn:true,
   // "Does this job pay into Social Security?" per person. null = not answered: the engine
   // starts from the pension plan's flag in the registry (see ssJobCovered).
   ssCoveredA:null, ssCoveredB:null,

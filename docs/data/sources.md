@@ -6,7 +6,7 @@ This is the record of every outside page, file and service the project reads. It
 
 Data version **2026.3**, base year **2026**, released 2026-12-25.
 
-87 sources, 14 of them APIs.
+93 sources, 14 of them APIs.
 
 ## At a glance
 
@@ -14,13 +14,13 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Medicare Premium Growth Often Exceeds Inflation (reporting an analysis by Mary Johnson)](https://247wallst.com/investing/2026/02/28/medicare-premium-growth-often-exceeds-inflation/)<br>`247wallst.part-b-premium-growth` | 24/7 Wall St | web-page | D | ad-hoc | none (read by a person) | verified | 2026-12-25 |
 | [Which states tax Social Security benefits](https://www.aarp.org/social-security/faq/which-states-do-not-tax-benefits/)<br>`aarp.state-social-security-tax` | AARP | web-page | C | yearly | none (read by a person) | verified | 2026-12-25 |
-| [Retired pay benefit fact sheet](https://myarmybenefits.us.army.mil/Benefit-Library/Federal-Benefits/Retired-Pay?serv=122)<br>`army.retired-pay` | US Army | web-page | C | on-law-change | none (read by a person) | documented | — |
+| [Retired pay benefit fact sheet](https://myarmybenefits.us.army.mil/Benefit-Library/Federal-Benefits/Retired-Pay?serv=122)<br>`army.retired-pay` | US Army | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Regional Price Parities by state and metro area](https://bea.gov/products/regional-price-parities-state-and-metro-area)<br>`bea.regional-price-parities` | U.S. Bureau of Economic Analysis | api | A | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Average price data (food, utilities, motor fuel)](https://www.bls.gov/cpi/factsheets/average-prices.htm)<br>`bls.average-prices` | U.S. Bureau of Labor Statistics | web-page | A | monthly | none (read by a person) | verified | 2026-12-25 |
 | [BLS Public Data API (consumer price indexes)](https://www.bls.gov/developers/api_faqs.htm)<br>`bls.public-data-api` | U.S. Bureau of Labor Statistics | api | A | monthly | none (read by a person) | verified | 2026-12-25 |
-| [Benefit factor charts](https://www.calpers.ca.gov/members/retirement-benefits/benefit-factor-charts)<br>`calpers.benefit-factors` | CalPERS | web-page | C | on-law-change | none (read by a person) | documented | — |
+| [Benefit factor charts](https://www.calpers.ca.gov/members/retirement-benefits/benefit-factor-charts)<br>`calpers.benefit-factors` | CalPERS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Cost-of-living adjustment (COLA)](https://calpers.ca.gov/retirees/cost-of-living/cola)<br>`calpers.cola` | CalPERS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
-| [The Age Factor](https://www.calstrs.com/files/27c793b44/theagefactor.pdf)<br>`calstrs.age-factor` | CalSTRS | file | C | on-law-change | none (read by a person) | documented | — |
+| [The Age Factor](https://www.calstrs.com/files/27c793b44/theagefactor.pdf)<br>`calstrs.age-factor` | CalSTRS | file | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Inflation protection](https://calstrs.com/inflation-protection)<br>`calstrs.inflation-protection` | CalSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Social Security: what you need to know](https://www.calstrs.com/social-security-what-you-need-to-know)<br>`calstrs.social-security` | CalSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Cost of Care Survey](https://www.carescout.com/cost-of-care)<br>`carescout.cost-of-care` | CareScout | web-page | B | yearly | none (read by a person) | documented | — |
@@ -29,7 +29,7 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | [National Health Expenditure projections](https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/projected)<br>`cms.nhe-projections` | Centers for Medicare & Medicaid Services, Office of the Actuary | file | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Medicare Parts A and B premiums and deductibles (yearly fact sheet)](https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles)<br>`cms.part-b-premium` | Centers for Medicare & Medicaid Services | web-page | B | yearly | none (read by a person) | documented | — |
 | [Overseas cost-of-living allowance index by location](https://www.travel.dod.mil/Allowances/Overseas-Cost-of-Living-Allowance/Overseas-COLA-Tables/)<br>`dod.overseas-cola` | U.S. Department of Defense, Defense Travel Management Office | web-page | C | monthly | none (read by a person) | verified | 2026-12-25 |
-| [Military retired pay and COLA](https://militarypay.defense.gov/Pay/Retirement/calc)<br>`dod.retired-pay-cola` | US Department of Defense | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [Military retired pay and COLA](https://militarypay.defense.gov/pay/retirement)<br>`dod.retired-pay-cola` | US Department of Defense | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [EIU Worldwide Cost of Living (commercial)](https://www.eiu.com)<br>`eiu.worldwide-cost-of-living` | Economist Intelligence Unit | web-page | C | yearly | none (read by a person) | documented | — |
 | [Correction coefficients for EU staff by city (datasets prc_colc_tot and prc_colc_ext, Brussels = 100)](https://ec.europa.eu/eurostat/web/civil-servants-remuneration/correction-coefficients)<br>`eurostat.duty-station-correction-coefficients` | Eurostat | api | B | twice-yearly | none (read by a person) | verified | 2026-12-25 |
 | [Correction coefficients for pensioners by country (dataset prc_colc_nat, Belgium = 100)](https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_nat_esms.htm)<br>`eurostat.pensioner-correction-coefficients` | Eurostat | api | A | twice-yearly | `tools/refresh/jobs/eurostat-pensioner-coefficients.mjs` (fixture-tested) | verified | 2026-12-25 |
@@ -56,14 +56,16 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | [Internet TAXSIM](https://taxsim.nber.org/taxsim35)<br>`nber.taxsim` | National Bureau of Economic Research | manual | B | ad-hoc | none (read by a person) | documented | — |
 | [Cost of living data (licence terms)](https://www.numbeo.com/premium/commercial-license)<br>`numbeo.cost-of-living` | Numbeo | web-page | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
 | [Numbeo terms of use, Data API and academic licence](https://www.numbeo.com/common/terms_of_use.jsp)<br>`numbeo.data-api` | Numbeo | web-page | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
+| [New Law Impacts Tier 6 Members (Chapter 58 of the Laws of 2026)](https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/)<br>`nystrs.2026-legislation` | NYSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Cost-of-living adjustment](https://nystrs.org/Retirees/Cost-of-Living-Adjustment)<br>`nystrs.cola` | NYSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
-| [Tier 6 overview](https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf)<br>`nystrs.tier6` | NYSTRS | file | C | on-law-change | none (read by a person) | documented | — |
+| [Tier 6 overview](https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf)<br>`nystrs.tier6` | NYSTRS | file | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Tier 6 early-retirement reduction and the 2026 law change](https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/)<br>`nystrs.tier6-early-retirement` | NYSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [OECD Health Statistics (health spending and long-term care)](https://www.oecd.org/en/data/datasets/oecd-health-statistics.html)<br>`oecd.health-statistics` | OECD | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Price level indices and monthly comparative price levels](https://www.oecd.org/en/data/indicators/price-level-indices.html)<br>`oecd.price-level-indices` | OECD | web-page | A | monthly | none (read by a person) | verified | 2026-12-25 |
 | [Relative regional consumer price levels (UK = 100)](https://www.ons.gov.uk/economy/inflationandpriceindices/articles/relativeregionalconsumerpricelevelsuk/2016)<br>`ons.regional-price-levels` | UK Office for National Statistics | web-page | C | ad-hoc | none (read by a person) | documented | — |
-| [FERS computation and eligibility](https://www.opm.gov/retirement-center/fers-information/computation/)<br>`opm.fers` | OPM | web-page | C | on-law-change | none (read by a person) | documented | — |
+| [FERS computation and eligibility](https://www.opm.gov/retirement-center/fers-information/computation/)<br>`opm.fers` | OPM | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [How the cost-of-living adjustment is determined](https://opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined)<br>`opm.fers-cola` | OPM | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [FERS eligibility](https://www.opm.gov/retirement-center/fers-information/eligibility/)<br>`opm.fers-eligibility` | OPM | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [PolicyEngine US (open-source tax and benefit model)](https://pypi.org/project/policyengine-us/)<br>`policyengine.us` | PolicyEngine | manual | B | ad-hoc | none (read by a person) | documented | — |
 | [Minimum wage announcement for 2026](https://portugal.gov.pt/en/gc25/communication/news/government-increases-minimum-wage-to-920-euros-in-2026)<br>`portugal-gov.minimum-wage` | Government of Portugal | web-page | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Public Plans Database API](https://publicplansdata.org/public-plans-database/api/)<br>`ppd.public-plans-data` | Public Plans Data (Center for Retirement Research at Boston College and partners) | api | C | yearly | none (read by a person) | verified | 2026-12-25 |
@@ -88,12 +90,16 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | [Treasury Reporting Rates of Exchange (Fiscal Data API)](https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange)<br>`treasury.fiscal-data-fx` | U.S. Treasury, Bureau of the Fiscal Service | api | A | quarterly | `tools/refresh/jobs/treasury-fx.mjs` (fixture-tested) | verified | 2026-12-25 |
 | [International tax and treaties](https://home.treasury.gov/policy-issues/tax-policy/international-tax)<br>`treasury.tax-treaties` | US Treasury | web-page | C | on-law-change | none (read by a person) | documented | — |
 | [Benefit enhancements FAQs](https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx)<br>`tx-trs.benefit-enhancements` | Texas TRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
-| [Retirement eligibility requirements](https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements)<br>`tx-trs.eligibility` | Texas TRS | web-page | C | on-law-change | none (read by a person) | documented | — |
+| [TRS Benefits Handbook](https://trs.texas.gov/TRS%20Documents/benefits_handbook.pdf)<br>`tx-trs.benefits-handbook` | Texas TRS | file | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [TRS early-age reduction factors, figure for 34 TAC 29.11(b)](https://texreg.sos.state.tx.us/fids/202302757-1.pdf)<br>`tx-trs.early-age-factors` | Texas Secretary of State (Texas Register), for Texas TRS | file | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [Retirement eligibility requirements](https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements)<br>`tx-trs.eligibility` | Texas TRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [New hire information (Social Security participation)](https://www.trs.texas.gov/learning-resources/life-and-job-changes/job-changes/new-hire)<br>`tx-trs.social-security` | Texas TRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [TRS Benefits Tier Guide](https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf)<br>`tx-trs.tier-guide` | Texas TRS | file | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Global Investment Returns Yearbook, summary edition](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf)<br>`ubs.global-investment-returns-yearbook` | UBS (Dimson, Marsh and Staunton) | file | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Retail price indices by duty station (New York = 100)](https://icsc.un.org/Home/DataRPI)<br>`un.icsc-retail-price-indices` | United Nations International Civil Service Commission (ICSC) | web-page | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
 | [Administrative factors (early-retirement and survivor option tables)](https://www.drs.wa.gov/sitemap/adminfactors/)<br>`wa-drs.admin-factors` | Washington DRS | file | C | yearly | none (read by a person) | documented | 2026-07-09 |
 | [Cost-of-living adjustments (COLA)](https://www.drs.wa.gov/life/retired/cola/)<br>`wa-drs.cola` | Washington DRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [TRS Plan 2 and Plan 3 member pages](https://www.drs.wa.gov/plan/trs2/)<br>`wa-drs.trs-plan-pages` | Washington DRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [WhereNext open data (compiled country cost-of-living datasets)](https://getwherenext.com/data)<br>`wherenext.open-data` | WhereNext | file | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
 | [Global Health Expenditure Database](https://apps.who.int/nha/database)<br>`who.global-health-expenditure` | World Health Organization | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [International Comparison Program (benchmark price surveys)](https://www.worldbank.org/en/programs/icp/data)<br>`worldbank.icp` | World Bank | web-page | B | ad-hoc | none (read by a person) | documented | — |
@@ -169,6 +175,7 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | `nber.taxsim` | Not read. Older TAXSIM pages ask that the paper and address be cited when results are published. | — |
 | `numbeo.cost-of-living` | Free for personal, academic and journalistic use with appropriate credit. The page says commercial use, including internal business applications, requires a paid subscription. Plans shown on 2026-12-25: 3,000 USD a year (single user) and 6,400 USD a year (multiple users), before VAT. The data API is a separate subscription. | — |
 | `numbeo.data-api` | Terms of use: 'Use of Numbeo data is free for personal use', with a link back when reused on blogs, websites or social media. Academic and media reuse 'must give appropriate credit'. Scraping, crawling and other automated collection are 'strictly prohibited' without prior written permission. Copying, distributing or creating derivative works from the data is barred unless the terms, another licence or written permission allow it. Paid plans grant 'a non-exclusive, non-transferable, worldwide, limited commercial license'. | — |
+| `nystrs.2026-legislation` | State agency publication. | — |
 | `nystrs.cola` | State agency publication. | — |
 | `nystrs.tier6` | State agency publication. | — |
 | `nystrs.tier6-early-retirement` | State agency publication. | — |
@@ -177,6 +184,7 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | `ons.regional-price-levels` | Not read. | — |
 | `opm.fers` | US government work; no licence needed. | — |
 | `opm.fers-cola` | US government work; no licence needed. | — |
+| `opm.fers-eligibility` | US government work; no licence needed. | — |
 | `policyengine.us` | A package index listing seen in search results gives the licence as AGPL-3.0. Confirm on the project page before bundling any of its code or data. | — |
 | `portugal-gov.minimum-wage` | Government publication; cited by link. | — |
 | `ppd.public-plans-data` | Terms of Use are at https://publicplansdata.org/terms-of-use. They were not read. | — |
@@ -201,12 +209,16 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | `treasury.fiscal-data-fx` | The API documentation says the data is free and without restriction, for commercial or non-commercial use. | — |
 | `treasury.tax-treaties` | US government work; no licence needed. | — |
 | `tx-trs.benefit-enhancements` | State agency publication. | — |
+| `tx-trs.benefits-handbook` | State agency publication. | — |
+| `tx-trs.early-age-factors` | State government publication. | — |
 | `tx-trs.eligibility` | State agency publication. | — |
 | `tx-trs.social-security` | State agency publication. | — |
+| `tx-trs.tier-guide` | State agency publication. | — |
 | `ubs.global-investment-returns-yearbook` | Commercial publication; cited by link only. Do not copy its tables or charts. | — |
 | `un.icsc-retail-price-indices` | The site's terms, as read on the page, allow 'personal, non-commercial use, without any right to resell or redistribute', and forbid compiling or creating derivative works. The index files sit behind a login. | — |
 | `wa-drs.admin-factors` | State government publication. | — |
 | `wa-drs.cola` | State agency publication. | — |
+| `wa-drs.trs-plan-pages` | State government publication. | — |
 | `wherenext.open-data` | The page offers its datasets under CC BY 4.0: 'Use them for anything, also paid work, if you name WhereNext and link to the page'. It adds: 'Figures from the World Bank, OECD, WHO and others keep their own terms.' | — |
 | `who.global-health-expenditure` | No licence is stated on the page read. It says the data has 'open access to the public'. | — |
 | `worldbank.icp` | The data catalogue entry for the 2021 cycle, as shown in search results, lists 'License: Creative Commons Attribution 4.0'. The catalogue page itself was not opened. | — |
@@ -271,7 +283,7 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 - Publisher: US Army
 - Address: <https://myarmybenefits.us.army.mil/Benefit-Library/Federal-Benefits/Retired-Pay?serv=122>
 - Published: Set in law
-- Status: **documented**. Link carried over from the earlier research brief. Not re-read in the December 2026 audit.
+- Status: **verified**, checked 2026-12-25. Read through a web fetch tool on 2026-12-25: the Final Pay, High-36, REDUX and Blended Retirement System formulas, the 20-year requirement, and the 24-year example (60%). The Army's Blended Retirement System page (same site) was read for the 2% a year formula.
 - Feeds 4 parameters: `pension.military.brs_multiplier`, `pension.military.high3_base`, `pension.military.high3_per_year`, `pension.military.min_years`
 
 Review prompt:
@@ -373,7 +385,7 @@ Return a table: parameter id | value | effective date | quoted text | address.
 - Publisher: CalPERS
 - Address: <https://www.calpers.ca.gov/members/retirement-benefits/benefit-factor-charts>
 - Published: Changes only with legislation or contract
-- Status: **documented**. Link carried over from the earlier research brief. Not re-read in the December 2026 audit.
+- Status: **verified**, checked 2026-12-25. Opened the chart list in a browser on 2026-12-25. Read the Local Miscellaneous 2% at 55 chart live as a page image (every row of the exact-year column), and the State Miscellaneous & Industrial 2% at 62 chart through a web fetch tool (stored copy fetched 2026-10-19). The registry's two tables are these two charts; no other CalPERS formula was read. The older address ending benefit-factors-local-misc-2-at-55 no longer opens.
 - Feeds 2 parameters: `pension.calpers.age_factor_classic_2at55`, `pension.calpers.age_factor_pepra_2at62`
 
 Review prompt:
@@ -421,7 +433,7 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 - Publisher: CalSTRS
 - Address: <https://www.calstrs.com/files/27c793b44/theagefactor.pdf>
 - Published: Changes only with legislation
-- Status: **documented**. Link carried over from the earlier research brief. Not re-read in the December 2026 audit.
+- Status: **verified**, checked 2026-12-25. Read through a web fetch tool on 2026-12-25 (stored copy fetched 2026-12-24): both age factor tables at every whole age, the career factor rule and cap, and four benefit illustrations. The monthly steps inside each year of age were not transcribed.
 - Feeds 4 parameters: `pension.calstrs.age_factor_2at60`, `pension.calstrs.age_factor_2at62`, `pension.calstrs.age_factor_cap`, `pension.calstrs.career_factor_bonus`
 
 Review prompt:
@@ -643,9 +655,9 @@ Return a table: parameter id | value | effective date | quoted text | address.
 
 - Id: `dod.retired-pay-cola` (file `data/sources/dod.retired-pay-cola.yaml`)
 - Publisher: US Department of Defense
-- Address: <https://militarypay.defense.gov/Pay/Retirement/calc>
+- Address: <https://militarypay.defense.gov/pay/retirement>
 - Published: Changes only when the law or plan rules change
-- Status: **verified**, checked 2026-12-25. The page could not be opened directly on 25 December 2026. Read as an excerpt returned by a web search of the same page: under the Final Pay, High-36 and Blended Retirement System plans the annual COLA equals the percentage increase in the CPI; under REDUX it is reduced.
+- Status: **verified**, checked 2026-12-25. Read through a web fetch tool on 2026-12-25 (stored copy, fetch date not given): under the Final Pay, High-36 and BRS plans the annual COLA equals the percentage increase in the CPI; under REDUX it is normally one point lower. The department's COLA page (https://militarypay.defense.gov/Pay/Retirement/Cola/) was also read: the adjustment takes effect each December 1 and is never negative.
 - Feeds 1 parameter: `pension.military.cola`
 
 Review prompt:
@@ -1330,6 +1342,31 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
+### New Law Impacts Tier 6 Members (Chapter 58 of the Laws of 2026)
+
+- Id: `nystrs.2026-legislation` (file `data/sources/nystrs.2026-legislation.yaml`)
+- Publisher: NYSTRS
+- Address: <https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/>
+- Published: One-off notice of a law change
+- Status: **verified**, checked 2026-12-25. Read through a web fetch tool on 2026-12-25 (stored copy fetched the same day), together with NYSTRS's 2026 Legislation page (https://www.nystrs.org/legislation/2026-legislation/): Tier 6 members with 30 or more years may retire at 58 without an age-related reduction, effective April 1, 2026; others at 63. Neither page says how a 30-year member who retires before 58 is reduced.
+- Feeds 2 parameters: `pension.nystrs.long_service_unreduced_age`, `pension.nystrs.long_service_years`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: New Law Impacts Tier 6 Members (Chapter 58 of the Laws of 2026) (NYSTRS)
+Open: https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/
+Find: the age and service at which a Tier 6 member may retire without an age-related reduction, the effective date, and how the pension is reduced for a member with 30 or more years who retires before 58
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year or membership tier each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
 ### Cost-of-living adjustment
 
 - Id: `nystrs.cola` (file `data/sources/nystrs.cola.yaml`)
@@ -1360,8 +1397,8 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 - Publisher: NYSTRS
 - Address: <https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf>
 - Published: Changes only with legislation
-- Status: **documented**. Link carried over from the earlier research brief. The December 2026 audit found the early-retirement figures in the registry do not match the published rule; see the correction in the change log.
-- Feeds 6 parameters: `pension.nystrs.long_service_unreduced_age`, `pension.nystrs.long_service_years`, `pension.nystrs.min_age`, `pension.nystrs.min_years`, `pension.nystrs.tier6_factor`, `pension.nystrs.unreduced_age`
+- Status: **verified**, checked 2026-12-25. Read through a web fetch tool on 2026-12-25 (stored copy fetched the same day): the pension factor by years of service, five-year vesting, reduced benefit from 55, unreduced at 63, the age factor table from 48% at 55 to 100% at 63, the five-year final average salary, and the worked examples. The overview predates the 2026 law that allows 58 with 30 years.
+- Feeds 4 parameters: `pension.nystrs.min_age`, `pension.nystrs.min_years`, `pension.nystrs.tier6_factor`, `pension.nystrs.unreduced_age`
 
 Review prompt:
 
@@ -1488,8 +1525,8 @@ Return a table: parameter id | value | effective date | quoted text | address.
 - Publisher: OPM
 - Address: <https://www.opm.gov/retirement-center/fers-information/computation/>
 - Published: Set in law
-- Status: **documented**. Link carried over from the earlier research brief. Not re-read in the December 2026 audit.
-- Feeds 3 parameters: `pension.fers.enhanced_multiplier`, `pension.fers.mra`, `pension.fers.standard_multiplier`
+- Status: **verified**, checked 2026-12-25. Read through a web fetch tool on 2026-12-25 (stored copy fetched the same day): the two formula rows (1 percent; 1.1 percent at 62 or older with 20 or more years) and the definition of the high-3 average salary. The page prints no worked dollar example.
+- Feeds 2 parameters: `pension.fers.enhanced_multiplier`, `pension.fers.standard_multiplier`
 
 Review prompt:
 
@@ -1527,6 +1564,31 @@ Rules:
 3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
 4. If the page has moved or a newer edition has replaced it, report the new address and stop.
 5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### FERS eligibility
+
+- Id: `opm.fers-eligibility` (file `data/sources/opm.fers-eligibility.yaml`)
+- Publisher: OPM
+- Address: <https://www.opm.gov/retirement-center/fers-information/eligibility/>
+- Published: Set in law
+- Status: **verified**, checked 2026-12-25. Read through a web fetch tool on 2026-12-25 (stored copy fetched the same day): the minimum retirement age table by birth year, the immediate-retirement combinations (62 with 5 years, 60 with 20, minimum retirement age with 30 or with 10), and the 5% a year cut under 62 on the 10-year path.
+- Feeds 1 parameter: `pension.fers.mra`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: FERS eligibility (OPM)
+Open: https://www.opm.gov/retirement-center/fers-information/eligibility/
+Find: the minimum retirement age for each year of birth, each immediate-retirement age and service combination, and the reduction on the minimum-retirement-age-with-10-years path
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year or membership tier each value applies to.
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
@@ -1961,7 +2023,7 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 - Publisher: STRS Ohio
 - Address: <https://www.strsoh.org/during-your-career/eligibility-requirements.html>
 - Published: Changes with board action
-- Status: **documented**. Link carried over from the earlier research brief. Not re-read in the December 2026 audit.
+- Status: **documented**. The live page sits behind a human check and could not be opened on 2026-12-25 by fetch or by browser. A stored copy that did open is an older edition ('on or after 6/1/2024: any age and 34 years'). The current schedule (32 years to May 1, 2035, then 33, then 34 from June 1, 2037) was seen only in search-engine excerpts of STRS Ohio's own pages. The age-65-with-5-years rule is the same in every copy seen, and a stored copy of the 2024-2025 plan summary (https://strsoh.org/_pdfs/20-101.pdf) gives the formula: all years of service x 2.2% of a five-year final average salary.
 - Feeds 4 parameters: `pension.ohio-strs.multiplier`, `pension.ohio-strs.unreduced_age`, `pension.ohio-strs.unreduced_long_service_years`, `pension.ohio-strs.unreduced_min_years`
 
 Review prompt:
@@ -2129,14 +2191,64 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
+### TRS Benefits Handbook
+
+- Id: `tx-trs.benefits-handbook` (file `data/sources/tx-trs.benefits-handbook.yaml`)
+- Publisher: Texas TRS
+- Address: <https://trs.texas.gov/TRS%20Documents/benefits_handbook.pdf>
+- Published: Reissued after each legislative session
+- Status: **verified**, checked 2026-12-25. Read through a web fetch tool on 2026-12-25 (stored copy fetched 2026-12-22): the standard annuity formula and the worked example on page 32 (age 62, 23 years, $56,000 average salary, $29,624 a year), and the tier pages 26 to 31. The handbook points to TRS Rule 29.11 for the early-age tables and does not print them.
+- Feeds 1 parameter: `pension.tx-trs.multiplier`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: TRS Benefits Handbook (Texas TRS)
+Open: https://trs.texas.gov/TRS%20Documents/benefits_handbook.pdf
+Find: the standard annuity formula, the multiplier, the worked example, and where the early-age reduction tables are published
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year or membership tier each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### TRS early-age reduction factors, figure for 34 TAC 29.11(b)
+
+- Id: `tx-trs.early-age-factors` (file `data/sources/tx-trs.early-age-factors.yaml`)
+- Publisher: Texas Secretary of State (Texas Register), for Texas TRS
+- Address: <https://texreg.sos.state.tx.us/fids/202302757-1.pdf>
+- Published: Reissued when TRS adopts new actuarial tables; this edition is effective September 1, 2023
+- Status: **verified**, checked 2026-12-25. Read through a web fetch tool on 2026-12-25 from a stored copy (fetch date not given); the page would not open in a browser that day. Read: the title (factors based on 7.00% interest, effective September 1, 2023), which members each table covers, the whole-age values 55 to 64 for the 5 to 15 years table and the 16 to 19 years tables, the monthly rows for ages 55, 60 and 64, and the 5% a year rules for 30 or more years. Not read: the other monthly rows and the tables for grandfathered members with 20 or more years.
+- Feeds 1 parameter: `pension.tx-trs.early_age_table`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: TRS early-age reduction factors, figure for 34 TAC 29.11(b) (Texas Secretary of State (Texas Register), for Texas TRS)
+Open: https://texreg.sos.state.tx.us/fids/202302757-1.pdf
+Find: for the 5 to 15 years of service table, the percentage at each age from 55 to 64 (and the monthly steps); which members each table applies to; and the reduction rules for members with 30 or more years or the Rule of 80
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year or membership tier each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
 ### Retirement eligibility requirements
 
 - Id: `tx-trs.eligibility` (file `data/sources/tx-trs.eligibility.yaml`)
 - Publisher: Texas TRS
 - Address: <https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements>
 - Published: Changes only with legislation
-- Status: **documented**. Link carried over from the earlier research brief. Not re-read in the December 2026 audit.
-- Feeds 9 parameters: `pension.tx-trs.early_reduction_per_year`, `pension.tx-trs.long_service_floor_age`, `pension.tx-trs.long_service_reduction_per_year`, `pension.tx-trs.long_service_years`, `pension.tx-trs.min_early_age`, `pension.tx-trs.min_years`, `pension.tx-trs.multiplier`, `pension.tx-trs.normal_age`, `pension.tx-trs.rule_of_80`
+- Status: **verified**, checked 2026-12-25. Read through a web fetch tool on 2026-12-25 (stored copy fetched 2026-11-25): normal-age and early-age rules for each membership group, including 65 with five years, 62 with the Rule of 80 for the newest group, and 5% for each year under 62. The page has no table of early-age percentages and no formula.
+- Feeds no parameter yet (reference or cross-check only).
 
 Review prompt:
 
@@ -2174,6 +2286,31 @@ Rules:
 3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
 4. If the page has moved or a newer edition has replaced it, report the new address and stop.
 5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### TRS Benefits Tier Guide
+
+- Id: `tx-trs.tier-guide` (file `data/sources/tx-trs.tier-guide.yaml`)
+- Publisher: Texas TRS
+- Address: <https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf>
+- Published: Changes only with legislation
+- Status: **verified**, checked 2026-12-25. Read through a web fetch tool on 2026-12-25 (stored copy fetched 2026-12-20): who is in each of the six tiers, normal-age and early-age eligibility, the size of early-age cuts in words, and whether a three-year or five-year salary average applies. On 2026-12-25 the address redirected to https://trs.texas.gov/files/migrated/benefits-tier-guide.pdf, which opened in a browser (cover page seen). The guide has no table of early-age percentages; those are in TRS Rule 29.11.
+- Feeds 7 parameters: `pension.tx-trs.long_service_years`, `pension.tx-trs.min_early_age`, `pension.tx-trs.min_years`, `pension.tx-trs.normal_age`, `pension.tx-trs.rule_of_80`, `pension.tx-trs.rule_of_80_reduction_per_year`, `pension.tx-trs.unreduced_age`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: TRS Benefits Tier Guide (Texas TRS)
+Open: https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf
+Find: for Tier 5: who is in it, the normal-age retirement rules, the early-age retirement rules, each statement about how much an early pension is cut, and how many years of salary are averaged
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year or membership tier each value applies to.
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
@@ -2235,8 +2372,8 @@ Return a table: parameter id | value | effective date | quoted text | address.
 - Publisher: Washington DRS
 - Address: <https://www.drs.wa.gov/sitemap/adminfactors/>
 - Published: Workbook reissued each year
-- Status: **documented**, checked 2026-07-09. The survivor-option table was checked against the 2026 workbook on 2026-07-09 (recorded in the repo). The early-retirement tables were not re-read in the December 2026 audit.
-- Feeds 3 parameters: `pension.wa-drs.erf_30_plus`, `pension.wa-drs.erf_under_30`, `pension.wa-drs.survivor_factors`
+- Status: **documented**, checked 2026-07-09. The survivor-option table was checked against the 2026 workbook on 2026-07-09 (recorded in the repo). On 2026-12-25 the page listing was read (2026 and 2027 workbooks are posted) but the workbooks themselves could not be opened, so the four-decimal early-retirement factors were not re-read. See wa-drs.trs-plan-pages for what was checked on DRS's plan pages.
+- Feeds 2 parameters: `pension.wa-drs.erf_under_30`, `pension.wa-drs.survivor_factors`
 
 Review prompt:
 
@@ -2274,6 +2411,31 @@ Rules:
 3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
 4. If the page has moved or a newer edition has replaced it, report the new address and stop.
 5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### TRS Plan 2 and Plan 3 member pages
+
+- Id: `wa-drs.trs-plan-pages` (file `data/sources/wa-drs.trs-plan-pages.yaml`)
+- Publisher: Washington DRS
+- Address: <https://www.drs.wa.gov/plan/trs2/>
+- Published: Updated when factors or rules change; DRS says factors follow the State Actuary's figures
+- Status: **verified**, checked 2026-12-25. Read the TRS Plan 2 page (stored copy fetched 2026-12-21) and the TRS Plan 3 page (https://www.drs.wa.gov/plan/trs3/, stored copy fetched 2026-12-22) through a web fetch tool on 2026-12-25: the 2% and 1% formulas, the 60-month average, vesting, early retirement from 55 with 20 years (Plan 2) or 10 years (Plan 3), the 5% early-retirement table for 30 or more years, the whole-percent table for under 30 years, and four worked examples. The fetch tool returns a transcription, not the raw page.
+- Feeds 1 parameter: `pension.wa-drs.erf_30_plus`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: TRS Plan 2 and Plan 3 member pages (Washington DRS)
+Open: https://www.drs.wa.gov/plan/trs2/
+Find: the benefit formula, vesting, early retirement eligibility, every early retirement factor table (under 30 years; 30 or more years for members who joined before and after May 1, 2013) and every worked example
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year or membership tier each value applies to.
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 

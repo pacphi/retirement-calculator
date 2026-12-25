@@ -805,24 +805,24 @@ describe("numeric guards (mutation hardening)", () => {
   it("txTrsPensionAnnual is unreduced at 65+5yrs or Rule-of-80, and reduced otherwise", () => {
     expect(txTrsPensionAnnual(65, 20, 100000)).toBeCloseTo(0.023 * 20 * 100000, 6);
     expect(txTrsPensionAnnual(62, 18, 100000)).toBeCloseTo(0.023 * 18 * 100000, 6); // Rule of 80, unreduced
-    // 55 + 5yrs, Rule of 80 NOT met (55+5=60 < 80): reduced 5%/yr below the true unreduced age 65 -> 10 years short
-    const expected55 = 0.023 * 5 * 100000 * (1 - 10 * 0.05);
+    // 55 with 5 years, no Rule of 80: TRS's early-age table pays 47% at 55 (it was a flat
+    // 5% a year below 65, i.e. 50%, until the December 2026 check against TRS Rule 29.11).
+    const expected55 = 0.023 * 5 * 100000 * 0.47;
     expect(txTrsPensionAnnual(55, 5, 100000)).toBeCloseTo(expected55, 2);
     expect(txTrsPensionAnnual(50, 2, 100000)).toBe(0); // ineligible
   });
 
   it("txTrsPensionAnnual still reduces a member aged 62-64 who is eligible only via the early path (Rule of 80 not met)", () => {
-    // age 63, 6 years: 63+6=69 < 80, so Rule of 80 is NOT met -- eligible only via the early
-    // 55+/5yr path even though age >= 62, so this must be reduced, not paid in full.
+    // 63 + 6 = 69: no Rule of 80, so no full pension at 62-64. TRS's table pays 87% at 63.
     const factor = txTrsReductionFactor(63, 6);
-    expect(factor).toBeLessThan(1); // regression guard for the age-62-64 full-pension bug
-    expect(factor).toBeCloseTo(1 - 2 * 0.05, 6); // 65 - 63 = 2 years short, 5%/yr
+    expect(factor).toBeCloseTo(0.87, 6);
+    expect(factor).toBeLessThan(1);
     expect(txTrsPensionAnnual(63, 6, 100000)).toBeCloseTo(0.023 * 6 * 100000 * factor, 6);
   });
 
-  it("txTrsEligibilityNote is empty when eligible and explains the paths when not", () => {
+  it("txTrsEligibilityNote is empty when paid in full and explains the paths when not eligible", () => {
     expect(txTrsEligibilityNote(65, 5)).toBe("");
-    expect(txTrsEligibilityNote(50, 2)).toMatch(/55.*30.*65/s);
+    expect(txTrsEligibilityNote(50, 2)).toMatch(/5 or more years.*65.*80.*55.*30/s);
   });
 
   // --- pension.js: NYSTRS Tier 6 ---

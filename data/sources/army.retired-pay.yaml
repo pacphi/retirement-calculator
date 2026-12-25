@@ -22,9 +22,11 @@ tier: C
 cadence: on-law-change
 release_timing: Set in law
 job: null
-status: documented
-checked: null
-checked_how: Link carried over from the earlier research brief. Not re-read in the December 2026 audit.
+status: verified
+checked: 2026-12-25
+checked_how: "Read through a web fetch tool on 2026-12-25: the Final Pay, High-36, REDUX and Blended
+  Retirement System formulas, the 20-year requirement, and the 24-year example (60%). The Army's Blended
+  Retirement System page (same site) was read for the 2% a year formula."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 

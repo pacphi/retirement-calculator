@@ -60,6 +60,8 @@ export function benefits(i) {
   // functions. Do NOT reuse `erf` generically to reduce a non-DRS pension a second time --
   // that would double-apply the reduction.
   let pension = 0, erf = 1, pensionNote = "";
+  // Calendar year of the first pension payment (the base year for a pension already being paid).
+  const pensionStartYear = TAX_YEAR + Math.max(0, (Number(i.pensionAge) || 0) - (Number(i.ageB) || 0));
   if (i.pensionOn) {
     switch (pensionType) {
       case "fers":
@@ -87,8 +89,9 @@ export function benefits(i) {
         pensionNote = nystrsEligibilityNote(i.pensionAge, i.pYears);
         break;
       case "ohiostrs":
-        pension = ohioStrsPensionAnnual(i.pensionAge, i.pYears, resolveAfc(i));
-        pensionNote = ohioStrsEligibilityNote(i.pensionAge, i.pYears);
+        // STRS Ohio's service requirement depends on the calendar year the pension starts.
+        pension = ohioStrsPensionAnnual(i.pensionAge, i.pYears, resolveAfc(i), pensionStartYear);
+        pensionNote = ohioStrsEligibilityNote(i.pensionAge, i.pYears, pensionStartYear);
         break;
       case "military":
         pension = militaryPensionAnnual(i.pYears, resolveAfc(i), i.militaryPlan || "highThree");
@@ -307,7 +310,9 @@ export function simulate(i, ssOpt) {
   // What the pension buys after it starts. Each plan's cost-of-living rule comes from the
   // registry; a pension that rises by less than prices shrinks in today's dollars each year.
   // The clock starts at the first payment, or today for a pension already being paid.
-  const colaRule = pensionColaRule(i.pensionType);
+  // i.calstrsFloorOn === false shows a CalSTRS pension without the 85% purchasing-power
+  // payments, which CalSTRS does not guarantee. Absent or true keeps them (the default).
+  const colaRule = pensionColaRule(i.pensionType, { unguaranteedFloor: i.calstrsFloorOn !== false });
   const pensionStartAgeB = Math.max(Number(i.pensionAge) || 0, i.ageB);
   const pensionColaFactor = (rule, yearsPaid, ageAtStart, yearsUntilStart, startBenefit) => pensionRealFactor(rule, {
     yearsPaid, ageAtStart, inflation: i.inflation, userCola: i.genericCola, startBenefit, yearsUntilStart,

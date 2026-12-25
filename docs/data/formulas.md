@@ -6,7 +6,7 @@ Each entry is one calculation the app performs: what it does in plain words, whe
 
 Data version **2026.3**, base year **2026**, released 2026-12-25.
 
-33 calculations. Referee run: 10. Partly run: 6. Not run: 2. No referee exists: 15. Verified on a recorded date: 15. Known issues still open: 2.
+33 calculations. Referee run: 12. Partly run: 4. Not run: 2. No referee exists: 15. Verified on a recorded date: 18. Known issues still open: 2.
 
 ## At a glance
 
@@ -16,15 +16,15 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | The headline income number<br>`headline.steady-state` | Our own arithmetic | — | None exists | not verified | none |
 | Housing: rent, mortgage and owning<br>`housing.costs` | Our own arithmetic | — | None exists | 2026-12-25 | none |
 | An inherited home: sell it, rent it out, or live in it<br>`inheritance.property` | Our assumption | — | None exists | not verified | 1 |
-| California public employees' pension (CalPERS)<br>`pension.calpers` | An outside rule | Worked example in CalPERS PERSpective | Partly run | not verified | none |
+| California public employees' pension (CalPERS)<br>`pension.calpers` | An outside rule | CalPERS benefit factor charts and a worked example in CalPERS PERSpective | Run | 2026-12-25 | none |
 | California teachers' pension (CalSTRS)<br>`pension.calstrs` | An outside rule | Examples printed in CalSTRS's "The Age Factor" and presentation slides | Run | 2026-12-25 | none |
 | What a pension buys as prices rise (cost-of-living rules)<br>`pension.cola` | An outside rule | — | None exists | 2026-12-25 | none |
-| Federal employee pension (FERS)<br>`pension.fers` | An outside rule | — | None exists | not verified | none |
+| Federal employee pension (FERS)<br>`pension.fers` | An outside rule | — | None exists | 2026-12-25 | none |
 | Any other pension (amount entered by the user)<br>`pension.generic` | Our own arithmetic | — | None exists | not verified | none |
 | Military retired pay<br>`pension.military` | An outside rule | Examples printed by the US Army and the Department of Defense | Run | 2026-12-25 | none |
 | New York teachers' pension (NYSTRS Tier 6)<br>`pension.nystrs` | An outside rule | Age factor table and examples on NYSTRS's Tier 6 page | Run | 2026-12-25 | none |
 | Ohio teachers' pension (STRS Ohio)<br>`pension.ohio-strs` | An outside rule | Worked example on STRS Ohio's Defined Benefit Plan page | Partly run | not verified | none |
-| Texas teachers' pension (TRS)<br>`pension.tx-trs` | An outside rule | Worked examples printed by Texas TRS | Partly run | not verified | none |
+| Texas teachers' pension (TRS)<br>`pension.tx-trs` | An outside rule | Worked examples printed by Texas TRS, and TRS's early-age reduction table | Run | 2026-12-25 | none |
 | Washington DRS pension (TRS Plans 2 and 3)<br>`pension.wa-drs` | An outside rule | Worked examples and tables on the DRS TRS Plan 2 page | Run | 2026-12-25 | none |
 | Monthly view and year milestones<br>`report.monthly-breakdown` | Our own arithmetic | — | None exists | not verified | none |
 | Investment returns<br>`returns.model` | Our assumption | Shiller US stock market data, 1871 to 2025 | Partly run | not verified | none |
@@ -144,10 +144,10 @@ Pension = years of service, times a benefit factor for your age, times final pay
 - Based on: an outside rule. [CalPERS, Benefit factor charts](https://www.calpers.ca.gov/members/retirement-benefits/benefit-factor-charts) (source `calpers.benefit-factors`)
 - Inputs: formula (2% at 55 or 2% at 62); age at retirement; years of service; final pay
 - Reads 2 registry values: `pension.calpers.age_factor_classic_2at55`, `pension.calpers.age_factor_pepra_2at62`
-- Referee: **Partly run** (Worked example in CalPERS PERSpective). One printed example reproduces (25 years at age 55 pays 50%). The other ages in both factor tables have no referee case.
+- Referee: **Run** (CalPERS benefit factor charts and a worked example in CalPERS PERSpective). One printed example reproduces (25 years at age 55 pays 50%). Both factor tables match CalPERS's charts at every whole age: Local Miscellaneous 2% at 55 (read live) and State Miscellaneous & Industrial 2% at 62.
 - Referee answers: `test/oracles/pensions/published.json`, checked by `test/oracles/pensions.test.js`
 - Tests: `src/calculatorCore.test.js`, `test/oracles/pensions.test.js`
-- Not verified against its rule source on a recorded date.
+- Verified 2026-12-25: Every whole-age row of both benefit factor charts was read on 2026-12-25 (the 2% at 55 chart live in a browser, the 2% at 62 chart from a stored copy) and matches the registry.
 
 What it leaves out:
 
@@ -166,16 +166,17 @@ Pension = years of service, times an age factor, times final pay. The age factor
 - Based on: an outside rule. [CalSTRS, The Age Factor](https://www.calstrs.com/files/27c793b44/theagefactor.pdf) (source `calstrs.age-factor`)
 - Inputs: benefit structure (2% at 60 or 2% at 62); age at retirement; years of service; final pay
 - Reads 4 registry values: `pension.calstrs.age_factor_2at60`, `pension.calstrs.age_factor_2at62`, `pension.calstrs.career_factor_bonus`, `pension.calstrs.age_factor_cap`
-- Referee: **Run** (Examples printed in CalSTRS's "The Age Factor" and presentation slides). Three printed examples reproduce (50%, 66% and 50% of final pay) and the age factors at 55, 56 and 57 match for both structures.
+- Referee: **Run** (Examples printed in CalSTRS's "The Age Factor" and presentation slides). Four printed examples reproduce (50%, 66%, 50% and 60% of final pay) and both age-factor tables match at every whole age.
 - Referee answers: `test/oracles/pensions/published.json`, checked by `test/oracles/pensions.test.js`
 - Tests: `src/calculatorCore.test.js`, `test/oracles/pensions.test.js`
-- Verified 2026-12-25: Three printed examples and six age-factor values reproduce. The other rows of the age-factor tables were not compared.
+- Verified 2026-12-25: Both age-factor tables at every whole age, the career factor and its cap, and four printed examples were read in CalSTRS's 'The Age Factor' on 2026-12-25 and reproduce.
 
 What it leaves out:
 
 - Ages are whole years; the plan sets the factor by year and month.
 - The cost of leaving a survivor benefit is not modeled.
 - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as prices rise" for what that rule leaves out.
+- CalSTRS tops pensions up to 85% of their first-year buying power but does not guarantee it. The app counts those payments unless the user switches them off in the Pension step.
 - CalSTRS members do not pay into Social Security in this job. The app asks about this in the Social Security step and sets the income-based estimate to zero unless the user says the job is covered.
 
 ### What a pension buys as prices rise (cost-of-living rules)
@@ -183,13 +184,13 @@ What it leaves out:
 Each pension plan has its own rule for yearly raises. If the raise is smaller than the rise in prices, the pension buys a little less every year. The app applies each plan's rule from the first payment on and shows the pension in today's dollars. A pension with no raise buys about 61% as much after 20 years of 2.5% inflation.
 
 - Id: `pension.cola` (file `data/formulas/pension.cola.yaml`)
-- Code: `src/finance/pension.js` (`pensionColaRule`, `colaYearlyRate`, `pensionRealFactor`)
+- Code: `src/finance/pension.js` (`pensionColaRule`, `colaYearlyRate`, `pensionRealFactor`, `pensionHasUnguaranteedFloor`)
 - Based on: an outside rule. [https://www.opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined](https://www.opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined)
 - Inputs: pension type; age when the pension starts; the plan's inflation rate; the yearly raise the user enters (for a pension typed in by hand)
 - Reads 10 registry values: `pension.wa-drs.cola`, `pension.fers.cola`, `pension.calstrs.cola`, `pension.calpers.cola`, `pension.tx-trs.cola`, `pension.nystrs.cola`, `pension.ohio-strs.cola`, `pension.military.cola`, `pension.generic.cola`, `pension.generic.cola_default`
 - Referee: **None exists**. No outside calculator applies these rules to a constant inflation rate. Each rule was read at the plan's own page (see the source on each pension.<system>.cola parameter); the arithmetic check is that a pension with no raise is worth 1/1.025^20 = 61% after 20 years.
 - Tests: `src/finance/audit-regressions.test.js`, `src/calculatorCore.test.js`
-- Verified 2026-12-25: Each plan's rule was read at the plan's own page on 2026-12-25 and recorded on its parameter, except the military rule, which came from a search excerpt of the Defense Department page (the page itself would not open). The code was compared with those rules when it was written; no outside calculator was run.
+- Verified 2026-12-25: Each plan's rule was read at the plan's own page on 2026-12-25 and recorded on its parameter. The military rule was read on the Department of Defense military pay site. The code was compared with those rules when it was written; no outside calculator was run.
 
 What it leaves out:
 
@@ -197,12 +198,12 @@ What it leaves out:
 - Raises are counted in whole years from the first payment. Plans pay them on set dates and often prorate the first one.
 - Washington DRS: inflation above the 3% cap is banked by the plan and can be paid later. With one inflation rate the bank never comes into play. The plan uses Seattle-area prices; the app uses the plan's one inflation rate.
 - FERS: no raise before 62, then the three-tier rule. Raises paid before 62 on disability, survivor and special-provision retirements are not modeled.
-- CalSTRS: 2% of the starting benefit each year, not compounded. The 85% purchasing-power payments are applied even though CalSTRS does not guarantee them. The app measures buying power with its own inflation rate, not the California price index.
+- CalSTRS: 2% of the starting benefit each year, not compounded. The 85% purchasing-power payments are counted by default even though CalSTRS does not guarantee them; a switch in the Pension step turns them off. The app measures buying power with its own inflation rate, not the California price index.
 - CalPERS: up to 2% a year, the rate most state and all school agencies contract for. Contracts of 3%, 4% or 5% and the purchasing-power allowance are not modeled.
 - Texas TRS: no automatic raise. One-time increases passed by the legislature are not modeled.
 - NYSTRS: half of inflation, between 1% and 3%, on the first $18,000 of the pension, once age and years-retired tests are met. The percentage is not rounded as the plan rounds it, and the $18,000 is treated as dollars of the year the pension starts.
 - STRS Ohio: no automatic raise. The board may grant one in any year; those are not modeled.
-- Military: rises with prices every year. The reduced raise for members who took the Career Status Bonus is not modeled.
+- Military: rises with prices every year (High-36 and the Blended Retirement System). The reduced raise under REDUX and the smaller first raise for a mid-year retirement are not modeled.
 - A pension typed in by hand uses the yearly raise the user enters. A blank box keeps pace with prices; the box is pre-filled with 0, because most private pensions have no automatic raise.
 - The same rule is applied to a survivor's share of the pension.
 
@@ -217,7 +218,7 @@ Pension = 1% of your highest three-year average pay for each year of service, or
 - Reads 3 registry values: `pension.fers.mra`, `pension.fers.standard_multiplier`, `pension.fers.enhanced_multiplier`
 - Referee: **None exists**. OPM prints the formula in words; no worked dollar example was found on its computation page. The rule as printed is checked as a rule.
 - Tests: `src/calculatorCore.test.js`, `test/oracles/pensions.test.js`
-- Not verified against its rule source on a recorded date.
+- Verified 2026-12-25: The two formula rows and the minimum retirement age table were read on OPM's FERS Computation and FERS Eligibility pages on 2026-12-25. OPM prints no worked dollar example.
 
 What it leaves out:
 
@@ -258,7 +259,7 @@ After 20 years of service: 50% of your highest three-year average pay, plus 2.5%
 - Referee: **Run** (Examples printed by the US Army and the Department of Defense). Three printed examples reproduce: 60% at 24 years and 50% at 20 years under High-3, 40% at 20 years under the Blended system.
 - Referee answers: `test/oracles/pensions/published.json`, checked by `test/oracles/pensions.test.js`
 - Tests: `src/calculatorCore.test.js`, `test/oracles/pensions.test.js`
-- Verified 2026-12-25: Three printed examples reproduce.
+- Verified 2026-12-25: Three printed examples reproduce. The formulas and the 20-year requirement were read on the US Army's Retired Pay page and the Department of Defense military pay site on 2026-12-25.
 
 What it leaves out:
 
@@ -278,56 +279,60 @@ Pension = a pension factor based on years of service, times final average salary
 - Referee: **Run** (Age factor table and examples on NYSTRS's Tier 6 page). The pension factor (55% for 30 years), the unreduced example ($57,000), the age-factor table at every age from 55 to 62 (48% at 55, 87% at 61) and the 30-years-at-55 example (26.4% of salary) all reproduce.
 - Referee answers: `test/oracles/pensions/published.json`, checked by `test/oracles/pensions.test.js`
 - Tests: `src/calculatorCore.test.js`, `test/oracles/pensions.test.js`
-- Verified 2026-12-25: The pension factor, the age-factor table and two worked examples printed on NYSTRS's Tier 6 page reproduce (test/oracles/pensions). The rule of 6.5% a year before 63 was read in the December 2026 audit.
+- Verified 2026-12-25: The pension factor, the age-factor table and two worked examples printed in NYSTRS's Tier 6 overview reproduce (read again 2026-12-25). The rule that 30 years allows an unreduced pension at 58 was read on NYSTRS's news and legislation pages for Chapter 58 of the Laws of 2026.
 
 What it leaves out:
 
 - Only Tier 6 is modeled (members who joined on or after April 1, 2012).
-- For a member with 30 or more years who retires before 58, the reduction is still measured from age 63. That case was not confirmed at the plan's page.
+- For a member with 30 or more years who retires before 58, the reduction is still measured from age 63. NYSTRS's pages on the 2026 law do not say how that case is cut, so this may understate that member's pension.
+- Final average salary is the five highest consecutive school years. Pay above the plan's caps is not removed.
 - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as prices rise" for what that rule leaves out.
 
 ### Ohio teachers' pension (STRS Ohio)
 
-Pension = 2.2% for each year of service, times final average salary. The app only works out the full, unreduced pension.
+Pension = 2.2% for each year of service, times final average salary (your five highest years). The app only works out the full, unreduced pension: age 65 with five years, or enough years of service at any age. 'Enough' is 32 years for pensions starting through May 2035, then 33, then 34 from June 2037.
 
 - Id: `pension.ohio-strs` (file `data/formulas/pension.ohio-strs.yaml`)
 - Code: `src/finance/pension.js` (`ohioStrsUnreducedEligible`, `ohioStrsPensionAnnual`, `ohioStrsEligibilityNote`)
 - Based on: an outside rule. [STRS Ohio, Eligibility requirements](https://www.strsoh.org/during-your-career/eligibility-requirements.html) (source `strs-ohio.eligibility`)
 - Inputs: age at retirement; years of service; final average salary
 - Reads 4 registry values: `pension.ohio-strs.multiplier`, `pension.ohio-strs.unreduced_age`, `pension.ohio-strs.unreduced_min_years`, `pension.ohio-strs.unreduced_long_service_years`
-- Referee: **Partly run** (Worked example on STRS Ohio's Defined Benefit Plan page). One printed example reproduces (34 years pays 74.8%). The eligibility ages have no referee case.
+- Referee: **Partly run** (Worked example on STRS Ohio's Defined Benefit Plan page). One printed example reproduces (34 years pays 74.8%). The eligibility schedule has no referee case and could not be read on the live page.
 - Referee answers: `test/oracles/pensions/published.json`, checked by `test/oracles/pensions.test.js`
-- Tests: `src/calculatorCore.test.js`, `test/oracles/pensions.test.js`
+- Tests: `src/calculatorCore.test.js`, `src/finance/pension-depth.test.js`, `test/oracles/pensions.test.js`
 - Not verified against its rule source on a recorded date.
 
 What it leaves out:
 
-- A reduced early pension is not modeled. A member who qualifies only for a reduced pension shows $0.
-- The years of service needed for a full pension at any age are 32 in the registry. An STRS Ohio page read on 2026-12-25 said 34. This has not been resolved against the board's current rule.
+- A reduced early pension is not modeled. A member who qualifies only for a reduced pension shows $0 and is pointed to the plan's own estimator.
+- The years of service needed at any age follow a dated schedule in the registry (32, then 33 from June 1, 2035, then 34 from June 1, 2037). It was read in search-engine excerpts of STRS Ohio's own pages, not on the live pages, which sit behind a human check. It is not marked verified.
+- The schedule is looked up by calendar year, so the step to 33 years is applied to all of 2035 and the step to 34 to all of 2037, a few months early.
+- The board has changed this rule four times since 2022. Treat any figure for 2035 or later as likely to change.
 - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as prices rise" for what that rule leaves out.
 - STRS Ohio members do not pay into Social Security in this job. The app asks about this in the Social Security step and sets the income-based estimate to zero unless the user says the job is covered.
 
 ### Texas teachers' pension (TRS)
 
-Pension = 2.3% for each year of service, times the average of your five highest salaries. Retiring before you qualify for the full amount shrinks it.
+Pension = 2.3% for each year of service, times the average of your five highest salaries. It is paid in full at 65, or at 62 or older once your age plus your years of service reach 80. Retire earlier and it is cut: 5% for each year under 62 if you meet that 80 test or have 30 years; otherwise by TRS's own table, which pays 47% at 55 and 93% at 64.
 
 - Id: `pension.tx-trs` (file `data/formulas/pension.tx-trs.yaml`)
 - Code: `src/finance/pension.js` (`txTrsRuleOf80Met`, `txTrsEligible`, `txTrsReductionFactor`, `txTrsPensionAnnual`, `txTrsEligibilityNote`)
-- Based on: an outside rule. [Texas TRS, Retirement eligibility requirements](https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements) (source `tx-trs.eligibility`)
+- Based on: an outside rule. [Texas TRS, TRS Benefits Tier Guide](https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf) (source `tx-trs.tier-guide`)
 - Inputs: age at retirement; years of service; average of the five highest salaries
-- Reads 9 registry values: `pension.tx-trs.multiplier`, `pension.tx-trs.normal_age`, `pension.tx-trs.rule_of_80`, `pension.tx-trs.early_reduction_per_year`, `pension.tx-trs.min_early_age`, `pension.tx-trs.min_years`, `pension.tx-trs.long_service_years`, `pension.tx-trs.long_service_reduction_per_year`, `pension.tx-trs.long_service_floor_age`
-- Referee: **Partly run** (Worked examples printed by Texas TRS). Two printed examples of the unreduced formula reproduce ($25,300 and $26,918 a year). The early-retirement reduction has no referee case.
+- Reads 9 registry values: `pension.tx-trs.multiplier`, `pension.tx-trs.unreduced_age`, `pension.tx-trs.normal_age`, `pension.tx-trs.rule_of_80`, `pension.tx-trs.rule_of_80_reduction_per_year`, `pension.tx-trs.early_age_table`, `pension.tx-trs.min_early_age`, `pension.tx-trs.min_years`, `pension.tx-trs.long_service_years`
+- Referee: **Run** (Worked examples printed by Texas TRS, and TRS's early-age reduction table). Three printed examples of the standard formula reproduce ($25,300, $26,918 and $29,624 a year). The early-age table (47% at 55 to 93% at 64) is compared at every whole age and at the three monthly rows that were read. TRS prints no worked dollar example of an early retirement, so the 5% a year rule is checked as a rule.
 - Referee answers: `test/oracles/pensions/published.json`, checked by `test/oracles/pensions.test.js`
-- Tests: `src/calculatorCore.test.js`, `test/oracles/pensions.test.js`
-- Not verified against its rule source on a recorded date.
+- Tests: `src/calculatorCore.test.js`, `src/finance/pension-depth.test.js`, `test/oracles/pensions.test.js`
+- Verified 2026-12-25: Rules read in TRS's Benefits Tier Guide, Benefits Handbook and eligibility page, and the table in the Texas Register figure for TRS Rule 29.11(b), on 2026-12-25 through a web fetch tool (stored copies). This replaced a flat 5% a year cut below 65 that did not match TRS's table.
 
 What it leaves out:
 
-- Only the newest membership tier is modeled. Members who joined earlier have different rules and a three-salary average.
-- The early-retirement cut is a flat 5% a year below 65 when the Rule of 80 is not met. TRS uses age-and-service tables for this, and says the cut can be as large as 53%. The flat rate has not been compared with those tables.
+- Only Tier 5 is modeled: members who joined on or after September 1, 2014, or who had under five years of credit on August 31, 2014. Earlier members have different ages, a 2% a year rule below 50, gentler tables for 20 to 24 years of service, and in some tiers a three-salary average.
+- The cut of 5% for each year under 62 counts whole years of age. TRS's own table for that case was not read month by month.
+- TRS's early-age table was read at every whole age from 55 to 64 and month by month at 55, 60 and 64 only. The app fills the months between whole ages in a straight line, which is what those three rows do.
 - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as prices rise" for what that rule leaves out.
 - Most Texas school employers do not pay into Social Security, but some do. The app asks about this in the Social Security step and sets the income-based estimate to zero unless the user says the job is covered.
-- The age 65 used for the unreduced benefit and for the reduction is written in the code, not in the registry.
+- The cost of leaving a survivor benefit and the partial lump sum option are not modeled.
 
 ### Washington DRS pension (TRS Plans 2 and 3)
 
@@ -338,10 +343,10 @@ Pension = 2% (Plan 2) or 1% (Plan 3) for each year of service, times average fin
 - Based on: an outside rule. [Washington DRS, Administrative factors (early-retirement and survivor option tables)](https://www.drs.wa.gov/plan/trs2/) (source `wa-drs.admin-factors`)
 - Inputs: plan (2 or 3); age at retirement; years of service; average final pay; survivor share chosen; age difference between member and survivor
 - Reads 3 registry values: `pension.wa-drs.erf_under_30`, `pension.wa-drs.erf_30_plus`, `pension.wa-drs.survivor_factors`
-- Referee: **Run** (Worked examples and tables on the DRS TRS Plan 2 page). Two printed examples reproduce to the cent ($648.17 and $2,244 a month). The 30-or-more-years table matches at every age. The under-30 table is within one point of the page's whole-percent table. The survivor factors have no referee case.
+- Referee: **Run** (Worked examples and tables on the DRS TRS Plan 2 page). Two printed examples reproduce to the cent ($648.17 and $2,244 a month). The 30-or-more-years table matches at every age. The under-30 table matches the worked example at 55 and is within one point of the page's whole-percent table at the other ages. The survivor factors have no referee case.
 - Referee answers: `test/oracles/pensions/published.json`, checked by `test/oracles/pensions.test.js`
 - Tests: `src/calculatorCore.test.js`, `test/oracles/pensions.test.js`
-- Verified 2026-12-25: Two worked examples and the 30-or-more-years factor table on the plan's own page reproduce. The survivor-option table was compared with the 2026 DRS workbook on 2026-07-09 (recorded in the repository) and not re-read since.
+- Verified 2026-12-25: Two worked examples and the 30-or-more-years factor table on DRS's TRS Plan 2 and Plan 3 pages reproduce (read again 2026-12-25). The four-decimal under-30 factors and the survivor-option table live in the DRS workbook, which could not be opened on 2026-12-25; the survivor table was compared with the 2026 workbook on 2026-07-09 (recorded in the repository).
 
 What it leaves out:
 

@@ -14,6 +14,10 @@ pension.wa-drs.erf_under_30:
   source:
     id: wa-drs.admin-factors
     title: Administrative factors
+  notes: "Partly checked on 2026-12-25. The age-55 factor (40.92%) matches the worked example on DRS's TRS Plan 2 and Plan 3 pages. Those
+    pages print the other ages in whole percents (40, 44, 48, 52, 57, 62, 68, 75, 82, 91), which agree with these values to within
+    one point. The four-decimal factors live in the DRS Administrative Factors workbook, which could not be opened in this check, so
+    this table is not marked verified. DRS has posted a 2027 workbook: compare it at the yearly roll."
   values:
     2026-01-01:
       {
@@ -39,10 +43,13 @@ pension.wa-drs.erf_30_plus:
   cadence: yearly
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
-    id: wa-drs.admin-factors
-    title: Administrative factors
+    id: wa-drs.trs-plan-pages
+    title: "TRS Plan 2: early retirement factors (5% ERF table)"
+  notes: Every age matches the table DRS prints on its TRS Plan 2 and TRS Plan 3 pages for members who joined on or after May 1, 2013
+    (the 5% early-retirement factor), read 2026-12-25. Members who joined before that date with 30 or more years use a gentler table
+    (80% at 55, full at 62). The app does not model that table, so it understates their pension.
   values:
     2026-01-01:
       {
@@ -72,6 +79,8 @@ pension.wa-drs.survivor_factors:
   source:
     id: wa-drs.admin-factors
     title: Administrative factors
+  notes: "Checked against the 2026 Administrative Factors workbook, sheet 'Appx G (J&S)', on 2026-07-09 (recorded in the repo). The
+    workbook could not be reopened on 2026-12-25. DRS has posted a 2027 workbook: compare it at the yearly roll."
   values:
     2026-01-01:
       minDiff: -20

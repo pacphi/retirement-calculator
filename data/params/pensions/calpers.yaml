@@ -10,10 +10,14 @@ pension.calpers.age_factor_classic_2at55:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: calpers.benefit-factors
-    title: Benefit factor charts
+    title: "Local Miscellaneous Members: 2% at 55 benefit factors"
+    url: https://www.calpers.ca.gov/documents/local-miscellaneous-member-2-at-55-benefit-factors-pdf/download?inline
+  notes: Every row of the 'Exact Year' column matches the CalPERS chart, opened live in a browser on 2026-12-25 (1.426% at 50, 2.000% at
+    55, 2.418% at 63 or older; minimum retirement age 50). The chart also prints quarter-year steps; the app uses the whole-age
+    value. This is ONE employer formula. CalPERS has many, and the State Miscellaneous 2% at 55 formula uses different factors.
   values:
     2026-01-01:
       {
@@ -42,10 +46,14 @@ pension.calpers.age_factor_pepra_2at62:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: calpers.benefit-factors
-    title: Benefit factor charts
+    title: "State Miscellaneous & Industrial Members: 2% at 62 benefit factors"
+    url: https://www.calpers.ca.gov/documents/state-miscellaneous-industrial-member-2-at-62-benefit-factors-pdf/download?inline=
+  notes: Every whole-age row matches the CalPERS chart (1.000% at 52, 2.000% at 62, 2.500% at 67 or older; minimum retirement age 52),
+    read 2026-12-25 from a stored copy fetched 2026-10-19. The chart also prints quarter-year steps; the app uses the whole-age
+    value.
   values:
     2026-01-01:
       {

@@ -2,7 +2,7 @@
  "kind": "published",
  "about": "Worked examples and tables that pension plans print in their own material, transcribed so each plan's formula in the app can be compared with them. Not generated: change a value only by re-reading the page it came from. Where a plan publishes no worked example, that is recorded under noPublishedExample and nothing is invented.",
  "readOn": "2026-12-25",
- "readHow": "Web search and web fetch on the date above. The fetch tool returns a transcription of a page, not the raw file.",
+ "readHow": "Web search and web fetch on the date above, plus one chart read live in a browser. The fetch tool returns a transcription of a page (often from a stored copy), not the raw file.",
  "waDrs": {
   "source": "Washington DRS, TRS Plan 2",
   "url": "https://www.drs.wa.gov/plan/trs2/",
@@ -59,7 +59,18 @@
     "64": 91
    }
   },
-  "notModeled": "The page also prints a gentler schedule (the 2008 ERF) for members with 30 or more years who joined before May 1, 2013, with the example 2% x 30 x $4,400 x 95% = $2,508 at age 60. The app does not model that schedule, so the example is recorded here and not tested."
+  "notModeled": "The page also prints a gentler schedule (the 2008 ERF) for members with 30 or more years who joined before May 1, 2013, with the example 2% x 30 x $4,400 x 95% = $2,508 at age 60. The app does not model that schedule, so the example is recorded here and not tested.",
+  "trsPlan3Example": {
+   "source": "Washington DRS, TRS Plan 3",
+   "url": "https://www.drs.wa.gov/plan/trs3/",
+   "summary": "Retire at 55 with 22 years, average pay $3,600 a month, administrative factor 40.92%: the page prints $324.08 a month (1% x 22 x $3,600 x 40.92% = $324.09 before the page's rounding).",
+   "plan": 3,
+   "age": 55,
+   "years": 22,
+   "monthlyAfc": 3600,
+   "factor": 0.4092,
+   "monthlyBenefitPrinted": 324.08
+  }
  },
  "nystrs": {
   "source": "NYSTRS, Tier 6 Contributions (employer presentation)",
@@ -111,7 +122,7 @@
     "id": "txtrs-faq",
     "source": "Texas TRS, Estimates and Benefit Calculator FAQs",
     "url": "https://trs.texas.gov/learning-resources/faqs/estimates-and-benefit-calculator-faqs",
-    "quote": "2.3% × $50,000 × 22 = $25,300 gross annual annuity, or $2,108.33 gross monthly annuity.",
+    "quote": "2.3% \u00d7 $50,000 \u00d7 22 = $25,300 gross annual annuity, or $2,108.33 gross monthly annuity.",
     "years": 22,
     "averageSalary": 50000,
     "annualAnnuity": 25300,
@@ -126,8 +137,91 @@
     "averageSalary": 78024,
     "annualAnnuity": 26918,
     "note": "The packet rounds to a whole dollar."
+   },
+   {
+    "id": "txtrs-handbook-p32",
+    "source": "Texas TRS, Benefits Handbook, page 32",
+    "url": "https://trs.texas.gov/TRS%20Documents/benefits_handbook.pdf",
+    "summary": "Age 62, 23 years, $56,000 average of the highest salaries: 23 x 2.3% = 52.9%, $29,624 a year, $2,468.67 a month.",
+    "age": 62,
+    "years": 23,
+    "averageSalary": 56000,
+    "annualAnnuity": 29624,
+    "note": "Age 62 with 23 years meets the Rule of 80, so the modeled tier (Tier 5) pays the standard annuity unreduced. Read 2026-12-25 from a stored copy fetched 2026-12-22."
    }
-  ]
+  ],
+  "earlyAgeTable": {
+   "source": "Texas Register, figure for 34 TAC 29.11(b): TRS early-age reduction factors based on 7.00% interest, effective September 1, 2023",
+   "url": "https://texreg.sos.state.tx.us/fids/202302757-1.pdf",
+   "meaning": "Percentage of the standard service retirement benefit payable at early retirement, table for 5 to 15 years of service (reduction based on retirement age 65). The figure says the tables for 5 to 19 years also apply to non-grandfathered members 55 or older with 20 or more years who are under 65 and below the Rule of 80.",
+   "percentByAge": {
+    "55": 47,
+    "56": 51,
+    "57": 55,
+    "58": 59,
+    "59": 63,
+    "60": 67,
+    "61": 73,
+    "62": 80,
+    "63": 87,
+    "64": 93
+   },
+   "monthlyRows": {
+    "55": [
+     47.0,
+     47.33,
+     47.67,
+     48.0,
+     48.33,
+     48.67,
+     49.0,
+     49.33,
+     49.67,
+     50.0,
+     50.33,
+     50.67
+    ],
+    "60": [
+     67.0,
+     67.5,
+     68.0,
+     68.5,
+     69.0,
+     69.5,
+     70.0,
+     70.5,
+     71.0,
+     71.5,
+     72.0,
+     72.5
+    ],
+    "64": [
+     93.0,
+     93.58,
+     94.17,
+     94.75,
+     95.33,
+     95.92,
+     96.5,
+     97.08,
+     97.67,
+     98.25,
+     98.83,
+     99.42
+    ]
+   },
+   "rules": {
+    "summary": "Members who joined after August 31, 2014, or did not meet the five-year service test on that date: with 30 or more years and under 62, or with the Rule of 80 and five or more years and under 62, the permanent reduction is five percent for each year the member is below age 62.",
+    "quote": "is five percent for each year the member is below age 62."
+   },
+   "readNote": "Read 2026-12-25 through a web fetch tool from a stored copy. Whole-age values 55 to 64 and the monthly rows for 55, 60 and 64 were read; the other monthly rows were not."
+  },
+  "tierGuide": {
+   "source": "Texas TRS, Benefits Tier Guide",
+   "url": "https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf",
+   "tier5": "Normal-age: 65 with five or more years, or 62 or older with the Rule of 80 and five or more years. Early-age: 55 with five or more years without the Rule of 80; or 30 or more years without the Rule of 80 and under 62; or the Rule of 80 with five or more years and under 62. Reductions: 55 to 64 with five or more years without the Rule of 80, up to 53%; 30 or more years under 62, or Rule of 80 under 62, 5% for each year below 62. Average salary: highest five years.",
+   "readNote": "Paraphrased from a stored copy fetched 2026-12-20, read 2026-12-25."
+  }
  },
  "calstrs": {
   "source": "CalSTRS, The Age Factor",
@@ -156,6 +250,14 @@
     "age": 62,
     "years": 25,
     "shareOfFinalCompensation": 0.5
+   },
+   {
+    "id": "calstrs-2at62-30",
+    "quote": "30 years of service credit at age 62 = 60% of your final compensation",
+    "tier": "2at62",
+    "age": 62,
+    "years": 30,
+    "shareOfFinalCompensation": 0.6
    }
   ],
   "ageFactorRows": {
@@ -179,6 +281,40 @@
      "twoAt62": 0.014
     }
    ]
+  },
+  "ageFactorTables": {
+   "source": "CalSTRS, The Age Factor",
+   "url": "https://www.calstrs.com/files/27c793b44/theagefactor.pdf",
+   "readNote": "Whole-age (0 months) values, read 2026-12-25 from a stored copy fetched 2026-12-24. The source also prints monthly steps, which were not transcribed.",
+   "twoAt60": {
+    "50": 1.1,
+    "51": 1.16,
+    "52": 1.22,
+    "53": 1.28,
+    "54": 1.34,
+    "55": 1.4,
+    "56": 1.52,
+    "57": 1.64,
+    "58": 1.76,
+    "59": 1.88,
+    "60": 2.0,
+    "61": 2.133,
+    "62": 2.267,
+    "63": 2.4
+   },
+   "twoAt62": {
+    "55": 1.16,
+    "56": 1.28,
+    "57": 1.4,
+    "58": 1.52,
+    "59": 1.64,
+    "60": 1.76,
+    "61": 1.88,
+    "62": 2.0,
+    "63": 2.133,
+    "64": 2.267,
+    "65": 2.4
+   }
   }
  },
  "calpers": {
@@ -187,13 +323,59 @@
   "examples": [
    {
     "id": "calpers-carla",
-    "quote": "25 years × 2% benefit factor = 50%",
+    "quote": "25 years \u00d7 2% benefit factor = 50%",
     "age": 55,
     "years": 25,
     "shareOfFinalCompensation": 0.5,
     "note": "The published member is under the State Miscellaneous 2% at 55 formula; the app's classic tier is Local Miscellaneous 2% at 55. Both pay 2% at age 55."
    }
-  ]
+  ],
+  "benefitFactorCharts": {
+   "classic2at55": {
+    "source": "CalPERS, Retirement Formulas and Benefit Factors: Local Miscellaneous Members, 2% at 55",
+    "url": "https://www.calpers.ca.gov/documents/local-miscellaneous-member-2-at-55-benefit-factors-pdf/download?inline",
+    "readNote": "'Exact Year' column, read live in a browser on 2026-12-25. Minimum retirement age is 50 years.",
+    "percentByAge": {
+     "50": 1.426,
+     "51": 1.522,
+     "52": 1.628,
+     "53": 1.742,
+     "54": 1.866,
+     "55": 2.0,
+     "56": 2.052,
+     "57": 2.104,
+     "58": 2.156,
+     "59": 2.21,
+     "60": 2.262,
+     "61": 2.314,
+     "62": 2.366,
+     "63": 2.418
+    }
+   },
+   "pepra2at62": {
+    "source": "CalPERS, State Miscellaneous & Industrial Members, 2% at 62",
+    "url": "https://www.calpers.ca.gov/documents/state-miscellaneous-industrial-member-2-at-62-benefit-factors-pdf/download?inline=",
+    "readNote": "Exact-age column, read 2026-12-25 from a stored copy fetched 2026-10-19. Minimum retirement age is 52 years.",
+    "percentByAge": {
+     "52": 1.0,
+     "53": 1.1,
+     "54": 1.2,
+     "55": 1.3,
+     "56": 1.4,
+     "57": 1.5,
+     "58": 1.6,
+     "59": 1.7,
+     "60": 1.8,
+     "61": 1.9,
+     "62": 2.0,
+     "63": 2.1,
+     "64": 2.2,
+     "65": 2.3,
+     "66": 2.4,
+     "67": 2.5
+    }
+   }
+  }
  },
  "ohioStrs": {
   "source": "STRS Ohio, Defined Benefit Plan",
@@ -205,7 +387,33 @@
     "years": 34,
     "shareOfFinalAverageSalary": 0.748
    }
-  ]
+  ],
+  "eligibilitySchedule": {
+   "source": "STRS Ohio newsroom, '32-Year Unreduced Retirement Eligibility Extended to 2035' (March 2026)",
+   "url": "https://www.strsoh.org/newsroom/2026/32-year-unreduced-retirement-eligibility-extended-to-2035.html",
+   "readNote": "NOT read on the live page, which sits behind a human check. Read 2026-12-25 in a search-engine excerpt of this page; the same schedule appears in excerpts of the plan summary and the 'Benefit changes' page on strsoh.org.",
+   "rows": [
+    {
+     "from": "2025-06-01",
+     "to": "2035-05-01",
+     "unreducedAnyAgeYears": 32,
+     "reducedAnyAgeYears": 27
+    },
+    {
+     "from": "2035-06-01",
+     "to": "2037-05-01",
+     "unreducedAnyAgeYears": 33,
+     "reducedAnyAgeYears": 28
+    },
+    {
+     "from": "2037-06-01",
+     "to": null,
+     "unreducedAnyAgeYears": 34,
+     "reducedAnyAgeYears": 29
+    }
+   ],
+   "alsoUnreduced": "age 65 and 5 years"
+  }
  },
  "military": {
   "examples": [
@@ -236,7 +444,14 @@
     "years": 20,
     "shareOfPay": 0.5
    }
-  ]
+  ],
+  "cola": {
+   "source": "US Department of Defense, Military Compensation: Retirement",
+   "url": "https://militarypay.defense.gov/pay/retirement",
+   "quote": "the annual COLA is equal to the percentage increase in the CPI year over year",
+   "appliesTo": "Final Pay, High-36 and BRS plans. REDUX is normally one percentage point less.",
+   "readNote": "Read 2026-12-25 through a web fetch tool (stored copy)."
+  }
  },
  "fers": {
   "source": "OPM, FERS Information: Computation",
@@ -252,7 +467,33 @@
     "appliesTo": "Age 62 or older at separation with 20 or more years of service",
     "multiplier": 0.011
    }
-  ]
+  ],
+  "mraTable": {
+   "source": "OPM, FERS Information: Eligibility",
+   "url": "https://www.opm.gov/retirement-center/fers-information/eligibility/",
+   "readNote": "Read 2026-12-25.",
+   "mraByBirthYear": "Before 1948: 55. 1948: 55 and 2 months, rising 2 months a year to 55 and 10 months for 1952. 1953 to 1964: 56. 1965: 56 and 2 months, rising 2 months a year to 56 and 10 months for 1969. 1970 or later: 57.",
+   "bornIn1970OrLater": 57,
+   "immediateRetirement": [
+    {
+     "age": 62,
+     "years": 5
+    },
+    {
+     "age": 60,
+     "years": 20
+    },
+    {
+     "age": "MRA",
+     "years": 30
+    },
+    {
+     "age": "MRA",
+     "years": 10,
+     "note": "reduced 5% for each year under 62"
+    }
+   ]
+  }
  },
  "noPublishedExample": [
   {

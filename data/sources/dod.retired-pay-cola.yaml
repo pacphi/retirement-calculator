@@ -8,7 +8,7 @@ id: dod.retired-pay-cola
 publisher: US Department of Defense
 name: Military retired pay and COLA
 kind: web-page
-url: https://militarypay.defense.gov/Pay/Retirement/calc
+url: https://militarypay.defense.gov/pay/retirement
 docs: null
 endpoint: null
 auth:
@@ -24,9 +24,10 @@ release_timing: Changes only when the law or plan rules change
 job: null
 status: verified
 checked: 2026-12-25
-checked_how: "The page could not be opened directly on 25 December 2026. Read as an excerpt returned by a web
-  search of the same page: under the Final Pay, High-36 and Blended Retirement System plans the annual COLA
-  equals the percentage increase in the CPI; under REDUX it is reduced."
+checked_how: "Read through a web fetch tool on 2026-12-25 (stored copy, fetch date not given): under the Final
+  Pay, High-36 and BRS plans the annual COLA equals the percentage increase in the CPI; under REDUX it is
+  normally one point lower. The department's COLA page (https://militarypay.defense.gov/Pay/Retirement/Cola/)
+  was also read: the adjustment takes effect each December 1 and is never negative."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 

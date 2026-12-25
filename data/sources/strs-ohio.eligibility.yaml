@@ -24,7 +24,12 @@ release_timing: Changes with board action
 job: null
 status: documented
 checked: null
-checked_how: Link carried over from the earlier research brief. Not re-read in the December 2026 audit.
+checked_how: "The live page sits behind a human check and could not be opened on 2026-12-25 by fetch or by
+  browser. A stored copy that did open is an older edition ('on or after 6/1/2024: any age and 34 years'). The
+  current schedule (32 years to May 1, 2035, then 33, then 34 from June 1, 2037) was seen only in
+  search-engine excerpts of STRS Ohio's own pages. The age-65-with-5-years rule is the same in every copy
+  seen, and a stored copy of the 2024-2025 plan summary (https://strsoh.org/_pdfs/20-101.pdf) gives the
+  formula: all years of service x 2.2% of a five-year final average salary."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 

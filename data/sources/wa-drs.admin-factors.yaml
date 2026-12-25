@@ -25,7 +25,9 @@ job: null
 status: documented
 checked: 2026-07-09
 checked_how: The survivor-option table was checked against the 2026 workbook on 2026-07-09 (recorded in the
-  repo). The early-retirement tables were not re-read in the December 2026 audit.
+  repo). On 2026-12-25 the page listing was read (2026 and 2027 workbooks are posted) but the workbooks
+  themselves could not be opened, so the four-decimal early-retirement factors were not re-read. See
+  wa-drs.trs-plan-pages for what was checked on DRS's plan pages.
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 

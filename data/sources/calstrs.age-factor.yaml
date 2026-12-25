@@ -22,9 +22,11 @@ tier: C
 cadence: on-law-change
 release_timing: Changes only with legislation
 job: null
-status: documented
-checked: null
-checked_how: Link carried over from the earlier research brief. Not re-read in the December 2026 audit.
+status: verified
+checked: 2026-12-25
+checked_how: "Read through a web fetch tool on 2026-12-25 (stored copy fetched 2026-12-24): both age factor
+  tables at every whole age, the career factor rule and cap, and four benefit illustrations. The monthly steps
+  inside each year of age were not transcribed."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 
