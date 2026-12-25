@@ -27,6 +27,7 @@ data/
   sample-households.yaml made-up households the impact report runs before and after a change
   CHANGELOG.md           every value change: was, now, date, source, evidence
   .watch/                page hashes written by the page watch (not data; safe to delete)
+  formulas/              one file per calculation: what it does, what it leaves out, who referees it
   README.md              this guide
 ```
 
@@ -41,6 +42,7 @@ Generated from these files (do not edit by hand):
 | `docs/data/parameters.md`        | `pnpm data:docs`  | Every number, its source and review date |
 | `docs/data/sources.md`           | `pnpm data:docs`  | Every source and API, with terms         |
 | `docs/data/assumptions.md`       | `pnpm data:docs`  | Every assumption and estimate, with why  |
+| `docs/data/formulas.md`          | `pnpm data:docs`  | "How we calculate": every formula        |
 
 ## A parameter, field by field
 
@@ -212,6 +214,85 @@ assistant from filling a gap with a plausible number:
 - write `NOT FOUND` when a value is missing;
 - stop and report when the page has moved.
 
+## A formula, field by field
+
+Each file in `data/formulas/` describes one calculation the app performs. The numbers a
+calculation reads live in `data/params/`; this record is about the calculation itself. The
+build checks every record against the code, so the "How we calculate" page cannot drift.
+
+```yaml
+id: us.taxable-social-security            # must match the file name
+name: How much of Social Security is taxed
+statement: Add half of the year's Social Security to the other income. ...   # shown to users
+code:
+  - file: src/finance/tax.js              # the file must exist ...
+    exports: [taxableSS]                  # ... and must export these names
+inputs: [other income, Social Security for the year, filing status]
+parameters:                               # registry ids it reads; each must exist
+  - us.fed.ss_benefit_tax.thresholds.single
+basis: rule                               # rule | method | assumption
+rule_source:
+  id: ssa.benefit-taxation                # a file in data/sources/ (and/or a url)
+simplifications:                          # what is NOT modeled. At least one. Be blunt.
+  - Tax-exempt interest is not modeled.
+tests: [src/calculatorCore.test.js]       # each file must exist
+referee:
+  name: PolicyEngine US
+  status: run                             # run | partly-run | not-run | none-exists
+  vectors: test/oracles/federal-tax/vectors.json
+  test: test/oracles/federal-tax.test.js
+  note: Matches within $1 for all 204 households.
+last_verified: 2026-12-25                 # null unless someone compared code with the rule
+verified_how: Read line by line in the audit; matches the referee.
+known_issues:
+  - audit: issue 2
+    summary: The fixed-dollar income lines are not shrunk for inflation.
+```
+
+| Field             | Required  | Meaning                                                                                                    |
+| ----------------- | --------- | ---------------------------------------------------------------------------------------------------------- |
+| `id`              | yes       | Must match the file name.                                                                                  |
+| `name`            | yes       | A short title in plain words.                                                                              |
+| `statement`       | yes       | What the calculation does, at an 8th-grade reading level. Shown to users.                                  |
+| `code`            | yes       | Files and the exported names that do the work. The build fails if a file or name is gone.                  |
+| `inputs`          | yes       | What the user or the plan supplies, in plain words. May be empty.                                          |
+| `parameters`      | yes       | Registry ids the calculation reads. May be empty. The build fails on an unknown id.                        |
+| `basis`           | yes       | `rule` (an outside rule), `method` (our own arithmetic) or `assumption` (our choice).                      |
+| `rule_source`     | for rule  | `id` of a file in `data/sources/`, a `url`, or both.                                                       |
+| `rationale`       | otherwise | Why the method or assumption is what it is. Required when `basis` is not `rule`.                           |
+| `simplifications` | yes       | Everything the calculation leaves out. At least one entry.                                                 |
+| `tests`           | yes       | Test files that cover it. Each must exist.                                                                 |
+| `referee`         | yes       | The outside check. See "Referees" below.                                                                   |
+| `last_verified`   | no        | The date someone compared the code with its rule source. Leave `null` otherwise. Never guess.              |
+| `verified_how`    | with date | One or two sentences on exactly what was compared. Required with a date, forbidden without one.            |
+| `known_issues`    | yes       | Open problems, each with a `summary` and, when it came from the audit, an `audit` reference. May be empty. |
+
+When a formula's rule changes, change the code, the tests and this record in the same pull
+request. When you close a known issue, delete it from `known_issues`.
+
+### Referees
+
+A referee is an independent calculator or a worked example printed by the authority that
+owns the rule. Its answers are stored under `test/oracles/` and the app's code is tested
+against them. `test/oracles/README.md` lists every referee and how to refresh it.
+
+| Status        | Meaning                                                                                    |
+| ------------- | ------------------------------------------------------------------------------------------ |
+| `run`         | Answers are stored and the code is tested against them. `vectors` and `test` must exist.   |
+| `partly-run`  | Part of the calculation is refereed. The `note` says which part is not.                    |
+| `not-run`     | A referee exists and has not been run. The `note` says why.                                |
+| `none-exists` | Nothing outside can check it: a user input, a display step, or this project's own choice.  |
+
+Two kinds of answer file exist, and neither is ever edited by hand:
+
+- **Generated** (`vectors.json`, `annual-real-stock-returns.json`): written by a script under
+  `tools/oracles/`. To change one, re-run the script and commit what it writes.
+- **Published** (`published.json`): numbers transcribed from a publisher's page, each with the
+  page address and the text it came from. To change one, re-read the page.
+
+A test that is known to fail because of an open issue is written with `it.fails` and a comment
+naming the issue. When the fix lands, change `it.fails` to `it` in the same pull request.
+
 ## Rules that keep the data honest
 
 1. **Never enter a number you did not read at the source.** If you cannot verify it, leave
@@ -235,7 +316,7 @@ assistant from filling a gap with a plausible number:
 
 | Command            | What it does                                                             |
 | ------------------ | ------------------------------------------------------------------------ |
-| `pnpm data:build`  | Validate everything and rebuild `src/data/params.generated.json`.        |
+| `pnpm data:build`  | Validate numbers, sources and formula records; rebuild the built file.   |
 | `pnpm data:check`  | Fail if the built file does not match the YAML (used in CI).             |
 | `pnpm data:docs`   | Regenerate the pages under `docs/data/`.                                 |
 | `pnpm data:stale`  | List numbers past their review date or never verified.                   |
@@ -244,3 +325,4 @@ assistant from filling a gap with a plausible number:
 | `pnpm data:impact` | Show what a data change does to the sample households.                   |
 | `pnpm data:watch`  | Report source pages whose wording changed since the last check.          |
 | `pnpm test:data`   | Check the live data: schema, bounds, and that the engine still runs.     |
+| `pnpm test:oracles` | Run only the referee tests under `test/oracles/`.                       |

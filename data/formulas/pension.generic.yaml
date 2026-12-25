@@ -1,0 +1,27 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: pension.generic
+name: Any other pension (amount entered by the user)
+statement: You type in the monthly pension your plan has told you to expect. The app multiplies it by 12.
+code:
+  - file: src/finance/pension.js
+    exports: [genericPensionAnnual]
+inputs: [monthly pension amount, "assumed yearly raise (shown, not used)"]
+parameters: []
+basis: method
+rationale: "There is no formula to apply: the figure comes from the user's own plan."
+simplifications:
+  - The "assumed COLA" box is ignored. Every pension is treated as rising with prices for life, which overstates a
+    pension with no raise (audit issue 3, claim 5).
+  - Survivor terms are whatever the user's plan says; none are modeled.
+tests: [src/calculatorCore.test.js]
+referee:
+  name: null
+  status: none-exists
+  note: A user-entered amount has nothing to referee.
+last_verified: null
+verified_how: null
+known_issues: []

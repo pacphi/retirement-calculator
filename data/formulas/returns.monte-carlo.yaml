@@ -1,0 +1,38 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: returns.monte-carlo
+name: The "1,000 made-up futures" simulation
+statement: The app replays the plan 1,000 times. Each time, every year's return is drawn at random around the chosen
+  return. The share of runs in which the money lasts is the headline odds.
+code:
+  - file: src/finance/monteCarlo.js
+    exports: [runMonteCarlo]
+inputs: [the plan, number of runs, random seed, yearly swing in returns]
+parameters: [model.returns.volatility]
+basis: assumption
+rationale: Random yearly returns with one fixed spread. The number of runs (1,000) and the seed are written in the
+  code so results repeat exactly.
+simplifications:
+  - Each year's return is independent of the last. Real markets cluster good and bad years.
+  - The swing is the same (12%) for every return preset, so a high-return choice gets too little risk (audit issue 6).
+  - Inflation, fees and tax rules do not vary between runs.
+  - With 1,000 runs a 70% result carries about 3 points of sampling error either way, which the app does not show
+    (audit issue 14).
+tests: [src/calculatorCore.test.js, test/oracles/historical-replay.test.js]
+referee:
+  name: Replay of real market history (Shiller data)
+  status: partly-run
+  vectors: test/oracles/historical-returns/annual-real-stock-returns.json
+  test: test/oracles/historical-replay.test.js
+  note: "Every full-length stretch of history since 1871 is played through the engine and checked for sane behavior. The
+    odds themselves are NOT refereed: the series is stocks only, and no published success rate uses the same plan."
+last_verified: null
+verified_how: null
+known_issues:
+  - audit: issue 6
+    summary: Risk does not rise with return.
+  - audit: issue 14
+    summary: No error bar on the odds.

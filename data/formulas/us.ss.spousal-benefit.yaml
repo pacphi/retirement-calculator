@@ -1,0 +1,40 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: us.ss.spousal-benefit
+name: Social Security for a spouse, and for a survivor
+statement: A lower-earning spouse gets the larger of their own benefit or a spouse's benefit, which is half of the
+  higher earner's full benefit and smaller if claimed before 67. Waiting past 67 does not raise a spouse's benefit. When
+  one spouse dies, the survivor keeps the larger of the two checks.
+code:
+  - file: src/finance/socialSecurity.js
+    exports: [spousalBenefitAtClaimMonthly]
+  - file: src/finance/simulate.js
+    exports: [benefits]
+inputs: [each spouse's full benefit, each spouse's claiming age]
+parameters: [us.ss.full_retirement_age]
+basis: rule
+rule_source:
+  id: ssa.retirement-age
+  url: https://www.ssa.gov/OACT/quickcalc/earlyretire.html
+simplifications:
+  - The spouse's benefit starts at the spouse's own claiming age even if the higher earner has not filed yet. Social
+    Security pays it only after the worker files (audit issue 8).
+  - A survivor simply keeps the larger of the two checks being paid. Reductions for claiming a survivor benefit early
+    are not modeled.
+  - Benefits for divorced spouses and for children are not modeled.
+  - The spouse's 50% share and its monthly reduction rates are written in the code, not in the registry.
+tests: [src/calculatorCore.test.js, test/oracles/social-security.test.js]
+referee:
+  name: SSA published table (born 1960 or later)
+  status: run
+  vectors: test/oracles/social-security/published.json
+  test: test/oracles/social-security.test.js
+  note: The spouse column matches SSA's printed percentages at all 61 monthly ages. The timing rule in audit issue 8 has
+    no referee case.
+last_verified: 2026-12-25
+verified_how: The reduction for a spouse claiming early matches SSA's printed table at all 61 ages. The start-date rule
+  (audit issue 8) was found wrong in the December 2026 audit and is not verified.
+known_issues: []

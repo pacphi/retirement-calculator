@@ -34,6 +34,7 @@
     "data:watch": "node tools/refresh/watch.mjs",
     "test": "vitest run",
     "test:data": "vitest run --config vitest.data.config.js",
+    "test:oracles": "vitest run test/oracles",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run"

@@ -1,0 +1,41 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: pension.calstrs
+name: California teachers' pension (CalSTRS)
+statement: Pension = years of service, times an age factor, times final pay. The age factor is 2% at the plan's normal
+  age and lower if you retire earlier. Members in the older structure with 30 or more years get a small bonus.
+code:
+  - file: src/finance/pension.js
+    exports: [calstrsAgeFactor, calstrsEligible, calstrsPensionAnnual, calstrsEligibilityNote]
+inputs:
+  - benefit structure (2% at 60 or 2% at 62)
+  - age at retirement
+  - years of service
+  - final pay
+parameters:
+  - pension.calstrs.age_factor_2at60
+  - pension.calstrs.age_factor_2at62
+  - pension.calstrs.career_factor_bonus
+  - pension.calstrs.age_factor_cap
+basis: rule
+rule_source:
+  id: calstrs.age-factor
+simplifications:
+  - Ages are whole years; the plan sets the factor by year and month.
+  - The cost of leaving a survivor benefit is not modeled.
+  - The plan's cost-of-living rule is not modeled; the pension is treated as fully inflation-proof (audit issue 3).
+  - The audit notes that CalSTRS teachers do not pay into Social Security; the app does not check this (audit issue 9).
+tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
+referee:
+  name: Examples printed in CalSTRS's "The Age Factor" and presentation slides
+  status: run
+  vectors: test/oracles/pensions/published.json
+  test: test/oracles/pensions.test.js
+  note: Three printed examples reproduce (50%, 66% and 50% of final pay) and the age factors at 55, 56 and 57 match for
+    both structures.
+last_verified: 2026-12-25
+verified_how: Three printed examples and six age-factor values reproduce. The other rows of the age-factor tables were not compared.
+known_issues: []

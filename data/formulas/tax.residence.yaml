@@ -1,0 +1,42 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: tax.residence
+name: State tax, or tax where you live abroad
+statement: On top of federal tax the app adds one flat rate for the state or country you live in. For each place it
+  knows whether Social Security, pensions and pre-tax withdrawals are taxed there.
+code:
+  - file: src/finance/residenceTax.js
+    exports: [residenceTaxForYear]
+  - file: src/finance/jurisdiction.js
+    exports: [activeJurisdiction]
+inputs:
+  - state or country before and after the move
+  - wages
+  - pension
+  - Social Security
+  - pre-tax withdrawals
+parameters: [us.state.index, places.index]
+basis: assumption
+rationale: One effective rate per place stands in for its full tax schedule. For countries it stands in for the tax left
+  after treaty relief and the US foreign tax credit. Every rate is an estimate (see docs/data/assumptions.md).
+simplifications:
+  - A single flat rate, not brackets.
+  - Only 15 US states have a profile.
+  - Rental income is left out of the state or foreign tax base (audit issue 12).
+  - Roth withdrawals are never taxed by the place of residence.
+  - Foreign rates are estimates, not treaty articles.
+tests:
+  - src/finance/residenceTax.test.js
+  - src/finance/jurisdiction.test.js
+  - src/finance/plan.wave2.test.js
+referee:
+  name: PolicyEngine US state models
+  status: not-run
+  note: PolicyEngine US also computes state income tax and could referee the US state profiles. Not run in this pass. No
+    referee exists for the foreign rates.
+last_verified: null
+verified_how: null
+known_issues: []

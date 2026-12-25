@@ -1,0 +1,33 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: inheritance.property
+name: "An inherited home: sell it, rent it out, or live in it"
+statement: Selling keeps a share of the price after costs. Renting it out earns a share of its value each year. Living
+  in it replaces rent with a smaller yearly owner's cost.
+code:
+  - file: src/retirementData.js
+    exports: [inheritanceRulesForPlace]
+  - file: src/finance/plan.js
+    exports: [propEcon, buildInheritanceInputs]
+inputs: [where the home is, its value, what you plan to do with it and when]
+parameters: [model.inheritance.us, model.inheritance.foreign]
+basis: assumption
+rationale: Round planning figures chosen by this project, one set for US homes and one for homes abroad. No citation.
+simplifications:
+  - Two sets of figures for the whole world. Local transfer and gains taxes abroad can be much higher than the 10%
+    kept aside.
+  - The home's value does not change over time.
+  - US tax on rent or on a later sale is not worked out separately.
+tests: [src/calculatorCore.test.js, src/finance/plan.test.js]
+referee:
+  name: null
+  status: none-exists
+  note: These are this project's choices.
+last_verified: null
+verified_how: null
+known_issues:
+  - audit: claim 1
+    summary: Sale, rent and carrying-cost rates are uncited.

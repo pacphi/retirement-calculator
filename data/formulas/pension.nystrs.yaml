@@ -1,0 +1,46 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: pension.nystrs
+name: New York teachers' pension (NYSTRS Tier 6)
+statement: Pension = a pension factor based on years of service, times final average salary. Retiring before 63 cuts it
+  by 6.5% for each year early, unless you are 58 or older with 30 years.
+code:
+  - file: src/finance/pension.js
+    exports:
+      - nystrsPensionFactor
+      - nystrsEarlyRetirementFactor
+      - nystrsEligible
+      - nystrsPensionAnnual
+      - nystrsEligibilityNote
+inputs: [age at retirement, years of service, final average salary]
+parameters:
+  - pension.nystrs.tier6_factor
+  - pension.nystrs.min_age
+  - pension.nystrs.min_years
+  - pension.nystrs.unreduced_age
+  - pension.nystrs.long_service_unreduced_age
+  - pension.nystrs.long_service_years
+  - pension.nystrs.early_reduction_per_year
+basis: rule
+rule_source:
+  id: nystrs.tier6
+  url: https://nystrs.org/Employers/Tier-6-Contributions
+simplifications:
+  - Only Tier 6 is modeled (members who joined on or after April 1, 2012).
+  - Ages are whole years; the plan prorates by month.
+  - The plan's cost-of-living rule is not modeled; the pension is treated as fully inflation-proof (audit issue 3).
+tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
+referee:
+  name: Age factor table and examples on NYSTRS's Tier 6 page
+  status: run
+  vectors: test/oracles/pensions/published.json
+  test: test/oracles/pensions.test.js
+  note: "The pension factor (55% for 30 years) and the unreduced example ($57,000) reproduce. The early-retirement factors
+    do NOT: NYSTRS prints 48% at 55 and 87% at 61; the registry holds 73% and 94%. Those cases sit behind it.fails until
+    audit claim 4 is fixed."
+last_verified: null
+verified_how: null
+known_issues: []

@@ -1,0 +1,44 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: spending.need
+name: How much the household needs to spend
+statement: The yearly need is either a share of today's income or the cost of living in the chosen place. Housing,
+  health costs, travel and one-time events are added on top. A single person or a survivor is assumed to need less
+  than a couple.
+code:
+  - file: src/finance/seams.js
+    exports: [spendingComponents, composeNeed]
+  - file: src/finance/simulate.js
+    exports: [spendingNeed]
+  - file: src/finance/spending/lifestyle.js
+    exports: [lifestyleStepDelta]
+inputs:
+  - income and target share, or the chosen place and lifestyle level
+  - ages
+  - whether each person is working
+  - housing
+  - savings from living in an inherited home
+parameters: [model.spending.single_cost_factor, model.spending.essential_floor, places.index]
+basis: assumption
+rationale: "Spending is the user's target, shaped by a few house rules: a one-person household costs a set share of a
+  couple's, and non-housing spending is never cut below a floor. Both figures are assumptions with no citation."
+simplifications:
+  - Every cost rises exactly with general inflation. Nothing outruns it, including health care (audit issue 4).
+  - One place applies for the whole plan. Moving twice is not modeled.
+  - The one-person share (0.64) sits below the 0.67 to 0.71 that standard equivalence scales give (audit claim 1).
+  - The two spending bases apply the floor to different amounts; see the notes at the top of src/finance/seams.js.
+tests: [src/calculatorCore.test.js, src/finance/spending/lifestyle.test.js]
+referee:
+  name: null
+  status: none-exists
+  note: These are this project's choices.
+last_verified: null
+verified_how: null
+known_issues:
+  - audit: issue 4
+    summary: Health costs never outrun inflation.
+  - audit: claim 1
+    summary: The floor and the one-person share are uncited.

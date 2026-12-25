@@ -13,6 +13,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildRegistry, serialize } from "./lib.mjs";
+import { loadFormulas, validateFormulas } from "./formulas.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const dataDir = join(root, "data");
@@ -28,6 +29,16 @@ try {
   console.error(e.message);
   process.exit(1);
 }
+// Formula records (data/formulas) are validated on every build: their code paths, exported
+// names and parameter ids must exist, so "how we calculate" cannot drift from the code.
+const { formulas, errors: formulaLoadErrors } = loadFormulas(dataDir);
+const formulaErrors = [...formulaLoadErrors, ...validateFormulas(formulas, registry, root)];
+if (formulaErrors.length) {
+  console.error(`Formula registry is invalid:\n  ${formulaErrors.join("\n  ")}`);
+  process.exit(1);
+}
+const formulaCount = Object.keys(formulas).length;
+
 const text = serialize(registry);
 const count = Object.keys(registry.params).length;
 
@@ -37,10 +48,10 @@ if (args.has("--check")) {
     console.error("src/data/params.generated.json is out of date. Run: pnpm data:build");
     process.exit(1);
   }
-  console.log(`Registry OK: ${count} parameters, data version ${registry.dataVersion} (${registry.contentHash}).`);
+  console.log(`Registry OK: ${count} parameters, ${formulaCount} formula records, data version ${registry.dataVersion} (${registry.contentHash}).`);
 } else {
   writeFileSync(outFile, text);
-  console.log(`Wrote ${count} parameters, data version ${registry.dataVersion} (${registry.contentHash}).`);
+  console.log(`Wrote ${count} parameters, data version ${registry.dataVersion} (${registry.contentHash}). ${formulaCount} formula records are valid.`);
   if (args.has("--freeze")) {
     writeFileSync(frozenFile, text);
     console.log("Froze the same data for logic tests: test/fixtures/params.frozen.json");

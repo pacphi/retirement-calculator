@@ -1,0 +1,44 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: contributions.limits
+name: Saving while working, and the yearly limits
+statement: Money saved each year goes into the buckets. In detailed mode each account is held to the IRS limit for its
+  type and the saver's age, and an employer match is added.
+code:
+  - file: src/finance/contributions.js
+    exports: [vehicleLimit, rothIraAllowed, contributionPlan, realRaiseFactor]
+inputs: ["yearly savings, or a list of accounts", each saver's age, employer match terms]
+parameters:
+  - us.ret.limits.401k
+  - us.ret.limits.ira
+  - us.ret.limits.hsa_self
+  - us.ret.limits.hsa_family
+  - us.ret.roth_ira_phaseout
+  - us.ret.high_earner_roth_catchup_wage_floor
+basis: rule
+rule_source:
+  id: irs.retirement-plan-limits
+simplifications:
+  - The limit applies to each account line on its own. Two 401(k) lines for one person each get the full limit (audit
+    issue 13).
+  - The income test for Roth IRA contributions exists in the code but is never applied (audit issue 13).
+  - Health savings accounts are treated as pre-tax savings; there is no separate bucket.
+  - In simple mode yearly savings are split between the buckets by the starting mix, and between spouses evenly
+    whoever earns the money (audit issue 10).
+  - The base year's limits are used for every future year.
+tests: [src/finance/contributions.test.js]
+referee:
+  name: null
+  status: none-exists
+  note: The limits are data, compared with the IRS release in the December 2026 audit. No outside calculator applies
+    them the same way.
+last_verified: null
+verified_how: null
+known_issues:
+  - audit: issue 13
+    summary: Limits apply per line, and the Roth income test is unused.
+  - audit: issue 10
+    summary: Simple mode splits savings evenly between spouses.
