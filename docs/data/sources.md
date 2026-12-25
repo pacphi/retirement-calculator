@@ -81,7 +81,7 @@ Data version **2026.5**, base year **2026**, released 2026-12-25.
 | [Social Security Detailed Calculator (AnyPIA)](https://www.ssa.gov/oact/anypia/anypia.html)<br>`ssa.detailed-calculator` | SSA, Office of the Chief Actuary | manual | B | twice-yearly | none (read by a person) | documented | — |
 | [Actuarial (period) life table](https://www.ssa.gov/oact/STATS/table4c6.html)<br>`ssa.period-life-table` | SSA, Office of the Chief Actuary | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Primary insurance amount formula](https://www.ssa.gov/oact/progdata/retirebenefit2.html)<br>`ssa.pia-formula` | SSA | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
-| [Retirement Benefits booklet](https://www.ssa.gov/pubs/EN-05-10035.pdf)<br>`ssa.retirement-age` | SSA | web-page | B | on-law-change | none (read by a person) | documented | — |
+| [Normal retirement age table (Office of the Chief Actuary); also the Retirement Benefits booklet](https://www.ssa.gov/oact/progdata/nra.html)<br>`ssa.retirement-age` | SSA | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Social Security Trustees report (summary of the annual reports)](https://www.ssa.gov/oact/TRSUM/)<br>`ssa.trustees-report` | SSA | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Contribution and benefit base](https://www.ssa.gov/oact/cola/cbb.html)<br>`ssa.wage-base` | SSA | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Foreign per diem rates by location (DSSR 925)](https://allowances.state.gov/web920/per_diem.asp)<br>`state.foreign-per-diem` | U.S. Department of State, Office of Allowances | file | C | monthly | none (read by a person) | verified | 2026-12-25 |
@@ -102,7 +102,7 @@ Data version **2026.5**, base year **2026**, released 2026-12-25.
 | [TRS Benefits Tier Guide](https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf)<br>`tx-trs.tier-guide` | Texas TRS | file | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Global Investment Returns Yearbook, summary edition](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf)<br>`ubs.global-investment-returns-yearbook` | UBS (Dimson, Marsh and Staunton) | file | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Retail price indices by duty station (New York = 100)](https://icsc.un.org/Home/DataRPI)<br>`un.icsc-retail-price-indices` | United Nations International Civil Service Commission (ICSC) | web-page | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
-| [Administrative factors (early-retirement and survivor option tables)](https://www.drs.wa.gov/sitemap/adminfactors/)<br>`wa-drs.admin-factors` | Washington DRS | file | C | yearly | none (read by a person) | documented | 2026-07-09 |
+| [Administrative factors (early-retirement and survivor option tables)](https://www.drs.wa.gov/sitemap/adminfactors/)<br>`wa-drs.admin-factors` | Washington DRS | file | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Cost-of-living adjustments (COLA)](https://www.drs.wa.gov/life/retired/cola/)<br>`wa-drs.cola` | Washington DRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [TRS Plan 2 and Plan 3 member pages](https://www.drs.wa.gov/plan/trs2/)<br>`wa-drs.trs-plan-pages` | Washington DRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [WhereNext open data (compiled country cost-of-living datasets)](https://getwherenext.com/data)<br>`wherenext.open-data` | WhereNext | file | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
@@ -1108,7 +1108,7 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 - Publisher: IRS
 - Address: <https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500>
 - Published: November, for the next year
-- Status: **verified**, checked 2026-12-25. Read the release and compared the 401(k), IRA and Roth IRA phase-out figures with the registry. HSA limits are published separately and were not checked. 2027 release (IR-2026-136, November 12, 2026; Notice 2026-66, https://www.irs.gov/pub/irs-drop/n-26-66.pdf): read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw page). The release and the notice agree on the 401(k), catch-up, IRA and Roth phase-out figures; the notice also gives the Roth catch-up wage threshold. HSA limits come from a separate document (Rev. Proc. 2026-24); only its 2027 figures were read.
+- Status: **verified**, checked 2026-12-25. Read the release and compared the 401(k), IRA and Roth IRA phase-out figures with the registry. HSA limits are published separately (see the end of this note). 2027 release (IR-2026-136, November 12, 2026; Notice 2026-66, https://www.irs.gov/pub/irs-drop/n-26-66.pdf): read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw page). The release and the notice agree on the 401(k), catch-up, IRA and Roth phase-out figures; the notice also gives the Roth catch-up wage threshold. HSA limits come from separate documents, both read on 2026-12-25 the same way: Rev. Proc. 2026-24 for 2027 (Internal Revenue Bulletin 2026-25) and Rev. Proc. 2025-19 for 2026 (Internal Revenue Bulletin 2025-21, https://www.irs.gov/irb/2025-21_IRB: $4,400 self-only, $8,750 family). The $1,000 HSA catch-up at 55 was read in the Instructions for Form 8889 (2026), https://www.irs.gov/pub/irs-pdf/i8889.pdf.
 - Feeds 6 parameters: `us.ret.high_earner_roth_catchup_wage_floor`, `us.ret.limits.401k`, `us.ret.limits.hsa_family`, `us.ret.limits.hsa_self`, `us.ret.limits.ira`, `us.ret.roth_ira_phaseout`
 
 Review prompt:
@@ -1981,20 +1981,21 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
-### Retirement Benefits booklet
+### Normal retirement age table (Office of the Chief Actuary); also the Retirement Benefits booklet
 
 - Id: `ssa.retirement-age` (file `data/sources/ssa.retirement-age.yaml`)
 - Publisher: SSA
-- Address: <https://www.ssa.gov/pubs/EN-05-10035.pdf>
+- Address: <https://www.ssa.gov/oact/progdata/nra.html>
 - Published: Set in law
-- Status: **documented**. Link carried over from the earlier source list. Not re-read in the December 2026 audit.
+- Status: **verified**, checked 2026-12-25. Read on 2026-12-25 through a web fetch tool (a summary of a stored copy retrieved 2026-10-25, not the raw page): SSA's normal retirement age table lists 65 for people born in 1937 and earlier, rising in two-month steps to 66 for 1943 to 1954, again in two-month steps for 1955 to 1959, and 67 for 1960 and later. The Retirement Benefits booklet (the `docs` address) could not be opened by the fetch tool that day (the request timed out waiting for permission); a search-engine excerpt of the booklet shows the same last row. The registry holds only the 1960-and-later figure.
 - Feeds 1 parameter: `us.ss.full_retirement_age`
 
 Review prompt:
 
 ```text
 You are checking one source for the Nest & Next retirement calculator.
-Source: Retirement Benefits booklet (SSA), https://www.ssa.gov/pubs/EN-05-10035.pdf
+Source: Normal retirement age table (SSA), https://www.ssa.gov/oact/progdata/nra.html
+Second copy of the same table: Retirement Benefits booklet, https://www.ssa.gov/pubs/EN-05-10035.pdf
 Find: the full retirement age by year of birth
 Rules:
 1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
@@ -2512,7 +2513,7 @@ Return a table: parameter id | value | effective date | quoted text | address.
 - Publisher: Washington DRS
 - Address: <https://www.drs.wa.gov/sitemap/adminfactors/>
 - Published: Workbook reissued each year
-- Status: **documented**, checked 2026-07-09. The survivor-option table was checked against the 2026 workbook on 2026-07-09 (recorded in the repo). On 2026-12-25 the page listing was read (2026 and 2027 workbooks are posted) but the workbooks themselves could not be opened, so the four-decimal early-retirement factors were not re-read. See wa-drs.trs-plan-pages for what was checked on DRS's plan pages.
+- Status: **verified**, checked 2026-12-25. The survivor-option table was checked against the 2026 workbook on 2026-07-09 (recorded in the repo). On 2026-12-25 the page listing was read (2026 and 2027 workbooks are posted). The under-30-years early-retirement factors were read that day through a web fetch tool in DRS's own table https://www.drs.wa.gov/wp-content/uploads/2022/06/TRS-2-3-ERF.pdf, which says 'Factors effective Dec. 1, 2022'. Its ten whole-year factors equal the registry's. The fetch tool returned the Administrative Factors page with empty tables and the two workbooks as unreadable binary, so the 2026 and 2027 workbooks remain unread; a search-engine excerpt of the page shows the same ten factors. See wa-drs.trs-plan-pages for what was checked on DRS's plan pages.
 - Feeds 2 parameters: `pension.wa-drs.erf_under_30`, `pension.wa-drs.survivor_factors`
 
 Review prompt:

@@ -606,7 +606,7 @@ Claiming before 67 cuts the monthly benefit for life: 5/9 of 1% for each of the 
 
 - Id: `us.ss.claiming-age` (file `data/formulas/us.ss.claiming-age.yaml`)
 - Code: `src/finance/socialSecurity.js` (`ownBenefitAtClaimMonthly`)
-- Based on: an outside rule. [SSA, Retirement Benefits booklet](https://www.ssa.gov/benefits/retirement/planner/1960.html) (source `ssa.retirement-age`)
+- Based on: an outside rule. [SSA, Normal retirement age table (Office of the Chief Actuary); also the Retirement Benefits booklet](https://www.ssa.gov/benefits/retirement/planner/1960.html) (source `ssa.retirement-age`)
 - Inputs: full benefit; claiming age
 - Reads 1 registry value: `us.ss.full_retirement_age`
 - Referee: **Run** (SSA published table (born 1960 or later)). All 61 monthly ages from 62 to 67 match SSA's printed percentages. Late claiming is checked against SSA's published rate by hand-derived cases, labeled as such.
@@ -652,7 +652,7 @@ A lower-earning spouse gets the larger of their own benefit or a spouse's benefi
 
 - Id: `us.ss.spousal-benefit` (file `data/formulas/us.ss.spousal-benefit.yaml`)
 - Code: `src/finance/socialSecurity.js` (`spousalBenefitAtClaimMonthly`); `src/finance/simulate.js` (`benefits`)
-- Based on: an outside rule. [SSA, Retirement Benefits booklet](https://www.ssa.gov/OACT/quickcalc/earlyretire.html) (source `ssa.retirement-age`)
+- Based on: an outside rule. [SSA, Normal retirement age table (Office of the Chief Actuary); also the Retirement Benefits booklet](https://www.ssa.gov/OACT/quickcalc/earlyretire.html) (source `ssa.retirement-age`)
 - Inputs: each spouse's full benefit; each spouse's claiming age
 - Reads 1 registry value: `us.ss.full_retirement_age`
 - Referee: **Run** (SSA published table (born 1960 or later)). The spouse column matches SSA's printed percentages at all 61 monthly ages. The start-date rule has no referee case.

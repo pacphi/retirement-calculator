@@ -11,9 +11,9 @@ From the release of 2026-12-25 (data version 2026.4) to the data of 2026-12-25 (
 - Values changed: 16
 - Numbers added: 1; removed: 0
 - Numbers reclassified (tier, trust level or source): 1
-- Numbers checked against their source since then: 2
+- Numbers checked against their source since then: 6
 - Numbers that passed their review-by date since then: 0
-- Sources added: 0; removed: 0; changed: 2
+- Sources added: 0; removed: 0; changed: 4
 
 ## Values that changed
 
@@ -52,7 +52,11 @@ From the release of 2026-12-25 (data version 2026.4) to the data of 2026-12-25 (
 
 | Number | Last check before | Last check now |
 | --- | --- | --- |
+| Washington DRS: Early-retirement factor by age, under 30 years of service<br>`pension.wa-drs.erf_under_30` | never | 2026-12-25 |
 | Prior-year wages above which 401(k) catch-ups must be Roth<br>`us.ret.high_earner_roth_catchup_wage_floor` | never | 2026-12-25 |
+| HSA yearly limit (family coverage)<br>`us.ret.limits.hsa_family` | never | 2026-12-25 |
+| HSA yearly limit (self-only coverage)<br>`us.ret.limits.hsa_self` | never | 2026-12-25 |
+| Full retirement age for people born in 1960 or later<br>`us.ss.full_retirement_age` | never | 2026-12-25 |
 | Highest yearly earnings that count toward Social Security<br>`us.ss.wage_base` | never | 2026-12-25 |
 
 ## Sources
@@ -61,5 +65,10 @@ From the release of 2026-12-25 (data version 2026.4) to the data of 2026-12-25 (
 | --- | --- | --- | --- |
 | `cms.part-b-premium` | status | `documented` | `verified` |
 | `cms.part-b-premium` | checked | — | `2026-12-25` |
+| `ssa.retirement-age` | status | `documented` | `verified` |
+| `ssa.retirement-age` | checked | — | `2026-12-25` |
+| `ssa.retirement-age` | docs | — | `https://www.ssa.gov/pubs/EN-05-10035.pdf` |
 | `ssa.wage-base` | status | `documented` | `verified` |
 | `ssa.wage-base` | checked | — | `2026-12-25` |
+| `wa-drs.admin-factors` | status | `documented` | `verified` |
+| `wa-drs.admin-factors` | checked | `2026-07-09` | `2026-12-25` |

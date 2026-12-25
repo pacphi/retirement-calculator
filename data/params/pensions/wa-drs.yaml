@@ -10,14 +10,20 @@ pension.wa-drs.erf_under_30:
   cadence: yearly
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: wa-drs.admin-factors
-    title: Administrative factors
-  notes: "Partly checked on 2026-12-25. The age-55 factor (40.92%) matches the worked example on DRS's TRS Plan 2 and Plan 3 pages. Those
-    pages print the other ages in whole percents (40, 44, 48, 52, 57, 62, 68, 75, 82, 91), which agree with these values to within
-    one point. The four-decimal factors live in the DRS Administrative Factors workbook, which could not be opened in this check, so
-    this table is not marked verified. DRS has posted a 2027 workbook: compare it at the yearly roll."
+    title: Early retirement factors for members of TRS Plans 2 and 3 (DRS table, factors effective Dec. 1, 2022)
+    url: https://www.drs.wa.gov/wp-content/uploads/2022/06/TRS-2-3-ERF.pdf
+  notes: "Read on 2026-12-25 through a web fetch tool (a summary with the figures from a stored copy, not the raw file) in DRS's
+    own table 'Early retirement factors for members of TRS Plans 2 and 3', which says 'Factors effective Dec. 1, 2022' and cites
+    WAC 415-02-320. Its column for zero months gives, for 1 to 10 whole years early: 0.9085, 0.8269, 0.7538, 0.6882, 0.6292,
+    0.5760, 0.5280, 0.4844, 0.4450, 0.4092. With normal retirement at 65 those are ages 64 down to 55 and equal the ten values
+    here. STILL IN FORCE? A search-engine excerpt of DRS's current Administrative Factors page (page modified 2026-11-17) shows
+    the same ten four-decimal factors by age, and the worked example on DRS's TRS Plan 2 and Plan 3 pages uses 40.92% at 55.
+    The fetch tool returned that page with empty tables, and the 2026 and 2027 workbooks came through as unreadable binary, so
+    the workbooks themselves were not read. WHAT THE APP LEAVES OUT: the table also has a factor for each month between whole
+    years; the app uses whole ages only. Compare the 2027 workbook at the yearly roll."
   values:
     2026-01-01:
       {
