@@ -1,0 +1,65 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+# The "federation" block says how this source fits the cost-of-living design
+# (docs/design/cost-of-living-federation.md): what level it describes, whose costs it measures,
+# and whether it may be used as primary data, only as a cross-check, or not at all.
+
+id: japan.regional-difference-index
+publisher: Statistics Bureau of Japan
+name: Regional Difference Index of Consumer Prices (all Japan = 100)
+kind: web-page
+url: https://www.stat.go.jp/english/data/kouri/kouzou/pdf/note_e_2025.pdf
+docs: null
+endpoint: null
+auth: {type: none, env: null, renewal: null}
+limits: null
+terms: Not read.
+attribution: null
+tier: B
+cadence: yearly
+release_timing: Not read.
+job: null
+status: documented
+checked: null
+checked_how: Not opened. Search-result excerpts of the Bureau's own documents on 2026-12-25 describe an index of
+  regional price differences by district, prefecture and city, by ten major spending groups, with all Japan =
+  100, and notes for a 2025 edition.
+notes: An example of a national statistical office that publishes official city-level price levels by spending
+  group. It would give the Tokyo-versus-Osaka difference the app's note mentions. The UK's equivalent (relative
+  regional consumer price levels) was last published for 2016 per ONS pages seen in search results, so it is too
+  old to use. No official regional price index was found for Germany; a research institute publishes one.
+  Australia and others were not investigated.
+federation:
+  level: city
+  coverage: Japanese prefectures and major cities
+  measures: Price level by ten spending groups relative to the national average
+  for_whom: Households nationwide
+  role: primary (not yet captured)
+  basket_use: The city layer inside Japan, by category.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Regional Difference Index of Consumer Prices (all Japan = 100) (Statistics Bureau of Japan)
+
+  Open: https://www.stat.go.jp/english/data/kouri/kouzou/pdf/note_e_2025.pdf
+
+  Find: the newest index (all Japan = 100) for Tokyo and Osaka, all items and each of the ten major groups, with
+  the year
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+
+  Return a table: parameter id | value | effective date | quoted text | address.

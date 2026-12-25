@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { derivePhase, recommendFunds, accountNote, allocateAccounts } from "./investmentAdvisor.js";
+import { derivePhase, recommendFunds, accountNote, allocateAccounts, hasAccreditedOnlyFunds } from "./investmentAdvisor.js";
+import { INVESTMENT_FUNDS } from "./investmentData.js";
 
 describe("derivePhase", () => {
   it("returns accumulation when both spouses are still working", () => {
@@ -30,14 +31,55 @@ describe("recommendFunds", () => {
     }
   });
 
+  // The curated list has no accredited-only fund today (the audit removed the one it had),
+  // so the gate is tested with a made-up fund passed in.
+  const privateFund = {
+    id: "test-private", ticker: "TEST", assetClass: "equity", riskTiers: ["aggressive"], phases: ["accumulation"], accreditedOnly: true,
+  };
+  const withPrivate = [...INVESTMENT_FUNDS, privateFund];
+
   it("excludes accredited-only funds when accreditedInvestor is false", () => {
-    const rec = recommendFunds({ riskTolerance: "aggressive", phase: "accumulation", accreditedInvestor: false });
-    expect(rec.some((r) => r.fund.id === "bxpe")).toBe(false);
+    const rec = recommendFunds({ riskTolerance: "aggressive", phase: "accumulation", accreditedInvestor: false, funds: withPrivate });
+    expect(rec.some((r) => r.fund.id === "test-private")).toBe(false);
   });
 
   it("includes accredited-only funds when accreditedInvestor is true", () => {
-    const rec = recommendFunds({ riskTolerance: "aggressive", phase: "accumulation", accreditedInvestor: true });
-    expect(rec.some((r) => r.fund.id === "bxpe")).toBe(true);
+    const rec = recommendFunds({ riskTolerance: "aggressive", phase: "accumulation", accreditedInvestor: true, funds: withPrivate });
+    expect(rec.some((r) => r.fund.id === "test-private")).toBe(true);
+  });
+
+  it("knows whether a risk tier has any accredited-only fund", () => {
+    expect(hasAccreditedOnlyFunds("aggressive", withPrivate)).toBe(true);
+    expect(hasAccreditedOnlyFunds("moderate", withPrivate)).toBe(false);
+    expect(hasAccreditedOnlyFunds("aggressive")).toBe(false);
+  });
+
+  it("shows funds that track the same index as one row with alternatives, never as separate holdings", () => {
+    const rec = recommendFunds({ riskTolerance: "moderate", phase: "accumulation", accreditedInvestor: false });
+    const sp500 = rec.filter((r) => r.fund.indexGroup === "sp500");
+    expect(sp500).toHaveLength(1);
+    expect(sp500[0].fund.id).toBe("voo");
+    expect(sp500[0].alternatives.map((f) => f.id)).toEqual(["fxaix", "swppx"]);
+    const shown = rec.map((r) => r.fund.id);
+    expect(shown).not.toContain("fxaix");
+    expect(shown).not.toContain("swppx");
+  });
+
+  it("splits an asset class by coreWeight: the S&P 500 keeps 3 parts to the growth fund's 1", () => {
+    // Moderate, still working: 75% stocks. S&P 500 gets 3/4 of that, the growth fund 1/4.
+    const rec = recommendFunds({ riskTolerance: "moderate", phase: "accumulation", accreditedInvestor: false });
+    expect(rec.find((r) => r.fund.id === "voo").targetPct).toBeCloseTo(56.25, 5);
+    expect(rec.find((r) => r.fund.id === "vug").targetPct).toBeCloseTo(18.75, 5);
+    expect(rec.find((r) => r.fund.id === "bnd").targetPct).toBeCloseTo(25, 5);
+  });
+
+  it("puts the whole bond share in a bond fund (no single company's stock in the bond group)", () => {
+    for (const phase of ["accumulation", "decumulation"]) {
+      const rec = recommendFunds({ riskTolerance: "aggressive", phase, accreditedInvestor: true });
+      const bonds = rec.filter((r) => r.fund.assetClass === "bond");
+      expect(bonds.map((r) => r.fund.id)).toEqual(["bnd"]);
+      expect(rec.some((r) => r.fund.id === "arcc" || r.fund.id === "bxpe")).toBe(false);
+    }
   });
 
   it("never recommends a growth/tech-only fund for the conservative tier", () => {

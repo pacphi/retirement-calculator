@@ -1,0 +1,82 @@
+# Federal Employees Retirement System (FERS).
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+pension.fers.mra:
+  label: "FERS: Minimum retirement age (born 1970 or later)"
+  unit: age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: opm.fers-eligibility
+    title: "FERS eligibility: minimum retirement age table"
+  notes: "OPM's table gives 57 for people born in 1970 or later, read 2026-12-25. It is lower for earlier birth years: 55 before 1948,
+    rising to 56 for 1953 to 1964 and to 56 and 10 months for 1969. The app has no birth-year input and uses 57 for everyone, so it
+    can show an older member as not yet eligible. OPM also allows retirement at this age with 10 to 29 years, cut 5% for each year
+    under 62; the app does not model that path and treats such a member as not eligible."
+  values:
+    2026-01-01: 57
+
+pension.fers.standard_multiplier:
+  label: "FERS: Pension earned per year of service"
+  unit: rate
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: opm.fers
+    title: FERS computation
+  notes: "OPM, FERS Computation: 1 percent of high-3 average salary for each year of service (under 62 at separation, or 62 or older with
+    less than 20 years). Read 2026-12-25."
+  values:
+    2026-01-01: 0.01
+
+pension.fers.enhanced_multiplier:
+  label: "FERS: Pension earned per year at 62 or older with 20 or more years"
+  unit: rate
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: opm.fers
+    title: FERS computation
+  notes: "OPM, FERS Computation: 1.1 percent for each year of service at age 62 or older at separation with 20 or more years. Read
+    2026-12-25."
+  values:
+    2026-01-01: 0.011
+
+pension.fers.cola:
+  label: "FERS: yearly cost-of-living adjustment after retirement"
+  unit: rule
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: opm.fers-cola
+  notes: "Not modeled: COLAs paid before 62 on disability, survivor and special-provision retirements."
+  values:
+    2026-01-01:
+      type: fers
+      startAge: 62
+      fullUpTo: 0.02
+      flatUpTo: 0.03
+      flatRate: 0.02
+      reduction: 0.01
+      summary: "No increase before 62. After that: the full rise in prices up to 2%, 2% when prices rise 2% to 3%, and one point less than
+        prices above 3%."

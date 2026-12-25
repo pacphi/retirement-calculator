@@ -1,0 +1,62 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: numbeo.cost-of-living
+publisher: Numbeo
+name: Cost of living data (licence terms)
+kind: web-page
+url: https://www.numbeo.com/premium/commercial-license
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: "Free for personal, academic and journalistic use with appropriate credit. The page says commercial
+  use, including internal business applications, requires a paid subscription. Plans shown on 2026-12-25:
+  3,000 USD a year (single user) and 6,400 USD a year (multiple users), before VAT. The data API is a separate
+  subscription."
+attribution: null
+paid_api: Numbeo has a data API. It needs a key and is sold as a paid product, separate from the data licence;
+  the page for a free academic API licence said 'Temporary unavailable' on 2026-12-25 (read in search-result
+  excerpts of Numbeo's own pages). This project has no Numbeo key and no Numbeo job.
+tier: C
+cadence: ad-hoc
+release_timing: Crowd-sourced and updated continuously.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: Read the licence page. The place cost baskets in the registry were not compared with Numbeo, and
+  which baskets came from Numbeo is not recorded.
+notes: "See also numbeo.data-api, which records the terms of use, the paid Data API (a separate product from the data licence priced here) and the academic licence page. OPEN DECISION for the owner: the app credits Numbeo for cost figures. Either confirm the app's use
+  fits the free terms, or buy a licence, or rebuild the baskets on official indices (see
+  bea.regional-price-parities, hud.fair-market-rents and eurostat.price-level-indices). No job will be written
+  for this source."
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Cost of living data (licence terms) (Numbeo)
+
+  Open: https://www.numbeo.com/premium/commercial-license
+
+  Find: whether the project's use is covered by the free terms, and the current price of the plan that would
+  cover it
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's
+  date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | address.

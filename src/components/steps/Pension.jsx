@@ -1,13 +1,57 @@
 import { C } from "../theme.js";
-import { survivorOptionFactor } from "../../calculatorCore.js";
-import { DEFAULT_PENSION_TYPE } from "../../retirementData.js";
+import { pensionColaRule, pensionHasUnguaranteedFloor, pensionRealFactor, survivorOptionFactor } from "../../calculatorCore.js";
+import { ohioStrsLongServiceYears } from "../../pensionData.js";
+import { DEFAULT_PENSION_TYPE, TAX_YEAR } from "../../retirementData.js";
 import { Field, NumberInput, Segmented, Section, AssumptionIcon } from "../atoms/index.jsx";
 import { usd0 } from "../format.js";
+import { TrustBadge, WhereFrom, pensionParamIds } from "../provenance/index.jsx";
 
 // Shared by every pensionType's result summary below -- was hand-copied 9 times.
 const RESULT_BOX_STYLE = { fontSize:12, color:C.slate, background:"var(--surface-2)", borderRadius:8, padding:"9px 11px", lineHeight:1.5 };
 function PensionResultBox({ children }) {
   return <div style={RESULT_BOX_STYLE}>{children}</div>;
+}
+
+/**
+ * What happens to the pension after it starts: the plan's cost-of-living rule in plain words
+ * (from the registry), and what the pension buys 20 years on at the plan's inflation rate.
+ * Every pension is shown in today's dollars, so "keeps pace with prices" reads as flat.
+ */
+function PensionColaNote({ s, set, pensionType, pension }) {
+  const hasFloor = pensionHasUnguaranteedFloor(pensionType);
+  const floorOn = s.calstrsFloorOn !== false;
+  const rule = pensionColaRule(pensionType, { unguaranteedFloor: floorOn });
+  const inflation = Number(s.inflation) || 0;
+  const startAge = Math.max(Number(s.pensionAge) || 0, Number(s.ageB) || 0);
+  const ctx = {
+    yearsPaid: 20, ageAtStart: startAge, inflation, userCola: s.genericCola,
+    startBenefit: pension, yearsUntilStart: Math.max(0, startAge - (Number(s.ageB) || 0)),
+  };
+  const after20 = pensionRealFactor(rule, ctx);
+  const pctKept = Math.round(after20 * 100);
+  // What the same pension buys with only the guaranteed increase, for the switch's caption.
+  const pctGuaranteed = hasFloor ? Math.round(pensionRealFactor(pensionColaRule(pensionType, { unguaranteedFloor: false }), ctx) * 100) : null;
+  const floorPct = hasFloor ? Math.round(pensionColaRule(pensionType).purchasingPowerFloor * 100) : null;
+  return (
+    <div role="note" aria-label="Pension cost-of-living adjustment" style={{ ...RESULT_BOX_STYLE, marginTop:8 }}>
+      <b style={{ color:C.ink }}>After it starts:</b> {hasFloor && !floorOn ? "Adds 2% of your starting benefit each year (not compounded). The extra payments that protect buying power are switched off below." : rule.summary}{" "}
+      {pctKept >= 100
+        ? <>At {(inflation*100).toFixed(1)}% inflation it still buys as much after 20 years as on day one.</>
+        : <>At {(inflation*100).toFixed(1)}% inflation, after 20 years it buys about <b style={{ color:C.ink }}>{pctKept}%</b> of what it buys on day one ({usd0(pension * after20)}/yr in today's dollars). The plan uses the shrinking amount.</>}
+      {hasFloor && (
+        <div style={{ marginTop:8, paddingTop:8, borderTop:`1px solid ${C.line}` }}>
+          <label style={{ display:"flex", gap:8, alignItems:"flex-start", cursor:"pointer", color:C.ink }}>
+            <input type="checkbox" checked={floorOn} onChange={(e) => set("calstrsFloorOn")(e.target.checked)} style={{ marginTop:2 }} />
+            <span>Count the extra payments that keep this pension at {floorPct}% of its first-year buying power</span>
+          </label>
+          <span style={{ display:"block", marginTop:4 }}>
+            CalSTRS pays these today but does not guarantee them: they depend on money being available. With them off, this pension buys about {pctGuaranteed}% after 20 years.
+            <TrustBadge id="pension.calstrs.cola" as="assumption" />
+          </span>
+        </div>
+      )}
+    </div>
+  );
 }
 
 // Shared AFC/High-3/final-compensation field, used by every pensionType except "generic"
@@ -36,6 +80,9 @@ function CompensationField({ label, hint, afcAuto, afcEff, incomeB, set }) {
  */
 export function Pension({ s, set, afcAuto, afcEff, steady }) {
   const pensionType = s.pensionType || DEFAULT_PENSION_TYPE;
+  // The benefit in its first year. steady.pension is the amount in the steady-state year,
+  // which may already have lost buying power under the plan's cost-of-living rule.
+  const pensionStart = steady.pensionAtStart ?? steady.pension;
   return (
     <Section eyebrow="Step five" title="Spouse's pension">
       <Field label="Include a pension"><Segmented value={s.pensionOn} onChange={set("pensionOn")} options={[{label:"Include",value:true},{label:"Skip",value:false}]} /></Field>
@@ -49,6 +96,7 @@ export function Pension({ s, set, afcAuto, afcEff, steady }) {
             {label:"Other / generic",value:"generic"},
           ]} />
         </Field>
+        <WhereFrom ids={pensionParamIds(pensionType)} label="Where this pension's rules come from" style={{ margin:"-8px 0 12px" }} />
 
         {pensionType === "drs" && (<>
           <div className="rc-inputs">
@@ -59,7 +107,7 @@ export function Pension({ s, set, afcAuto, afcEff, steady }) {
           </div>
           <CompensationField label="Average final compensation (AFC)" hint="Avg pay over the spouse's highest 60 consecutive months." afcAuto={afcAuto} afcEff={afcEff} incomeB={s.incomeB} set={set} />
           <PensionResultBox>
-            DRS calculates the monthly benefit from monthly AFC; this app annualizes the same formula. {s.plan===2?"2%":"1%"} x {s.pYears} x {usd0(afcEff)}{steady.erf!=null&&steady.erf<1?` x ${steady.erf.toFixed(4)} early factor`:""} = <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(steady.pension)}/yr</b> ({usd0(steady.pension/12)}/mo). {steady.pensionNote || (steady.erf!=null&&steady.erf<1?"Early retirement uses the current DRS factor table.":"")}
+            DRS calculates the monthly benefit from monthly AFC; this app annualizes the same formula. {s.plan===2?"2%":"1%"} x {s.pYears} x {usd0(afcEff)}{steady.erf!=null&&steady.erf<1?` x ${steady.erf.toFixed(4)} early factor`:""} = <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(pensionStart)}/yr</b> ({usd0(pensionStart/12)}/mo). {steady.pensionNote || (steady.erf!=null&&steady.erf<1?"Early retirement uses the current DRS factor table.":"")}
           </PensionResultBox>
           <Field label="Survivor option (if the pension-holder dies first)" hint="A DRS election, not a bet — priced with the published joint-and-survivor factor.">
             <Segmented value={s.life.pensionPct} onChange={(v)=>set("life")({ ...s.life, pensionPct:v })}
@@ -88,7 +136,7 @@ export function Pension({ s, set, afcAuto, afcEff, steady }) {
           </div>
           <CompensationField label="High-3 average salary" hint="Average of the highest 3 consecutive years of basic pay." afcAuto={afcAuto} afcEff={afcEff} incomeB={s.incomeB} set={set} />
           <PensionResultBox>
-            FERS pays 1% x High-3 x years of service, or 1.1% if starting at 62+ with 20+ years. Immediate retirement (this simplified model) needs 62+/5yrs, 60+/20yrs, or 57+/30yrs of service — the reduced MRA+10 path isn't modeled. <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(steady.pension)}/yr</b> ({usd0(steady.pension/12)}/mo). {steady.pensionNote}
+            FERS pays 1% x High-3 x years of service, or 1.1% if starting at 62+ with 20+ years. Immediate retirement (this simplified model) needs 62+/5yrs, 60+/20yrs, or 57+/30yrs of service. 57 is the minimum retirement age for people born in 1970 or later; it is lower for older workers (55 to 56 and 10 months). Retiring at that age with 10 to 29 years is allowed with a 5% cut for each year under 62 — that path isn't modeled. <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(pensionStart)}/yr</b> ({usd0(pensionStart/12)}/mo). {steady.pensionNote}
             {" "}FERS survivor-annuity election isn&apos;t modeled yet — the calculator doesn&apos;t reduce this pension or price a survivor share for FERS the way it does for WA DRS.
           </PensionResultBox>
         </>)}
@@ -101,7 +149,7 @@ export function Pension({ s, set, afcAuto, afcEff, steady }) {
           </div>
           <CompensationField label="Final compensation" hint="Highest 12 or 36 consecutive months, per the tier's rule." afcAuto={afcAuto} afcEff={afcEff} incomeB={s.incomeB} set={set} />
           <PensionResultBox>
-            CalSTRS pays service credit x age factor x final compensation ({(s.calstrsTier||"2at60")==="2at60"?"30+ years adds a 0.2% career factor, capped at 2.4%":"no career-factor enhancement, capped at 2.4%"}). <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(steady.pension)}/yr</b> ({usd0(steady.pension/12)}/mo). {steady.pensionNote}
+            CalSTRS pays service credit x age factor x final compensation ({(s.calstrsTier||"2at60")==="2at60"?"30+ years adds a 0.2% career factor, capped at 2.4%":"no career-factor enhancement, capped at 2.4%"}). <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(pensionStart)}/yr</b> ({usd0(pensionStart/12)}/mo). {steady.pensionNote}
             {" "}Survivor election isn&apos;t modeled for CalSTRS — the reduction is actuarial per-election, not a published factor table.
           </PensionResultBox>
         </>)}
@@ -114,7 +162,7 @@ export function Pension({ s, set, afcAuto, afcEff, steady }) {
           </div>
           <CompensationField label="Final compensation" hint="Highest 12 (Classic) or 36-month average (PEPRA), per employer contract." afcAuto={afcAuto} afcEff={afcEff} incomeB={s.incomeB} set={set} />
           <PensionResultBox>
-            This representative CalPERS tier pays benefit factor x years of service x final compensation. <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(steady.pension)}/yr</b> ({usd0(steady.pension/12)}/mo). {steady.pensionNote}
+            This representative CalPERS tier pays benefit factor x years of service x final compensation. <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(pensionStart)}/yr</b> ({usd0(pensionStart/12)}/mo). {steady.pensionNote}
             {" "}Your actual employer's contracted formula may differ; survivor election isn&apos;t modeled here (actuarial per-election, no published table).
           </PensionResultBox>
         </>)}
@@ -124,9 +172,9 @@ export function Pension({ s, set, afcAuto, afcEff, steady }) {
             <Field label="Years of service credit"><NumberInput value={s.pYears} onChange={set("pYears")} /></Field>
             <Field label="Pension starts at"><NumberInput value={s.pensionAge} onChange={set("pensionAge")} /></Field>
           </div>
-          <CompensationField label="Average of 5 highest annual salaries" hint="Grandfathered members (vested by Aug 31, 2005) use a 3-year average instead — not modeled separately here." afcAuto={afcAuto} afcEff={afcEff} incomeB={s.incomeB} set={set} />
+          <CompensationField label="Average of 5 highest annual salaries" hint="Members in the grandfathered tiers use a 3-year average instead — not modeled separately here." afcAuto={afcAuto} afcEff={afcEff} incomeB={s.incomeB} set={set} />
           <PensionResultBox>
-            Texas TRS pays 2.3% x years x average salary, unreduced at 65+5yrs or 62+ meeting the Rule of 80 (age + years ≥ 80); otherwise reduced 5%/yr below 62, or 2%/yr below 50 for 30+ years of service. <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(steady.pension)}/yr</b> ({usd0(steady.pension/12)}/mo). {steady.pensionNote}
+            Texas TRS pays 2.3% x years x average salary. It is paid in full at 65 with 5 years, or at 62 or older once age plus years reaches 80 (the Rule of 80). Retire earlier and it is cut: 5% for each year under 62 if you meet the Rule of 80 or have 30 years; otherwise TRS&apos;s own table applies from age 55 (47% at 55, 67% at 60, 93% at 64). These are the rules for members who joined on or after September 1, 2014; earlier members have gentler rules that are not modeled. <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(pensionStart)}/yr</b> ({usd0(pensionStart/12)}/mo). {steady.pensionNote}
           </PensionResultBox>
         </>)}
 
@@ -135,9 +183,9 @@ export function Pension({ s, set, afcAuto, afcEff, steady }) {
             <Field label="Years of NY service credit"><NumberInput value={s.pYears} onChange={set("pYears")} /></Field>
             <Field label="Pension starts at"><NumberInput value={s.pensionAge} onChange={set("pensionAge")} /></Field>
           </div>
-          <CompensationField label="Final average salary (3-yr)" hint="Highest 3 consecutive years." afcAuto={afcAuto} afcEff={afcEff} incomeB={s.incomeB} set={set} />
+          <CompensationField label="Final average salary (5-yr)" hint="Average of the 5 highest consecutive school years (Tier 6)." afcAuto={afcAuto} afcEff={afcEff} incomeB={s.incomeB} set={set} />
           <PensionResultBox>
-            NYSTRS Tier 6 pays a service-tiered factor (1.67%/yr under 20; 1.75% flat at 20; 35% + 2%/yr beyond 20) x final average salary, unreduced at 63 (or 58 with 30+ years). Early reduction is interpolated between the two age points NYSTRS publishes (55 → 73%, 61 → 94%) — a future data refresh should pull the full published table. <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(steady.pension)}/yr</b> ({usd0(steady.pension/12)}/mo). {steady.pensionNote}
+            NYSTRS Tier 6 pays a service-tiered factor (1.67%/yr under 20; 1.75% flat at 20; 35% + 2%/yr beyond 20) x final average salary, unreduced at 63 (or 58 with 30+ years, under a 2026 law). Retiring before 63 cuts the pension 6.5% for each year early (55 → 48%, 61 → 87%). NYSTRS does not say how a 30-year member who retires before 58 is cut; this app measures that cut from 63, which may be too low. <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(pensionStart)}/yr</b> ({usd0(pensionStart/12)}/mo). {steady.pensionNote}
           </PensionResultBox>
         </>)}
 
@@ -148,7 +196,7 @@ export function Pension({ s, set, afcAuto, afcEff, steady }) {
           </div>
           <CompensationField label="Final average salary (5-yr)" hint="Average of the 5 highest years of Ohio earnings." afcAuto={afcAuto} afcEff={afcEff} incomeB={s.incomeB} set={set} />
           <PensionResultBox>
-            Ohio STRS pays 2.2% x years x final average salary, but only the UNREDUCED path is modeled here (age 65+5yrs, or 32+ years at any age) — STRS Ohio doesn't publish a flat per-year reduction table for the early/reduced path, so it isn't guessed. <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(steady.pension)}/yr</b> ({usd0(steady.pension/12)}/mo). {steady.pensionNote}
+            STRS Ohio pays 2.2% x years x final average salary. This app only works out the full, unreduced pension: age 65 with 5 years, or {ohioStrsLongServiceYears(TAX_YEAR + Math.max(0, (Number(s.pensionAge)||0) - (Number(s.ageB)||0)))} or more years at any age for a pension starting in {TAX_YEAR + Math.max(0, (Number(s.pensionAge)||0) - (Number(s.ageB)||0))}. The years needed change by retirement date (32 through May 2035, then 33, then 34 from June 2037) and the board has changed them often, so check with STRS Ohio. A reduced early pension is worked out person by person with no published table, so it isn&apos;t guessed here. <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(pensionStart)}/yr</b> ({usd0(pensionStart/12)}/mo). {steady.pensionNote}
           </PensionResultBox>
         </>)}
 
@@ -160,7 +208,7 @@ export function Pension({ s, set, afcAuto, afcEff, steady }) {
           </div>
           <CompensationField label="High-3 average basic pay" hint="Average of the highest 3 years of basic pay." afcAuto={afcAuto} afcEff={afcEff} incomeB={s.incomeB} set={set} />
           <PensionResultBox>
-            {(s.militaryPlan||"highThree")==="brs" ? "BRS pays 2.0% x years x High-3 pay." : "Legacy High-3 pays 50% of High-3 pay at 20 years, plus 2.5% per additional year."} There is a hard 20-year cliff under either system — no partial pension below 20 years of service. <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(steady.pension)}/yr</b> ({usd0(steady.pension/12)}/mo). {steady.pensionNote}
+            {(s.militaryPlan||"highThree")==="brs" ? "BRS pays 2.0% x years x High-3 pay." : "Legacy High-3 pays 50% of High-3 pay at 20 years, plus 2.5% per additional year."} There is a hard 20-year cliff under either system — no partial pension below 20 years of service. <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(pensionStart)}/yr</b> ({usd0(pensionStart/12)}/mo). {steady.pensionNote}
             {" "}Survivor Benefit Plan (SBP) election isn&apos;t modeled — it would cost 6.5% of the elected base for a 55% survivor annuity.
           </PensionResultBox>
         </>)}
@@ -168,13 +216,14 @@ export function Pension({ s, set, afcAuto, afcEff, steady }) {
         {pensionType === "generic" && (<>
           <div className="rc-inputs">
             <Field label="Monthly pension benefit" hint="A known benefit amount — no formula, straight from the plan's statement."><NumberInput value={s.genericPensionMonthly} onChange={set("genericPensionMonthly")} prefix="$" suffix="/mo" /></Field>
-            <Field label="Assumed COLA" hint="2% is a reasonable default for public/private DB plans with a COLA; use 0% if the plan has none."><NumberInput value={s.genericCola} onChange={set("genericCola")} suffix="%" /></Field>
+            <Field label={<>Yearly increase (COLA)<TrustBadge id="pension.generic.cola_default" /></>} hint="How much the pension rises each year after it starts. It starts at 0 because most private pensions never rise. To find yours, look for 'cost-of-living adjustment' in your plan's summary or benefit statement."><NumberInput value={s.genericCola} onChange={set("genericCola")} suffix="%" /></Field>
             <Field label="Pension starts at" hint="The age the benefit statement says payments begin."><NumberInput value={s.pensionAge} onChange={set("pensionAge")} /></Field>
           </div>
           <PensionResultBox>
-            <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(steady.pension)}/yr</b> ({usd0(Number(s.genericPensionMonthly)||0)}/mo). The plan is modeled in today's dollars, so a COLA at or above the assumed inflation rate keeps this flat in real terms — the same convention used for every other guaranteed-income source here. Survivor election isn&apos;t modeled for a generic pension; enter your own reduced-survivor amount instead if that applies.
+            <b style={{fontFamily:"'JetBrains Mono',monospace",color:C.ink}}>{usd0(pensionStart)}/yr</b> ({usd0(Number(s.genericPensionMonthly)||0)}/mo). Survivor election isn&apos;t modeled for a generic pension; enter your own reduced-survivor amount instead if that applies.
           </PensionResultBox>
         </>)}
+        <PensionColaNote s={s} set={set} pensionType={pensionType} pension={pensionStart} />
       </>)}
     </Section>
   );

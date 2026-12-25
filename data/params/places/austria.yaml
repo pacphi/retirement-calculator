@@ -1,0 +1,61 @@
+# Austria: monthly cost basket, health and care costs, and residence tax.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+place.austria.profile:
+  label: "Austria: cost of living, health and long-term care"
+  unit: USD per month (basket), USD per year (care)
+  tier: C
+  confidence: estimate
+  indexation: cpi
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-01-31
+  rationale: Planning-grade basket for a couple. Sources are listed in docs/sources.md (sections 11 to 13, 17 and 23); basket vintage
+    not recorded.
+  values:
+    2026-01-01:
+      name: Austria
+      region: Europe
+      ltcAnnual: 46000
+      addlTaxRate: 0.05
+      hcPre: 520
+      hcPost: 420
+      m: {rent: 1650, groceries: 560, utilities: 350, transport: 110, dining: 360, entertainment: 220, misc: 320}
+      vat: 20%
+      incomeTax: Worldwide, up to 55%
+      note: "Vienna/Klagenfurt: superb services; worldwide taxation. Your inherited home lives here."
+
+place.austria.residence_tax:
+  label: "Austria: tax a US citizen pays as a resident, net of treaty and foreign tax credit"
+  unit: profile
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-06-30
+  source:
+    id: treasury.tax-treaties
+    title: International tax and treaties
+  rationale: One effective added rate stands in for the residence country's tax after treaty relief and the US foreign tax credit. It
+    is an estimate, not a treaty article.
+  values:
+    2026-01-01:
+      name: Austria
+      isInternational: true
+      wageRate: 0
+      taxesSS: false
+      pensionExclusion: full
+      taxesTradWithdrawal: true
+      retireRate: 0.05
+      propertyTaxRate: 0
+      exposureNotes:
+        worldwide: As a US citizen you stay liable for US federal tax on worldwide income; the US–Austria treaty + Foreign Tax Credit
+          prevent double taxation.
+        govtPension: Your pension is a government-service pension — taxable only by the US under the treaty, not by Austria.
+        residenceTaxed: Austria can tax IRA/401(k) distributions as a resident; effective added rate modeled ~5% net of treaty/FTC here —
+          verify with a cross-border specialist.
+        filing: Inheriting foreign real estate over $100k triggers IRS Form 3520 (report-only); foreign accounts may trigger FBAR/FATCA.

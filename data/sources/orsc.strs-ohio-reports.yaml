@@ -1,0 +1,62 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers, and nothing else depends on its wording.
+
+id: orsc.strs-ohio-reports
+publisher: Ohio Retirement Study Council
+name: STRS Ohio annual report and actuarial valuation, as filed with the state's pension oversight council
+kind: file
+url: https://www.orsc.org/Assets/Reports/1691.pdf
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: State oversight body's copy of a state agency publication. No terms were read.
+attribution: null
+tier: C
+cadence: yearly
+release_timing: STRS Ohio's annual report is dated each December; the actuarial valuation follows the June 30 year end.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read through a web fetch tool (a summary with short quotes, first 100,000 characters of the file,
+  not the raw PDF): STRS Ohio's Annual Comprehensive Financial Report 2025, transmittal letter dated
+  December 11, 2025. Note 2 states the unreduced-retirement schedule in force when it was written: 32 years
+  from June 1, 2025 through May 1, 2030; 33 years from June 1, 2030 through May 1, 2032; 34 years on or after
+  June 1, 2032. This is STRS Ohio's own document on a state site that has no human check. It predates the
+  board's reported March 2026 extension, so it does NOT confirm the schedule the registry now holds beyond
+  May 2030. The actuarial valuation as of June 30, 2025 (https://www.orsc.org/Assets/Reports/1698.pdf) was
+  seen in search excerpts only and says the same."
+notes: "Why this record exists: strsoh.org sits behind a human check, so its pages cannot be read by a
+  program. The Ohio Retirement Study Council receives STRS Ohio's own reports and posts them. The law itself
+  (Ohio Revised Code 3307.58, https://codes.ohio.gov/ohio-revised-code/section-3307.58) lists an older
+  schedule and lets the board change it, so the statute is not the rule in force. The next annual report
+  (expected December 2026 or early 2027) should state the schedule after the March 2026 board action."
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: the newest STRS Ohio Annual Comprehensive Financial Report or actuarial valuation posted by the
+  Ohio Retirement Study Council (https://www.orsc.org, Reports). Start from
+  https://www.orsc.org/Assets/Reports/1691.pdf and look for a newer edition.
+
+  Find: in the note on Defined Benefit Plan benefits, every sentence that gives the years of service credit
+  needed to retire with unreduced benefits and with reduced benefits, with the dates each applies.
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence it came from, the document title and date, the page, and today's date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory, a news report or another site.
+
+  4. Say which edition you read. If a newer edition exists, read that one and say so.
+
+  5. Say which retirement dates each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | document and page.

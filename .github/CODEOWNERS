@@ -1,0 +1,7 @@
+# No change to the data, the tools that write it, or the automation merges without the owner.
+# See docs/data-operations.md.
+/data/                               @pacphi
+/tools/                              @pacphi
+/.github/                            @pacphi
+/src/data/                           @pacphi
+/test/fixtures/params.frozen.json    @pacphi

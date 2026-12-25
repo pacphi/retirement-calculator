@@ -1,0 +1,196 @@
+# Contribution limits and required withdrawals for US retirement accounts.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+us.ret.limits.401k:
+  label: 401(k) yearly contribution limits
+  unit: USD
+  tier: B
+  confidence: law
+  indexation: cpi
+  cadence: yearly
+  next_expected: 2026-11-15
+  review_by: 2026-12-31
+  source:
+    id: irs.retirement-plan-limits
+    title: 401(k) limit increases to $24,500 for 2026
+  last_verified: 2026-12-25
+  values:
+    2026-01-01:
+      base: 24500
+      catchUp50: 8000
+      superCatchUp60to63: 11250
+
+us.ret.limits.ira:
+  label: IRA yearly contribution limits
+  unit: USD
+  tier: B
+  confidence: law
+  indexation: cpi
+  cadence: yearly
+  next_expected: 2026-11-15
+  review_by: 2026-12-31
+  source:
+    id: irs.retirement-plan-limits
+    title: 401(k) limit increases to $24,500 for 2026
+  last_verified: 2026-12-25
+  values:
+    2026-01-01:
+      base: 7500
+      catchUp50: 1100
+      superCatchUp60to63: 0
+
+us.ret.limits.hsa_self:
+  label: HSA yearly limit (self-only coverage)
+  unit: USD
+  tier: B
+  confidence: law
+  indexation: cpi
+  cadence: yearly
+  next_expected: 2026-11-15
+  review_by: 2026-12-31
+  source:
+    id: irs.retirement-plan-limits
+    title: 401(k) limit increases to $24,500 for 2026
+  last_verified: null
+  values:
+    2026-01-01:
+      base: 4400
+      catchUp55: 1000
+
+us.ret.limits.hsa_family:
+  label: HSA yearly limit (family coverage)
+  unit: USD
+  tier: B
+  confidence: law
+  indexation: cpi
+  cadence: yearly
+  next_expected: 2026-11-15
+  review_by: 2026-12-31
+  source:
+    id: irs.retirement-plan-limits
+    title: 401(k) limit increases to $24,500 for 2026
+  last_verified: null
+  values:
+    2026-01-01:
+      base: 8750
+      catchUp55: 1000
+
+us.ret.roth_ira_phaseout:
+  label: Income range where Roth IRA contributions phase out
+  unit: USD range
+  tier: B
+  confidence: law
+  indexation: cpi
+  cadence: yearly
+  next_expected: 2026-11-15
+  review_by: 2026-12-31
+  source:
+    id: irs.retirement-plan-limits
+    title: 401(k) limit increases to $24,500 for 2026
+  last_verified: 2026-12-25
+  values:
+    2026-01-01:
+      single: [153000, 168000]
+      married: [242000, 252000]
+
+us.ret.high_earner_roth_catchup_wage_floor:
+  label: Prior-year wages above which 401(k) catch-ups must be Roth
+  unit: USD
+  tier: B
+  confidence: law
+  indexation: cpi
+  cadence: yearly
+  next_expected: 2026-11-15
+  review_by: 2026-12-31
+  source:
+    id: fidelity.catch-up
+    title: Catch-up contributions for high earners
+  last_verified: null
+  values:
+    2026-01-01: 150000
+
+us.ret.rmd.uniform_lifetime:
+  label: Required-withdrawal divisor by age (Uniform Lifetime Table)
+  unit: divisor by age
+  tier: B
+  confidence: law
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  source:
+    id: irs.rmd
+    title: Required minimum distribution FAQs
+  last_verified: 2026-12-25
+  notes: All 29 rows (ages 72 to 100) were compared with the table in 26 CFR 1.401(a)(9)-9 on 2026-12-25; see
+    test/oracles/rmd. The regulation also lists ages 101 to 120, which the app does not use.
+  values:
+    2022-01-01:
+      {
+        "72": 27.4,
+        "73": 26.5,
+        "74": 25.5,
+        "75": 24.6,
+        "76": 23.7,
+        "77": 22.9,
+        "78": 22,
+        "79": 21.1,
+        "80": 20.2,
+        "81": 19.4,
+        "82": 18.5,
+        "83": 17.7,
+        "84": 16.8,
+        "85": 16,
+        "86": 15.2,
+        "87": 14.4,
+        "88": 13.7,
+        "89": 12.9,
+        "90": 12.2,
+        "91": 11.5,
+        "92": 10.8,
+        "93": 10.1,
+        "94": 9.5,
+        "95": 8.9,
+        "96": 8.4,
+        "97": 7.8,
+        "98": 7.3,
+        "99": 6.8,
+        "100": 6.4
+      }
+
+us.ret.rmd.penalty:
+  label: Penalty on a missed required withdrawal
+  unit: rates
+  tier: B
+  confidence: law
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  source:
+    id: irs.rmd
+    title: Required minimum distribution FAQs
+  last_verified: 2026-12-25
+  values:
+    2023-01-01:
+      rate: 0.25
+      correctedRate: 0.1
+
+us.ret.rmd.start_age:
+  label: Age required withdrawals begin, by birth year
+  unit: age
+  tier: B
+  confidence: law
+  indexation: statute
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  source:
+    id: irs.rmd
+    title: Required minimum distribution FAQs
+  last_verified: 2026-12-25
+  values:
+    2023-01-01:
+      bornBefore1960: 73
+      born1960OrLater: 75

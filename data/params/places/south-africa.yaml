@@ -1,0 +1,65 @@
+# South Africa: monthly cost basket, health and care costs, and residence tax.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+place.south-africa.profile:
+  label: "South Africa: cost of living, health and long-term care"
+  unit: USD per month (basket), USD per year (care)
+  tier: C
+  confidence: estimate
+  indexation: cpi
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-06-30
+  rationale: Planning-grade basket for a couple. Sources are listed in docs/sources.md (sections 11 to 13, 17 and 23); basket vintage 2026.
+  values:
+    2026-01-01:
+      name: South Africa
+      region: Africa
+      dataAsOf: 2026
+      ltcAnnual: 13500
+      addlTaxRate: 0.06
+      hcPre: 350
+      hcPost: 300
+      m: {rent: 950, groceries: 450, utilities: 118, transport: 90, dining: 250, entertainment: 150, misc: 200}
+      vat: 15%
+      incomeTax: Worldwide, no territorial exemption; no US-SA totalization agreement; SA removed its foreign-pension exemption in 2025 --
+        planning-grade estimate, verify with a cross-border tax specialist
+      note: Figures are Cape Town-style. Retired Person's Visa needs a guaranteed ~$2,250/mo pension/annuity income -- a 2026
+        Cabinet-approved White Paper proposes raising this threshold, which has been static for 15 years and is at risk of change.
+
+place.south-africa.residence_tax:
+  label: "South Africa: tax a US citizen pays as a resident, net of treaty and foreign tax credit"
+  unit: profile
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-06-30
+  source:
+    id: treasury.tax-treaties
+    title: International tax and treaties
+  rationale: One effective added rate stands in for the residence country's tax after treaty relief and the US foreign tax credit. It
+    is an estimate, not a treaty article.
+  values:
+    2026-01-01:
+      name: South Africa
+      isInternational: true
+      wageRate: 0
+      taxesSS: false
+      pensionExclusion: full
+      taxesTradWithdrawal: true
+      retireRate: 0.06
+      propertyTaxRate: 0
+      exposureNotes:
+        worldwide: As a US citizen you remain liable for US federal tax on worldwide income; the US-South Africa treaty + Foreign Tax Credit
+          generally prevent double taxation, though there is no US-SA totalization agreement for Social Security specifically.
+        govtPension: Your pension is a government-service pension — modeled here as taxable only by the US under the treaty, not by South
+          Africa.
+        residenceTaxed: South Africa taxes residents on worldwide income with no territorial exemption, and removed its old foreign-pension
+          exemption in 2025; an effective incremental rate of ~6% is modeled after treaty/FTC offsets -- verify with a cross-border
+          tax specialist.
+        filing: Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually.

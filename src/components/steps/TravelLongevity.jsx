@@ -1,5 +1,5 @@
 import { C } from "../theme.js";
-import { DEFAULT_PENSION_TYPE } from "../../retirementData.js";
+import { DEFAULT_PENSION_TYPE, TAX_YEAR } from "../../retirementData.js";
 import { Field, NumberInput, Segmented, Section } from "../atoms/index.jsx";
 import { usd0 } from "../format.js";
 
@@ -42,8 +42,8 @@ export function TravelLongevity({ s, set }) {
               <Field label={`Spouse — age at death`} hint={`Spouse is ${s.ageB} now.`}><NumberInput value={s.life.deathAgeB} onChange={(v)=>set("life")({ ...s.life, deathAgeB:Number(v)||0 })} /></Field>
             </div>
             {(() => {
-              const dYearA = 2026 + (Number(s.life.deathAgeA) - Number(s.ageA));
-              const dYearB = 2026 + (Number(s.life.deathAgeB) - Number(s.ageB));
+              const dYearA = TAX_YEAR + (Number(s.life.deathAgeA) - Number(s.ageA));
+              const dYearB = TAX_YEAR + (Number(s.life.deathAgeB) - Number(s.ageB));
               const survYou = dYearA >= dYearB;
               const firstYr = Math.min(dYearA, dYearB);
               return (

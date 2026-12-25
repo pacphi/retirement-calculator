@@ -19,7 +19,7 @@ export function RealizedSpending({ realizedSpending }) {
   return (
     <div style={{ marginTop: 18, padding: "14px 16px", border: `1px solid ${C.line}`, borderRadius: 10, background: C.panel }}>
       <div style={{ fontSize: 12.5, fontWeight: 700, color: C.ink, letterSpacing: 0.3, marginBottom: 10 }}>
-        Realized spending — guardrails distribution
+        Realized spending — with simple guardrails
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10, marginBottom: 12 }}>

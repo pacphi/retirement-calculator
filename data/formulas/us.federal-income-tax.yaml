@@ -1,0 +1,58 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: us.federal-income-tax
+name: Federal income tax
+statement: "Add up the year's taxable income. Take off the deduction. Then tax each slice of what is left at its bracket
+  rate, from 10% up to 37%. Growth taken out of a regular investment account is a long-term capital gain: it sits on top
+  of the other income and is taxed at 0%, 15% or 20%."
+code:
+  - file: src/finance/tax.js
+    exports: [fedTax, calculateFederalTaxYear, capitalGainsTax]
+inputs:
+  - filing status (single or married filing jointly)
+  - wages
+  - pension
+  - rental income
+  - withdrawals from pre-tax accounts
+  - Social Security
+  - long-term capital gains realized by withdrawals from a taxable account
+parameters:
+  - us.fed.income_tax.brackets.single
+  - us.fed.income_tax.brackets.married
+  - us.fed.capital_gains.thresholds.single
+  - us.fed.capital_gains.thresholds.married
+  - us.fed.capital_gains.rates
+  - model.tax.taxable_basis_share
+basis: rule
+rule_source:
+  id: irs.inflation-adjustments
+simplifications:
+  - "Only two filing statuses: single and married filing jointly."
+  - Long-term capital gains get their own rates. Dividends and interest are not taxed year by year, and there are no
+    short-term gains.
+  - The app does not know what the user paid for their investments. It assumes a share of the taxable account is the
+    owner's own money (50% unless the user says otherwise), tracks money added later, and treats the rest as gain,
+    averaged over the whole account. Losses are not used to offset gains.
+  - No tax credits, no itemized deductions, no alternative minimum tax, and no 3.8% net investment income tax on
+    investment income above $200,000 (single) or $250,000 (joint).
+  - Payroll taxes on wages (Social Security and Medicare tax) are not modeled.
+  - The base year's brackets are used for every future year. In today's dollars that is right for inflation-indexed
+    brackets and assumes Congress leaves the rates alone.
+  - State and foreign tax on capital gains is not modeled. The step-up in basis at death is not modeled.
+tests: [src/calculatorCore.test.js, test/oracles/federal-tax.test.js, src/finance/audit-regressions.test.js]
+referee:
+  name: PolicyEngine US
+  status: run
+  vectors: test/oracles/federal-tax/vectors.json
+  test: test/oracles/federal-tax.test.js
+  note: "204 retiree households for tax year 2026: income tax matches within $1 for all 204. A second set of 64 households
+    with long-term capital gains (all below the net investment income tax level) also matches within $1 on adjusted
+    gross income, taxable Social Security, taxable income, tax on the gains and total tax."
+last_verified: 2026-12-25
+verified_how: Read line by line and run directly in the December 2026 audit. The result matches PolicyEngine US 2.276.19
+  on all 204 ordinary-income households and all 64 capital-gains households. The 2026 capital gains lines were read from
+  the IRS bulletin on 2026-12-25.
+known_issues: []

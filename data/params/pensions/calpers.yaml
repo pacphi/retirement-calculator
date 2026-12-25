@@ -1,0 +1,100 @@
+# CalPERS: two representative formulas, not the whole system.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+pension.calpers.age_factor_classic_2at55:
+  label: "CalPERS: Benefit factor, Local Miscellaneous 2% at 55"
+  unit: rate by age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: calpers.benefit-factors
+    title: "Local Miscellaneous Members: 2% at 55 benefit factors"
+    url: https://www.calpers.ca.gov/documents/local-miscellaneous-member-2-at-55-benefit-factors-pdf/download?inline
+  notes: Every row of the 'Exact Year' column matches the CalPERS chart, opened live in a browser on 2026-12-25 (1.426% at 50, 2.000% at
+    55, 2.418% at 63 or older; minimum retirement age 50). The chart also prints quarter-year steps; the app uses the whole-age
+    value. This is ONE employer formula. CalPERS has many, and the State Miscellaneous 2% at 55 formula uses different factors.
+  values:
+    2026-01-01:
+      {
+        "50": 0.01426,
+        "51": 0.01522,
+        "52": 0.01628,
+        "53": 0.01742,
+        "54": 0.01866,
+        "55": 0.02,
+        "56": 0.02052,
+        "57": 0.02104,
+        "58": 0.02156,
+        "59": 0.0221,
+        "60": 0.02262,
+        "61": 0.02314,
+        "62": 0.02366,
+        "63": 0.02418
+      }
+
+pension.calpers.age_factor_pepra_2at62:
+  label: "CalPERS: Benefit factor, State Miscellaneous 2% at 62"
+  unit: rate by age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: calpers.benefit-factors
+    title: "State Miscellaneous & Industrial Members: 2% at 62 benefit factors"
+    url: https://www.calpers.ca.gov/documents/state-miscellaneous-industrial-member-2-at-62-benefit-factors-pdf/download?inline=
+  notes: Every whole-age row matches the CalPERS chart (1.000% at 52, 2.000% at 62, 2.500% at 67 or older; minimum retirement age 52),
+    read 2026-12-25 from a stored copy fetched 2026-10-19. The chart also prints quarter-year steps; the app uses the whole-age
+    value.
+  values:
+    2026-01-01:
+      {
+        "52": 0.01,
+        "53": 0.011,
+        "54": 0.012,
+        "55": 0.013,
+        "56": 0.014,
+        "57": 0.015,
+        "58": 0.016,
+        "59": 0.017,
+        "60": 0.018,
+        "61": 0.019,
+        "62": 0.02,
+        "63": 0.021,
+        "64": 0.022,
+        "65": 0.023,
+        "66": 0.024,
+        "67": 0.025
+      }
+
+pension.calpers.cola:
+  label: "CalPERS: yearly cost-of-living adjustment after retirement"
+  unit: rule
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: calpers.cola
+  notes: "2% is what most state and all school agencies contract for. A public agency may contract for 3%, 4% or 5%; that is not
+    modeled, so change cap if your employer's contract differs. CalPERS compares cumulative inflation with the cumulative contract
+    rate; with one inflation rate for every year that equals the smaller of the two each year. Not modeled: the purchasing power
+    protection allowance. firstYear is the number of whole years after the pension starts when the first adjustment shows up; the
+    model steps once a year, so timing inside a year is approximate."
+  values:
+    2026-01-01:
+      type: compound
+      cap: 0.02
+      firstYear: 2
+      summary: Rises with prices, up to 2% a year for most members, starting the second year after you retire.

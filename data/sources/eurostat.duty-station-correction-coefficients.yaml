@@ -1,0 +1,76 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+# The "federation" block says how this source fits the cost-of-living design
+# (docs/design/cost-of-living-federation.md): what level it describes, whose costs it measures,
+# and whether it may be used as primary data, only as a cross-check, or not at all.
+
+id: eurostat.duty-station-correction-coefficients
+publisher: Eurostat
+name: Correction coefficients for EU staff by city (datasets prc_colc_tot and prc_colc_ext, Brussels = 100)
+kind: api
+url: https://ec.europa.eu/eurostat/web/civil-servants-remuneration/correction-coefficients
+docs: https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_ext_esms.htm
+endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_ext
+auth: {type: none, env: null, renewal: null}
+limits: None stated on the pages read.
+terms: "Eurostat's copyright notice says re-use is authorised provided the source is acknowledged, with an
+  exception: data for countries outside the EU, EFTA and candidate countries 'may not be reused for commercial
+  purposes, but non-commercial reuse is possible without restriction'. Whether that exception applies to the
+  extra-EU coefficients was not stated on the pages read."
+attribution: "Source: [DOI number of the Eurostat dataset], [access date]"
+tier: B
+cadence: twice-yearly
+release_timing: Yearly at 1 July, published in autumn; intermediate updates when a place moves past a threshold.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: Read the overview page and the metadata pages for the intra-EU (prc_colc_tot) and extra-EU
+  (prc_colc_ext) datasets, through a fetch tool. Neither dataset was called through the API, so the city codes
+  are unknown and no value was read. No job is written.
+notes: "City-level and official. Intra-EU (prc_colc_tot): EU capitals plus a few other cities (the page names
+  Bonn, Karlsruhe, Munich and Varese; The Hague stands in for Amsterdam); rent IS included, and tables are shown
+  with and without rents. Extra-EU (prc_colc_ext): 'the duty station cities, which are generally the capital
+  cities', about 146 in a 2020 report seen in search results; 'Housing costs are excluded' in these. Prices for
+  many extra-EU cities come from the UN's ICSC surveys. Both describe international officials, not local
+  residents or retirees, and the metadata says detailed results below the total are generally not published. A
+  related dataset, prc_colc_rents, holds average rents for the intra-EU cities; it was seen in search results
+  and not opened."
+federation:
+  level: city
+  coverage: EU capitals and a few other EU cities (with rent); about 146 capitals and other cities outside the EU
+    (without rent)
+  measures: Cost of an international official's basket in that city, Brussels = 100
+  for_whom: EU officials posted to that city
+  role: primary (not yet captured)
+  basket_use: "The city layer for capitals: how the capital compares with Brussels. Outside the EU it leaves out
+    housing, so rent must come from somewhere else."
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Correction coefficients for EU staff by city (datasets prc_colc_tot and prc_colc_ext, Brussels = 100)
+  (Eurostat)
+
+  Open: https://ec.europa.eu/eurostat/web/civil-servants-remuneration/correction-coefficients (documentation:
+  https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_ext_esms.htm; endpoint:
+  https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_ext)
+
+  Find: the city code and newest coefficient for each capital or listed city in a country the app covers, saying
+  for each whether rent is included
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+
+  Return a table: parameter id | value | effective date | quoted text | address.

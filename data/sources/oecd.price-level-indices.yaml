@@ -1,0 +1,71 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+# The "federation" block says how this source fits the cost-of-living design
+# (docs/design/cost-of-living-federation.md): what level it describes, whose costs it measures,
+# and whether it may be used as primary data, only as a cross-check, or not at all.
+
+id: oecd.price-level-indices
+publisher: OECD
+name: Price level indices and monthly comparative price levels
+kind: web-page
+url: https://www.oecd.org/en/data/indicators/price-level-indices.html
+docs: https://www.oecd.org/en/about/terms-conditions.html
+endpoint: null
+auth: {type: none, env: null, renewal: null}
+limits: The terms say the OECD may limit the number of queries or the amount of data per query, and may suspend
+  access that strains its systems.
+terms: The OECD terms' Data section says users 'can extract from, download, copy, adapt, print, distribute,
+  share and embed Data for any purpose', must credit the OECD with the citation given for the data, and must
+  check whether any part belongs to a third party.
+attribution: OECD (year), (dataset name), (data source) DOI or URL (accessed on (date)).
+tier: A
+cadence: monthly
+release_timing: Not stated on the pages read. OECD's monthly comparative price levels are described elsewhere as
+  monthly; that was seen in search results only.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: Read the indicator page and the terms page (through a fetch tool, from stored copies). The
+  indicator page says the index is presented 'with OECD as the reference' and links to the Data Explorer dataset
+  'PPP detailed results, 2020 onwards'. The Data Explorer and its API were not opened, no value was read, and
+  the country list was not confirmed. No job is written.
+notes: "For its member countries the OECD offers what the World Bank series does not: monthly updates. A
+  third-party listing seen in search results describes a monthly series for 38 members with the United States =
+  100; that was not confirmed at the OECD's own pages. Of the app's countries, the OECD members are the US,
+  Mexico, Costa Rica, Colombia, Japan, Australia, New Zealand and the European ones."
+federation:
+  level: country
+  coverage: OECD member countries only (not Panama, Bahamas, Uruguay, Thailand, Vietnam, Malaysia, Philippines,
+    South Africa, Bulgaria or Romania; membership not re-checked)
+  measures: Price level of household consumption relative to a reference
+  for_whom: The whole resident population
+  role: primary (not yet captured)
+  basket_use: A second official reading of the country layer for member countries, and a fresher one within the year.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Price level indices and monthly comparative price levels (OECD)
+
+  Open: https://www.oecd.org/en/data/indicators/price-level-indices.html (documentation:
+  https://www.oecd.org/en/about/terms-conditions.html)
+
+  Find: the newest monthly comparative price level for each OECD country the app covers, the reference (which
+  country or group = 100), and the month it applies to
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+
+  Return a table: parameter id | value | effective date | quoted text | address.

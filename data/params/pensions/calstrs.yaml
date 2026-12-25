@@ -1,0 +1,146 @@
+# California State Teachers' Retirement System (CalSTRS).
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+pension.calstrs.age_factor_2at60:
+  label: "CalSTRS: Age factor, 2% at 60"
+  unit: rate by age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: calstrs.age-factor
+    title: The Age Factor
+  notes: Every whole-age row matches CalSTRS's 'The Age Factor' (stored copy fetched 2026-12-24, read 2026-12-25). The source also steps
+    the factor up by month within a year of age; the app uses the whole-age value, which slightly understates a pension that starts
+    partway through a year of age.
+  values:
+    2026-01-01:
+      {
+        "50": 0.011,
+        "51": 0.0116,
+        "52": 0.0122,
+        "53": 0.0128,
+        "54": 0.0134,
+        "55": 0.014,
+        "56": 0.0152,
+        "57": 0.0164,
+        "58": 0.0176,
+        "59": 0.0188,
+        "60": 0.02,
+        "61": 0.02133,
+        "62": 0.02267,
+        "63": 0.024
+      }
+
+pension.calstrs.age_factor_2at62:
+  label: "CalSTRS: Age factor, 2% at 62"
+  unit: rate by age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: calstrs.age-factor
+    title: The Age Factor
+  notes: Every whole-age row matches CalSTRS's 'The Age Factor' (stored copy fetched 2026-12-24, read 2026-12-25). The source also steps
+    the factor up by month within a year of age; the app uses the whole-age value, which slightly understates a pension that starts
+    partway through a year of age.
+  values:
+    2026-01-01:
+      {
+        "55": 0.0116,
+        "56": 0.0128,
+        "57": 0.014,
+        "58": 0.0152,
+        "59": 0.0164,
+        "60": 0.0176,
+        "61": 0.0188,
+        "62": 0.02,
+        "63": 0.02133,
+        "64": 0.02267,
+        "65": 0.024
+      }
+
+pension.calstrs.career_factor_bonus:
+  label: "CalSTRS: Career factor added at 30 or more years (2% at 60)"
+  unit: rate
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: calstrs.age-factor
+    title: The Age Factor
+  notes: "CalSTRS, 'The Age Factor': members under 2% at 60 with 30 or more years of service credit add 0.2 percentage points to the age
+    factor. Read 2026-12-25."
+  values:
+    2026-01-01: 0.002
+
+pension.calstrs.age_factor_cap:
+  label: "CalSTRS: Highest age factor with the career bonus"
+  unit: rate
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: calstrs.age-factor
+    title: The Age Factor
+  notes: "CalSTRS, 'The Age Factor': the highest age factor, with the career factor, is 2.4%. Read 2026-12-25."
+  values:
+    2026-01-01: 0.024
+
+pension.calstrs.cola:
+  label: "CalSTRS: yearly cost-of-living adjustment after retirement"
+  unit: rule
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: calstrs.inflation-protection
+  notes: The 85% purchasing-power payments are not guaranteed; CalSTRS pays them only while funds are available. Set
+    purchasingPowerFloor to null to model the pension without them. The model measures purchasing power with the plan's inflation
+    input, not the California price index CalSTRS uses. firstYear is the number of whole years after the pension starts when the
+    first adjustment shows up; the model steps once a year, so timing inside a year is approximate.
+  values:
+    2026-01-01:
+      type: simple
+      fixedRate: 0.02
+      purchasingPowerFloor: 0.85
+      firstYear: 1
+      summary: Adds 2% of your starting benefit each year (not compounded). Extra payments keep it from buying less than 85% of what it
+        first bought, as long as CalSTRS has the funds.
+
+pension.calstrs.social_security_covered:
+  label: "CalSTRS: does this job pay into Social Security?"
+  unit: yes or no
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: calstrs.social-security
+  notes: Used as the starting answer to the question in the app; the user can change it. Earnings from other jobs that did pay in
+    still count, which is why an SSA statement figure is asked for.
+  values:
+    2026-01-01: false

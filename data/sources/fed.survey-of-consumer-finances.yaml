@@ -1,0 +1,42 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source and compared it with the registry on the
+# "checked" date. "documented" means the link is recorded but was not re-read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by tools/refresh and by maintainers, and nothing else depends on its wording.
+
+id: fed.survey-of-consumer-finances
+publisher: Federal Reserve Board
+name: "Changes in U.S. Family Finances (Survey of Consumer Finances report)"
+kind: file
+url: https://www.federalreserve.gov/publications/files/scf26.pdf
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: US government work; no licence needed.
+attribution: null
+tier: B
+cadence: ad-hoc
+release_timing: Every three years. The 2025 survey report, "Changes in U.S. Family Finances from 2022 to 2025", is dated October 2026.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how:
+  Read the report PDF through a web fetch tool (stored copy dated 2026-12-25; the tool covered the first 100,000
+  of about 150,000 characters). Page 16 says the conditional median value of retirement accounts rose to $106,000
+  in 2025 and that 54.9 percent of families held such accounts. Only those two figures were compared with the
+  registry. The report prints no median by age group for retirement accounts, so none is used.
+prompt: |
+  You are checking one source for the Nest & Next retirement calculator.
+  Source: Changes in U.S. Family Finances, the Federal Reserve's report on its Survey of Consumer Finances, https://www.federalreserve.gov/publications/files/scf26.pdf
+  Find: the conditional median value of retirement accounts (the median among families that have one) and the share of families that hold a retirement account, for the newest survey year. Check whether a newer survey report has replaced this one.
+  Rules:
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+  2. For each value give the sentence or table row it came from, the page address, and today's date.
+  3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+  4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+  5. Say which year each value applies to.
+  Return a table: parameter id | value | effective date | quoted text | page address.

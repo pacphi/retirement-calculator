@@ -1,0 +1,62 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: co-dor.social-security-pensions
+publisher: Colorado Department of Revenue
+name: "Income Tax Topics: Social Security, Pensions and Annuities"
+kind: file
+url: https://tax.colorado.gov/sites/tax/files/documents/ITT_Social_Security_Pensions_and_Annuities_Jan_2025.pdf
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: State government publication.
+attribution: null
+tier: C
+cadence: yearly
+release_timing: Reissued when the rules change; the copy read is marked 'Revised January 2025'.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read on 2026-12-25 through a web fetch tool, which returns a summary of a stored copy of the
+  PDF, not the raw file. It says: from tax year 2022, people 65 or older subtract all Social Security included
+  in federal taxable income; people 55 to 64 subtract up to $20,000, or all of it from tax year 2025 when
+  adjusted gross income is no more than $75,000 (single) or $95,000 (joint); the pension and annuity
+  subtraction is limited to $20,000 (under 65) or $24,000 (65 or older), and any Social Security subtracted
+  uses up that room. The copy is the January 2025 revision; no later revision was looked for, so a change for
+  tax year 2026 would not be seen here. Used only to check the Colorado state tax table (computed with
+  PolicyEngine US), which agrees with it: test/oracles/state-tax.test.js."
+notes: A cross-check, not the source of a registry value. Replaces the AARP page the December 2026 audit used
+  for the Colorado rule.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Income Tax Topics: Social Security, Pensions and Annuities (Colorado Department of Revenue)
+
+  Open: https://tax.colorado.gov/individual-income-tax-guide and find the newest revision of "Income Tax
+  Topics: Social Security, Pensions and Annuities"
+
+  Find: for the registry's tax year, the Social Security subtraction for people 65 or older and for people 55
+  to 64 (dollar limit and any income condition), the pension and annuity subtraction limits by age, and how
+  the two share one limit
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's
+  date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | address.

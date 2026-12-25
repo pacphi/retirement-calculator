@@ -1,0 +1,53 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: headline.steady-state
+name: The headline income number
+statement: "The headline is one year's income once everyone has retired and every benefit has started: pensions and
+  Social Security, plus a set share of the savings left at that point, minus tax."
+code:
+  - file: src/finance/simulate.js
+    exports: [steadyState, steadyStartAgeA]
+  - file: src/finance/headroom.js
+    exports: [spendingHeadroom]
+  - file: src/finance/accumulation.js
+    exports: [accumulationSummary]
+  - file: src/finance/plan.js
+    exports: [resolveWithdrawalRate, planDrawdownYears]
+inputs:
+  - the year-by-year projection
+  - "the withdrawal rate: a research estimate matched to the plan's length, or your own"
+parameters:
+  - model.withdrawal.base_rate_30y
+  - model.withdrawal.base_rate_35y
+  - model.withdrawal.flexible_rate_30y
+  - model.fees.yearly_default
+basis: method
+rationale: Savings at the first fully retired year, times a starting withdrawal rate, is a common way to turn a balance
+  into a yearly income. By default the rate is Morningstar's research estimate for the plan's length (30 years, or 35
+  for anything longer). Those are estimates that change every year, not rules.
+simplifications:
+  - It is one path at a steady return, not a middle outcome of the simulation.
+  - The research estimate has only two lengths on file, 30 and 35 years. A plan shorter than 30 years uses the 30-year
+    figure (too cautious); a plan longer than 35 uses the 35-year figure (possibly too generous). The 35-year and
+    flexible-spending figures were read in search excerpts of Morningstar's pages, not on the pages, and are not marked
+    verified.
+  - Money from a later home sale is discounted back at the chosen return after investment costs.
+  - The higher flexible-spending rate is offered only when spending guardrails are on. The app's guardrails are simpler
+    than the methods Morningstar tested, so the rate is borrowed, not matched.
+  - Morningstar's estimates assume 30% to 50% in stocks and its own forecasts; the app applies them whatever return
+    preset is chosen.
+tests:
+  - src/calculatorCore.test.js
+  - src/finance/headroom.test.js
+  - src/finance/accumulation.test.js
+  - src/finance/audit-regressions.test.js
+referee:
+  name: null
+  status: none-exists
+  note: A summary of this app's own projection.
+last_verified: null
+verified_how: null
+known_issues: []

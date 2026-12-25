@@ -1,0 +1,52 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source and compared it with the registry on the
+# "checked" date. "documented" means the link is recorded but was not re-read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by tools/refresh and by maintainers, and nothing else depends on its wording.
+
+id: wa-drs.admin-factors
+publisher: Washington DRS
+name: Administrative factors (early-retirement and survivor option tables)
+kind: file
+url: https://www.drs.wa.gov/sitemap/adminfactors/
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: State government publication.
+attribution: null
+tier: C
+cadence: yearly
+release_timing: Workbook reissued each year
+job: null
+status: documented
+checked: 2026-07-09
+checked_how: The survivor-option table was checked against the 2026 workbook on 2026-07-09 (recorded in the
+  repo). On 2026-12-25 the page listing was read (2026 and 2027 workbooks are posted) but the workbooks
+  themselves could not be opened, so the four-decimal early-retirement factors were not re-read. See
+  wa-drs.trs-plan-pages for what was checked on DRS's plan pages.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Administrative factors (early-retirement and survivor option tables) (Washington DRS),
+  https://www.drs.wa.gov/sitemap/adminfactors/
+
+  Find: the TRS Plan 2/3 early-retirement factors by age for members with under 30 and with 30 or more years,
+  and the TRS 2/3 joint-and-survivor option factors by age difference
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence or table row it came from, the page address, and today's date.
+
+  3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+
+  5. Say which year each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | page address.

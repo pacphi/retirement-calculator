@@ -1,0 +1,55 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source and compared it with the registry on the
+# "checked" date. "documented" means the link is recorded but was not re-read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by tools/refresh and by maintainers, and nothing else depends on its wording.
+
+id: strs-ohio.eligibility
+publisher: STRS Ohio
+name: Eligibility requirements
+kind: web-page
+url: https://www.strsoh.org/during-your-career/eligibility-requirements.html
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: State agency publication.
+attribution: null
+tier: C
+cadence: on-law-change
+release_timing: Changes with board action
+job: null
+status: documented
+checked: null
+checked_how: "The live page sits behind a human check and could not be opened on 2026-12-25 by fetch or by
+  browser. A stored copy that did open is an older edition ('on or after 6/1/2024: any age and 34 years'). The
+  current schedule (32 years to May 1, 2035, then 33, then 34 from June 1, 2037) was seen only in
+  search-engine excerpts of STRS Ohio's own pages. The age-65-with-5-years rule is the same in every copy
+  seen, and a stored copy of the 2024-2025 plan summary (https://strsoh.org/_pdfs/20-101.pdf) gives the
+  formula: all years of service x 2.2% of a five-year final average salary. A second try on 2026-12-25 met the
+  same human check. STRS Ohio's 2025 annual report, read on the Ohio Retirement Study Council's site (source
+  orsc.strs-ohio-reports), confirms 32 years for retirements from June 1, 2025 through May 1, 2030."
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Eligibility requirements (STRS Ohio),
+  https://www.strsoh.org/during-your-career/eligibility-requirements.html
+
+  Find: the pension multiplier and the age and service needed for an unreduced benefit
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence or table row it came from, the page address, and today's date.
+
+  3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+
+  5. Say which year each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | page address.

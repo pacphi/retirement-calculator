@@ -1,0 +1,64 @@
+# Mexico: monthly cost basket, health and care costs, and residence tax.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+place.mexico.profile:
+  label: "Mexico: cost of living, health and long-term care"
+  unit: USD per month (basket), USD per year (care)
+  tier: C
+  confidence: estimate
+  indexation: cpi
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-06-30
+  rationale: Planning-grade basket for a couple. Sources are listed in docs/sources.md (sections 11 to 13, 17 and 23); basket vintage 2026.
+  notes: "ltcAnnual is a low-confidence placeholder: no published nursing-home figure was sourced for this place."
+  values:
+    2026-01-01:
+      name: Mexico
+      region: Latin America
+      dataAsOf: 2026
+      ltcAnnual: 18000
+      addlTaxRate: 0.03
+      hcPre: 400
+      hcPost: 100
+      m: {rent: 900, groceries: 450, utilities: 120, transport: 120, dining: 280, entertainment: 160, misc: 220}
+      vat: 16% IVA
+      incomeTax: Worldwide for tax residents; treaty leaves IRA/401(k) enforcement ambiguous
+      note: Figures are Lake Chapala/Ajijic-style, the largest US retiree colony; Mexico City runs pricier. Residente Temporal visa needs
+        roughly $1,500-4,400/mo (wide consulate variance) or about $74,000 in savings.
+
+place.mexico.residence_tax:
+  label: "Mexico: tax a US citizen pays as a resident, net of treaty and foreign tax credit"
+  unit: profile
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-06-30
+  source:
+    id: treasury.tax-treaties
+    title: International tax and treaties
+  rationale: One effective added rate stands in for the residence country's tax after treaty relief and the US foreign tax credit. It
+    is an estimate, not a treaty article.
+  values:
+    2026-01-01:
+      name: Mexico
+      isInternational: true
+      wageRate: 0
+      taxesSS: false
+      pensionExclusion: full
+      taxesTradWithdrawal: true
+      retireRate: 0.03
+      propertyTaxRate: 0
+      exposureNotes:
+        worldwide: As a US citizen you remain liable for US federal tax on worldwide income; the US–Mexico treaty + Foreign Tax Credit
+          generally prevent double taxation.
+        govtPension: Your pension is a government-service pension — taxable only by the US under the treaty, not by Mexico.
+        residenceTaxed: Mexico can tax IRA/401(k) distributions if you're a Mexican tax resident (not just a residency-visa holder) under
+          Treaty Art. 18; an effective incremental rate of ~3% is modeled after treaty/FTC offsets, but enforcement is genuinely
+          ambiguous — verify with a cross-border advisor.
+        filing: Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually.

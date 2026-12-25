@@ -1,7 +1,8 @@
 import { C } from "../theme.js";
 import { Field, NumberInput, Segmented, Section } from "../atoms/index.jsx";
 import { monthlyPI, payoffYear, remainingBalance } from "../../finance/housing.js";
-import { LOCATIONS, TAX_YEAR, US_STATE_TAX } from "../../retirementData.js";
+import { ESSENTIAL_SPENDING_FLOOR, LOCATIONS, TAX_YEAR, US_STATE_TAX } from "../../retirementData.js";
+import { TrustBadge } from "../provenance/index.jsx";
 
 /**
  * Step three — Your home today.
@@ -47,6 +48,8 @@ export function Housing({ s, set }) {
   // Property-tax read-out: shown when stateCode is set and homeValue > 0.
   // US_STATE_TAX carries propertyTaxRate for every US state; international = 0 (bundled in PROP.ownRate).
   const propTaxRate = (s.stateCode && US_STATE_TAX[s.stateCode]?.propertyTaxRate) || 0;
+  // A state with no figure on the (15-state, unverified) property tax list: say so plainly.
+  const propTaxMissing = Boolean(s.stateCode && US_STATE_TAX[s.stateCode] && US_STATE_TAX[s.stateCode].propertyTaxRate == null);
   const propTaxAnnual = propTaxRate * (Number(h.homeValue) || 0);
   const showPropTax = propTaxRate > 0 && (Number(h.homeValue) || 0) > 0;
 
@@ -182,6 +185,12 @@ export function Housing({ s, set }) {
                   <span style={{ color: C.mut }}>{" — "}county-local; state figure is a planning-grade approximation.</span>
                 </>
               )}
+              {propTaxMissing && (Number(h.homeValue) || 0) > 0 && (
+                <>
+                  <br />
+                  <span style={{ color: C.mut }}>No property tax figure is available for this state, so none is counted. Add your home&apos;s yearly property tax to the insurance line to include it.</span>
+                </>
+              )}
             </div>
           )}
           <div className="rc-inputs">
@@ -242,6 +251,12 @@ export function Housing({ s, set }) {
                   Property tax ≈&nbsp;<b style={{ color: C.ink }}>${Math.round(propTaxAnnual).toLocaleString()}/yr</b>
                   {" "}({(propTaxRate * 100).toFixed(2)}% state rate)
                   <span style={{ color: C.mut }}>{" — "}county-local; state figure is a planning-grade approximation.</span>
+                </>
+              )}
+              {propTaxMissing && (Number(h.homeValue) || 0) > 0 && (
+                <>
+                  <br />
+                  <span style={{ color: C.mut }}>No property tax figure is available for this state, so none is counted. Add your home&apos;s yearly property tax to the insurance line to include it.</span>
                 </>
               )}
             </div>
@@ -362,8 +377,8 @@ export function Housing({ s, set }) {
       )}
 
       <p style={{ fontSize: 11.5, color: C.mut, lineHeight: 1.5, margin: "0 0 4px" }}>
-        Housing cost is added <b>outside</b> the 35% spending floor — it is treated as a hard
-        obligation regardless of portfolio savings.
+        Housing cost is added <b>outside</b> the {Math.round(ESSENTIAL_SPENDING_FLOOR * 100)}% spending floor<TrustBadge id="model.spending.essential_floor" /> — it is treated as a hard
+        obligation regardless of portfolio savings. The floor is the least the plan will cut everyday spending to.
         {h.tenure === "mortgage" && " Mortgage P&I deflates in real terms; all other costs are real-flat."}
       </p>
     </Section>

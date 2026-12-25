@@ -1,0 +1,94 @@
+# US military retired pay (High-3 and Blended Retirement System).
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+pension.military.min_years:
+  label: "Military: Service needed for retired pay"
+  unit: years
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: army.retired-pay
+    title: Retired pay
+  notes: At least 20 years of active duty or equivalent for regular retired pay. US Army 'Retired Pay' fact sheet and the Department of
+    Defense military pay site, read 2026-12-25.
+  values:
+    2026-01-01: 20
+
+pension.military.high3_base:
+  label: "Military: High-3 share of pay at 20 years"
+  unit: rate
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: army.retired-pay
+    title: Retired pay
+  notes: "High-36: 50% of the average of the highest 36 months of basic pay at 20 years (2.5% a year). US Army 'Retired Pay' fact sheet
+    and the Department of Defense military pay site, read 2026-12-25."
+  values:
+    2026-01-01: 0.5
+
+pension.military.high3_per_year:
+  label: "Military: High-3 share added per year past 20"
+  unit: rate
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: army.retired-pay
+    title: Retired pay
+  notes: 2.5% for each additional year (24 years pays 60%). US Army 'Retired Pay' fact sheet and the Department of Defense military pay
+    site, read 2026-12-25. REDUX (40% at 20 years, 3.5% a year after) and Final Pay are not modeled.
+  values:
+    2026-01-01: 0.025
+
+pension.military.brs_multiplier:
+  label: "Military: Blended Retirement System share per year"
+  unit: rate
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: army.retired-pay
+    title: Retired pay
+  notes: "Blended Retirement System: years of creditable service x 2.0% x the average of the highest 36 months of basic pay (20 years
+    pays 40%). US Army 'Retired Pay' fact sheet and the Department of Defense military pay site, read 2026-12-25."
+  values:
+    2026-01-01: 0.02
+
+pension.military.cola:
+  label: "Military (High-3 and Blended Retirement System): yearly cost-of-living adjustment after retirement"
+  unit: rule
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: dod.retired-pay-cola
+  notes: "Department of Defense military pay site, read 2026-12-25: under the Final Pay, High-36 and BRS plans the annual COLA equals
+    the percentage increase in the CPI. Under REDUX it is normally one point lower; REDUX is not modeled. A member who retires
+    partway through a year gets a smaller first adjustment; not modeled."
+  values:
+    2026-01-01:
+      type: full
+      summary: Rises with prices every year.

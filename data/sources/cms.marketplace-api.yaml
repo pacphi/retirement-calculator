@@ -1,0 +1,77 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: cms.marketplace-api
+publisher: Centers for Medicare & Medicaid Services
+name: Marketplace API (HealthCare.gov plans and premium estimates)
+kind: api
+url: https://developer.cms.gov/marketplace-api/
+docs: https://developer.cms.gov/marketplace-api/api-spec
+endpoint: https://marketplace.api.healthcare.gov/api/v1
+auth:
+  type: api-key
+  env: CMS_MARKETPLACE_API_KEY
+  renewal: Keys expire every 60 days. CMS emails a new key automatically when one expires.
+signup:
+  url: https://developer.cms.gov/marketplace-api/key-request.html
+  priority: later
+  steps:
+    - Open the Marketplace API key request form.
+    - Fill in your name, email, a phone number that can receive text messages, and how you will use the API.
+      Company and application address are optional.
+    - Submit. CMS says keys can be issued to anyone who requests access and is granted a key.
+  what_you_get: An API key. The form page does not say how the first key is delivered; the overview page says a
+    replacement arrives by email when a key expires.
+  cost: The form mentions only that carrier rates may apply to text messages.
+  renewal: Keys expire every 60 days. CMS emails a new key automatically when the current one expires, and the
+    GitHub secret must be updated each time.
+  where_used: Sent as the apikey query parameter to https://marketplace.api.healthcare.gov/api/v1. No fetch job
+    uses it yet.
+  unlocks: "HealthCare.gov plan and premium estimates for the years before Medicare. Optional: nothing depends
+    on it yet, and the 60-day key is a recurring chore."
+  read_from: The key request form and the Marketplace API overview page, read through a web fetch tool (stored
+    copies dated 2026-12-19 and 2026-12-25). The form was not submitted.
+limits: Keys are rate limited and the limit is passed in the response headers. No number is given.
+terms: The API is designed for live access by front-end applications. It is not designed to be scraped or used
+  to extract the whole data set.
+attribution: null
+tier: A
+cadence: yearly
+release_timing: Plan data changes with each plan year. The timing is not stated on the pages read.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read the overview page and the API specification. The API was not called: it needs a key. No job
+  is written."
+notes: "The key is passed as the apikey query parameter. Useful paths: POST /households/eligibility/estimates
+  and POST /plans/search. Because the key changes every 60 days, a scheduled job needs the secret updated that
+  often; see docs/data-operations.md."
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Marketplace API (HealthCare.gov plans and premium estimates) (Centers for Medicare & Medicaid
+  Services)
+
+  Open: https://developer.cms.gov/marketplace-api/ (documentation:
+  https://developer.cms.gov/marketplace-api/api-spec; endpoint: https://marketplace.api.healthcare.gov/api/v1)
+
+  Find: the benchmark silver premium for a 62-year-old and a 64-year-old in the places the registry covers,
+  and the plan year it applies to
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's
+  date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | address.

@@ -1,0 +1,35 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: us.ss.trust-fund-shortfall
+name: Social Security if the trust funds run short
+statement: If Congress does nothing, Social Security can pay only part of each check once its trust funds run out. The
+  plan can cut every benefit to that share from the projected year on.
+code:
+  - file: src/finance/plan.js
+    exports: [resolveSocialSecurityScenario]
+inputs:
+  - scenario chosen by the user (full benefits, the combined trust funds, the retirement fund alone, or a custom cut)
+parameters:
+  - us.ss.trust_fund.payable_share
+  - us.ss.trust_fund.shortfall_year
+  - us.ss.trust_fund.oasi_payable_share
+  - us.ss.trust_fund.oasi_shortfall_year
+basis: rule
+rule_source:
+  id: ssa.trustees-report
+simplifications:
+  - One cut on one date, the same share for every later year. The Trustees project a share that changes over time.
+  - The cut applies to both spouses and to every kind of benefit.
+  - It is a projection under current law, not a prediction of what Congress will do.
+tests: [src/finance/plan.test.js]
+referee:
+  name: null
+  status: none-exists
+  note: The Trustees report is the only authority; the figures are data, checked by the yearly review of the source.
+last_verified: 2026-12-25
+verified_how: The shares and years were read from the 2026 Trustees report summary on 2026-12-25. The retirement fund is
+  projected to run short in the last quarter of 2032; the app starts that cut in 2033, the first full year.
+known_issues: []

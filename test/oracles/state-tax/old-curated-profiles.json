@@ -1,0 +1,479 @@
+{
+ "about": "The hand-curated state tax profiles the app used until December 2026 (one effective rate per state, never checked against a source), kept as a record. `results` is what the old flat-rate formula gave for the four example households, computed with the old code on 2026-12-25 just before it was replaced. `model` is PolicyEngine US's answer for the same households. Nothing in the app reads this file.",
+ "exampleHouseholds": {
+  "worker": "Single worker, age 45, $100,000 in wages",
+  "retiredCouple": "Retired couple, both 67: $40,000 government pension, $30,000 from an IRA, $40,000 Social Security",
+  "retiredSingle": "Retired single person, 67: $20,000 private pension, $20,000 from an IRA, $24,000 Social Security",
+  "earlyRetiredCouple": "Couple, both 62, living on $60,000 a year from an IRA"
+ },
+ "oldFormula": "Worker: wageRate x federal taxable income. Retired: retireRate x (federally taxable Social Security if taxesSS, less the share exempt by age; plus pension above pensionExclusion; plus pre-tax withdrawals if taxesTradWithdrawal).",
+ "states": {
+  "WA": {
+   "name": "Washington",
+   "datedValues": {
+    "2026-01-01": {
+     "name": "Washington",
+     "wageRate": 0,
+     "taxesSS": false,
+     "pensionExclusion": "full",
+     "taxesTradWithdrawal": false,
+     "retireRate": 0,
+     "propertyTaxRate": 0.0087
+    }
+   },
+   "source": {
+    "id": "taxfoundation.property-tax",
+    "title": "Property taxes by state and county"
+   },
+   "results": {
+    "worker": 0,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "model": {
+    "worker": 0,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "modelStatus": "model"
+  },
+  "TX": {
+   "name": "Texas",
+   "datedValues": {
+    "2026-01-01": {
+     "name": "Texas",
+     "wageRate": 0,
+     "taxesSS": false,
+     "pensionExclusion": "full",
+     "taxesTradWithdrawal": false,
+     "retireRate": 0,
+     "propertyTaxRate": 0.0163
+    }
+   },
+   "source": {
+    "id": "taxfoundation.property-tax",
+    "title": "Property taxes by state and county"
+   },
+   "results": {
+    "worker": 0,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "model": {
+    "worker": 0,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "modelStatus": "model"
+  },
+  "FL": {
+   "name": "Florida",
+   "datedValues": {
+    "2026-01-01": {
+     "name": "Florida",
+     "wageRate": 0,
+     "taxesSS": false,
+     "pensionExclusion": "full",
+     "taxesTradWithdrawal": false,
+     "retireRate": 0,
+     "propertyTaxRate": 0.0082
+    }
+   },
+   "source": {
+    "id": "taxfoundation.property-tax",
+    "title": "Property taxes by state and county"
+   },
+   "results": {
+    "worker": 0,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "model": {
+    "worker": 0,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "modelStatus": "model"
+  },
+  "NV": {
+   "name": "Nevada",
+   "datedValues": {
+    "2026-01-01": {
+     "name": "Nevada",
+     "wageRate": 0,
+     "taxesSS": false,
+     "pensionExclusion": "full",
+     "taxesTradWithdrawal": false,
+     "retireRate": 0,
+     "propertyTaxRate": 0.0048
+    }
+   },
+   "source": {
+    "id": "taxfoundation.property-tax",
+    "title": "Property taxes by state and county"
+   },
+   "results": {
+    "worker": 0,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "model": {
+    "worker": 0,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "modelStatus": "model"
+  },
+  "WY": {
+   "name": "Wyoming",
+   "datedValues": {
+    "2026-01-01": {
+     "name": "Wyoming",
+     "wageRate": 0,
+     "taxesSS": false,
+     "pensionExclusion": "full",
+     "taxesTradWithdrawal": false,
+     "retireRate": 0,
+     "propertyTaxRate": 0.0056
+    }
+   },
+   "source": {
+    "id": "taxfoundation.property-tax",
+    "title": "Property taxes by state and county"
+   },
+   "results": {
+    "worker": 0,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "model": {
+    "worker": 0,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "modelStatus": "model"
+  },
+  "SD": {
+   "name": "South Dakota",
+   "datedValues": {
+    "2026-01-01": {
+     "name": "South Dakota",
+     "wageRate": 0,
+     "taxesSS": false,
+     "pensionExclusion": "full",
+     "taxesTradWithdrawal": false,
+     "retireRate": 0,
+     "propertyTaxRate": 0.0108
+    }
+   },
+   "source": {
+    "id": "taxfoundation.property-tax",
+    "title": "Property taxes by state and county"
+   },
+   "results": {
+    "worker": 0,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "model": {
+    "worker": 0,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "modelStatus": "model"
+  },
+  "TN": {
+   "name": "Tennessee",
+   "datedValues": {
+    "2026-01-01": {
+     "name": "Tennessee",
+     "wageRate": 0,
+     "taxesSS": false,
+     "pensionExclusion": "full",
+     "taxesTradWithdrawal": false,
+     "retireRate": 0,
+     "propertyTaxRate": 0.0066
+    }
+   },
+   "source": {
+    "id": "taxfoundation.property-tax",
+    "title": "Property taxes by state and county"
+   },
+   "results": {
+    "worker": 0,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "model": {
+    "worker": 0,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "modelStatus": "model"
+  },
+  "IL": {
+   "name": "Illinois",
+   "datedValues": {
+    "2026-01-01": {
+     "name": "Illinois",
+     "wageRate": 0.0495,
+     "taxesSS": false,
+     "pensionExclusion": "full",
+     "taxesTradWithdrawal": false,
+     "retireRate": 0.0495,
+     "propertyTaxRate": 0.0208
+    }
+   },
+   "source": {
+    "id": "taxfoundation.property-tax",
+    "title": "Property taxes by state and county"
+   },
+   "results": {
+    "worker": 4153,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "model": null,
+   "modelStatus": "not-filled"
+  },
+  "PA": {
+   "name": "Pennsylvania",
+   "datedValues": {
+    "2026-01-01": {
+     "name": "Pennsylvania",
+     "wageRate": 0.0307,
+     "taxesSS": false,
+     "pensionExclusion": "full",
+     "taxesTradWithdrawal": false,
+     "retireRate": 0.0307,
+     "propertyTaxRate": 0.0149
+    }
+   },
+   "source": {
+    "id": "taxfoundation.property-tax",
+    "title": "Property taxes by state and county"
+   },
+   "results": {
+    "worker": 2576,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "model": null,
+   "modelStatus": "not-filled"
+  },
+  "MS": {
+   "name": "Mississippi",
+   "datedValues": {
+    "2025-01-01": {
+     "name": "Mississippi",
+     "wageRate": 0.044,
+     "taxesSS": false,
+     "pensionExclusion": "full",
+     "taxesTradWithdrawal": false,
+     "retireRate": 0.044,
+     "propertyTaxRate": 0.0079
+    },
+    "2026-01-01": {
+     "name": "Mississippi",
+     "wageRate": 0.04,
+     "taxesSS": false,
+     "pensionExclusion": "full",
+     "taxesTradWithdrawal": false,
+     "retireRate": 0.04,
+     "propertyTaxRate": 0.0079
+    }
+   },
+   "source": {
+    "id": "taxfoundation.property-tax",
+    "title": "Property taxes by state and county"
+   },
+   "results": {
+    "worker": 3356,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "model": {
+    "worker": 3268,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "modelStatus": "model"
+  },
+  "CO": {
+   "name": "Colorado",
+   "datedValues": {
+    "2026-01-01": {
+     "name": "Colorado",
+     "wageRate": 0.044,
+     "taxesSS": true,
+     "pensionExclusion": 24000,
+     "taxesTradWithdrawal": true,
+     "retireRate": 0.044,
+     "propertyTaxRate": 0.0049,
+     "ssExemptFromAge": 65
+    }
+   },
+   "source": {
+    "id": "taxfoundation.property-tax",
+    "title": "Property taxes by state and county"
+   },
+   "results": {
+    "worker": 3692,
+    "retiredCouple": 2024,
+    "retiredSingle": 880,
+    "earlyRetiredCouple": 2640
+   },
+   "model": {
+    "worker": 3692,
+    "retiredCouple": 682,
+    "retiredSingle": 513,
+    "earlyRetiredCouple": 343
+   },
+   "modelStatus": "model"
+  },
+  "CA": {
+   "name": "California",
+   "datedValues": {
+    "2026-01-01": {
+     "name": "California",
+     "wageRate": 0.08,
+     "taxesSS": false,
+     "pensionExclusion": 0,
+     "taxesTradWithdrawal": true,
+     "retireRate": 0.08,
+     "propertyTaxRate": 0.0068
+    }
+   },
+   "source": {
+    "id": "taxfoundation.property-tax",
+    "title": "Property taxes by state and county"
+   },
+   "results": {
+    "worker": 6712,
+    "retiredCouple": 5600,
+    "retiredSingle": 3200,
+    "earlyRetiredCouple": 4800
+   },
+   "model": {
+    "worker": 4911,
+    "retiredCouple": 381,
+    "retiredSingle": 390,
+    "earlyRetiredCouple": 419
+   },
+   "modelStatus": "model"
+  },
+  "NY": {
+   "name": "New York",
+   "datedValues": {
+    "2026-01-01": {
+     "name": "New York",
+     "wageRate": 0.065,
+     "taxesSS": false,
+     "pensionExclusion": 20000,
+     "taxesTradWithdrawal": true,
+     "retireRate": 0.065,
+     "propertyTaxRate": 0.0172
+    }
+   },
+   "source": {
+    "id": "taxfoundation.property-tax",
+    "title": "Property taxes by state and county"
+   },
+   "results": {
+    "worker": 5454,
+    "retiredCouple": 3250,
+    "retiredSingle": 1300,
+    "earlyRetiredCouple": 3900
+   },
+   "model": {
+    "worker": 4860,
+    "retiredCouple": 0,
+    "retiredSingle": 488,
+    "earlyRetiredCouple": 971
+   },
+   "modelStatus": "model"
+  },
+  "NJ": {
+   "name": "New Jersey",
+   "datedValues": {
+    "2026-01-01": {
+     "name": "New Jersey",
+     "wageRate": 0.06,
+     "taxesSS": false,
+     "pensionExclusion": 100000,
+     "taxesTradWithdrawal": true,
+     "retireRate": 0.06,
+     "propertyTaxRate": 0.0223
+    }
+   },
+   "source": {
+    "id": "taxfoundation.property-tax",
+    "title": "Property taxes by state and county"
+   },
+   "results": {
+    "worker": 5034,
+    "retiredCouple": 1800,
+    "retiredSingle": 1200,
+    "earlyRetiredCouple": 3600
+   },
+   "model": {
+    "worker": 4180,
+    "retiredCouple": 0,
+    "retiredSingle": 0,
+    "earlyRetiredCouple": 0
+   },
+   "modelStatus": "model"
+  },
+  "MN": {
+   "name": "Minnesota",
+   "datedValues": {
+    "2026-01-01": {
+     "name": "Minnesota",
+     "wageRate": 0.068,
+     "taxesSS": true,
+     "pensionExclusion": 0,
+     "taxesTradWithdrawal": true,
+     "retireRate": 0.068,
+     "propertyTaxRate": 0.0102
+    }
+   },
+   "source": {
+    "id": "taxfoundation.property-tax",
+    "title": "Property taxes by state and county"
+   },
+   "results": {
+    "worker": 5705,
+    "retiredCouple": 7072,
+    "retiredSingle": 4066,
+    "earlyRetiredCouple": 4080
+   },
+   "model": {
+    "worker": 5277,
+    "retiredCouple": 455,
+    "retiredSingle": 1214,
+    "earlyRetiredCouple": 1573
+   },
+   "modelStatus": "model"
+  }
+ },
+ "modelVersion": "2.276.19",
+ "modelComputedOn": "2026-12-25"
+}

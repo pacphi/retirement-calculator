@@ -1,6 +1,9 @@
-import { LOCATIONS, inheritanceRulesForPlace, RETURN_MODEL_DEFAULTS, TAX_YEAR, TIERS, US_STATE_TAX } from "../retirementData.js";
+import {
+  HEALTH_EXTRA_COST_GROWTH, LOCATIONS, inheritanceRulesForPlace, RETURN_MODEL_DEFAULTS, TAX_YEAR, TAXABLE_BASIS_SHARE_DEFAULT, TIERS,
+  US_STATE_TAX, SS_PAYABLE_SHARE, SS_SHORTFALL_YEAR, SS_OASI_PAYABLE_SHARE, SS_OASI_SHORTFALL_YEAR, WITHDRAWAL_RATES,
+} from "../retirementData.js";
 import { seedBuckets, derivedTradFrac } from "./buckets.js";
-import { resolveReturn } from "./returns.js";
+import { resolveAnnualFee, resolveReturn, resolveVolatility } from "./returns.js";
 import { simulate, steadyState } from "./simulate.js";
 
 export const lineItems = (l, stage) => [
@@ -24,14 +27,57 @@ export const propEcon = (place, value) => {
   return { sell: value * m.sellNet, rent: value * m.rentYield, live: m.rentMo * 12 - value * m.ownRate };
 };
 
+// Social Security funding scenarios. The shares and years come from the Trustees report in
+// the registry (data/params/us/social-security.yaml):
+//   "full"     Congress acts; 100% of scheduled benefits.
+//   "trustees" the combined trust funds: SS_PAYABLE_SHARE from SS_SHORTFALL_YEAR (the user
+//              may move the year).
+//   "oasi"     the retirement fund on its own, which is what current law provides for:
+//              SS_OASI_PAYABLE_SHARE from SS_OASI_SHORTFALL_YEAR.
+//   "custom"   the user's own share and year.
 export function resolveSocialSecurityScenario(s) {
-  const effHaircut = s.ssMode === "full"
-    ? 1
-    : s.ssMode === "trustees"
-      ? 0.81
-      : Math.max(0, Math.min(1, (Number(s.ssHaircut) || 0) / 100));
-  const effCutYear = s.ssMode === "full" ? 9999 : (Number(s.ssCutYear) || 2034);
+  if (s.ssMode === "full") return { effHaircut: 1, effCutYear: 9999 };
+  if (s.ssMode === "oasi") return { effHaircut: SS_OASI_PAYABLE_SHARE, effCutYear: SS_OASI_SHORTFALL_YEAR };
+  const effHaircut = s.ssMode === "trustees"
+    ? SS_PAYABLE_SHARE
+    : Math.max(0, Math.min(1, (Number(s.ssHaircut) || 0) / 100));
+  const effCutYear = Number(s.ssCutYear) || SS_SHORTFALL_YEAR;
   return { effHaircut, effCutYear };
+}
+
+/**
+ * How many years the plan draws on savings: from the year the last spouse stops working to the
+ * plan's end age, counted on person A's clock.
+ */
+export function planDrawdownYears(s) {
+  const ageA = Number(s.ageA) || 0;
+  const ageB = Number(s.ageB) || 0;
+  const retireAgeA = Math.max(Number(s.stopA) || 0, (Number(s.stopB) || 0) + (ageA - ageB), ageA);
+  return Math.max(0, (Number(s.horizonAge) || 95) - retireAgeA);
+}
+
+/**
+ * The starting withdrawal rate behind the headline. These are Morningstar's research
+ * estimates, not rules (see data/params/model/assumptions.yaml):
+ *   "auto"     steady spending: the 30-year figure for plans of up to 30 years, the 35-year
+ *              figure for anything longer (the longest figure on file).
+ *   "flexible" the higher figure for people who cut spending in bad years. Offered only when
+ *              spending guardrails are on; otherwise it falls back to "auto".
+ *   "custom"   the user's own rate (s.swr).
+ * A plan with no swrMode but a numeric swr (older saved plans, unit callers) keeps that number.
+ * @returns {{ rate: number, mode: string, basis: string, years: number }}
+ */
+export function resolveWithdrawalRate(s) {
+  const years = planDrawdownYears(s);
+  const auto = () => (years > 30
+    ? { rate: WITHDRAWAL_RATES.base35, mode: "auto", basis: "35-year", years }
+    : { rate: WITHDRAWAL_RATES.base30, mode: "auto", basis: "30-year", years });
+  const mode = s.swrMode ?? (s.swr != null && s.swr !== "" ? "custom" : "auto");
+  if (mode === "custom") return { rate: Math.max(0, Number(s.swr) || 0), mode, basis: "custom", years };
+  if (mode === "flexible" && s.spendingStrategy === "guardrails") {
+    return { rate: WITHDRAWAL_RATES.flexible30, mode, basis: "flexible", years };
+  }
+  return auto();
 }
 
 export function buildInheritanceInputs(s) {
@@ -96,7 +142,16 @@ export function buildPlanInputs(s) {
     life: s.life ?? { on: false, deathAgeA: 95, deathAgeB: 95, pensionPct: 0 },
     returnPreset: s.returnPreset ?? "custom",
     realReturn: resolveReturn(s.returnPreset ?? "custom", s.realReturn),
-    volatility: (s.volatility != null && s.volatility !== "") ? Number(s.volatility) : 0.12,
+    // The yearly swing follows the return preset unless the user typed their own.
+    volatility: resolveVolatility(s.returnPreset ?? "custom", s.volatility),
+    // Investment costs come off the return every year (null = the registry default).
+    annualFee: resolveAnnualFee(s.annualFee),
+    // Health and long-term care costs rise this much faster than prices (null = the default).
+    healthCostGrowth: (s.healthCostGrowth != null && s.healthCostGrowth !== "") ? Math.max(0, Number(s.healthCostGrowth) || 0) : HEALTH_EXTRA_COST_GROWTH,
+    // Share of the taxable account that is the owner's own contributions (null = the default).
+    taxableBasisShare: (s.taxableBasisShare != null && s.taxableBasisShare !== "") ? Math.min(1, Math.max(0, Number(s.taxableBasisShare) || 0)) : TAXABLE_BASIS_SHARE_DEFAULT,
+    swr: resolveWithdrawalRate(s).rate,
+    contribGrowth: s.contribGrowth ?? "prices",
     spendingShape: s.spendingShape ?? { mode: "flat" },
     lifestyleSteps: s.lifestyleSteps ?? [],
     workLoc: s.workLoc ?? "WA",
@@ -148,10 +203,10 @@ export function calculatePlan(s) {
   const inp = buildPlanInputs(s);
   const { incomeHH, inher, retLocObj } = inp;
   const { effHaircut, effCutYear } = resolveSocialSecurityScenario(s);
-  const trustCut = Number(s.ssCutYear) || 2034;
+  const trustCut = Number(s.ssCutYear) || SS_SHORTFALL_YEAR;
   const simChosen = simulate(inp, { haircut: effHaircut, cutYear: effCutYear });
   const simFull = simulate(inp, { haircut: 1, cutYear: 9999 });
-  const simTrust = simulate(inp, { haircut: 0.81, cutYear: trustCut });
+  const simTrust = simulate(inp, { haircut: SS_PAYABLE_SHARE, cutYear: trustCut });
   const simNone = simulate(inp, { haircut: 0, cutYear: TAX_YEAR });
   const simStress = simulate(inp, { haircut: effHaircut, cutYear: effCutYear, stress: true });
   const simShock = simulate(inp, { haircut: effHaircut, cutYear: effCutYear, includeEmergent: true });

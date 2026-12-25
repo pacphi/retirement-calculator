@@ -1,0 +1,58 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: hhs.poverty-guidelines-api
+publisher: U.S. Department of Health and Human Services (ASPE)
+name: Poverty Guidelines API
+kind: api
+url: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api
+docs: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api
+endpoint: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/api/
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: None stated on the page.
+terms: None stated on the page.
+attribution: null
+tier: A
+cadence: yearly
+release_timing: Once a year. The page lists 2026 as the current year; the release month is not stated there.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read the API page: requests are [YEAR]/[STATE]/[HOUSEHOLD_SIZE] added to the endpoint, with
+  state us, hi or ak and household size 1 to 8. Two calls through a browser returned HTTP 403, so no response
+  was obtained. No job is written and no guideline value was entered."
+notes: The page says an invalid year defaults to the current year and an invalid state to 'us', so a job must
+  check the year and state echoed in the response before trusting the number.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Poverty Guidelines API (U.S. Department of Health and Human Services (ASPE))
+
+  Open: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api
+  (documentation:
+  https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api; endpoint:
+  https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/api/)
+
+  Find: the poverty guideline for household sizes 1 and 2 in the 48 contiguous states for the newest year, and
+  the year the response says it applies to
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's
+  date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | address.

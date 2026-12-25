@@ -1,0 +1,61 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+# The "federation" block says how this source fits the cost-of-living design
+# (docs/design/cost-of-living-federation.md): what level it describes, whose costs it measures,
+# and whether it may be used as primary data, only as a cross-check, or not at all.
+
+id: ons.regional-price-levels
+publisher: UK Office for National Statistics
+name: Relative regional consumer price levels (UK = 100)
+kind: web-page
+url: https://www.ons.gov.uk/economy/inflationandpriceindices/articles/relativeregionalconsumerpricelevelsuk/2016
+docs: null
+endpoint: null
+auth: {type: none, env: null, renewal: null}
+limits: null
+terms: Not read.
+attribution: null
+tier: C
+cadence: ad-hoc
+release_timing: The ONS release page, as shown in search results, lists the 2016 edition (released 1 March 2018)
+  with the next release 'to be confirmed'.
+job: null
+status: documented
+checked: null
+checked_how: Not opened. Search-result excerpts of ONS pages on 2026-12-25.
+notes: "Kept as a warning about national regional price levels: they exist, but can be years out of date. The UK
+  is not one of the app's places."
+federation:
+  level: region
+  coverage: UK regions
+  measures: Regional price level relative to the UK average
+  for_whom: Households
+  role: not usable (2016 data)
+  basket_use: None today.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Relative regional consumer price levels (UK = 100) (UK Office for National Statistics)
+
+  Open:
+  https://www.ons.gov.uk/economy/inflationandpriceindices/articles/relativeregionalconsumerpricelevelsuk/2016
+
+  Find: whether a newer edition has been published
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+
+  Return a table: parameter id | value | effective date | quoted text | address.

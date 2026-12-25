@@ -1,0 +1,38 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: pension.calpers
+name: California public employees' pension (CalPERS)
+statement: Pension = years of service, times a benefit factor for your age, times final pay. CalPERS has many formulas;
+  the app carries two common ones.
+code:
+  - file: src/finance/pension.js
+    exports: [calpersAgeFactor, calpersEligible, calpersPensionAnnual, calpersEligibilityNote]
+inputs: [formula (2% at 55 or 2% at 62), age at retirement, years of service, final pay]
+parameters:
+  - pension.calpers.age_factor_classic_2at55
+  - pension.calpers.age_factor_pepra_2at62
+basis: rule
+rule_source:
+  id: calpers.benefit-factors
+simplifications:
+  - Only two of CalPERS's many formulas are included. A member under another formula will get a wrong figure.
+  - Ages are whole years; the plan sets the factor by quarter year.
+  - The cost of leaving a survivor benefit is not modeled.
+  - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as
+    prices rise" for what that rule leaves out.
+  - The five-year service minimum is written in the code, not in the registry.
+tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
+referee:
+  name: CalPERS benefit factor charts and a worked example in CalPERS PERSpective
+  status: run
+  vectors: test/oracles/pensions/published.json
+  test: test/oracles/pensions.test.js
+  note: "One printed example reproduces (25 years at age 55 pays 50%). Both factor tables match CalPERS's charts at every
+    whole age: Local Miscellaneous 2% at 55 (read live) and State Miscellaneous & Industrial 2% at 62."
+last_verified: 2026-12-25
+verified_how: Every whole-age row of both benefit factor charts was read on 2026-12-25 (the 2% at 55 chart live in a
+  browser, the 2% at 62 chart from a stored copy) and matches the registry.
+known_issues: []

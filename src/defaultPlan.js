@@ -1,8 +1,16 @@
-import { DEFAULT_TRAVEL, DEFAULT_LIFE_EVENTS, DEFAULT_LIFE, RETURN_MODEL_DEFAULTS, GUARDRAIL_DEFAULTS } from "./retirementData.js";
+import { DEFAULT_TRAVEL, DEFAULT_LIFE_EVENTS, DEFAULT_LIFE, RETURN_MODEL_DEFAULTS, GUARDRAIL_DEFAULTS, SS_PAYABLE_SHARE, SS_SHORTFALL_YEAR, TAX_YEAR } from "./retirementData.js";
+import { GENERIC_COLA_DEFAULT } from "./pensionData.js";
 
-// The single source of truth for the app's default scenario. Imported by
-// RetirementCalculator.jsx (initial useState) and pinned by a golden regression
-// test so any deliberate re-baseline shows up as an explicit literal diff.
+// The built-in SAMPLE household: a couple with two homes who retire abroad. It is the plan the
+// app used to open on. The app now opens on the "Example household" (src/profiles/builtin.js);
+// this one is kept, unchanged, as the second built-in profile ("Sample: couple retiring abroad")
+// and as the baseline every engine golden test is pinned to. Do not change a value here without
+// re-baselining those tests (src/defaultPlan.test.js lists each past cause).
+//
+// Names: DEFAULT_PLAN / makeDefaultPlan are the long-standing names the tests import, so they
+// stay. SAMPLE_ABROAD_PLAN / makeSampleAbroadPlan (bottom of this file) are the same thing under
+// the name the profile code uses. Every plan field must have a starting value here: the profile
+// code treats this object as the list of fields a saved plan may hold.
 export const DEFAULT_PLAN = {
   ageA:57, ageB:48, stopA:65, stopB:56, claimA:65, claimB:65, pensionAge:65,
   // targetPct is the NON-housing replacement share; the slider DISPLAYS the total (non-housing
@@ -19,9 +27,22 @@ export const DEFAULT_PLAN = {
   // Legacy High-3 vs. BRS.
   pensionOn:false, pensionType:"drs", system:"TRS", plan:3, pYears:22, afc:170000,
   calstrsTier:"2at60", calpersTier:"classic2at55", militaryPlan:"highThree",
-  genericPensionMonthly:0, genericCola:2,
-  realReturn:0.05, swr:0.04, tradFrac:0.9, inflation:0.025,
-  ssMode:"trustees", ssHaircut:81, ssCutYear:2034,
+  genericPensionMonthly:0, genericCola:GENERIC_COLA_DEFAULT,
+  // CalSTRS only: count the 85% purchasing-power payments, which CalSTRS does not guarantee.
+  calstrsFloorOn:true,
+  // "Does this job pay into Social Security?" per person. null = not answered: the engine
+  // starts from the pension plan's flag in the registry (see ssJobCovered).
+  ssCoveredA:null, ssCoveredB:null,
+  // realReturn is used only when returnPreset is "custom"; swr only when swrMode is "custom".
+  // swrMode "auto" takes the research estimate for the plan's length from the registry.
+  realReturn:0.05, swr:0.04, swrMode:"auto", tradFrac:0.9, inflation:0.025,
+  // null = "not entered": the engine uses the labeled default from the registry
+  // (model.fees.yearly_default, model.health.extra_cost_growth, model.tax.taxable_basis_share,
+  // model.rmd.pretax_split). See plan.js buildPlanInputs and rmd.js pretaxShareOfA.
+  annualFee:null, healthCostGrowth:null, taxableBasisShare:null, pretaxShareA:null,
+  // Whether yearly savings keep pace with prices ("prices") or stay the same dollar amount ("flat").
+  contribGrowth:"prices",
+  ssMode:"trustees", ssHaircut:Math.round(SS_PAYABLE_SHARE * 100), ssCutYear:SS_SHORTFALL_YEAR,
   retireLoc:"Austria", spendBasis:"income", lifestyle:100,
   // Inherited/owned real estate — an editable list of properties in any location. Economics
   // (sale-net, rent yield, carrying cost, local rent) derive from each property's `place` via
@@ -38,11 +59,12 @@ export const DEFAULT_PLAN = {
   ltc: { on:false, startAge:80, years:3, annual:null },
   horizonAge: 95,
   stateRate: null,
-  returnPreset: "balanced", volatility: 0.12, showStress: false,
+  // volatility null = follow the return preset's measured swing.
+  returnPreset: "balanced", volatility: null, showStress: false,
   spendingShape: { mode: "flat", earlyDecline: 0.01, upturnAge: 85, lateUpturn: 0.01 },
   lifestyleSteps: [],
   workLoc: "WA", relocationYear: 2035, stateCode: null,
-  housing: { tenure: "rent", rent: 3800, mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: 2026 }, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0.01, relocation: { action: "sell", saleValue: 0 } },
+  housing: { tenure: "rent", rent: 3800, mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: TAX_YEAR }, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0.01, relocation: { action: "sell", saleValue: 0 } },
   retireHousing: null,
   contribMode: "simple",
   contribStreams: [],
@@ -88,3 +110,7 @@ export const makeDefaultPlan = () => ({
   guardrails: { ...DEFAULT_PLAN.guardrails },
   investmentAccounts: DEFAULT_PLAN.investmentAccounts.map((a) => ({ ...a })),
 });
+
+// The same sample under the name the profile code uses (see the comment at the top).
+export const SAMPLE_ABROAD_PLAN = DEFAULT_PLAN;
+export const makeSampleAbroadPlan = makeDefaultPlan;

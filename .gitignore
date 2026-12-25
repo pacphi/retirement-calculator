@@ -53,3 +53,9 @@ agentdb.rvf*
 /.stryker-tmp/
 /audits/
 .autopilot/queued/
+
+# Local API keys for the data refresh jobs (see docs/data/keys.md). Never commit a key.
+# The example file, which holds names only, is tracked.
+.env.data-keys
+*.data-keys
+!.env.data-keys.example

@@ -1,6 +1,11 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { fileURLToPath } from "node:url";
 import pkg from "./package.json";
+
+// Logic tests read a FROZEN copy of the parameter registry, so a data refresh can never
+// break a formula test. `pnpm test:data` (vitest.data.config.js) checks the live file.
+const frozenParams = fileURLToPath(new URL("./test/fixtures/params.frozen.json", import.meta.url));
 
 export default defineConfig({
   // Project Pages serve from https://pacphi.github.io/retirement-calculator/,
@@ -15,5 +20,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./test/setup.js"],
+    exclude: ["**/node_modules/**", "**/dist/**", "test/data/**"],
+    alias: [{ find: /^.*\/params\.generated\.json$/, replacement: frozenParams }],
   },
 });

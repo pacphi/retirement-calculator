@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildPlanInputs, calculatePlan } from "./plan.js";
-import { RETURN_PRESETS, SMILE_DEFAULTS } from "../retirementData.js";
+import { DEFAULT_VOLATILITY, RETURN_PRESETS, SMILE_DEFAULTS } from "../retirementData.js";
 
 const bareState = {
   ageA: 57, ageB: 48, stopA: 65, stopB: 56, claimA: 65, claimB: 65, pensionAge: 65,
@@ -20,12 +20,15 @@ describe("buildPlanInputs Wave 1 defaults", () => {
     const inp = buildPlanInputs(bareState);
     expect(inp.spendingShape).toEqual({ mode: "flat" });
     expect(inp.lifestyleSteps).toEqual([]);
-    expect(inp.volatility).toBe(0.12);
+    // A custom return with no swing typed in uses the registry default (the Balanced figure).
+    expect(inp.volatility).toBe(DEFAULT_VOLATILITY);
+    expect(DEFAULT_VOLATILITY).toBe(RETURN_PRESETS.balanced.volatility);
     expect(inp.returnPreset).toBe("custom");
   });
 
   it("constants exist and are source-bracketed", () => {
-    expect(RETURN_PRESETS.balanced.realReturn).toBe(0.05);
+    // 60% stocks at 6.6% and 40% bonds at 1.6% above inflation (see audit claim 10 tests).
+    expect(RETURN_PRESETS.balanced.realReturn).toBe(0.046);
     expect(SMILE_DEFAULTS.upturnAge).toBe(85);
   });
 });

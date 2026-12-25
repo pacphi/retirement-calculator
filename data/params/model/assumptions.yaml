@@ -1,0 +1,481 @@
+# Modeling choices. These are assumptions, not facts: each one says why it was chosen.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+model.returns.real.conservative:
+  label: Yearly return above inflation, Conservative preset
+  unit: rate
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: "An assumption about the future built from the past: 40% in stocks at 6.6% a year above inflation and 60% in
+    bonds at 1.6% (US record, 1900 to 2025) gives 3.6%. Before fees. The future may be lower or higher."
+  source:
+    id: ubs.global-investment-returns-yearbook
+    title: Global Investment Returns Yearbook 2026, summary edition
+  bounds:
+    min: 0
+    max: 0.1
+  values:
+    2026-01-01: 0.035
+    2026-12-25: 0.036
+  notes: Until December 2026 this preset was 3.5%, a round figure above what the record supports. The stock share is
+    model.returns.stock_share; the two historical figures are econ.us.real_return.stocks and econ.us.real_return.bonds.
+    If either changes, redo the arithmetic here.
+
+model.returns.real.balanced:
+  label: Yearly return above inflation, Balanced preset
+  unit: rate
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: "An assumption about the future built from the past: 60% in stocks at 6.6% a year above inflation and 40% in
+    bonds at 1.6% (US record, 1900 to 2025) gives 4.6%. Before fees. The future may be lower or higher."
+  source:
+    id: ubs.global-investment-returns-yearbook
+    title: Global Investment Returns Yearbook 2026, summary edition
+  bounds:
+    min: 0
+    max: 0.1
+  values:
+    2026-01-01: 0.05
+    2026-12-25: 0.046
+  notes: Until December 2026 this preset was 5.0%, a round figure above what the record supports. The stock share is
+    model.returns.stock_share; the two historical figures are econ.us.real_return.stocks and econ.us.real_return.bonds.
+    If either changes, redo the arithmetic here.
+
+model.returns.real.growth:
+  label: Yearly return above inflation, Growth preset
+  unit: rate
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: "An assumption about the future built from the past: 80% in stocks at 6.6% a year above inflation and 20% in
+    bonds at 1.6% (US record, 1900 to 2025) gives 5.6%. Before fees. The future may be lower or higher."
+  source:
+    id: ubs.global-investment-returns-yearbook
+    title: Global Investment Returns Yearbook 2026, summary edition
+  bounds:
+    min: 0
+    max: 0.1
+  values:
+    2026-01-01: 0.065
+    2026-12-25: 0.056
+  notes: Until December 2026 this preset was 6.5%, a round figure above what the record supports. The stock share is
+    model.returns.stock_share; the two historical figures are econ.us.real_return.stocks and econ.us.real_return.bonds.
+    If either changes, redo the arithmetic here.
+
+model.returns.volatility:
+  label: Yearly swing in returns used by the what-if simulation when you type in your own return
+  unit: rate
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: The Balanced preset's figure (model.returns.volatility.balanced), used when a custom return is entered and no
+    swing is typed in.
+  bounds:
+    min: 0.02
+    max: 0.3
+  values:
+    2026-01-01: 0.12
+    2026-12-25: 0.116
+  notes: Until December 2026 one round figure (12%) was used for every preset.
+
+model.returns.glidepath:
+  label: "Glide path: stock share now and at retirement, and the return of each part"
+  unit: settings
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: The stock and bond returns are the same historical figures the presets use (6.6% and 1.6% a year above
+    inflation). The stock shares, 80% now falling to 40% at retirement, are a round illustration with no citation.
+  source:
+    id: ubs.global-investment-returns-yearbook
+    title: Global Investment Returns Yearbook 2026, summary edition
+  values:
+    2026-01-01: {equityPctNow: 80, equityPctAtRetire: 40, equityReal: 0.065, bondReal: 0.02}
+    2026-12-25: {equityPctNow: 80, equityPctAtRetire: 40, equityReal: 0.066, bondReal: 0.016}
+
+model.stress.early_drop:
+  label: Market drop applied in the first retirement years of the stress test
+  unit: rate
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Illustrates a bad start. Not a forecast.
+  bounds:
+    min: -0.5
+    max: 0
+  values:
+    2026-01-01: -0.1
+
+model.spending.smile:
+  label: "Spending that eases with age: yearly decline, floor, and late-life upturn"
+  unit: settings
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Simplified from research on how retirees' spending changes with age.
+  source:
+    id: kitces.spending-smile
+    title: The retirement spending smile
+  values:
+    2026-01-01: {earlyDecline: 0.01, upturnAge: 85, lateUpturn: 0.01, floor: 0.75}
+
+model.spending.single_cost_factor:
+  label: Cost of a one-person household as a share of a couple's
+  unit: share
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Shared fixed costs do not halve. No citation; standard equivalence scales give 0.67 to 0.71.
+  bounds:
+    min: 0.5
+    max: 1
+  values:
+    2026-01-01: 0.64
+
+model.spending.essential_floor:
+  label: Smallest share of non-housing spending the plan will cut to
+  unit: share
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: A safety floor so savings from living in an owned home cannot push spending toward zero. No citation.
+  bounds:
+    min: 0
+    max: 1
+  values:
+    2026-01-01: 0.35
+
+model.guardrails:
+  label: "Simple spending guardrails: band width and step size"
+  unit: percent settings
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: One band and one step size, loosely after Guyton and Klinger.
+  source:
+    id: kitces.guardrails
+    title: Guyton-Klinger guardrails
+  values:
+    2026-01-01: {upperPct: 20, lowerPct: 20, cutPct: 10, raisePct: 10}
+
+model.housing.home_sell_net:
+  label: Share of a home's price kept after selling costs
+  unit: share
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: About 7% for agent, transfer and closing costs. No citation.
+  bounds:
+    min: 0.7
+    max: 1
+  values:
+    2026-01-01: 0.93
+
+model.housing.home_rent_yield:
+  label: Net yearly rent from a kept home as a share of its value
+  unit: rate
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Net of vacancy and management. No citation.
+  bounds:
+    min: 0
+    max: 0.1
+  values:
+    2026-01-01: 0.035
+
+model.inheritance.us:
+  label: "Inherited US home: sale proceeds kept, net rent, and yearly carrying cost"
+  unit: shares of value
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Planning-grade round figures. No citation.
+  values:
+    2026-01-01:
+      sellNet: 0.93
+      rentYield: 0.035
+      ownRate: 0.027
+
+model.inheritance.foreign:
+  label: "Inherited foreign home: sale proceeds kept, net rent, and yearly carrying cost"
+  unit: shares of value
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Planning-grade round figures. Local transfer and gains taxes can be much higher; no citation.
+  values:
+    2026-01-01:
+      sellNet: 0.9
+      rentYield: 0.02
+      ownRate: 0.012
+
+model.ss.job_covered_by_default:
+  label: Starting answer to 'Does this job pay into Social Security?' for jobs not flagged otherwise
+  unit: yes or no
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Most US jobs pay into Social Security. Plans known not to (CalSTRS, Texas TRS, STRS Ohio) are flagged one by
+    one in data/params/pensions. Coverage under CalPERS and some other public plans varies by employer and was not
+    checked, so the user is asked.
+  values:
+    2026-01-01: true
+
+model.returns.stock_share:
+  label: "Share of the portfolio in stocks behind each return preset"
+  unit: share by preset
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: "Round, widely used mixes: 40% stocks for Conservative, 60% for Balanced, 80% for Growth. A choice, not a measurement. The rest is treated as bonds."
+  values:
+    2026-12-25: {conservative: 0.4, balanced: 0.6, growth: 0.8}
+
+model.returns.volatility.conservative:
+  label: "Yearly swing in returns, Conservative preset"
+  unit: rate
+  tier: D
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: shiller.stock-market-data
+    title: "US stock market data (monthly, since 1871)"
+  rationale: "Measured from history, not chosen: how much the yearly return of a mix of 40% US shares and 60% 10-year Treasury bonds swung, 1900 to 2025 (standard deviation of log returns). Computed by tools/oracles/shiller_mix_returns.mjs; a test keeps this figure equal to its output."
+  notes: "The bond returns in that calculation are approximated from the yield series, and Shiller's monthly figures are averages, which smooth swings a little. Treat it as an estimate. The simulation also assumes each year is independent of the last."
+  bounds: {min: 0.02, max: 0.3}
+  values:
+    2026-12-25: 0.093
+
+model.returns.volatility.balanced:
+  label: "Yearly swing in returns, Balanced preset"
+  unit: rate
+  tier: D
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: shiller.stock-market-data
+    title: "US stock market data (monthly, since 1871)"
+  rationale: "Measured from history, not chosen: how much the yearly return of a mix of 60% US shares and 40% 10-year Treasury bonds swung, 1900 to 2025 (standard deviation of log returns). Computed by tools/oracles/shiller_mix_returns.mjs; a test keeps this figure equal to its output."
+  notes: "The bond returns in that calculation are approximated from the yield series, and Shiller's monthly figures are averages, which smooth swings a little. Treat it as an estimate. The simulation also assumes each year is independent of the last."
+  bounds: {min: 0.02, max: 0.3}
+  values:
+    2026-12-25: 0.116
+
+model.returns.volatility.growth:
+  label: "Yearly swing in returns, Growth preset"
+  unit: rate
+  tier: D
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: shiller.stock-market-data
+    title: "US stock market data (monthly, since 1871)"
+  rationale: "Measured from history, not chosen: how much the yearly return of a mix of 80% US shares and 20% 10-year Treasury bonds swung, 1900 to 2025 (standard deviation of log returns). Computed by tools/oracles/shiller_mix_returns.mjs; a test keeps this figure equal to its output."
+  notes: "The bond returns in that calculation are approximated from the yield series, and Shiller's monthly figures are averages, which smooth swings a little. Treat it as an estimate. The simulation also assumes each year is independent of the last."
+  bounds: {min: 0.02, max: 0.3}
+  values:
+    2026-12-25: 0.145
+
+model.fees.yearly_default:
+  label: "Yearly investment cost taken off the return, unless you enter your own"
+  unit: rate
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: ici.expense-trends
+    title: "Trends in the Expenses and Fees of Funds, 2025"
+  rationale: "What the average mutual-fund dollar paid in 2025: 0.40% in stock funds and 0.36% in bond funds, rounded to 0.4%. Using it for everyone is our choice. Index funds cost far less (0.05%); an adviser or a costly workplace plan can add 1% or more."
+  notes: "Fund expense ratios only. Advice fees, plan administration fees and trading costs are not in this figure. Enter your own number if you know it; enter 0 to count none."
+  bounds: {min: 0, max: 0.03}
+  values:
+    2026-03-01: 0.004
+
+model.health.extra_cost_growth:
+  label: "How much faster than prices health and care costs rise each year"
+  unit: rate
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: 247wallst.part-b-premium-growth
+    title: "Medicare Premium Growth Often Exceeds Inflation"
+  rationale: "An extrapolation of the past, and our choice to apply it: Medicare Part B premiums rose 5.5% a year from 2005 to 2024 while Social Security raises, which track prices, averaged 2.6%. (1.055 / 1.026) - 1 = 2.8% a year faster than prices. The app applies that to all health and long-term care costs."
+  notes: "One premium's history stands in for every health cost, in every country, for the whole plan. Costs may rise more slowly than this, especially outside the US; no separate figure for long-term care or for other countries was verified. Set it to 0 to keep health costs level with prices."
+  bounds: {min: 0, max: 0.06}
+  values:
+    2026-12-25: 0.028
+
+model.tax.taxable_basis_share:
+  label: "Share of a regular (taxable) investment account that is your own contributions, when you have not said"
+  unit: share
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: "Unknown for a new user, so this is a neutral starting point and not a measured figure: half of the account is money you put in (not taxed again) and half is growth (taxed as a capital gain when taken out). Enter your own share if you know it."
+  bounds: {min: 0, max: 1}
+  values:
+    2026-12-25: 0.5
+
+model.rmd.pretax_split:
+  label: "How a couple's pre-tax savings are split between the two people, when you have not said"
+  unit: method
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: "Required withdrawals depend on whose account the money is in. The app does not ask for each person's balance, so by default it splits the pre-tax total in proportion to each person's pay (half each when there is no pay). Our choice; enter the split if you know it."
+  values:
+    2026-12-25: pay-share
+
+model.withdrawal.base_rate_30y:
+  label: "Starting withdrawal rate for a 30-year retirement with steady spending (Morningstar)"
+  unit: rate
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: morningstar.state-of-retirement-income
+    title: "The State of Retirement Income"
+  rationale: "Morningstar's research estimate, not a rule: the highest starting rate that left money at the end of 30 years in 90% of its simulations, with 30% to 50% in stocks, raising the dollar amount with inflation each year. It changes every year with Morningstar's own forecasts."
+  notes: "Dated by the retirement year each figure is for: 3.9% for people retiring in 2026 and 4.1% for people retiring in 2027. Both were read on Morningstar's pages on 2026-12-25."
+  bounds: {min: 0.02, max: 0.07}
+  values:
+    2026-01-01: 0.039
+    2027-01-01: 0.041
+
+model.withdrawal.base_rate_35y:
+  label: "Starting withdrawal rate for a 35-year retirement with steady spending (Morningstar)"
+  unit: rate
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2027-12-31
+  last_verified: null
+  source:
+    id: morningstar.state-of-retirement-income
+    title: "The State of Retirement Income"
+  rationale: "Morningstar's research estimate for people retiring in 2026: stretching the plan from 30 to 35 years lowers the starting rate from 3.9% to 3.5%. The app uses it for any plan longer than 30 years."
+  notes: "Read in the December 2026 audit and again on 2026-12-25 in a search-result excerpt of Morningstar's own page, not on the page itself, so it is not marked verified. No 2027 figure and no 40-year figure were found; plans longer than 35 years still use this rate and it may be too generous for them."
+  bounds: {min: 0.02, max: 0.07}
+  values:
+    2026-01-01: 0.035
+
+model.withdrawal.flexible_rate_30y:
+  label: "Highest starting withdrawal rate for a 30-year retirement when spending is cut in bad years (Morningstar)"
+  unit: rate
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2027-12-31
+  last_verified: null
+  source:
+    id: morningstar.state-of-retirement-income
+    title: "The State of Retirement Income"
+  rationale: "Morningstar's research estimate for people retiring in 2026: flexible spending methods supported a starting rate of up to 5.7%. It applies only to people who really do cut spending after bad years, so the app offers it only when spending guardrails are on."
+  notes: "Read in the December 2026 audit and again on 2026-12-25 in search-result excerpts of Morningstar's own report and pages, not on the pages themselves, so it is not marked verified. Morningstar tested several flexible methods; the app's simple guardrails are not the same as any one of them. No 2027 figure was found."
+  bounds: {min: 0.02, max: 0.08}
+  values:
+    2026-01-01: 0.057

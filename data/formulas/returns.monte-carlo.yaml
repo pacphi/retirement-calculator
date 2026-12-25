@@ -1,0 +1,43 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: returns.monte-carlo
+name: The "1,000 made-up futures" simulation
+statement: The app replays the plan 1,000 times. Each time, every year's return is drawn at random around the chosen
+  return, with bigger swings when more is in stocks. The share of these made-up futures in which the money lasts is
+  reported with its give-or-take range.
+code:
+  - file: src/finance/monteCarlo.js
+    exports: [runMonteCarlo]
+inputs: [the plan, number of runs, random seed, yearly swing in returns]
+parameters:
+  - model.returns.volatility
+  - model.returns.volatility.conservative
+  - model.returns.volatility.balanced
+  - model.returns.volatility.growth
+basis: assumption
+rationale: Random yearly returns around the plan's return, with the yearly swing measured from history for the preset's
+  own stock share (or typed in by the user). The number of runs (1,000) and the seed are written in the code so results
+  repeat exactly.
+simplifications:
+  - Each year's return is independent of the last. Real markets cluster good and bad years.
+  - The swing for each preset is an estimate from US history since 1900 (stocks and 10-year Treasury bonds, with bond
+    returns approximated from yields). A custom return uses the Balanced figure unless the user types a swing.
+  - Inflation, investment costs, health-cost growth and tax rules are fixed in every run. Only returns vary.
+  - The give-or-take range shown (about 3 points either way at 70% with 1,000 runs) covers only the wobble from using a
+    finite number of runs. It does not cover the chance that the return, swing, inflation or cost assumptions are wrong,
+    which is the larger uncertainty.
+  - Returns are drawn from a bell-shaped curve on a log scale. Real markets have more extreme years than that.
+tests: [src/calculatorCore.test.js, test/oracles/historical-replay.test.js, src/finance/audit-regressions.test.js]
+referee:
+  name: Replay of real market history (Shiller data)
+  status: partly-run
+  vectors: test/oracles/historical-returns/annual-real-stock-returns.json
+  test: test/oracles/historical-replay.test.js
+  note: "Every full-length stretch of history since 1871 is played through the engine and checked for sane behavior. The
+    odds themselves are NOT refereed: the series is stocks only, and no published success rate uses the same plan."
+last_verified: null
+verified_how: null
+known_issues: []

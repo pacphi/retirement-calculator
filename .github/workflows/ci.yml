@@ -47,8 +47,18 @@ jobs:
       - name: Type check
         run: pnpm typecheck
 
+      # The parameter registry: the built file must match its YAML sources, and the
+      # generated pages under docs/data must match the registry.
+      - name: Check data registry
+        run: pnpm data:check && pnpm data:docs:check
+
+      # Logic tests run against the frozen data fixture.
       - name: Test
         run: pnpm test
+
+      # Schema, bounds and engine invariants against the live data.
+      - name: Test live data
+        run: pnpm test:data
 
       - name: Build
         run: pnpm build

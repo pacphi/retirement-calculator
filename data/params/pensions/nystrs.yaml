@@ -1,0 +1,158 @@
+# New York State Teachers' Retirement System, Tier 6.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+pension.nystrs.tier6_factor:
+  label: "NYSTRS Tier 6: Tier 6 pension factor by years of service"
+  unit: rates
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: nystrs.tier6
+    title: Tier 6 overview
+  notes: 1.67% a year under 20 years, 1.75% a year at 20 years, 2% for each year beyond 20 (so 35% plus 2% a year). NYSTRS Tier 6
+    overview, read 2026-12-25 from a stored copy fetched the same day.
+  values:
+    2026-01-01: {under20: 0.0167, at20: 0.0175, over20Base: 0.35, over20PerYear: 0.02}
+
+pension.nystrs.min_age:
+  label: "NYSTRS Tier 6: Earliest retirement age"
+  unit: age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: nystrs.tier6
+    title: Tier 6 overview
+  notes: A reduced lifetime benefit is available from age 55. NYSTRS Tier 6 overview, read 2026-12-25 from a stored copy fetched the same
+    day.
+  values:
+    2026-01-01: 55
+
+pension.nystrs.min_years:
+  label: "NYSTRS Tier 6: Years of service needed to vest"
+  unit: years
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: nystrs.tier6
+    title: Tier 6 overview
+  notes: Vested after five years of credited service. NYSTRS Tier 6 overview, read 2026-12-25 from a stored copy fetched the same day.
+  values:
+    2026-01-01: 5
+
+pension.nystrs.unreduced_age:
+  label: "NYSTRS Tier 6: Age for an unreduced pension"
+  unit: age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: nystrs.tier6
+    title: Tier 6 overview
+  notes: Unreduced benefit at 63. The overview's age factors run from 48% at 55 to 100% at 63 in steps of 6.5 points. NYSTRS Tier 6
+    overview, read 2026-12-25 from a stored copy fetched the same day.
+  values:
+    2026-01-01: 63
+
+pension.nystrs.long_service_unreduced_age:
+  label: "NYSTRS Tier 6: Age for an unreduced pension with long service"
+  unit: age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: nystrs.2026-legislation
+    title: New Law Impacts Tier 6 Members
+  notes: "Chapter 58 of the Laws of 2026 (Part XX), signed May 26, 2026 and effective April 1, 2026: a Tier 6 member with at least 30
+    years of credited service may retire as early as 58 without an age-related reduction. Read on NYSTRS's news and legislation
+    pages, 2026-12-25. NOT settled: neither page says how the pension is cut for a 30-year member who retires at 55 to 57. The app
+    still measures that cut from 63 (6.5% a year), which may understate that member's pension."
+  values:
+    2026-01-01: 58
+
+pension.nystrs.long_service_years:
+  label: "NYSTRS Tier 6: Service needed for the earlier unreduced age"
+  unit: years
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: nystrs.2026-legislation
+    title: New Law Impacts Tier 6 Members
+  notes: 30 or more years of credited service (Chapter 58 of the Laws of 2026). Read on NYSTRS's news and legislation pages, 2026-12-25.
+  values:
+    2026-01-01: 30
+
+pension.nystrs.early_reduction_per_year:
+  label: "NYSTRS Tier 6: Pension reduction for each year retired before the unreduced age"
+  unit: rate
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: nystrs.tier6-early-retirement
+  notes: "Replaces two age points (73% at 55, 94% at 61) that did not match the published rule: 6.5% a year before 63 gives 48% at 55
+    and 87% at 61. The model prorates by month. For a member with 30 or more years who retires before 58, the model still measures
+    the reduction from age 63; that case was not confirmed at the source."
+  values:
+    2026-01-01: 0.065
+
+pension.nystrs.cola:
+  label: "NYSTRS: yearly cost-of-living adjustment after retirement"
+  unit: rule
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: nystrs.cola
+  notes: "Simplified: the percentage is not rounded up to the nearest tenth; each year's increase is a fixed dollar amount added to
+    the benefit; the $18,000 is treated as dollars of the year the pension starts. Disability and survivor eligibility are not
+    modeled."
+  values:
+    2026-01-01:
+      type: simple
+      share: 0.5
+      floor: 0.01
+      cap: 0.03
+      baseLimit: 18000
+      eligibility:
+        - minAge: 62
+          minYearsRetired: 5
+        - minAge: 55
+          minYearsRetired: 10
+      summary: Half of the rise in prices (at least 1%, at most 3%), on the first $18,000 of your pension only, once you are 62 and
+        retired five years.

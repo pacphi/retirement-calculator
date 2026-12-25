@@ -1,0 +1,1545 @@
+{
+ "referee": "PolicyEngine US",
+ "package": "policyengine-us",
+ "packageVersion": "2.276.19",
+ "corePackageVersion": "3.50.3",
+ "python": "3.13.18",
+ "generated": "2026-12-25",
+ "generator": "tools/oracles/policyengine_capital_gains.py",
+ "taxYear": 2026,
+ "outputs": {
+  "agi": "adjusted_gross_income",
+  "taxableSocialSecurity": "tax_unit_taxable_social_security",
+  "standardDeduction": "standard_deduction",
+  "seniorDeduction": "additional_senior_deduction",
+  "taxableIncome": "taxable_income",
+  "incomeTaxMainRates": "income_tax_main_rates",
+  "capitalGainsTax": "capital_gains_tax",
+  "incomeTaxBeforeCredits": "income_tax_before_credits",
+  "netInvestmentIncomeTax": "net_investment_income_tax",
+  "alternativeMinimumTax": "alternative_minimum_tax"
+ },
+ "notes": [
+  "All income is held by the first person. Households live in Texas (no state income tax).",
+  "Long-term capital gains only. No qualified dividends, short-term gains, credits, itemized deductions, self-employment or dependants.",
+  "Every case has zero net investment income tax and zero alternative minimum tax; the generator stops otherwise.",
+  "Do not edit by hand. Re-run the generator."
+ ],
+ "policyengineParameters2026": {
+  "zeroRateMaxSingle": 49450.0,
+  "zeroRateMaxJoint": 98900.0,
+  "fifteenRateMaxSingle": 545500.0,
+  "fifteenRateMaxJoint": 613700.0,
+  "rates": [
+   0.0,
+   0.15,
+   0.2
+  ]
+ },
+ "cases": [
+  {
+   "id": "g001",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 10000,
+   "expected": {
+    "agi": 10000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 0.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g002",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 40000,
+   "expected": {
+    "agi": 40000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 23900.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g003",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 90000,
+   "expected": {
+    "agi": 90000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 73900.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 3667.5,
+    "incomeTaxBeforeCredits": 3667.5,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g004",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 150000,
+   "expected": {
+    "agi": 150000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 133900.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 12667.5,
+    "incomeTaxBeforeCredits": 12667.5,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g005",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 20000,
+   "expected": {
+    "agi": 25350.0,
+    "taxableSocialSecurity": 5350.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 9250.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g006",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 60000,
+   "expected": {
+    "agi": 85500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 69400.0,
+    "incomeTaxMainRates": 940.0,
+    "capitalGainsTax": 2992.5,
+    "incomeTaxBeforeCredits": 3932.5,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g007",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 48000,
+   "longTermCapitalGains": 100000,
+   "expected": {
+    "agi": 140800.0,
+    "taxableSocialSecurity": 40800.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 124700.0,
+    "incomeTaxMainRates": 2716.0,
+    "capitalGainsTax": 11287.5,
+    "incomeTaxBeforeCredits": 14003.5,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g008",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 20000,
+   "expected": {
+    "agi": 40000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 23900.0,
+    "incomeTaxMainRates": 390.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 390.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g009",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 40000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 40000,
+   "expected": {
+    "agi": 80000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 63900.0,
+    "incomeTaxMainRates": 2620.0,
+    "capitalGainsTax": 2167.5,
+    "incomeTaxBeforeCredits": 4787.5,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g010",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 80000,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 123900.0,
+    "incomeTaxMainRates": 5020.0,
+    "capitalGainsTax": 11167.5,
+    "incomeTaxBeforeCredits": 16187.5,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g011",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 15000,
+   "expected": {
+    "agi": 70500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 54400.0,
+    "incomeTaxMainRates": 4480.0,
+    "capitalGainsTax": 742.5,
+    "incomeTaxBeforeCredits": 5222.5,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g012",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 30000,
+   "iraWithdrawal": 20000,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 30000,
+   "expected": {
+    "agi": 105500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 89400.0,
+    "incomeTaxMainRates": 7780.0,
+    "capitalGainsTax": 4500.0,
+    "incomeTaxBeforeCredits": 12280.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g013",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 50000,
+   "iraWithdrawal": 30000,
+   "socialSecurity": 36000,
+   "longTermCapitalGains": 50000,
+   "expected": {
+    "agi": 160600.0,
+    "taxableSocialSecurity": 30600.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 144500.0,
+    "incomeTaxMainRates": 15502.0,
+    "capitalGainsTax": 7500.0,
+    "incomeTaxBeforeCredits": 23002.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g014",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 40000,
+   "socialSecurity": 24000,
+   "longTermCapitalGains": 25000,
+   "expected": {
+    "agi": 85400.0,
+    "taxableSocialSecurity": 20400.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 69300.0,
+    "incomeTaxMainRates": 5068.0,
+    "capitalGainsTax": 2977.5,
+    "incomeTaxBeforeCredits": 8045.5,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g015",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 80000,
+   "socialSecurity": 40000,
+   "longTermCapitalGains": 40000,
+   "expected": {
+    "agi": 154000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 137900.0,
+    "incomeTaxMainRates": 16250.0,
+    "capitalGainsTax": 6000.0,
+    "incomeTaxBeforeCredits": 22250.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g016",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "pension": 90000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 90000,
+   "expected": {
+    "agi": 180000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 163900.0,
+    "incomeTaxMainRates": 10970.0,
+    "capitalGainsTax": 13500.0,
+    "incomeTaxBeforeCredits": 24470.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g017",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 10000,
+   "expected": {
+    "agi": 10000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g018",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 40000,
+   "expected": {
+    "agi": 40000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 15850.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g019",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 90000,
+   "expected": {
+    "agi": 90000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 5100.0,
+    "taxableIncome": 66750.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 2595.0,
+    "incomeTaxBeforeCredits": 2595.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g020",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 150000,
+   "expected": {
+    "agi": 150000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 1500.0,
+    "taxableIncome": 130350.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 12135.0,
+    "incomeTaxBeforeCredits": 12135.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g021",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 20000,
+   "expected": {
+    "agi": 25350.0,
+    "taxableSocialSecurity": 5350.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 1200.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g022",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 60000,
+   "expected": {
+    "agi": 85500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 5370.0,
+    "taxableIncome": 61980.0,
+    "incomeTaxMainRates": 198.0,
+    "capitalGainsTax": 1879.5,
+    "incomeTaxBeforeCredits": 2077.5,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g023",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 48000,
+   "longTermCapitalGains": 100000,
+   "expected": {
+    "agi": 140800.0,
+    "taxableSocialSecurity": 40800.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 2052.0,
+    "taxableIncome": 120598.0,
+    "incomeTaxMainRates": 2223.76,
+    "capitalGainsTax": 10672.2,
+    "incomeTaxBeforeCredits": 12895.96,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g024",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 20000,
+   "expected": {
+    "agi": 40000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 15850.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g025",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 40000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 40000,
+   "expected": {
+    "agi": 80000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 5700.0,
+    "taxableIncome": 56150.0,
+    "incomeTaxMainRates": 1690.0,
+    "capitalGainsTax": 1005.0,
+    "incomeTaxBeforeCredits": 2695.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g026",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 80000,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 2100.0,
+    "taxableIncome": 119750.0,
+    "incomeTaxMainRates": 4522.0,
+    "capitalGainsTax": 10545.0,
+    "incomeTaxBeforeCredits": 15067.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g027",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 15000,
+   "expected": {
+    "agi": 70500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 46350.0,
+    "incomeTaxMainRates": 3514.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 3514.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g028",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 30000,
+   "iraWithdrawal": 20000,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 30000,
+   "expected": {
+    "agi": 105500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 4170.0,
+    "taxableIncome": 83180.0,
+    "incomeTaxMainRates": 6411.6,
+    "capitalGainsTax": 4500.0,
+    "incomeTaxBeforeCredits": 10911.6,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g029",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 50000,
+   "iraWithdrawal": 30000,
+   "socialSecurity": 36000,
+   "longTermCapitalGains": 50000,
+   "expected": {
+    "agi": 160600.0,
+    "taxableSocialSecurity": 30600.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 864.0,
+    "taxableIncome": 141586.0,
+    "incomeTaxMainRates": 14860.92,
+    "capitalGainsTax": 7500.0,
+    "incomeTaxBeforeCredits": 22360.92,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g030",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 40000,
+   "socialSecurity": 24000,
+   "longTermCapitalGains": 25000,
+   "expected": {
+    "agi": 85400.0,
+    "taxableSocialSecurity": 20400.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 5376.0,
+    "taxableIncome": 61874.0,
+    "incomeTaxMainRates": 4176.88,
+    "capitalGainsTax": 1863.6,
+    "incomeTaxBeforeCredits": 6040.48,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g031",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 80000,
+   "socialSecurity": 40000,
+   "longTermCapitalGains": 40000,
+   "expected": {
+    "agi": 154000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 1260.0,
+    "taxableIncome": 134590.0,
+    "incomeTaxMainRates": 15521.8,
+    "capitalGainsTax": 6000.0,
+    "incomeTaxBeforeCredits": 21521.8,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g032",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "pension": 90000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 90000,
+   "expected": {
+    "agi": 180000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 161850.0,
+    "incomeTaxMainRates": 10519.0,
+    "capitalGainsTax": 13500.0,
+    "incomeTaxBeforeCredits": 24019.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g033",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 10000,
+   "expected": {
+    "agi": 10000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 0.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g034",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 40000,
+   "expected": {
+    "agi": 40000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 7800.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g035",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 90000,
+   "expected": {
+    "agi": 90000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 57800.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g036",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 150000,
+   "expected": {
+    "agi": 150000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 117800.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 2835.0,
+    "incomeTaxBeforeCredits": 2835.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g037",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 20000,
+   "expected": {
+    "agi": 21500.0,
+    "taxableSocialSecurity": 1500.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 0.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g038",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 60000,
+   "expected": {
+    "agi": 85500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 53300.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g039",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 48000,
+   "longTermCapitalGains": 100000,
+   "expected": {
+    "agi": 140800.0,
+    "taxableSocialSecurity": 40800.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 108600.0,
+    "incomeTaxMainRates": 860.0,
+    "capitalGainsTax": 1455.0,
+    "incomeTaxBeforeCredits": 2315.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g040",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 20000,
+   "expected": {
+    "agi": 40000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 7800.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g041",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 40000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 40000,
+   "expected": {
+    "agi": 80000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 47800.0,
+    "incomeTaxMainRates": 780.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 780.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g042",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 80000,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 107800.0,
+    "incomeTaxMainRates": 2840.0,
+    "capitalGainsTax": 1335.0,
+    "incomeTaxBeforeCredits": 4175.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g043",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 15000,
+   "expected": {
+    "agi": 64600.0,
+    "taxableSocialSecurity": 19600.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 32400.0,
+    "incomeTaxMainRates": 1740.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 1740.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g044",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 30000,
+   "iraWithdrawal": 20000,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 30000,
+   "expected": {
+    "agi": 105500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 73300.0,
+    "incomeTaxMainRates": 4700.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 4700.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g045",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 50000,
+   "iraWithdrawal": 30000,
+   "socialSecurity": 36000,
+   "longTermCapitalGains": 50000,
+   "expected": {
+    "agi": 160600.0,
+    "taxableSocialSecurity": 30600.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 128400.0,
+    "incomeTaxMainRates": 8912.0,
+    "capitalGainsTax": 4425.0,
+    "incomeTaxBeforeCredits": 13337.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g046",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 40000,
+   "socialSecurity": 24000,
+   "longTermCapitalGains": 25000,
+   "expected": {
+    "agi": 85400.0,
+    "taxableSocialSecurity": 20400.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 53200.0,
+    "incomeTaxMainRates": 2888.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 2888.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g047",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 0,
+   "iraWithdrawal": 80000,
+   "socialSecurity": 40000,
+   "longTermCapitalGains": 40000,
+   "expected": {
+    "agi": 154000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 121800.0,
+    "incomeTaxMainRates": 9320.0,
+    "capitalGainsTax": 3435.0,
+    "incomeTaxBeforeCredits": 12755.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g048",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "pension": 90000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 90000,
+   "expected": {
+    "agi": 180000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 147800.0,
+    "incomeTaxMainRates": 6440.0,
+    "capitalGainsTax": 7335.0,
+    "incomeTaxBeforeCredits": 13775.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g049",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 10000,
+   "expected": {
+    "agi": 10000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g050",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 40000,
+   "expected": {
+    "agi": 40000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g051",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 90000,
+   "expected": {
+    "agi": 90000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 42500.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g052",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 150000,
+   "expected": {
+    "agi": 150000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 102500.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 540.0,
+    "incomeTaxBeforeCredits": 540.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g053",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 20000,
+   "expected": {
+    "agi": 21500.0,
+    "taxableSocialSecurity": 1500.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g054",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 60000,
+   "expected": {
+    "agi": 85500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 38000.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g055",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 48000,
+   "longTermCapitalGains": 100000,
+   "expected": {
+    "agi": 140800.0,
+    "taxableSocialSecurity": 40800.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 93300.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g056",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 20000,
+   "expected": {
+    "agi": 40000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g057",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 40000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 40000,
+   "expected": {
+    "agi": 80000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 32500.0,
+    "incomeTaxMainRates": 0.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g058",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 80000,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 92500.0,
+    "incomeTaxMainRates": 1250.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 1250.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g059",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 15000,
+   "expected": {
+    "agi": 64600.0,
+    "taxableSocialSecurity": 19600.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 17100.0,
+    "incomeTaxMainRates": 210.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 210.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g060",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 30000,
+   "iraWithdrawal": 20000,
+   "socialSecurity": 30000,
+   "longTermCapitalGains": 30000,
+   "expected": {
+    "agi": 105500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 58000.0,
+    "incomeTaxMainRates": 2864.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 2864.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g061",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 50000,
+   "iraWithdrawal": 30000,
+   "socialSecurity": 36000,
+   "longTermCapitalGains": 50000,
+   "expected": {
+    "agi": 160600.0,
+    "taxableSocialSecurity": 30600.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 10728.0,
+    "taxableIncome": 114372.0,
+    "incomeTaxMainRates": 7228.64,
+    "capitalGainsTax": 2320.8,
+    "incomeTaxBeforeCredits": 9549.44,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g062",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 40000,
+   "socialSecurity": 24000,
+   "longTermCapitalGains": 25000,
+   "expected": {
+    "agi": 85400.0,
+    "taxableSocialSecurity": 20400.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 37900.0,
+    "incomeTaxMainRates": 1290.0,
+    "capitalGainsTax": 0.0,
+    "incomeTaxBeforeCredits": 1290.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g063",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 0,
+   "iraWithdrawal": 80000,
+   "socialSecurity": 40000,
+   "longTermCapitalGains": 40000,
+   "expected": {
+    "agi": 154000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 11520.0,
+    "taxableIncome": 106980.0,
+    "incomeTaxMainRates": 7541.6,
+    "capitalGainsTax": 1212.0,
+    "incomeTaxBeforeCredits": 8753.6,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  },
+  {
+   "id": "g064",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "pension": 90000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "longTermCapitalGains": 90000,
+   "expected": {
+    "agi": 180000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 8400.0,
+    "taxableIncome": 136100.0,
+    "incomeTaxMainRates": 5036.0,
+    "capitalGainsTax": 5580.0,
+    "incomeTaxBeforeCredits": 10616.0,
+    "netInvestmentIncomeTax": 0.0,
+    "alternativeMinimumTax": 0.0
+   }
+  }
+ ]
+}

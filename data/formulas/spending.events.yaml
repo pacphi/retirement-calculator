@@ -1,0 +1,31 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: spending.events
+name: Travel, one-time events and long-term care
+statement: Travel is a yearly amount between two dates, optionally halved in the later years. One-time or repeating
+  events add or remove money in the years you set. Long-term care is one stretch of years at the chosen place's yearly
+  cost.
+code:
+  - file: src/finance/events.js
+    exports: [travelSpendForYear, scheduledSpendForYear, ltcSpendForYear]
+inputs: [travel budget and years, list of events, "care start age, length and yearly cost"]
+parameters: [places.index]
+basis: method
+rationale: These add user-entered amounts in the years the user sets. The only outside number is the place's yearly care cost.
+simplifications:
+  - One care episode, tied to the first person's age.
+  - Care costs for four places are low-confidence placeholders (see docs/data/assumptions.md).
+  - All amounts are in today's dollars and rise exactly with inflation.
+  - The yearly cost of long-term care rises faster than prices by the same health-cost growth setting as other health
+    costs.
+tests: [src/finance/events.test.js]
+referee:
+  name: null
+  status: none-exists
+  note: User-entered amounts.
+last_verified: null
+verified_how: null
+known_issues: []

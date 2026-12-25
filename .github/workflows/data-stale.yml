@@ -1,0 +1,106 @@
+name: Data health
+
+# Weekly: list numbers past their review date, and notice source pages that changed.
+# Keeps ONE open issue up to date. It changes no data. See docs/data-operations.md.
+
+on:
+  schedule:
+    - cron: "23 8 * * 1" # Mondays 08:23 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: data-health
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # store page hashes on the data-watch-state branch
+      issues: write # open or update the report issue
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Staleness report
+        run: |
+          {
+            echo '## Numbers that need a look'
+            echo
+            echo '```text'
+            node tools/registry/stale.mjs
+            echo '```'
+          } > "$RUNNER_TEMP/stale.md"
+
+      # What changed since the previous data release (values, sources, review dates).
+      - name: What changed since the last release
+        run: |
+          if ! node tools/refresh/delta.mjs --no-impact --report "$RUNNER_TEMP/delta.md" > /dev/null; then
+            echo "No earlier release snapshot is on file under data/releases." > "$RUNNER_TEMP/delta.md"
+          fi
+
+      # Page hashes live on a side branch so the main branch gets no weekly commits.
+      - name: Restore last week's page hashes
+        run: |
+          if git ls-remote --exit-code --heads origin data-watch-state > /dev/null 2>&1; then
+            git fetch origin data-watch-state
+            mkdir -p data/.watch
+            git archive FETCH_HEAD data/.watch | tar -x || true
+          fi
+
+      - name: Watch source pages
+        run: node tools/refresh/watch.mjs --report "$RUNNER_TEMP/watch.md"
+
+      - name: Save this week's page hashes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data/.watch
+          cp -r data/.watch "$RUNNER_TEMP/watch-state"
+          git checkout --orphan data-watch-state-new
+          git rm -rf --cached . > /dev/null
+          git clean -fdx -e node_modules > /dev/null
+          mkdir -p data
+          cp -r "$RUNNER_TEMP/watch-state" data/.watch
+          git add -f data/.watch
+          git commit --allow-empty -m "Page hashes $(date -u +%Y-%m-%d)"
+          git push --force origin data-watch-state-new:data-watch-state
+
+      - name: Open or update the report issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Updated $(date -u +%Y-%m-%d) by the Data health workflow. What each list means and what to do: docs/data-operations.md."
+            echo
+            cat "$RUNNER_TEMP/stale.md"
+            echo
+            cat "$RUNNER_TEMP/watch.md"
+            echo
+            cat "$RUNNER_TEMP/delta.md"
+          } > "$RUNNER_TEMP/body.md"
+          gh label create "data:health" --color 1D76DB --description "Weekly data health report" --force
+          number="$(gh issue list --label "data:health" --state open --json number --jq '.[0].number')"
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --title "Data health report" --label "data:health" --body-file "$RUNNER_TEMP/body.md"
+          fi

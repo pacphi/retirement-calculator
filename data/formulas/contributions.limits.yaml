@@ -1,0 +1,51 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: contributions.limits
+name: Saving while working, and the yearly limits
+statement: "Money saved each year goes into the buckets. In simple mode the yearly amount follows the pay that funds it:
+  each working spouse's share of household pay, so one person's savings stop when that person stops working. In detailed
+  mode each person's accounts of one type share that type's IRS limit for the saver's age, the Roth IRA income test is
+  applied, and an employer match is added."
+code:
+  - file: src/finance/contributions.js
+    exports: [vehicleLimit, rothIraAllowed, contributionPlan, realRaiseFactor, simpleSavingsShare, savingsGrowthFactor]
+inputs:
+  - yearly savings, or a list of accounts
+  - each saver's age and pay
+  - employer match terms
+  - whether savings keep pace with prices or stay the same dollar amount
+parameters:
+  - us.ret.limits.401k
+  - us.ret.limits.ira
+  - us.ret.limits.hsa_self
+  - us.ret.limits.hsa_family
+  - us.ret.roth_ira_phaseout
+  - us.ret.high_earner_roth_catchup_wage_floor
+basis: rule
+rule_source:
+  id: irs.retirement-plan-limits
+simplifications:
+  - A traditional and a Roth 401(k) share one limit per person, and so do a traditional and a Roth IRA. Lines are filled
+    in the order entered. Limits that span employers or plan types beyond this (for example 403(b) with 401(k)) are not
+    modeled.
+  - The Roth IRA income test uses the year's wages, pension and rental income as a stand-in for the modified income
+    figure the law uses. Social Security and withdrawals are left out of it.
+  - Health savings accounts are treated as pre-tax savings; there is no separate bucket.
+  - In simple mode the yearly amount is split between the buckets by the starting mix, and between spouses by pay. With
+    no pay on file it is split half per working spouse.
+  - The base year's limits are used for every future year.
+  - Savings keep pace with prices by default (flat in today's dollars). The user can choose the same dollar amount every
+    year instead, which shrinks with inflation.
+  - The rule that high earners' 401(k) catch-up contributions must be Roth is shown as a flag, not enforced.
+tests: [src/finance/contributions.test.js, src/finance/audit-regressions.test.js]
+referee:
+  name: null
+  status: none-exists
+  note: The limits are data, compared with the IRS release in the December 2026 audit. No outside calculator applies them
+    the same way.
+last_verified: null
+verified_how: null
+known_issues: []

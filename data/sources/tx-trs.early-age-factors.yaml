@@ -1,0 +1,56 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: tx-trs.early-age-factors
+publisher: Texas Secretary of State (Texas Register), for Texas TRS
+name: TRS early-age reduction factors, figure for 34 TAC 29.11(b)
+kind: file
+url: https://texreg.sos.state.tx.us/fids/202302757-1.pdf
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: State government publication.
+attribution: null
+tier: C
+cadence: on-law-change
+release_timing: Reissued when TRS adopts new actuarial tables; this edition is effective September 1, 2023
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read through a web fetch tool on 2026-12-25 from a stored copy (fetch date not given); the page
+  would not open in a browser that day. Read: the title (factors based on 7.00% interest, effective September
+  1, 2023), which members each table covers, the whole-age values 55 to 64 for the 5 to 15 years table and the
+  16 to 19 years tables, the monthly rows for ages 55, 60 and 64, and the 5% a year rules for 30 or more
+  years. Not read: the other monthly rows and the tables for grandfathered members with 20 or more years."
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: TRS early-age reduction factors, figure for 34 TAC 29.11(b) (Texas Secretary of State (Texas
+  Register), for Texas TRS)
+
+  Open: https://texreg.sos.state.tx.us/fids/202302757-1.pdf
+
+  Find: for the 5 to 15 years of service table, the percentage at each age from 55 to 64 (and the monthly
+  steps); which members each table applies to; and the reduction rules for members with 30 or more years or
+  the Rule of 80
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence or table row it came from, the page address, and today's date.
+
+  3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+
+  5. Say which year or membership tier each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | page address.

@@ -1,0 +1,62 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: returns.model
+name: Investment returns
+statement: Savings grow each year by a return above inflation, less yearly investment costs. Each preset is a mix of
+  stocks and bonds earning what each earned in the US from 1900 to 2025. Optional models shift the mix from stocks
+  toward bonds as retirement nears, or give each bucket its own return. A stress test puts a market drop in the first
+  years.
+code:
+  - file: src/finance/returns.js
+    exports: [resolveReturn, blendedMean, resolveYearReturn, resolveVolatility, resolveAnnualFee, netOfFee]
+  - file: src/finance/seams.js
+    exports: [yearReturn, stressReturnForYear]
+inputs:
+  - chosen preset or custom return
+  - yearly investment costs
+  - return model settings
+  - year of the plan
+parameters:
+  - model.returns.real.conservative
+  - model.returns.real.balanced
+  - model.returns.real.growth
+  - model.returns.stock_share
+  - econ.us.real_return.stocks
+  - econ.us.real_return.bonds
+  - model.returns.volatility
+  - model.returns.volatility.conservative
+  - model.returns.volatility.balanced
+  - model.returns.volatility.growth
+  - model.fees.yearly_default
+  - model.returns.glidepath
+  - model.stress.early_drop
+basis: assumption
+rationale: "Future returns are unknown. Each preset is this project's assumption that the future looks like the US
+  record: stock share times 6.6% plus the rest times 1.6% a year above inflation (1900 to 2025). The stock shares (40%,
+  60%, 80%) and the default yearly cost (0.4%, the average mutual-fund expense) are choices."
+simplifications:
+  - Investment costs are one flat percentage of the balance every year. Advice fees, plan fees and trading costs are
+    counted only if the user adds them to that percentage.
+  - The same return every year unless a stress test or simulation is running.
+  - A weighted average of the stock and bond figures is used; a mix that is rebalanced every year has historically
+    earned slightly more than that. The US record is one country's history and one of the best; other countries earned
+    less.
+  - The stress test's later-years haircut (2 points for three years) is written in the code, not in the registry.
+  - By-bucket returns and the glide path are before costs too; the same yearly cost comes off them.
+tests: [src/finance/returns.test.js, test/oracles/historical-replay.test.js, src/finance/audit-regressions.test.js]
+referee:
+  name: Shiller US stock market data, 1871 to 2025
+  status: partly-run
+  vectors: test/oracles/historical-returns/annual-real-stock-returns.json
+  test: test/oracles/historical-replay.test.js
+  note: A real yearly return series for US stocks is generated from the Shiller data and gives 6.64% a year above
+    inflation for 1900 to 2025, against the 6.6% the presets are built on. A second generator
+    (tools/oracles/shiller_mix_returns.mjs) measures the yearly swing of 40%, 60% and 80% stock mixes; a test keeps the
+    registry's swing figures equal to it. The same file gives higher returns for those mixes (3.9%, 4.9%, 5.9%) than the
+    presets use (3.6%, 4.6%, 5.6%); its bond returns are approximated from yields, so it is not used to set the returns.
+last_verified: null
+verified_how: null
+known_issues: []

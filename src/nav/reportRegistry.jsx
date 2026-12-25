@@ -1,6 +1,7 @@
 import { Gauge, TrendingUp, PieChart, Landmark, ShieldAlert, BookOpen, Home, Wallet } from "lucide-react";
 import { C } from "../components/theme.js";
-import { SOURCES, DEFAULT_PENSION_TYPE } from "../retirementData.js";
+import { LOCATIONS, SOURCES, TAX_YEAR } from "../retirementData.js";
+import { LongTermCareFacts, SourcesAndAssumptions, TAXABLE_ACCOUNT_NOTE, buildPlannerNotes } from "../components/provenance/index.jsx";
 import { Staircase } from "../components/charts/Staircase.jsx";
 import { YearByYear } from "../components/charts/YearByYear.jsx";
 import { PortfolioFlows } from "../components/charts/PortfolioFlows.jsx";
@@ -18,6 +19,7 @@ import { RiskTable } from "../components/results/RiskTable.jsx";
 import { Inheritance as InheritanceResult } from "../components/results/Inheritance.jsx";
 import { DualTaxExposure } from "../components/results/DualTaxExposure.jsx";
 import { InvestmentRecommendations } from "../components/results/InvestmentRecommendations.jsx";
+import { resolveWithdrawalRate } from "../finance/plan.js";
 
 /**
  * buildReportSections(ctx) — single source of truth for the generated report. Groups the
@@ -33,7 +35,7 @@ export function buildReportSections(ctx) {
       render: () => (
         <>
           <HeadroomCard headroom={ctx.headroom} horizon={ctx.horizon} />
-          <Stats steady={ctx.steady} simSS={ctx.simSS} simNo={ctx.simNo} horizon={ctx.horizon} swr={s.swr} />
+          <Stats steady={ctx.steady} simSS={ctx.simSS} simNo={ctx.simNo} horizon={ctx.horizon} swr={resolveWithdrawalRate(s).rate} />
         </>
       ),
     },
@@ -92,6 +94,9 @@ export function buildReportSections(ctx) {
               ssTaxablePortion: ctx.steady.taxDetails?.taxableSocialSecurity,
               pension: ctx.steady.pension,
               deferredWithdrawal: ctx.steady.wd * (s.tradFrac || 0.7),
+              // The engine's own figure and the household it was figured for (state tables need these).
+              residenceTax: ctx.steady.taxDetails?.stateTax,
+              ...ctx.steady.residence,
             }}
           />
           <Places
@@ -104,6 +109,9 @@ export function buildReportSections(ctx) {
               ssTaxablePortion: ctx.steady.taxDetails?.taxableSocialSecurity,
               pension: ctx.steady.pension,
               deferredWithdrawal: ctx.steady.wd * (s.tradFrac || 0.7),
+              // The engine's own figure and the household it was figured for (state tables need these).
+              residenceTax: ctx.steady.taxDetails?.stateTax,
+              ...ctx.steady.residence,
             }}
           />
           <Compare
@@ -126,50 +134,43 @@ export function buildReportSections(ctx) {
         />
       ),
     },
-    { id: "reference", num: 8, title: "Reference", icon: BookOpen, render: () => <ReferenceSection s={s} /> },
+    { id: "reference", num: 8, title: "Reference", icon: BookOpen, render: () => <ReferenceSection s={s} effHaircut={ctx.effHaircut} effCutYear={ctx.effCutYear} /> },
   ];
 }
 
-/** Planner's notes + source links + disclaimer — moved verbatim from the root layout. */
-function ReferenceSection({ s }) {
+/**
+ * Planner's notes (written from the user's own answers), the sources and assumptions this
+ * plan uses (read from the parameter registry), and the disclaimer.
+ */
+function ReferenceSection({ s, effHaircut, effCutYear }) {
+  const notes = buildPlannerNotes(s, { payableShare: effHaircut, shortfallYear: effCutYear });
+  const retireIsUS = LOCATIONS.find((l) => l.name === s?.retireLoc)?.region === "US";
   return (
     <>
       <div style={{ background: "var(--surface-2)", border: `1px solid ${C.line}`, borderRadius: 14, padding: "16px 18px" }}>
-        <h3 style={{ margin: "0 0 10px", fontFamily: "'Newsreader',serif", fontWeight: 500, fontSize: 18, color: C.ink }}>Planner's notes</h3>
-        {[
-          ["Texas: sell or rent, don't just hold.", "The US basis step-up wipes out capital-gains tax on a near-term sale, and Texas has no estate/inheritance/income tax — so selling nets ~93% of value, free to invest. Renting yields ~3.5% net. Living in it saves little because Texas property tax (~1.7%/yr) roughly equals the rent you'd avoid."],
-          ["Klagenfurt: living in it is the prize.", "Austria charges no inheritance tax but ~1.85% to transfer, and a sale later is taxed 30% (or 4.2% of price if pre-2002) with no step-up — a tax the US foreign credit usually can't offset. But property tax is tiny, so living there replaces ~$1,650/mo of rent for ~$300, and a 5-of-10-year primary-residence history can exempt a future sale entirely."],
-          ["Social Security is a risk you can size, not a coin flip.", "Current law projects a ~19–23% shortfall around 2033–34 if Congress does nothing, not a shutoff — and lawmakers have always acted before. The funding control lets you stress-test it; because the spouse's pension and your savings carry most of the load, even the 81% case leaves you close to plan. Delaying a claim to 70 also hardens the survivor's check against any cut."],
-          ["The pre-65 healthcare cliff is now in the timeline.", "The dashed need line rises before 65 by the full-price ACA premium for your chosen retirement spot, then drops at Medicare age. Pick a US location and the bridge years cost ~$17k/yr more; pick Europe and it barely moves. Keeping taxable income modest in those years can unlock ACA subsidies."],
-          ["File the paperwork.", "A foreign inheritance over $100k needs IRS Form 3520 (reporting only, but steep penalties if missed), plus FBAR/FATCA if you hold foreign accounts. None of these are taxes — just disclosures."],
-          ["Cross-border tax is treaty territory.", "The US taxes you on worldwide income and gains; the US–Austria income and estate-tax treaties plus the foreign tax credit are what prevent double taxation. This is the one area to run past a cross-border specialist before acting."],
-        ].map((n, idx, arr) => (
-          <div key={idx} style={{ display: "flex", gap: 10, marginBottom: idx < arr.length - 1 ? 11 : 0 }}>
-            <span style={{ flexShrink: 0, width: 6, height: 6, borderRadius: 99, background: C.brass, marginTop: 6 }} />
-            <div style={{ fontSize: 13, lineHeight: 1.5, color: C.inkSoft }}><b style={{ color: C.ink }}>{n[0]}</b> {n[1]}</div>
-          </div>
-        ))}
+        <h3 style={{ margin: "0 0 4px", fontFamily: "'Newsreader',serif", fontWeight: 500, fontSize: 18, color: C.ink }}>Planner's notes</h3>
+        <p style={{ margin: "0 0 10px", fontSize: 12, color: C.mut, lineHeight: 1.5 }}>These notes are written from your answers. Change an answer and the notes change with it.</p>
+        <ul aria-label="Planner's notes" style={{ margin: 0, padding: 0, listStyle: "none" }}>
+          {notes.map((n, idx) => (
+            <li key={n.id} style={{ display: "flex", gap: 10, marginBottom: idx < notes.length - 1 ? 11 : 0 }}>
+              <span aria-hidden="true" style={{ flexShrink: 0, width: 6, height: 6, borderRadius: 99, background: C.brass, marginTop: 6 }} />
+              <div style={{ fontSize: 13, lineHeight: 1.5, color: C.inkSoft }}><b style={{ color: C.ink }}>{n.title}</b> {n.body}</div>
+            </li>
+          ))}
+        </ul>
       </div>
 
+      <SourcesAndAssumptions s={s} />
+
       <div style={{ background: C.panel, border: `1px solid ${C.line}`, borderRadius: 14, padding: "14px 18px", marginTop: 16 }}>
-        <h3 style={{ margin: "0 0 8px", fontFamily: "'Newsreader',serif", fontWeight: 500, fontSize: 18, color: C.ink }}>Source links</h3>
+        <h3 style={{ margin: "0 0 8px", fontFamily: "'Newsreader',serif", fontWeight: 500, fontSize: 18, color: C.ink }}>More to read</h3>
         <p style={{ margin: "0 0 10px", fontSize: 12.5, color: C.slate, lineHeight: 1.5 }}>
-          These are the main public sources behind the formulas. They are here so you can check the numbers yourself.
+          Tools for checking your own numbers. The health-cost figures in this plan are estimates for each place; these pages give prices for your own situation.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "7px 12px", fontSize: 12.5 }}>
           {[
-            ["IRS 2026 tax rules", SOURCES.irs2026],
-            ["SSA benefit formula", SOURCES.ssaPia],
-            ["SSA wage base", SOURCES.ssaWageBase],
-            ["SSA spouse benefits", SOURCES.ssaRetirement],
-            ["SSA trust funds", SOURCES.ssaTrustees],
-            // WA DRS pension citation is DRS-specific -- only correct to show when that's
-            // actually the selected pension formula (see the isDrsPension convention in
-            // simulate.js). Showing it for FERS/CalSTRS/etc. would misattribute the source
-            // behind those numbers.
-            ...(!s?.pensionOn || (s?.pensionType || DEFAULT_PENSION_TYPE) === "drs" ? [["WA DRS pension", SOURCES.drsTrs2]] : []),
-            ["KFF ACA premiums", SOURCES.kffAca],
-            ["CMS Medicare", SOURCES.cmsMedicare],
+            ["KFF marketplace premium calculator", SOURCES.kffAca],
+            ["Medicare premiums (CMS)", SOURCES.cmsMedicare],
           ].map(([label, href]) => (
             <a key={label} href={href} target="_blank" rel="noreferrer" style={{ color: C.brassDeep, fontWeight: 700 }}>{label}</a>
           ))}
@@ -178,10 +179,11 @@ function ReferenceSection({ s }) {
 
       <p style={{ fontSize: 11, color: C.mut, lineHeight: 1.5, marginTop: 16 }}>
         Estimates for planning only — not financial, tax, or legal advice. Figures are in today's dollars; breakdowns also show a
-        future-dollar equivalent. Inheritance outcomes use simplified net factors (Texas ~93% on sale via basis step-up; Austria ~90%
-        after transfer + capital-gains tax) and assume the estate stays under the $15M federal exemption — confirm the decedent's
-        acquisition history, currency basis, and treaty treatment with a cross-border tax professional. 2026 federal brackets. Inherited-home live-in savings begin the year after inheritance; one-time relocation costs are not modeled.
-        {!s.ltc.on && " Long-term care is not modeled (about 70% of retirees need it; roughly $50k–$200k/yr depending on location) — enable it under Strategy & assumptions (step 10) to stress-test."}
+        future-dollar equivalent. Home sale, rent and carrying-cost figures are simple planning assumptions (listed above) and assume
+        the estate stays under the federal estate-tax exemption — confirm the purchase history, currency basis, and treaty treatment
+        with a {retireIsUS ? "tax" : "cross-border tax"} professional. {TAX_YEAR} federal brackets. Savings from living in an inherited home begin the year after it
+        is inherited; one-time moving costs are not modeled. {TAXABLE_ACCOUNT_NOTE}
+        {!s.ltc.on && <>{" "}Long-term care is not modeled. <LongTermCareFacts /> Turn it on under Strategy &amp; assumptions to stress-test.</>}
       </p>
     </>
   );

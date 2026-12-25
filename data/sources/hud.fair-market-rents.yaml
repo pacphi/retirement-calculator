@@ -1,0 +1,85 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: hud.fair-market-rents
+publisher: U.S. Department of Housing and Urban Development (HUD User)
+name: Fair Market Rents
+kind: api
+url: https://www.huduser.gov/portal/datasets/fmr.html
+docs: https://www.huduser.gov/portal/dataset/fmr-api.html
+endpoint: https://www.huduser.gov/hudapi/public/fmr
+auth:
+  type: token
+  env: HUD_API_TOKEN
+  renewal: null
+signup:
+  url: https://www.huduser.gov/hudapi/public/register?comingfrom=2,3
+  priority: first
+  steps:
+    - Open the HUD User sign-up page and create an account. Select the Datasets API you want to access (Fair
+      Market Rents).
+    - If the account is new, confirm it from the email HUD User sends.
+    - Log in at https://www.huduser.gov/hudapi/public/login and click Create New Token.
+    - Copy the token.
+  what_you_get: An access token, created on the site after you log in.
+  cost: The API page does not mention a charge.
+  renewal: The API page does not say whether a token expires.
+  where_used: "Sent in the request header as 'Authorization: Bearer <token>' to addresses under
+    https://www.huduser.gov/hudapi/public/fmr. Only GET is supported and the Accept header must be
+    application/json. No fetch job uses it yet."
+  unlocks: "Fair Market Rents: HUD's yearly rent figures by county and metro area. These feed the rent line of
+    US place costs. With the token, record a real response first; the fetch job is written against that
+    recording. The app must then show HUD's required notice (see attribution)."
+  read_from: HUD's Fair Market Rents API page, opened in a browser on 2026-12-25. The sign-up form was not submitted.
+limits: The terms of service say the limit is 60 queries a minute.
+terms: HUD User API Terms of Service (https://huduser.gov/portal/node/9108).
+attribution: This product uses the HUD User Data API but is not endorsed or certified by HUD User.
+tier: A
+cadence: yearly
+release_timing: Each federal fiscal year. Rents take effect October 1 and must be posted at least 30 days
+  earlier; some areas are revised mid-year.
+job: null
+probes:
+  - name: list-states
+    method: GET
+    url: https://www.huduser.gov/hudapi/public/fmr/listStates
+    headers:
+      Authorization: Bearer {KEY}
+      Accept: application/json
+    body: null
+    read_from: "HUD's Fair Market Rents API page: base address, the fmr/listStates endpoint and the header to send."
+status: verified
+checked: 2026-12-25
+checked_how: "Read the dataset page, the API page (endpoints and token use) and the terms of service. The API
+  was not called: it needs a token. No job is written."
+notes: "The token is sent as 'Authorization: Bearer <token>'. Endpoints under the base address include
+  fmr/listStates, fmr/statedata/{statecode} and fmr/data/{entityid}, with an optional year. The attribution
+  line must be shown prominently in any product that uses the API."
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Fair Market Rents (U.S. Department of Housing and Urban Development (HUD User))
+
+  Open: https://www.huduser.gov/portal/datasets/fmr.html (documentation:
+  https://www.huduser.gov/portal/node/8148; endpoint: https://www.huduser.gov/hudapi/public/fmr)
+
+  Find: the newest fiscal year's fair market rent for a one-bedroom and a two-bedroom home in each US area the
+  registry covers
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's
+  date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | address.

@@ -1,5 +1,6 @@
 import { C } from "../theme.js";
-import { SOURCES, US_STATE_TAX, INTL_TAX, LOCATIONS, inheritanceRulesForPlace, isGovernmentServicePensionType } from "../../retirementData.js";
+import { SOURCES, US_STATE_TAX, INTL_TAX, LOCATIONS, STATE_TAX_MODEL, inheritanceRulesForPlace, isGovernmentServicePensionType } from "../../retirementData.js";
+import { modelCreditLine, untaxedAt65plus } from "../stateTaxText.js";
 import { residenceTaxForYear } from "../../finance/residenceTax.js";
 
 /**
@@ -35,7 +36,18 @@ export function DualTaxExposure({ s, steadyIncomeMix }) {
 
   // Compact per-location facts — works for US states and international locations alike.
   const facts = [];
-  if (usProfile) {
+  if (usProfile?.basis === "model") {
+    // A state filled from the tax model: quote the model's example households, not a rate.
+    const dollars = (x) => `$${Math.round(Math.max(0, x)).toLocaleString("en-US")}`;
+    facts.push(["State income tax", usProfile.hasIncomeTax ? "Estimated from a tax model's table" : "None"]);
+    if (usProfile.hasIncomeTax) {
+      facts.push(["Example retired couple", `${dollars(usProfile.examples.retiredCouple)} a year. ${STATE_TAX_MODEL.referenceHouseholds.retiredCouple}.`]);
+      facts.push(["What their Social Security adds", usProfile.socialSecurityAdds.retiredCouple > 0 ? `${dollars(usProfile.socialSecurityAdds.retiredCouple)} of that` : "Nothing"]);
+      const free = untaxedAt65plus(usProfile);
+      if (free.length) facts.push(["Never taxed at 65 or older (in the model)", free.join("; ")]);
+    }
+    facts.push(["Property tax", usProfile.propertyTaxRate ? `~${(usProfile.propertyTaxRate * 100).toFixed(2)}%/yr (unverified estimate)` : "Not available for this state; none is counted"]);
+  } else if (usProfile) {
     facts.push(["State income tax", usProfile.retireRate > 0 ? `~${(usProfile.retireRate * 100).toFixed(2)}% on the taxable base` : "None"]);
     facts.push(["Social Security", usProfile.taxesSS ? "Taxed by the state" : "Not taxed"]);
     facts.push(["Pension", usProfile.pensionExclusion === "full" ? "Fully excluded" : (usProfile.pensionExclusion ? `Excluded up to $${usProfile.pensionExclusion.toLocaleString()}` : "Taxed")]);
@@ -157,7 +169,15 @@ function buildExposureCards(profile, s) {
  */
 function residenceNote(profile, steadyIncomeMix) {
   if (!profile) return null;
-  const { ss = 0, ssTaxablePortion, pension = 0, deferredWithdrawal = 0 } = steadyIncomeMix || {};
+  const { ss = 0, ssTaxablePortion, pension = 0, deferredWithdrawal = 0, residenceTax } = steadyIncomeMix || {};
+  if (profile.basis === "model") {
+    // Quote the engine's own figure for the steady retirement year; do not recompute it here.
+    if (residenceTax == null) return null;
+    if (!profile.hasIncomeTax) return `${profile.name} has no state income tax on your Social Security, pension, or withdrawals.`;
+    return residenceTax > 0
+      ? `${profile.name}: about $${Math.round(residenceTax).toLocaleString("en-US")} a year in state income tax on your own retirement income, read from the tax model's table. ${modelCreditLine(profile)}`
+      : `${profile.name}: no state income tax on your own retirement income in the tax model's table. ${modelCreditLine(profile)}`;
+  }
   const tax = residenceTaxForYear(profile, { isRetirement: true, ss, ssTaxablePortion, pension, deferredWithdrawal });
 
   if (tax <= 0) {

@@ -1,0 +1,105 @@
+# US state taxes: the hand-maintained part.
+
+# Most states' income tax comes from model-computed tables: one GENERATED file per state under
+# data/params/us/states/, described by data/params/us/state-tax-model.yaml. Do not edit those.
+
+# This file holds what the model does not give:
+#   - property tax rates (15 states, unverified), and
+#   - a hand-curated flat-rate profile for each state that has an income tax but was NOT
+#     filled from the model (see each record's notes for why).
+# States with neither a generated file nor a profile here are not offered in the app.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+us.state.property_tax_rates:
+  label: Yearly property tax as a share of a home's value, by state (15 states only)
+  unit: share of home value a year, by state
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-01-15
+  review_by: 2027-01-31
+  last_verified: null
+  source:
+    id: taxfoundation.property-tax
+    title: Property taxes by state and county
+  rationale: One statewide effective rate stands in for county and city rates, which vary widely. Carried over
+    from the earlier hand-curated state profiles; never compared with the source on a recorded date.
+  notes: Only these 15 states have a figure. For any other state the app says the property tax rate is not
+    available and counts none; enter the home's own tax in the housing step. These rates do not come from
+    PolicyEngine.
+  values:
+    2026-01-01:
+      WA: 0.0087
+      TX: 0.0163
+      FL: 0.0082
+      NV: 0.0048
+      WY: 0.0056
+      SD: 0.0108
+      TN: 0.0066
+      IL: 0.0208
+      PA: 0.0149
+      MS: 0.0079
+      CO: 0.0049
+      CA: 0.0068
+      NY: 0.0172
+      NJ: 0.0223
+      MN: 0.0102
+
+us.state.il.tax_profile:
+  label: "Illinois: income tax profile (hand-curated, not from the model)"
+  unit: profile
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-01-15
+  review_by: 2027-01-31
+  last_verified: null
+  source:
+    id: taxfoundation.property-tax
+    title: Property taxes by state and county
+  rationale: One effective rate stands in for the full schedule. Hand-curated and never compared with the
+    state's own publications on a recorded date.
+  values:
+    2026-01-01:
+      name: Illinois
+      wageRate: 0.0495
+      taxesSS: false
+      pensionExclusion: full
+      taxesTradWithdrawal: false
+      retireRate: 0.0495
+      basis: curated
+  notes: Not from the model. The newest dated rule in the model's files for this state is 2025, before 2026.
+    That may only mean the law has not changed, but nobody has confirmed it, so no numbers are taken from the
+    model. To use the model for this state, confirm at the state's revenue department that nothing changed,
+    record it under accepted_older in tools/oracles/state_tax_grid.yaml, and re-run.
+
+us.state.pa.tax_profile:
+  label: "Pennsylvania: income tax profile (hand-curated, not from the model)"
+  unit: profile
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-01-15
+  review_by: 2027-01-31
+  last_verified: null
+  source:
+    id: taxfoundation.property-tax
+    title: Property taxes by state and county
+  rationale: One effective rate stands in for the full schedule. Hand-curated and never compared with the
+    state's own publications on a recorded date.
+  values:
+    2026-01-01:
+      name: Pennsylvania
+      wageRate: 0.0307
+      taxesSS: false
+      pensionExclusion: full
+      taxesTradWithdrawal: false
+      retireRate: 0.0307
+      basis: curated
+  notes: Not from the model. The newest dated rule in the model's files for this state is 2025, before 2026.
+    That may only mean the law has not changed, but nobody has confirmed it, so no numbers are taken from the
+    model. To use the model for this state, confirm at the state's revenue department that nothing changed,
+    record it under accepted_older in tools/oracles/state_tax_grid.yaml, and re-run.

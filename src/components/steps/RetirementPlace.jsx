@@ -1,6 +1,8 @@
 import { C } from "../theme.js";
 import { Field, NumberInput, Section } from "../atoms/index.jsx";
-import { US_STATE_TAX } from "../../retirementData.js";
+import { US_STATE_TAX, US_STATES_WITHOUT_PROFILE, TAX_YEAR } from "../../retirementData.js";
+import { TrustBadge, WhereFrom, stateTaxId } from "../provenance/index.jsx";
+import { modelCreditLine, retireStateLines } from "../stateTaxText.js";
 
 /**
  * Step six — Where you'll retire & local taxes.
@@ -19,22 +21,11 @@ import { US_STATE_TAX } from "../../retirementData.js";
 export function RetirementPlace({ s, set }) {
   const profile = s.stateCode ? US_STATE_TAX[s.stateCode] : null;
 
-  // Plain-language summary of the selected state's retirement-income treatment.
-  function profileNote(p, name) {
-    if (!p) return null;
-    if (p.retireRate === 0) {
-      return `${name}: no state income tax — SS, pension, and withdrawals are state-tax-free.`;
-    }
-    const parts = [];
-    if (!p.taxesSS) parts.push("SS exempt");
-    if (p.pensionExclusion === "full") parts.push("pension fully exempt");
-    else if (p.pensionExclusion > 0) parts.push(`first $${(p.pensionExclusion / 1000).toFixed(0)}k pension exempt`);
-    if (!p.taxesTradWithdrawal) parts.push("IRA/401(k) withdrawals exempt");
-    const exemptions = parts.length ? ` (${parts.join(", ")})` : "";
-    return `${name}: ~${(p.retireRate * 100).toFixed(2)}% effective state income tax on retirement income${exemptions}.`;
-  }
-
-  const note = profile ? profileNote(profile, profile.name) : null;
+  // Plain-language summary of the selected state's income tax (see stateTaxText.js). For a
+  // state filled from the tax model the lines quote the model's example households.
+  const noteLines = retireStateLines(profile);
+  const credit = modelCreditLine(profile);
+  const missing = Object.values(US_STATES_WITHOUT_PROFILE).map((m) => m.name);
   // Manual override is active when stateRate is not null/empty.
   const overrideActive = s.stateRate != null && s.stateRate !== "";
 
@@ -55,7 +46,7 @@ export function RetirementPlace({ s, set }) {
           aria-label="Relocation year"
           value={s.relocationYear ?? 2046}
           onChange={set("relocationYear")}
-          min={2026}
+          min={TAX_YEAR}
           max={2070}
           step={1}
         />
@@ -84,7 +75,7 @@ export function RetirementPlace({ s, set }) {
 
       <Field
         label="Retirement state"
-        hint="Select your US retirement state for income-type-aware state tax. Leave blank for the international location rate."
+        hint={`Pick the US state you will retire in. Leave blank to use the rate for a place outside the US.${missing.length ? ` Not offered yet, because their figures have not been confirmed: ${missing.join(", ")}.` : ""}`}
       >
         <select
           aria-label="Retirement state"
@@ -101,15 +92,22 @@ export function RetirementPlace({ s, set }) {
         </select>
       </Field>
 
-      {note && (
+      {noteLines.length > 0 && (
         <div
           role="note"
+          aria-label="State income tax for the state you picked"
           style={{
             fontSize: 12.5, color: C.inkSoft, lineHeight: 1.5, marginBottom: 14,
             padding: "8px 10px", background: "var(--surface-2)", borderRadius: 8,
           }}
         >
-          {note}
+          {noteLines.map((line, k) => (
+            <div key={k} style={{ marginTop: k ? 4 : 0 }}>
+              {line}{k === 0 && <TrustBadge id={stateTaxId(s.stateCode)} />}
+            </div>
+          ))}
+          {credit && <div style={{ marginTop: 4, color: C.mut }}>{credit}</div>}
+          <WhereFrom ids={[stateTaxId(s.stateCode), "us.state.tax_model"]} label="Where the state tax figures come from" style={{ marginTop: 4 }} />
         </div>
       )}
 

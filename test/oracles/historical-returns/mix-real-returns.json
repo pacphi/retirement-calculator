@@ -1,0 +1,33 @@
+{
+ "kind": "generated",
+ "generator": "tools/oracles/shiller_mix_returns.mjs",
+ "source": "Robert Shiller, US stock market data (https://shillerdata.com/), via https://github.com/datasets/s-and-p-500 (data/data.csv), licence ODC-PDDL-1.0",
+ "inputFile": "test/oracles/historical-returns/shiller-monthly.csv",
+ "inputSha256": "fbc16004c823bea62372940ca733ead0a84a1f24d8a55862ef059f63551ecf1d",
+ "what": "Real yearly return and its year-to-year swing (standard deviation of log returns) for mixes of US shares and 10-year Treasury bonds, rebalanced each January. Bond returns are approximated from the yield series.",
+ "firstYear": 1900,
+ "lastYear": 2025,
+ "count": 126,
+ "byStockShare": {
+  "0": {
+   "yearlyReturn": 0.0138,
+   "yearlySwing": 0.08
+  },
+  "1": {
+   "yearlyReturn": 0.0664,
+   "yearlySwing": 0.177
+  },
+  "0.4": {
+   "yearlyReturn": 0.0389,
+   "yearlySwing": 0.093
+  },
+  "0.6": {
+   "yearlyReturn": 0.0494,
+   "yearlySwing": 0.116
+  },
+  "0.8": {
+   "yearlyReturn": 0.0587,
+   "yearlySwing": 0.145
+  }
+ }
+}

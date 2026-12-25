@@ -1,0 +1,305 @@
+# US federal income tax, tax year 2026. Published each autumn by the IRS for the next year.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+us.fed.income_tax.brackets.single:
+  label: Federal income tax brackets (single)
+  unit: USD threshold and rate
+  tier: B
+  confidence: law
+  indexation: cpi
+  cadence: yearly
+  next_expected: 2026-11-15
+  review_by: 2026-12-31
+  last_verified: 2026-12-25
+  source:
+    id: irs.inflation-adjustments
+    title: Tax inflation adjustments for tax year 2026
+  values:
+    2026-01-01:
+      - [0, 0.1]
+      - [12400, 0.12]
+      - [50400, 0.22]
+      - [105700, 0.24]
+      - [201775, 0.32]
+      - [256225, 0.35]
+      - [640600, 0.37]
+
+us.fed.income_tax.brackets.married:
+  label: Federal income tax brackets (married filing jointly)
+  unit: USD threshold and rate
+  tier: B
+  confidence: law
+  indexation: cpi
+  cadence: yearly
+  next_expected: 2026-11-15
+  review_by: 2026-12-31
+  last_verified: 2026-12-25
+  source:
+    id: irs.inflation-adjustments
+    title: Tax inflation adjustments for tax year 2026
+  values:
+    2026-01-01:
+      - [0, 0.1]
+      - [24800, 0.12]
+      - [100800, 0.22]
+      - [211400, 0.24]
+      - [403550, 0.32]
+      - [512450, 0.35]
+      - [768700, 0.37]
+
+us.fed.std_deduction.single:
+  label: Standard deduction (single)
+  unit: USD
+  tier: B
+  confidence: law
+  indexation: cpi
+  cadence: yearly
+  next_expected: 2026-11-15
+  review_by: 2026-12-31
+  last_verified: 2026-12-25
+  source:
+    id: irs.inflation-adjustments
+    title: Tax inflation adjustments for tax year 2026
+  bounds:
+    min: 10000
+    max: 30000
+    max_change_pct: 12
+  values:
+    2026-01-01: 16100
+
+us.fed.std_deduction.married:
+  label: Standard deduction (married filing jointly)
+  unit: USD
+  tier: B
+  confidence: law
+  indexation: cpi
+  cadence: yearly
+  next_expected: 2026-11-15
+  review_by: 2026-12-31
+  last_verified: 2026-12-25
+  source:
+    id: irs.inflation-adjustments
+    title: Tax inflation adjustments for tax year 2026
+  bounds:
+    min: 20000
+    max: 60000
+    max_change_pct: 12
+  values:
+    2026-01-01: 32200
+
+us.fed.std_deduction.senior_addon.single:
+  label: Extra standard deduction at 65 or older (single)
+  unit: USD
+  tier: B
+  confidence: law
+  indexation: cpi
+  cadence: yearly
+  next_expected: 2026-11-15
+  review_by: 2026-12-31
+  last_verified: 2026-12-25
+  source:
+    id: irs.inflation-adjustments
+    title: Tax inflation adjustments for tax year 2026
+  bounds:
+    min: 1000
+    max: 4000
+    max_change_pct: 15
+  values:
+    2026-01-01: 2050
+
+us.fed.std_deduction.senior_addon.married_per_person:
+  label: Extra standard deduction at 65 or older (married, per spouse)
+  unit: USD
+  tier: B
+  confidence: law
+  indexation: cpi
+  cadence: yearly
+  next_expected: 2026-11-15
+  review_by: 2026-12-31
+  last_verified: 2026-12-25
+  source:
+    id: irs.inflation-adjustments
+    title: Tax inflation adjustments for tax year 2026
+  bounds:
+    min: 1000
+    max: 4000
+    max_change_pct: 15
+  values:
+    2026-01-01: 1650
+
+us.fed.senior_bonus.amount:
+  label: Temporary senior deduction, per eligible person
+  unit: USD
+  tier: B
+  confidence: law
+  indexation: none
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: irs.inflation-adjustments
+    title: Tax inflation adjustments for tax year 2026
+  notes: Set by the 2025 budget law (OBBBA) in fixed dollars for tax years 2025 to 2028. Not indexed to inflation.
+  values:
+    2025-01-01: 6000
+
+us.fed.senior_bonus.phaseout_start.single:
+  label: "Senior deduction: income where the phase-out starts (single)"
+  unit: USD
+  tier: B
+  confidence: law
+  indexation: none
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: irs.inflation-adjustments
+    title: Tax inflation adjustments for tax year 2026
+  notes: Set by the 2025 budget law (OBBBA) in fixed dollars for tax years 2025 to 2028. Not indexed to inflation.
+  values:
+    2025-01-01: 75000
+
+us.fed.senior_bonus.phaseout_start.married:
+  label: "Senior deduction: income where the phase-out starts (married)"
+  unit: USD
+  tier: B
+  confidence: law
+  indexation: none
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: irs.inflation-adjustments
+    title: Tax inflation adjustments for tax year 2026
+  notes: Set by the 2025 budget law (OBBBA) in fixed dollars for tax years 2025 to 2028. Not indexed to inflation.
+  values:
+    2025-01-01: 150000
+
+us.fed.senior_bonus.phaseout_rate:
+  label: "Senior deduction: reduction per dollar of income over the start"
+  unit: rate
+  tier: B
+  confidence: law
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: irs.inflation-adjustments
+    title: Tax inflation adjustments for tax year 2026
+  notes: Set by the 2025 budget law (OBBBA) in fixed dollars for tax years 2025 to 2028. Not indexed to inflation.
+  values:
+    2025-01-01: 0.06
+
+us.fed.senior_bonus.last_year:
+  label: "Senior deduction: last tax year it applies"
+  unit: year
+  tier: B
+  confidence: law
+  indexation: statute
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: irs.inflation-adjustments
+    title: Tax inflation adjustments for tax year 2026
+  notes: Set by the 2025 budget law (OBBBA) in fixed dollars for tax years 2025 to 2028. Not indexed to inflation.
+  values:
+    2025-01-01: 2028
+
+us.fed.ss_benefit_tax.thresholds.single:
+  label: Income lines where Social Security starts being taxed (single)
+  unit: USD pair
+  tier: B
+  confidence: law
+  indexation: none
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: ssa.benefit-taxation
+    title: Income taxes on Social Security benefits
+  notes: Fixed dollars since 1984 (first line) and 1994 (second line). Never indexed, so the lines fall in real terms every year.
+  values:
+    1994-01-01: [25000, 34000]
+
+us.fed.ss_benefit_tax.thresholds.married:
+  label: Income lines where Social Security starts being taxed (married)
+  unit: USD pair
+  tier: B
+  confidence: law
+  indexation: none
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: ssa.benefit-taxation
+    title: Income taxes on Social Security benefits
+  notes: Fixed dollars since 1984 (first line) and 1994 (second line). Never indexed, so the lines fall in real terms every year.
+  values:
+    1994-01-01: [32000, 44000]
+
+us.fed.capital_gains.thresholds.single:
+  label: Taxable income where the 0% and the 15% long-term capital gains rates end (single)
+  unit: USD pair
+  tier: B
+  confidence: law
+  indexation: cpi
+  cadence: yearly
+  next_expected: 2026-11-15
+  review_by: 2026-12-31
+  last_verified: 2026-12-25
+  source:
+    id: irs.inflation-adjustments
+    title: Rev. Proc. 2025-32, section 4.03 (Internal Revenue Bulletin 2025-45)
+    url: https://www.irs.gov/irb/2025-45_irb
+  notes: Read on 2026-12-25 through a web fetch tool from a stored copy of the IRS bulletin page. The same figures are
+    in PolicyEngine US's parameter file, which cites the revenue procedure. First number is the "maximum zero rate
+    amount", second the "maximum 15 percent rate amount".
+  values:
+    2026-01-01: [49450, 545500]
+
+us.fed.capital_gains.thresholds.married:
+  label: Taxable income where the 0% and the 15% long-term capital gains rates end (married filing jointly)
+  unit: USD pair
+  tier: B
+  confidence: law
+  indexation: cpi
+  cadence: yearly
+  next_expected: 2026-11-15
+  review_by: 2026-12-31
+  last_verified: 2026-12-25
+  source:
+    id: irs.inflation-adjustments
+    title: Rev. Proc. 2025-32, section 4.03 (Internal Revenue Bulletin 2025-45)
+    url: https://www.irs.gov/irb/2025-45_irb
+  notes: Read on 2026-12-25 through a web fetch tool from a stored copy of the IRS bulletin page. The same figures are
+    in PolicyEngine US's parameter file, which cites the revenue procedure.
+  values:
+    2026-01-01: [98900, 613700]
+
+us.fed.capital_gains.rates:
+  label: Long-term capital gains tax rates
+  unit: rates
+  tier: B
+  confidence: law
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: irs.inflation-adjustments
+    title: Rev. Proc. 2025-32, section 4.03 (Internal Revenue Bulletin 2025-45)
+    url: https://www.irs.gov/irb/2025-45_irb
+  notes: The 3.8% net investment income tax and the 25% and 28% special rates are separate and not modeled.
+  values:
+    2013-01-01: [0, 0.15, 0.2]

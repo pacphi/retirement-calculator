@@ -1,0 +1,46 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: pension.calstrs
+name: California teachers' pension (CalSTRS)
+statement: Pension = years of service, times an age factor, times final pay. The age factor is 2% at the plan's normal
+  age and lower if you retire earlier. Members in the older structure with 30 or more years get a small bonus.
+code:
+  - file: src/finance/pension.js
+    exports: [calstrsAgeFactor, calstrsEligible, calstrsPensionAnnual, calstrsEligibilityNote]
+inputs:
+  - benefit structure (2% at 60 or 2% at 62)
+  - age at retirement
+  - years of service
+  - final pay
+parameters:
+  - pension.calstrs.age_factor_2at60
+  - pension.calstrs.age_factor_2at62
+  - pension.calstrs.career_factor_bonus
+  - pension.calstrs.age_factor_cap
+basis: rule
+rule_source:
+  id: calstrs.age-factor
+simplifications:
+  - Ages are whole years; the plan sets the factor by year and month.
+  - The cost of leaving a survivor benefit is not modeled.
+  - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as
+    prices rise" for what that rule leaves out.
+  - CalSTRS tops pensions up to 85% of their first-year buying power but does not guarantee it. The app counts those
+    payments unless the user switches them off in the Pension step.
+  - CalSTRS members do not pay into Social Security in this job. The app asks about this in the Social Security step and
+    sets the income-based estimate to zero unless the user says the job is covered.
+tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
+referee:
+  name: Examples printed in CalSTRS's "The Age Factor" and presentation slides
+  status: run
+  vectors: test/oracles/pensions/published.json
+  test: test/oracles/pensions.test.js
+  note: Four printed examples reproduce (50%, 66%, 50% and 60% of final pay) and both age-factor tables match at every
+    whole age.
+last_verified: 2026-12-25
+verified_how: Both age-factor tables at every whole age, the career factor and its cap, and four printed examples were
+  read in CalSTRS's 'The Age Factor' on 2026-12-25 and reproduce.
+known_issues: []

@@ -7,6 +7,7 @@ import { monthlyBreakdown, yearMilestones } from "../../finance/breakdown.js";
 import { C, SRC, tint } from "../theme.js";
 import { Segmented, Chevron } from "../atoms/index.jsx";
 import { usd0, usdK } from "../format.js";
+import { TAX_YEAR } from "../../retirementData.js";
 
 /**
  * YearByYear navigator panel — income vs. expenses for a selected calendar year,
@@ -40,7 +41,7 @@ export function YearByYear({
   onToggleOpen,
   printWidth,
 }) {
-  const yrMin = rows[0]?.cal ?? 2026;
+  const yrMin = rows[0]?.cal ?? TAX_YEAR;
   const yrMax = rows[rows.length - 1]?.cal ?? yrMin;
   const defaultYear = (rows.find(r => r.salA === 0 && r.salB === 0) ?? rows[0] ?? {}).cal ?? yrMin;
   const activeYear = Math.min(yrMax, Math.max(yrMin, selYear ?? defaultYear));

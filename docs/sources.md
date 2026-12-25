@@ -84,6 +84,9 @@ Where a fact has an authoritative origin (an IRS newsroom release, an SSA press 
 
 ## 5. Social Security — Trust-Fund Solvency (2025 Trustees)
 
+> **Current figures come from the 2026 report**, read on 25 December 2026: combined funds 83% payable from 2034; retirement (OASI) fund alone 78% payable, reserves running out in the fourth quarter of 2032. The values, their dates and the source record are in the parameter registry: see [docs/data/sources.md](data/sources.md) (`ssa.trustees-report`) and [docs/data/parameters.md](data/parameters.md). The 2025 links below are kept as history.
+
+- **[SSA — Summary of the 2026 annual reports](https://www.ssa.gov/oact/TRSUM/)** **(primary)** — OASI reserves last until the fourth quarter of 2032 (78% payable after); combined funds until the third quarter of 2034 (83% payable after).
 - **[SSA — 2025 Trustees Report press release (June 18, 2025)](https://www.ssa.gov/news/en/press/releases/2025-06-18.html)** **(primary)** — combined funds depleted 2034 with 81% payable; OASI alone 2033 with 77% payable.
 - **[SSA — 2025 OASDI Trustees Report](https://www.ssa.gov/oact/TR/2025/)** **(primary)** — the full report.
 - **[Congressional Research Service — Selected findings of the 2025 report (IF13045)](https://www.congress.gov/crs-product/IF13045)** **(primary)** — depletion date and payable‑percentage trajectory (81% in 2034 → ~72% by 2099).
@@ -279,7 +282,7 @@ actuarial guidance).
 
 A US citizen owes **US federal** income tax everywhere (always modeled). On top of that, the model applies a single **additional effective rate** on taxable income, defaulting to the selected location (overrideable in Advanced):
 
-- **US states:** the effective state income-tax rate on retirement income (pension + IRA withdrawals). Most states exempt Social Security; some exempt pensions.
+- **US states (location presets):** the table below is a rough effective rate for a *group* of states used by the location presets. When a specific state is picked, its income tax is instead read from a table computed with **[PolicyEngine US](https://pypi.org/project/policyengine-us/)** (an open-source tax model; version and run date are stored with each state's figures). Those figures are estimates, not the states' own worksheets: see `docs/data/formulas.md` ("State tax, or tax where you live abroad") and `test/oracles/state-tax/README.md`. The Colorado rule for Social Security was checked against the **[Colorado Department of Revenue — Income Tax Topics: Social Security, Pensions and Annuities](https://tax.colorado.gov/sites/tax/files/documents/ITT_Social_Security_Pensions_and_Annuities_Jan_2025.pdf)** **(primary)**.
 - **Foreign:** the *net-of-treaty/Foreign-Tax-Credit* additional burden. The FTC (IRS Form 1116) and tax treaties mean a US citizen abroad effectively pays the **higher** of US vs. local tax, **not both** — so treaty-favorable regimes land near 0 additional, and only locations whose effective rate on pension income exceeds the US federal rate carry a positive additional rate.
 
 | Location | Additional rate beyond US federal | Basis |
@@ -483,22 +486,30 @@ The Austria rate update (`INTL_TAX.Austria.retireRate` 0.0 → 0.05) relies on t
 
 ## 21. Investment Recommendations — Curated Fund Data
 
-Sources behind the curated fund list and allocation guidance in `src/investmentData.js`,
-surfaced in the "Investments" wizard step and "Investment Recommendations" report section.
-See `docs/investment-data-refresh.md` for the maintainer refresh process.
+Sources behind the example fund list in `data/params/investments/funds.yaml` (parameter
+`invest.funds`), surfaced in the "Investments" wizard step and "Investment Recommendations"
+report section. See `docs/investment-data-refresh.md` for the maintainer refresh process.
 
-- **[InvestSnips — VOO performance analysis](https://investsnips.com/voo-performance/)** — 5-yr annualized return figure for VOO.
-- **[Forbes Advisor — Best index funds](https://www.forbes.com/advisor/investing/best-index-funds/)** — 10-yr annualized return figure for FXAIX.
-- **[AAII — Fund database](https://www.aaii.com/fund/ticker/SWPPX)** — 5-yr annualized return figure for SWPPX (grade B).
-- **[Vanguard — BND fund profile](https://investor.vanguard.com/investment-products/etfs/profile/bnd)** — Bond index fund data and account-opening page.
-- **[PortfoliosLab — VUG](https://portfolioslab.com/symbol/VUG)** — 10-yr annualized return figure for VUG.
-- **[The Motley Fool — Where will QQQ be in 10 years?](https://www.fool.com/investing/2026/06/05/where-will-qqq-be-in-10-years/)** — 10-yr annualized return figure for QQQ (21.9%).
-- **[Ares Capital Corporation — Investor Relations](https://www.arescapitalcorp.com/investor-relations)** — Long-run return figure and BDC structure for ARCC.
-- **[SEC EDGAR — BXPE 10-K filing](https://www.sec.gov/Archives/edgar/data/1930054/000119312526106084/d71061d10k1.pdf)** — BXPE structure, accreditation requirement, minimum investment, and fee terms.
+The app shows what each fund holds and what it costs. It no longer shows past returns, so
+the return-figure sources that used to be listed here were removed in the December 2026
+audit, along with ARCC (one company's stock, not a bond fund) and BXPE (open only to
+investors who are both accredited investors and qualified purchasers). The pages below
+are the ones each fund's holdings and cost were checked against on 2026-12-25.
+
+- **[Vanguard — VOO fund profile](https://investor.vanguard.com/investment-products/etfs/profile/VOO)** — index tracked (S&P 500) and expense ratio.
+- **[Morningstar — FXAIX](https://www.morningstar.com/funds/xnas/fxaix/quote)** — expense ratio (adjusted 0.015%; other pages round to 0.01% or 0.02%).
+- **[Schwab Asset Management — SWPPX](https://schwabassetmanagement.com/products/SWPPX)** — index tracked (S&P 500) and expense ratio.
+- **[Vanguard — BND product details](https://workplace.vanguard.com/investments/product-details/fund/0928)** — index tracked (Bloomberg U.S. Aggregate Float Adjusted) and expense ratio.
+- **[Vanguard — VUG fund profile](https://investor.vanguard.com/etf/profile/portfolio/vug)** — index tracked (CRSP US Large Cap Growth). This page showed a 0.04% expense ratio as of April 2025; 2026 pages from other publishers show 0.03%, which is the figure in the registry.
+- **[Invesco — QQQ](https://www.invesco.com/qqq-etf/en/home.html)** — index tracked (Nasdaq-100). The 0.18% expense ratio was read from third-party fund pages.
 
 ---
 
 ## 22. Non-WA Pension Systems (FERS, CalSTRS, CalPERS, Texas TRS, NYSTRS, Ohio STRS, Military)
+
+> **December 2026 plan-by-plan check.** Every pension parameter was compared with the plan's own material on 2026-12-25. What matched, what was corrected and what could not be opened is recorded on each parameter (`data/params/pensions/*.yaml`, field `notes`) and each source record. Three things changed: Texas TRS early retirement now follows TRS's own rules (the table in TRS Rule 29.11, and 5% for each year under 62 with the Rule of 80 or 30 years) in place of a flat 5% a year below 65; STRS Ohio's service requirement is a dated schedule (32 years, then 33 from June 2035, then 34 from June 2037) that could only be read in search excerpts of the plan's pages, so it is not marked verified; and CalSTRS's 85% purchasing-power payments, which the plan does not guarantee, can be switched off in the Pension step. The CalPERS 2% at 55 chart moved: the address below ending `benefit-factors-local-misc-2-at-55` no longer opens; the current one is on the [benefit factor charts page](https://www.calpers.ca.gov/members/retirement-benefits/benefit-factor-charts).
+>
+> **December 2026 corrections.** Each plan's cost-of-living rule, the NYSTRS Tier 6 early-retirement rule (6.5% a year before 63) and the "does this job pay into Social Security" flags were read at the plans' own sites and now live in the parameter registry, with one source record each: see [docs/data/sources.md](data/sources.md) and `data/params/pensions/`.
 
 Sources behind the `pensionType` formulas in `src/finance/pension.js` and their constants in
 `src/retirementData.js` (FERS_*, CALSTRS_*, CALPERS_*, TX_TRS_*, NYSTRS_*, OHIO_STRS_*,
@@ -513,6 +524,10 @@ cited research brief, including what each system's phase-0 research could NOT so
 - **[CalPERS — Benefit Factor Charts index](https://www.calpers.ca.gov/members/retirement-benefits/benefit-factor-charts)** **(primary)** — confirms CalPERS has no single canonical formula; representative-tier caveat.
 - **[CalPERS — Local Miscellaneous 2% at 55 Benefit Factors (PDF)](https://www.calpers.ca.gov/documents/benefit-factors-local-misc-2-at-55/download?inline=)**, **[CalPERS — State Misc & Industrial 2% at 62 Benefit Factors (PDF)](https://www.calpers.ca.gov/documents/state-miscellaneous-industrial-member-2-at-62-benefit-factors-pdf/download?inline=)** **(primary)** — the two representative age-factor tables modeled.
 - **[Texas TRS — Retirement Eligibility Requirements](https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements)**, **[Texas TRS — Membership Tiers](https://trs.texas.gov/pension-benefits/know-benefits/understand-benefits/membership-tiers)** **(primary)** — 2.3% multiplier, Rule of 80, tier-dependent eligibility and reduction.
+- **[Texas TRS — Benefits Tier Guide (PDF)](https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf)**, **[Texas TRS — Benefits Handbook (PDF)](https://trs.texas.gov/TRS%20Documents/benefits_handbook.pdf)**, **[Texas Register — TRS early-age reduction factors, figure for 34 TAC §29.11(b) (PDF)](https://texreg.sos.state.tx.us/fids/202302757-1.pdf)** **(primary)** — Tier 5 eligibility and reductions, the standard annuity example, and the early-age percentage table (47% at 55 to 93% at 64).
+- **[NYSTRS — New Law Impacts Tier 6 Members](https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/)**, **[NYSTRS — 2026 Legislation](https://www.nystrs.org/legislation/2026-legislation/)** **(primary)** — unreduced retirement at 58 with 30 years (Chapter 58 of the Laws of 2026).
+- **[Washington DRS — TRS Plan 3](https://www.drs.wa.gov/plan/trs3/)** and the TRS Plan 2 page in section 9 **(primary)** — early-retirement factor tables and worked examples.
+- **[Department of Defense — Military Compensation: Retirement](https://militarypay.defense.gov/pay/retirement)** **(primary)** — multipliers and the cost-of-living rule for Final Pay, High-36, BRS and REDUX.
 - **[NYSTRS Tier 6 Overview (PDF)](https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf)** **(primary)** — tiered pension factor, unreduced age.
 - **[NYSTRS — Cost-of-Living Adjustment, Wayback-archived](https://web.archive.org/web/20251116205005/https://www.nystrs.org/retirees/cost-of-living-adjustment/)** — COLA formula (nystrs.org blocks live automated access).
 - **[STRS Ohio — Eligibility Requirements](https://www.strsoh.org/during-your-career/eligibility-requirements.html)**, **[STRS Ohio: Plan Summary (PDF)](https://www.strsoh.org/_pdfs/20-101.pdf)** **(primary)** — 2.2% multiplier, unreduced-only eligibility (no published early-reduction table — not modeled, see pension.js `ohioStrsPensionAnnual`).

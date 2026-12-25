@@ -59,6 +59,7 @@
   - [6.39 Generalized Surplus Reinvest (Wave 3 — D2)](#639-generalized-surplus-reinvest-wave-3--d2)
   - [6.40 Opt-In Glidepath and By-Bucket Return Model (Wave 3 — Advanced)](#640-opt-in-glidepath-and-by-bucket-return-model-wave-3--advanced)
   - [6.41 Opt-In Guyton-Klinger Guardrails (Wave 3 — E2)](#641-opt-in-guyton-klinger-guardrails-wave-3--e2)
+  - [6.42 Profiles and the Example Household](#642-profiles-and-the-example-household)
 - [7. Reference Data and Assumptions](#7-reference-data-and-assumptions)
 - [8. UX and Design Requirements](#8-ux-and-design-requirements)
 - [9. Non-Functional Requirements](#9-non-functional-requirements)
@@ -113,8 +114,8 @@ The product is intentionally **planning‑grade, not advice‑grade**: it is tra
 
 - **NG1** — Not a tax return, filing tool, or a substitute for a CPA, attorney, or financial advisor.
 - **NG2** — ~~Not a Monte‑Carlo / sequence‑of‑returns simulator~~ — Monte Carlo with p10–p90 bands is now built (B1); sequence-of-returns stress is also built (B2). A single deterministic steady-state path remains the default entry point.
-- **NG3** — Not a multi‑household or multi‑scenario saver; it models one household at a time and holds no persistent storage.
-- **NG4** — Not a state‑income‑tax engine for all 50 states; Wave 2 adds typed residence tax for ~14 curated US states and planning‑grade treaty‑aware international rates; the remaining ~36 states remain qualitative.
+- **NG3** — Not a cloud service: it models one household at a time. Saved profiles (§6.42) stay in the browser on the user's device, or in a file the user exports; nothing is synced or sent.
+- **NG4** — Not a state‑income‑tax engine. State income tax is read from tables computed with the open‑source PolicyEngine US model for standard households (46 states and DC filled as of data version 2026.3; see `test/oracles/state-tax/README.md` for the states not filled and why). Every state figure is an estimate; international rates remain planning‑grade, treaty‑aware flat rates.
 - **NG5** — Not an estate‑planning or probate tool; it covers the tax economics of inherited real estate, not the legal mechanics of transfer.
 
 ---
@@ -133,7 +134,7 @@ The product is intentionally **planning‑grade, not advice‑grade**: it is tra
 - **P2 — Show the math's shape.** Every headline is decomposable: the user can see the income mix, the per‑year staircase, and per‑location line items.
 - **P3 — Name the uncertainty.** Where a figure is a planning estimate (SS run slightly high, ACA unsubsidized, Austrian sale tax dependent on acquisition date), the UI says so.
 - **P4 — One income, many futures.** A single sustainable‑income number is computed once, then tested against many places and many risks.
-- **P5 — No dark patterns, no lock‑in.** No persistence, no account, no engagement mechanics; the tool is a calculator, not a service.
+- **P5 — No dark patterns, no lock‑in.** No account, no engagement mechanics; the tool is a calculator, not a service. A saved profile is the user's own file-shaped data on their own device, and can be exported at any time.
 
 ---
 
@@ -204,10 +205,10 @@ Each capability area below lists functional requirements (FR‑*) and, where use
 - **FR‑SIM‑03** — Compute each year's spending need (see 6.7) and meet it first from non‑portfolio income (salaries, pension, Social Security, rental), drawing the shortfall from the portfolio.
 - **FR‑SIM‑03b** — Offer two **spending bases** (opt‑in toggle, `% of income` default): (a) a share of household income, or (b) the selected retirement location's cost‑of‑living basket × a **lifestyle %** dial (70–150%), with healthcare applied by age and a single/survivor scaling factor. The default preserves existing plans; switching to the location basis makes the headline and every chart reflect the cost of living where the user retires. One location applies for the whole horizon (no mid‑retirement relocation). **AC** — With `% of income` selected, the plan is numerically identical to before; switching to `Location cost` and changing the place or lifestyle visibly moves the spending‑need line, headline, and the year‑by‑year breakdown.
 - **FR‑SIM‑04** — Detect and report the **depletion age** (when the portfolio would hit zero while a shortfall remains), or report "beyond 95".
-- **FR‑SIM‑05** — Compute a steady‑state "sustainable income" using a configurable withdrawal rate (3.9% Morningstar 2026 base, 4% classic, or 5.7% flexible) on the portfolio value at full retirement.
+- **FR‑SIM‑05** — Compute a steady‑state "sustainable income" using a starting withdrawal rate on the portfolio value at full retirement. By default the rate is Morningstar's research estimate for the plan's length, read from the registry (`model.withdrawal.*`): the 30-year figure for plans of up to 30 years, the 35-year figure for anything longer. The flexible-spending figure is offered only when spending guardrails are on. The user can enter their own rate. These are research estimates, not rules (`resolveWithdrawalRate` in `src/finance/plan.js`).
 - **FR‑SIM‑06** — Produce a parallel projection with Social Security excluded entirely, for the longevity stress comparison.
 - **FR‑SIM‑07** — Apply **Required Minimum Distributions** as a post‑solve floor on the year's withdrawal. The pre‑tax (tax‑deferred) portion of savings is the user's "pre‑tax 401(k)/IRA share" (entered as a percent of, or dollar slice of, combined savings — the same figure that sets the ordinary‑income share of withdrawals). RMDs begin at the SECURE 2.0 first‑RMD age derived from birth year (73 for born 1951–1959, **75 for born 1960+**) and equal the prior‑year‑end tax‑deferred balance ÷ the IRS Uniform Lifetime divisor. When a year's RMD exceeds the need‑based deferred draw, the engine forces the extra distribution, taxes it as ordinary income, and **reinvests the after‑tax remainder into the taxable portfolio**; the plan always takes the RMD on schedule, so no excise penalty is incurred in‑plan. With a zero pre‑tax share the path is inert and the timeline is unchanged.
-  - **AC** — With the pre‑tax share at 100% and a long horizon, withdrawals and tax step up once the older spouse reaches 75 even when the need‑based draw is small; with the share at 0% the timeline matches the prior (no‑RMD) behavior.
+  - **AC** — With the pre‑tax share at 100% and a long horizon, withdrawals and tax step up once each person reaches their own starting age (73, or 75 if born in 1960 or later), on that person's share of the pre‑tax savings, even when the need‑based draw is small; with the share at 0% the timeline matches the prior (no‑RMD) behavior.
 - **FR‑SIM‑08** — Support discretionary **life-event spending** added to the year's need: one-time events (gifts, weddings, home help) and **recurring** events with a cadence and optional end year (e.g. vehicle replacement every ~10 years, ongoing home upkeep). Defaults are provided (all off, today's dollars) and are fully user-editable; recurring events also appear as badges in the year-by-year navigator. **AC** — A vehicle event at $45k every 10 years raises `extraSpend` only in its cadence years; toggling it off restores the prior timeline.
 
 ### 6.7 Age-Banded Healthcare and the Pre-65 Bridge
@@ -224,11 +225,11 @@ Each capability area below lists functional requirements (FR‑*) and, where use
 
 **Description.** Let the user model partial or zero Social Security funding and see the cascade.
 
-- **FR‑RISK‑01** — Provide a funding‑scenario control with three modes: **Congress acts (100%)**, **Trustees' projection (81%)**, and **Custom**.
+- **FR‑RISK‑01** — Provide a funding‑scenario control with four modes: **Congress acts (100%)**, **Trustees' projection** (the combined trust funds; 83% from 2034 in the 2026 report), **Retirement fund alone** (78% from 2033), and **Custom**. The shares and years are read from the parameter registry (`data/params/us/social-security.yaml`), never typed into code or UI text.
 - **FR‑RISK‑02** — In Custom mode, accept a "benefits payable" percentage (0–100%) and a "reduction starts" year.
 - **FR‑RISK‑03** — Apply the chosen haircut to Social Security benefits for all years on/after the start year, in both the steady‑state synthesis and the year‑by‑year simulation.
-- **FR‑RISK‑04** — Present a risk panel comparing **100% / 81% / 0%** scenarios on: household Social Security, total after‑tax income, and the age savings last.
-- **FR‑RISK‑05** — Compute and display a plain‑language takeaway: Social Security's share of income, the dollar impact of the 81% case, and whether the plan stays on track under each scenario.
+- **FR‑RISK‑04** — Present a risk panel comparing **100% / Trustees' share / 0%** scenarios on: household Social Security, total after‑tax income, and the age savings last.
+- **FR‑RISK‑05** — Compute and display a plain‑language takeaway: Social Security's share of income, the dollar impact of the Trustees' case, and whether the plan stays on track under each scenario.
 - **FR‑RISK‑06** — Indicate the active scenario near the headline result.
 
 ### 6.9 Inherited Real Estate Module
@@ -291,8 +292,8 @@ Each capability area below lists functional requirements (FR‑*) and, where use
 
 **Description.** Let users choose a named real-return preset and see a probability distribution band on the long-run chart rather than a single deterministic line.
 
-- **FR‑MC‑01** — Provide four return presets selectable in the Advanced step: **Conservative** (~3.5% real), **Balanced** (~5.0% real), **Growth** (~6.5% real), and **Custom** (user-entered value). Source: CFA Institute / Carson Group 60-40 historical-return research.
-- **FR‑MC‑02** — Provide a **variability ±%** slider (default ±7%) representing annualised standard deviation applied to the lognormal Monte Carlo paths.
+- **FR‑MC‑01** — Provide four return presets selectable in the Advanced step: **Conservative**, **Balanced**, **Growth**, and **Custom** (user-entered value). Each preset is a stock share (40%, 60%, 80%) applied to what US stocks and bonds returned above inflation from 1900 to 2025 (6.6% and 1.6%; UBS Global Investment Returns Yearbook 2026), giving 3.6%, 4.6% and 5.6% before costs. They are labeled assumptions in the registry (`model.returns.real.*`). A yearly investment cost (default 0.4%, the average mutual-fund expense ratio per ICI) comes off the return.
+- **FR‑MC‑02** — The yearly swing in returns follows the preset: each one carries the swing measured for its own stock share from US history since 1900 (`model.returns.volatility.*`, generated by `tools/oracles/shiller_mix_returns.mjs`). The user can type their own. The result is reported as a share of 1,000 made-up futures with its sampling range.
 - **FR‑MC‑03** — Run a debounced Monte Carlo simulation (≥200 lognormal paths) automatically whenever inputs change; display the **median** portfolio balance as the primary line, with a shaded **p10–p90** band on the long-run balance chart. The band renders by default without requiring an explicit user action.
 - **FR‑MC‑04** — Show the median terminal balance plus the 10th- and 90th-percentile values in the chart headline so the range of outcomes is immediately legible.
 - **AC** — Switching from Balanced to Conservative visibly narrows and lowers the band; increasing variability widens it. With variability = 0 the band collapses to the deterministic line, matching the prior single-path output exactly.
@@ -313,7 +314,7 @@ Each capability area below lists functional requirements (FR‑*) and, where use
 
 - **FR‑SMILE‑01** — Provide a **Retirement spending** step with three shape options: **Flat** (default, existing behavior), **Smile** (Blanchett curve), and **Custom** (user-defined multiplier table).
 - **FR‑SMILE‑02** — In Smile mode, scale the non-housing base spending by an age-shaped multiplier: real spending declines through the "go-go" and "slow-go" phases, then upticks in the late-life "no-go" phase. Healthcare costs are added on top of the scaled base (not scaled themselves).
-- **FR‑SMILE‑03** — Source the Blanchett curve to peer-reviewed research (Blanchett 2014, *Journal of Financial Planning*). Surface a source caption in the UI near the control.
+- **FR‑SMILE‑03** — Source the Blanchett curve to peer-reviewed research (Blanchett 2014, *Journal of Financial Planning*). Surface a source caption in the UI near the control. *Status (December 2026 audit): the shipped shape is a straight-line stand-in, not the published equation, so the UI names it "spending that eases with age" and labels it an assumption.*
 - **FR‑SMILE‑04** — The Flat default leaves all existing plans numerically unchanged (backward-compatible).
 - **AC** — Selecting Smile with default inputs produces lower spending in ages 70–80 and a visible late-life upturn; the staircase chart spending-need line reflects the shape year-by-year.
 
@@ -406,7 +407,9 @@ Each capability area below lists functional requirements (FR‑*) and, where use
 
 ### 6.26 Typed Residence Tax — US States (Wave 2 — T1)
 
-**Description.** Replace the flat `addlTaxRate` override with an income-type-aware residence-tax layer for ~14 curated US states, composing on the federal engine without forking it.
+**Description.** Replace the flat `addlTaxRate` override with an income-type-aware residence-tax layer for US states, composing on the federal engine without forking it.
+
+> **December 2026 update.** The ~14 hand-curated flat-rate state profiles described below were replaced by tables computed with PolicyEngine US (`data/formulas/tax.residence.yaml` is the current description; `test/oracles/state-tax/README.md` has the coverage, the measured accuracy and the comparison with the old rates). FR-RES-01, -02 and the AC below describe the earlier design and are kept for history: the picker now offers every state with a profile, a state holds a table (not per-type rates), and switching states changes the tax by the table's figures (not by one marginal rate).
 
 - **FR‑RES‑01** — Provide a **US state picker** covering ~14 states with meaningful retirement-income tax profiles (e.g. WA — no income tax; TX — no income tax; CA — highest marginal rate; FL — no income tax; NV — no income tax; OR, MN, VT — tax most retirement income; IL, PA — flat rate, exempt pension; and others).
 - **FR‑RES‑02** — For each state, hold per-income-type rates or exemptions: ordinary income rate, pension exemption flag, Social Security exemption flag, and capital-gains treatment.
@@ -549,14 +552,14 @@ Each capability area below lists functional requirements (FR‑*) and, where use
 **Description.** Allow a glidepath that shifts portfolio allocation from growth to bonds over time, with per-bucket return modeling so taxable, deferred, and Roth earn blended real returns consistent with their target allocation.
 
 - **FR‑GLIDEPATH‑01** — Accept an opt-in glidepath toggle in the Advanced step. When active, the equity allocation de-risks linearly during the **accumulation phase only**: `equityPctNow` (default 80%) at the start of the plan down to `equityPctAtRetire` (default 40%) at the retirement year. `progress = (totalAccumYears − yearsToRetire) / totalAccumYears` (0 today → 1 at retirement). Post-retirement years use the terminal `equityPctAtRetire` allocation. There is no post-retirement glidepath.
-- **FR‑GLIDEPATH‑02** — The per-year real return is `equityPct × equityReal + bondPct × bondReal` (defaults: `equityReal` 6.5%, `bondReal` 2.0%, from `GLIDEPATH_DEFAULTS`).
+- **FR‑GLIDEPATH‑02** — The per-year real return is `equityPct × equityReal + bondPct × bondReal` (defaults: `equityReal` 6.6%, `bondReal` 1.6%, the same historical figures the presets use, from `GLIDEPATH_DEFAULTS`), less the yearly investment cost.
 - **FR‑GLIDEPATH‑03** — Monte Carlo samples around the single blended mean (`blendedMean`, computed at midpoint progress 0.5 as a representative scalar). The variability band is unchanged by the glidepath — this is an intentional planning-grade simplification (captioned in the UI).
 - **FR‑GLIDEPATH‑04** — When the glidepath is off (default), the engine uses the single `realReturn` for all years — behavior is identical to pre-Wave-3.
 - **AC** — Enabling the glidepath with default settings produces a lower blended return in working years as the equity share steps down; the accumulation balance grows more slowly than the flat-return path. The MC band mean shifts but the band width is unchanged.
 
 ### 6.41 Opt-In Guyton-Klinger Guardrails (Wave 3 — E2)
 
-**Description.** Provide a dynamic spending strategy that adjusts withdrawals up or down when the portfolio drifts outside guardrail bands, and surface the realized spending distribution from Monte Carlo.
+**Description.** Provide a dynamic spending strategy that adjusts withdrawals up or down when the portfolio drifts outside guardrail bands, and surface the realized spending distribution from Monte Carlo. *Status (December 2026 audit): the shipped rule has one band and one step size, so the UI names it "simple guardrails" and does not claim the full published Guyton-Klinger method.*
 
 - **FR‑GUARD‑01** — Accept a `spendingStrategy` selector: `"swr"` (default, fixed SWR) or `"guardrails"` (Guyton-Klinger dynamic).
 - **FR‑GUARD‑02** — In guardrail mode, the withdrawal rate is capped and floored by ±20% bands around the initial withdrawal rate. When the current rate drifts above the upper band, spending is cut by 10%; when it falls below the lower band, spending is raised by 10%.
@@ -564,6 +567,21 @@ Each capability area below lists functional requirements (FR‑*) and, where use
 - **FR‑GUARD‑04** — The deterministic (non-MC) path with guardrails follows the same band logic using the configured `realReturn` — it is not stochastic.
 - **FR‑GUARD‑05** — When `spendingStrategy = "swr"` (default) the guardrail engine is inert; all prior SWR behavior is preserved exactly.
 - **AC** — Switching to guardrails with a 5.7% initial rate shows the engine cutting spending in bad years and raising it in good years; the realized-spending band is wider than the fixed-SWR band in the same scenario.
+
+### 6.42 Profiles and the Example Household
+
+**Description.** Open on a labeled example, keep the fuller sample, and let people keep their own plans on their device.
+
+- **FR‑PROFILE‑01** — The app opens on the built-in **Example household** and says in one line that it is an example to learn from, not a typical result and not advice, and that every number can be changed.
+- **FR‑PROFILE‑02** — The Example's pay and savings are published figures read from the registry (Census Bureau median household income; Federal Reserve median retirement account balance among families that have one), each with a source record and a last-verified date. Its other starting figures are plain round choices recorded in the registry as an assumption with a rationale. No figure is typed into the component.
+- **FR‑PROFILE‑03** — A second built-in profile, **Sample: couple retiring abroad**, keeps the previous default household unchanged. Engine golden tests stay pinned to it.
+- **FR‑PROFILE‑04** — Users can save the plan on screen under a name, save changes, save a copy under a new name, rename, delete and switch profiles. Built-in profiles can be edited on screen but never overwritten, renamed or deleted.
+- **FR‑PROFILE‑05** — Saved profiles are kept in the browser's `localStorage` on the device under one key. Nothing is sent anywhere. If the browser refuses storage, or a write fails, the app keeps working and tells the user the profile will last only until the page closes and that "Export file" keeps it.
+- **FR‑PROFILE‑06** — Export writes a JSON file: `{ format: "nest-and-next-profile", formatVersion, name, savedAt, appVersion, dataVersion, baseYear, plan }`. Import reads such a file, never runs anything from it, drops fields the app does not know, replaces missing or wrong values with the Example's and reports each replacement, and refuses files that are not profiles or that come from a newer format.
+- **FR‑PROFILE‑07** — When a profile was saved under an older data version the app says so in one plain sentence and changes none of the user's answers.
+- **FR‑PROFILE‑08** — Unsaved changes are shown next to the profile name. Anything that would replace them (opening another profile, importing a file, deleting) asks first, in an in-page dialog. The browser's own alert and confirm boxes are not used.
+- **FR‑PROFILE‑09** — The printed report names the profile next to the data version.
+- **AC** — A first visit shows "Example household" in the header and the example note; "Save as" stores one record carrying the current data version; exporting then importing that file on another device reproduces the same answers.
 
 ---
 
@@ -575,9 +593,9 @@ All constants are 2026 values. The companion Sources document links each to its 
 | --- | --- |
 | Federal tax | 2026 marginal brackets (Single and MFJ); standard deduction $16,100 / $32,200; age‑65 additional standard deduction; senior bonus deduction $6,000 (per eligible filer, 2025–2028) with MAGI phase‑out |
 | Social Security | PIA bend points $1,286 and $7,749; taxable wage cap $184,500; Full Retirement Age 67; early/delayed factors; benefit‑taxation provisional‑income thresholds ($25k/$34k single, $32k/$44k MFJ) |
-| SS solvency | Combined trust funds projected depletion ~2034 with ~81% of scheduled benefits payable (OASI alone ~2033, ~77%), declining over time, absent Congressional action |
+| SS solvency | 2026 Trustees report: combined trust funds run short in 2034 with 83% of scheduled benefits payable; the retirement (OASI) fund alone runs short in late 2032 with 78% payable, absent Congressional action. Values live in the registry and carry the report date. |
 | WA DRS pension | Plan 2 = 2%/yr, Plan 3 = 1%/yr; AFC = highest 60 consecutive months; full benefit at 65; early‑retirement factor table for 20–29 years; 5%/yr for 30+ years |
-| Withdrawal rate | 3.9% (Morningstar 2026 base), 4% (classic), 5.7% (flexible guardrails) |
+| Withdrawal rate | Morningstar research estimates from the registry: 3.9% for a 30-year plan and 3.5% for a 35-year plan (people retiring in 2026); 5.7% with flexible spending, offered only with guardrails on; or the user's own rate |
 | Healthcare | Medicare 2026 Part B $202.90/mo each; couple Medicare‑era ≈ $900–1,150/mo; pre‑65 ACA couple ≈ $2,000–2,600/mo (benchmark Silver ~$1,400/person at 62–64); Medicare does not cover care abroad |
 | Cost of living | Fourteen locations, monthly couple line items in USD, with VAT and income‑tax notes |
 | Inheritance — US/TX | Basis step‑up to date‑of‑death value; no Texas estate/inheritance/income tax; federal estate exemption $15M/person ($30M couple); Texas property tax ~1.7%/yr |
@@ -606,7 +624,7 @@ All constants are 2026 values. The companion Sources document links each to its 
 ## 9. Non-Functional Requirements
 
 - **NFR‑01 — Self‑contained.** A single `.jsx` file with no external state services; renders in the target artifact environment.
-- **NFR‑02 — No browser storage.** No `localStorage`/`sessionStorage`; all state is in‑memory for the session.
+- **NFR‑02 — Storage only on the device, only when asked.** The plan on screen lives in memory. The one thing the app stores is a profile the user chooses to save, kept in the browser's `localStorage` on that device under a single key (§6.42). No server, no account, no network call carries the user's numbers. When the browser refuses storage the app keeps working in memory and says so.
 - **NFR‑03 — Deterministic.** The default (non-MC) simulation path is fully deterministic: identical inputs always produce identical outputs. Monte Carlo paths use a seeded PRNG so the p10–p90 band is also reproducible; guardrail MC uses the same seeded approach. Randomness is confined to `monteCarlo.js`.
 - **NFR‑04 — Performant.** All projections (multiple full‑life simulations) recompute within an interaction frame on a typical device.
 - **NFR‑05 — Maintainable.** 2026 constants are centralized and labeled with their source domain for annual updates.

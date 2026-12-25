@@ -1,0 +1,40 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: ubs.global-investment-returns-yearbook
+publisher: "UBS (Dimson, Marsh and Staunton)"
+name: "Global Investment Returns Yearbook, summary edition"
+kind: file
+url: https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: "Commercial publication; cited by link only. Do not copy its tables or charts."
+attribution: null
+tier: C
+cadence: yearly
+release_timing: "Published once a year, around the start of March (the 2026 edition on 3 March 2026)."
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read the public summary PDF through a web fetch tool that returns text from a stored copy (retrieved 2026-12-24). Figure 12 on page 7 labels US equities 6.6% a year and bonds 1.6% a year above inflation, 1900 to 2025. The same PDF gives no standard deviation for the US alone and no US stock-bond correlation as a figure. The full 310-page Yearbook was not read."
+notes: "As a cross-check, the Yearbook's statement that one dollar in US equities in 1900 grew to 3,296 dollars in real terms by the end of 2025 works out to 6.6% a year over 126 years."
+prompt: |
+  You are checking one source for the Nest & Next retirement calculator.
+  Source: Global Investment Returns Yearbook, summary edition (UBS (Dimson, Marsh and Staunton))
+  Open: https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf
+  Find: the yearly return above inflation of US equities and of US government bonds since 1900, and the period covered
+  Rules:
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+  2. For each value give the sentence, table row or chart label it came from, the address, and today's date.
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+  4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+  5. Say which period each value applies to.
+  Return a table: parameter id | value | effective date | quoted text | address.

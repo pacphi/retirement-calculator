@@ -1,0 +1,62 @@
+# The "Example household" the app opens on (src/profiles/builtin.js).
+# Two of its numbers are published statistics; the rest are plain round choices and say so.
+# It is an example to learn from, not a typical result and not advice. Every number can be changed.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+example.us.median_household_income:
+  label: Median household income in the United States
+  unit: USD per year
+  tier: B
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-09-30
+  review_by: 2027-10-31
+  last_verified: 2026-12-25
+  source:
+    id: census.income-report
+    title: "Income in the United States: 2025"
+  notes: Half of households have more and half have less. This is income before tax for calendar year 2025, in 2025 dollars. The Example household uses it as the couple's combined pay.
+  bounds: {min: 40000, max: 200000, max_change_pct: 15}
+  values:
+    2025-01-01: 87460
+
+example.us.median_retirement_account_balance:
+  label: Median retirement account balance among US families that have one
+  unit: USD
+  tier: B
+  confidence: official
+  indexation: n/a
+  cadence: ad-hoc
+  next_expected: 2029-10-31
+  review_by: 2029-12-31
+  last_verified: 2026-12-25
+  source:
+    id: fed.survey-of-consumer-finances
+    title: "Changes in U.S. Family Finances from 2022 to 2025"
+  notes: A median among families of every age that hold a retirement account (54.9% of families did in 2025). It is not a figure for people aged 50; the report prints no median by age for these accounts. The Example household uses it as the couple's savings today.
+  bounds: {min: 10000, max: 1000000, max_change_pct: 40}
+  values:
+    2025-01-01: 106000
+
+example.household.plain_choices:
+  label: Example household - the round figures that are not statistics
+  unit: settings
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Plain round figures chosen so a beginner can follow the example. They are not statistics and not advice. Two people aged 50 who split the pay evenly, work to 67 (the full Social Security age for people born in 1960 or later), put $5,000 a year into savings, rent at the app's average US cost of living, and aim to live on 60% of their pay in retirement, which is the starting target the app has always used.
+  notes: age, stopWorkAge and claimAge apply to both people. yearlySavings is dollars a year. targetTotalReplacement is the share of today's pay the household aims to spend in retirement, housing included. place and workState are names the app already uses - Pennsylvania's flat 3.07% wage tax is close to the 3% the app uses for an average state.
+  values:
+    2026-01-01:
+      age: 50
+      stopWorkAge: 67
+      claimAge: 67
+      yearlySavings: 5000
+      targetTotalReplacement: 0.6
+      place: US -- national average
+      workState: PA

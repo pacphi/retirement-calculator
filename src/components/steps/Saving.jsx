@@ -1,6 +1,8 @@
 import { C } from "../theme.js";
 import { Field, NumberInput, Segmented, Section } from "../atoms/index.jsx";
 import { vehicleLimit } from "../../finance/contributions.js";
+import { TAX_YEAR } from "../../retirementData.js";
+import { WhereFrom } from "../provenance/index.jsx";
 
 const VEHICLES = ["401k", "ira", "hsaSelf", "hsaFamily"];
 const OWNERS = ["A", "B"];
@@ -10,7 +12,7 @@ const OWNERS = ["A", "B"];
  *
  * Simple mode: a single annual contribution number (today's control, now labeled
  * "Annual contribution") split by the bucket-split percentages.
- * Detailed mode: a per-vehicle stream table with 2026 IRS limits, an employer-match
+ * Detailed mode: a per-vehicle stream table with the base-year IRS limits, an employer-match
  * row, and a real-raise slider.
  *
  * Accessible labels: "Contribution mode", "Annual contribution", "Real raise",
@@ -71,6 +73,21 @@ export function Saving({ s, set }) {
               step={500}
             />
           </Field>
+          <Field label="Each year, your savings…" hint="Choose what happens to the amount above over time. The app splits it between spouses by pay, so one person's savings stop when that person stops working.">
+            <Segmented
+              value={s.contribGrowth ?? "prices"}
+              onChange={set("contribGrowth")}
+              options={[
+                { value: "prices", label: "Keep up with prices" },
+                { value: "flat",   label: "Stay the same dollar amount" },
+              ]}
+            />
+          </Field>
+          <p style={{ margin: "-8px 0 14px", fontSize: 11.5, color: C.mut, lineHeight: 1.5 }}>
+            {(s.contribGrowth ?? "prices") === "prices"
+              ? "You save a little more each year, just enough to match rising prices. This is the starting choice."
+              : "You save the same number of dollars every year. As prices rise, that buys a little less each year."}
+          </p>
           <Field label="Pre-tax share (%)" hint="Portion going into tax-deferred accounts (matches the deferred split below)">
             <NumberInput
               value={split.deferredPct ?? 70}
@@ -165,7 +182,7 @@ export function Saving({ s, set }) {
                   {lim !== Infinity && (
                     <div style={{ marginTop: 4 }}>
                       <div style={{ fontSize: 11.5, color: C.mut, marginBottom: 3 }}>
-                        2026 limit: ${lim.toLocaleString()} {pct != null && `(${pct}% used)`}
+                        {TAX_YEAR} limit: ${lim.toLocaleString()} {pct != null && `(${pct}% used)`}
                       </div>
                       <div style={{ height: 4, borderRadius: 2, background: C.line, overflow: "hidden" }}>
                         <div style={{ height: "100%", width: `${Math.min(100, pct ?? 0)}%`, background: (pct ?? 0) >= 100 ? C.clay : C.viridian, transition: "width .2s" }} />
@@ -175,6 +192,11 @@ export function Saving({ s, set }) {
                 </div>
               );
             })}
+            <WhereFrom
+              ids={["us.ret.limits.401k", "us.ret.limits.ira", "us.ret.limits.hsa_self", "us.ret.limits.hsa_family", "us.ret.roth_ira_phaseout"]}
+              label="Where the contribution limits come from"
+              style={{ marginBottom: 10 }}
+            />
             <button
               onClick={addStream}
               aria-label="Add contribution stream"

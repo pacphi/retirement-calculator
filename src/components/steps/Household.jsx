@@ -1,6 +1,9 @@
 import { C } from "../theme.js";
 import { Field, NumberInput, Select, Segmented, Section } from "../atoms/index.jsx";
-import { LOCATIONS, US_STATE_TAX } from "../../retirementData.js";
+import { LOCATIONS, RMD_PENALTY, RMD_START_AGE, TAX_YEAR, US_STATE_TAX } from "../../retirementData.js";
+import { workStateNote } from "../stateTaxText.js";
+import { TrustBadge, WhereFrom, stateTaxId } from "../provenance/index.jsx";
+import { rmdStartAge } from "../../calculatorCore.js";
 import { usd0 } from "../format.js";
 
 /**
@@ -68,14 +71,8 @@ function TotalReplacementField({ incomeHH, targetPct, retireHousingAnnual, onTar
 export function Household({ s, set, deferredMode, onDeferredModeChange, incomeHH, retireHousingAnnual = 0 }) {
   const workProfile = s.workLoc ? US_STATE_TAX[s.workLoc] : null;
 
-  // Plain-language summary for the work state (wage-tax face only).
-  function workProfileNote(p, name) {
-    if (!p) return null;
-    if (p.wageRate === 0) return `${name}: no wage income tax while working here.`;
-    return `${name}: ~${(p.wageRate * 100).toFixed(2)}% state wage tax applied to employment income before retirement.`;
-  }
-
-  const workNote = workProfile ? workProfileNote(workProfile, workProfile.name) : null;
+  // Plain-language summary for the work state (see stateTaxText.js).
+  const workNote = workStateNote(workProfile);
 
   const selectStyle = {
     width: "100%", boxSizing: "border-box", padding: "9px 11px",
@@ -90,14 +87,14 @@ export function Household({ s, set, deferredMode, onDeferredModeChange, incomeHH
         <Field label="Your age now"><NumberInput value={s.ageA} onChange={set("ageA")} /></Field>
         <Field label="Spouse age now"><NumberInput value={s.ageB} onChange={set("ageB")} /></Field>
         <Field label="Your annual income"><NumberInput value={s.incomeA} onChange={set("incomeA")} prefix="$" /></Field>
-        <Field label="Spouse income" hint="Spouse's teaching salary."><NumberInput value={s.incomeB} onChange={set("incomeB")} prefix="$" /></Field>
+        <Field label="Spouse income" hint="Before tax, for the year."><NumberInput value={s.incomeB} onChange={set("incomeB")} prefix="$" /></Field>
         <Field label="Combined savings now"><NumberInput value={s.savings} onChange={set("savings")} prefix="$" /></Field>
         <Field label="Saved per year" hint="Stops as each of you retires."><NumberInput value={s.contrib} onChange={set("contrib")} prefix="$" /></Field>
       </div>
 
       <Field
         label="Where you live & earn now"
-        hint="Your US state while employed. Sets the wage-tax rate applied to employment income before retirement."
+        hint="Your US state while you work. It sets the state income tax on your pay before you retire."
       >
         <select
           aria-label="Where you live and earn now"
@@ -121,7 +118,8 @@ export function Household({ s, set, deferredMode, onDeferredModeChange, incomeHH
             padding: "8px 10px", background: "var(--surface-2)", borderRadius: 8,
           }}
         >
-          {workNote}
+          {workNote}<TrustBadge id={stateTaxId(s.workLoc)} />
+          <WhereFrom ids={[stateTaxId(s.workLoc), "us.state.tax_model"]} label="Where the state tax figure comes from" style={{ marginTop: 4 }} />
         </div>
       )}
       <div style={{ display:"flex", marginBottom:8 }}>
@@ -130,7 +128,7 @@ export function Household({ s, set, deferredMode, onDeferredModeChange, incomeHH
       </div>
       <Field
         label={`Pre-tax 401(k)/IRA share of savings — ${Math.round(s.tradFrac*100)}%`}
-        hint="Portion of combined savings in pre-tax 401(k)/IRA/403(b). RMDs apply to this starting at age 75; the rest is treated as Roth/after-tax. The plan takes each RMD on schedule, so no penalty applies — a missed RMD is taxed at 25% (10% if fixed within 2 years).">
+        hint={`Portion of combined savings in pre-tax 401(k)/IRA/403(b). Required withdrawals (RMDs) from this money start at age ${rmdStartAge(TAX_YEAR - Math.max(Number(s.ageA) || 0, Number(s.ageB) || 0))} in this plan (${RMD_START_AGE.bornBefore1960} if born before 1960, ${RMD_START_AGE.born1960OrLater} if born in 1960 or later; the plan goes by the older spouse). The rest is treated as Roth/after-tax. The plan takes each RMD on schedule, so no penalty applies — a missed RMD is taxed at ${Math.round(RMD_PENALTY.rate*100)}% (${Math.round(RMD_PENALTY.correctedRate*100)}% if fixed within 2 years).`}>
         {deferredMode==="pct"
           ? <input type="range" min={0} max={100} step={10} value={s.tradFrac*100} onChange={(e)=>set("tradFrac")(Number(e.target.value)/100)} style={{ width:"100%", accentColor:C.brass }} />
           : <NumberInput value={Math.round(s.tradFrac*(Number(s.savings)||0))} prefix="$" min={0}

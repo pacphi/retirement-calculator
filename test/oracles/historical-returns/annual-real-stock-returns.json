@@ -1,0 +1,633 @@
+{
+ "kind": "generated",
+ "generator": "tools/oracles/shiller_annual_returns.mjs",
+ "source": "Robert Shiller, US stock market data (https://shillerdata.com/), via https://github.com/datasets/s-and-p-500 (data/data.csv), licence ODC-PDDL-1.0",
+ "inputFile": "test/oracles/historical-returns/shiller-monthly.csv",
+ "inputSha256": "fbc16004c823bea62372940ca733ead0a84a1f24d8a55862ef059f63551ecf1d",
+ "inputLastMonth": "2026-12",
+ "what": "Real (after-inflation) total return of US large-company shares for each calendar year, January to January.",
+ "firstYear": 1871,
+ "lastYear": 2025,
+ "years": [
+  {
+   "year": 1871,
+   "realTotalReturn": 0.135833
+  },
+  {
+   "year": 1872,
+   "realTotalReturn": 0.084534
+  },
+  {
+   "year": 1873,
+   "realTotalReturn": 0.018699
+  },
+  {
+   "year": 1874,
+   "realTotalReturn": 0.123149
+  },
+  {
+   "year": 1875,
+   "realTotalReturn": 0.115448
+  },
+  {
+   "year": 1876,
+   "realTotalReturn": -0.143873
+  },
+  {
+   "year": 1877,
+   "realTotalReturn": 0.165372
+  },
+  {
+   "year": 1878,
+   "realTotalReturn": 0.291234
+  },
+  {
+   "year": 1879,
+   "realTotalReturn": 0.22723
+  },
+  {
+   "year": 1880,
+   "realTotalReturn": 0.332901
+  },
+  {
+   "year": 1881,
+   "realTotalReturn": -0.071293
+  },
+  {
+   "year": 1882,
+   "realTotalReturn": 0.055167
+  },
+  {
+   "year": 1883,
+   "realTotalReturn": 0.0256
+  },
+  {
+   "year": 1884,
+   "realTotalReturn": -0.018869
+  },
+  {
+   "year": 1885,
+   "realTotalReturn": 0.337428
+  },
+  {
+   "year": 1886,
+   "realTotalReturn": 0.117147
+  },
+  {
+   "year": 1887,
+   "realTotalReturn": -0.051174
+  },
+  {
+   "year": 1888,
+   "realTotalReturn": 0.080933
+  },
+  {
+   "year": 1889,
+   "realTotalReturn": 0.122986
+  },
+  {
+   "year": 1890,
+   "realTotalReturn": -0.08239
+  },
+  {
+   "year": 1891,
+   "realTotalReturn": 0.259795
+  },
+  {
+   "year": 1892,
+   "realTotalReturn": -0.016442
+  },
+  {
+   "year": 1893,
+   "realTotalReturn": -0.061457
+  },
+  {
+   "year": 1894,
+   "realTotalReturn": 0.080831
+  },
+  {
+   "year": 1895,
+   "realTotalReturn": 0.037358
+  },
+  {
+   "year": 1896,
+   "realTotalReturn": 0.06181
+  },
+  {
+   "year": 1897,
+   "realTotalReturn": 0.164845
+  },
+  {
+   "year": 1898,
+   "realTotalReturn": 0.265998
+  },
+  {
+   "year": 1899,
+   "realTotalReturn": -0.112579
+  },
+  {
+   "year": 1900,
+   "realTotalReturn": 0.231042
+  },
+  {
+   "year": 1901,
+   "realTotalReturn": 0.1638
+  },
+  {
+   "year": 1902,
+   "realTotalReturn": -0.013004
+  },
+  {
+   "year": 1903,
+   "realTotalReturn": -0.132028
+  },
+  {
+   "year": 1904,
+   "realTotalReturn": 0.281716
+  },
+  {
+   "year": 1905,
+   "realTotalReturn": 0.208877
+  },
+  {
+   "year": 1906,
+   "realTotalReturn": -0.037322
+  },
+  {
+   "year": 1907,
+   "realTotalReturn": -0.222677
+  },
+  {
+   "year": 1908,
+   "realTotalReturn": 0.340361
+  },
+  {
+   "year": 1909,
+   "realTotalReturn": 0.046724
+  },
+  {
+   "year": 1910,
+   "realTotalReturn": 0.034948
+  },
+  {
+   "year": 1911,
+   "realTotalReturn": 0.045851
+  },
+  {
+   "year": 1912,
+   "realTotalReturn": -0.001415
+  },
+  {
+   "year": 1913,
+   "realTotalReturn": -0.067419
+  },
+  {
+   "year": 1914,
+   "realTotalReturn": -0.062245
+  },
+  {
+   "year": 1915,
+   "realTotalReturn": 0.266579
+  },
+  {
+   "year": 1916,
+   "realTotalReturn": -0.04057
+  },
+  {
+   "year": 1917,
+   "realTotalReturn": -0.315324
+  },
+  {
+   "year": 1918,
+   "realTotalReturn": -0.002648
+  },
+  {
+   "year": 1919,
+   "realTotalReturn": 0.021369
+  },
+  {
+   "year": 1920,
+   "realTotalReturn": -0.122353
+  },
+  {
+   "year": 1921,
+   "realTotalReturn": 0.230665
+  },
+  {
+   "year": 1922,
+   "realTotalReturn": 0.293556
+  },
+  {
+   "year": 1923,
+   "realTotalReturn": 0.02029
+  },
+  {
+   "year": 1924,
+   "realTotalReturn": 0.259438
+  },
+  {
+   "year": 1925,
+   "realTotalReturn": 0.208291
+  },
+  {
+   "year": 1926,
+   "realTotalReturn": 0.135958
+  },
+  {
+   "year": 1927,
+   "realTotalReturn": 0.378692
+  },
+  {
+   "year": 1928,
+   "realTotalReturn": 0.481666
+  },
+  {
+   "year": 1929,
+   "realTotalReturn": -0.089903
+  },
+  {
+   "year": 1930,
+   "realTotalReturn": -0.160061
+  },
+  {
+   "year": 1931,
+   "realTotalReturn": -0.360328
+  },
+  {
+   "year": 1932,
+   "realTotalReturn": 0.03329
+  },
+  {
+   "year": 1933,
+   "realTotalReturn": 0.517254
+  },
+  {
+   "year": 1934,
+   "realTotalReturn": -0.106265
+  },
+  {
+   "year": 1935,
+   "realTotalReturn": 0.51214
+  },
+  {
+   "year": 1936,
+   "realTotalReturn": 0.291984
+  },
+  {
+   "year": 1937,
+   "realTotalReturn": -0.31733
+  },
+  {
+   "year": 1938,
+   "realTotalReturn": 0.183483
+  },
+  {
+   "year": 1939,
+   "realTotalReturn": 0.035261
+  },
+  {
+   "year": 1940,
+   "realTotalReturn": -0.10228
+  },
+  {
+   "year": 1941,
+   "realTotalReturn": -0.180937
+  },
+  {
+   "year": 1942,
+   "realTotalReturn": 0.11729
+  },
+  {
+   "year": 1943,
+   "realTotalReturn": 0.198037
+  },
+  {
+   "year": 1944,
+   "realTotalReturn": 0.164785
+  },
+  {
+   "year": 1945,
+   "realTotalReturn": 0.353812
+  },
+  {
+   "year": 1946,
+   "realTotalReturn": -0.253274
+  },
+  {
+   "year": 1947,
+   "realTotalReturn": -0.069765
+  },
+  {
+   "year": 1948,
+   "realTotalReturn": 0.080557
+  },
+  {
+   "year": 1949,
+   "realTotalReturn": 0.190658
+  },
+  {
+   "year": 1950,
+   "realTotalReturn": 0.23186
+  },
+  {
+   "year": 1951,
+   "realTotalReturn": 0.161283
+  },
+  {
+   "year": 1952,
+   "realTotalReturn": 0.137193
+  },
+  {
+   "year": 1953,
+   "realTotalReturn": 0.01535
+  },
+  {
+   "year": 1954,
+   "realTotalReturn": 0.467114
+  },
+  {
+   "year": 1955,
+   "realTotalReturn": 0.280014
+  },
+  {
+   "year": 1956,
+   "realTotalReturn": 0.038076
+  },
+  {
+   "year": 1957,
+   "realTotalReturn": -0.089381
+  },
+  {
+   "year": 1958,
+   "realTotalReturn": 0.375901
+  },
+  {
+   "year": 1959,
+   "realTotalReturn": 0.06456
+  },
+  {
+   "year": 1960,
+   "realTotalReturn": 0.044683
+  },
+  {
+   "year": 1961,
+   "realTotalReturn": 0.181441
+  },
+  {
+   "year": 1962,
+   "realTotalReturn": -0.0409
+  },
+  {
+   "year": 1963,
+   "realTotalReturn": 0.189285
+  },
+  {
+   "year": 1964,
+   "realTotalReturn": 0.146672
+  },
+  {
+   "year": 1965,
+   "realTotalReturn": 0.09297
+  },
+  {
+   "year": 1966,
+   "realTotalReturn": -0.095994
+  },
+  {
+   "year": 1967,
+   "realTotalReturn": 0.118994
+  },
+  {
+   "year": 1968,
+   "realTotalReturn": 0.058222
+  },
+  {
+   "year": 1969,
+   "realTotalReturn": -0.137261
+  },
+  {
+   "year": 1970,
+   "realTotalReturn": 0.016546
+  },
+  {
+   "year": 1971,
+   "realTotalReturn": 0.102074
+  },
+  {
+   "year": 1972,
+   "realTotalReturn": 0.134639
+  },
+  {
+   "year": 1973,
+   "realTotalReturn": -0.232915
+  },
+  {
+   "year": 1974,
+   "realTotalReturn": -0.292027
+  },
+  {
+   "year": 1975,
+   "realTotalReturn": 0.298463
+  },
+  {
+   "year": 1976,
+   "realTotalReturn": 0.055878
+  },
+  {
+   "year": 1977,
+   "realTotalReturn": -0.146704
+  },
+  {
+   "year": 1978,
+   "realTotalReturn": 0.060851
+  },
+  {
+   "year": 1979,
+   "realTotalReturn": 0.023752
+  },
+  {
+   "year": 1980,
+   "realTotalReturn": 0.120437
+  },
+  {
+   "year": 1981,
+   "realTotalReturn": -0.141814
+  },
+  {
+   "year": 1982,
+   "realTotalReturn": 0.241989
+  },
+  {
+   "year": 1983,
+   "realTotalReturn": 0.153092
+  },
+  {
+   "year": 1984,
+   "realTotalReturn": 0.038511
+  },
+  {
+   "year": 1985,
+   "realTotalReturn": 0.211396
+  },
+  {
+   "year": 1986,
+   "realTotalReturn": 0.290601
+  },
+  {
+   "year": 1987,
+   "realTotalReturn": -0.05874
+  },
+  {
+   "year": 1988,
+   "realTotalReturn": 0.123864
+  },
+  {
+   "year": 1989,
+   "realTotalReturn": 0.166952
+  },
+  {
+   "year": 1990,
+   "realTotalReturn": -0.061392
+  },
+  {
+   "year": 1991,
+   "realTotalReturn": 0.282388
+  },
+  {
+   "year": 1992,
+   "realTotalReturn": 0.041736
+  },
+  {
+   "year": 1993,
+   "realTotalReturn": 0.088031
+  },
+  {
+   "year": 1994,
+   "realTotalReturn": -0.016742
+  },
+  {
+   "year": 1995,
+   "realTotalReturn": 0.313649
+  },
+  {
+   "year": 1996,
+   "realTotalReturn": 0.232951
+  },
+  {
+   "year": 1997,
+   "realTotalReturn": 0.257385
+  },
+  {
+   "year": 1998,
+   "realTotalReturn": 0.291225
+  },
+  {
+   "year": 1999,
+   "realTotalReturn": 0.124036
+  },
+  {
+   "year": 2000,
+   "realTotalReturn": -0.085618
+  },
+  {
+   "year": 2001,
+   "realTotalReturn": -0.144236
+  },
+  {
+   "year": 2002,
+   "realTotalReturn": -0.220634
+  },
+  {
+   "year": 2003,
+   "realTotalReturn": 0.258359
+  },
+  {
+   "year": 2004,
+   "realTotalReturn": 0.029062
+  },
+  {
+   "year": 2005,
+   "realTotalReturn": 0.057972
+  },
+  {
+   "year": 2006,
+   "realTotalReturn": 0.109125
+  },
+  {
+   "year": 2007,
+   "realTotalReturn": -0.053851
+  },
+  {
+   "year": 2008,
+   "realTotalReturn": -0.351712
+  },
+  {
+   "year": 2009,
+   "realTotalReturn": 0.293286
+  },
+  {
+   "year": 2010,
+   "realTotalReturn": 0.142716
+  },
+  {
+   "year": 2011,
+   "realTotalReturn": 0.003779
+  },
+  {
+   "year": 2012,
+   "realTotalReturn": 0.142108
+  },
+  {
+   "year": 2013,
+   "realTotalReturn": 0.234034
+  },
+  {
+   "year": 2014,
+   "realTotalReturn": 0.134545
+  },
+  {
+   "year": 2015,
+   "realTotalReturn": -0.046523
+  },
+  {
+   "year": 2016,
+   "realTotalReturn": 0.179581
+  },
+  {
+   "year": 2017,
+   "realTotalReturn": 0.221751
+  },
+  {
+   "year": 2018,
+   "realTotalReturn": -0.061511
+  },
+  {
+   "year": 2019,
+   "realTotalReturn": 0.247812
+  },
+  {
+   "year": 2020,
+   "realTotalReturn": 0.159071
+  },
+  {
+   "year": 2021,
+   "realTotalReturn": 0.136074
+  },
+  {
+   "year": 2022,
+   "realTotalReturn": -0.173064
+  },
+  {
+   "year": 2023,
+   "realTotalReturn": 0.19626
+  },
+  {
+   "year": 2024,
+   "realTotalReturn": 0.22013
+  },
+  {
+   "year": 2025,
+   "realTotalReturn": 0.144421
+  }
+ ]
+}

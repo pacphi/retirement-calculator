@@ -13,13 +13,48 @@ export function derivePhase({ ageA, stopA, ageB, stopB }) {
   return "both";
 }
 
+/** Is any fund in this risk tier limited to accredited investors? (Decides whether the step asks.) */
+export function hasAccreditedOnlyFunds(riskTolerance, funds = INVESTMENT_FUNDS) {
+  return funds.some((f) => f.accreditedOnly && f.riskTiers.includes(riskTolerance));
+}
+
+// Funds that track the same index are one choice, not several. Keep the first fund of each
+// `indexGroup` as the row and list the rest as alternatives, so three S&P 500 funds are never
+// shown as if they spread risk three ways.
+function mergeSameIndex(funds) {
+  const rows = [];
+  const byGroup = new Map();
+  for (const fund of funds) {
+    const row = fund.indexGroup ? byGroup.get(fund.indexGroup) : null;
+    if (row) {
+      row.alternatives.push(fund);
+      continue;
+    }
+    const fresh = { fund, alternatives: [], weight: Number(fund.coreWeight) > 0 ? Number(fund.coreWeight) : 1 };
+    if (fund.indexGroup) byGroup.set(fund.indexGroup, fresh);
+    rows.push(fresh);
+  }
+  return rows;
+}
+
+// Split an asset class's share across its rows in proportion to each row's weight.
+function splitByWeight(rows, pct) {
+  const total = rows.reduce((sum, r) => sum + r.weight, 0);
+  return rows.map(({ fund, alternatives, weight }) => ({ fund, alternatives, targetPct: total > 0 ? (pct * weight) / total : 0 }));
+}
+
 /**
- * Recommends funds for a risk tier × phase, split evenly within each asset
- * class per ALLOCATION_SPLIT. Not an optimizer — a simple, auditable rule.
+ * Recommends funds for a risk tier × phase, per ALLOCATION_SPLIT. Not an optimizer — a simple,
+ * auditable rule: funds that track the same index are merged into one row (the others ride
+ * along as `alternatives`), then each asset class's share is split by `coreWeight`.
+ *
+ * @param {{ riskTolerance: string, phase: string, accreditedInvestor?: boolean, funds?: object[] }} args
+ *   `funds` defaults to the curated list; tests pass their own.
+ * @returns {Array<{ fund: object, alternatives: object[], targetPct: number }>}
  */
-export function recommendFunds({ riskTolerance, phase, accreditedInvestor }) {
+export function recommendFunds({ riskTolerance, phase, accreditedInvestor, funds = INVESTMENT_FUNDS }) {
   const split = ALLOCATION_SPLIT[riskTolerance][phase];
-  const eligible = INVESTMENT_FUNDS.filter(
+  const eligible = funds.filter(
     (f) => f.riskTiers.includes(riskTolerance) && f.phases.includes(phase) && (!f.accreditedOnly || accreditedInvestor)
   );
   const equityFunds = eligible.filter((f) => f.assetClass === "equity");
@@ -32,8 +67,8 @@ export function recommendFunds({ riskTolerance, phase, accreditedInvestor }) {
     throw new Error(`recommendFunds: no bond funds available for riskTolerance=${riskTolerance}, phase=${phase}`);
   }
 
-  const equityRows = equityFunds.map((fund) => ({ fund, targetPct: split.equity / equityFunds.length }));
-  const bondRows = bondFunds.map((fund) => ({ fund, targetPct: split.bond / bondFunds.length }));
+  const equityRows = splitByWeight(mergeSameIndex(equityFunds), split.equity);
+  const bondRows = splitByWeight(mergeSameIndex(bondFunds), split.bond);
 
   return [...equityRows, ...bondRows].sort((a, b) => b.targetPct - a.targetPct);
 }

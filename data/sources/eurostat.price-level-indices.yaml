@@ -1,0 +1,75 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: eurostat.price-level-indices
+publisher: Eurostat
+name: Price level indices (dataset prc_ppp_ind)
+kind: api
+url: https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data
+docs: https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api
+endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: None stated on the pages read.
+terms: Not stated on the pages read. Eurostat links to a separate copyright and re-use notice that was not read.
+attribution: null
+tier: A
+cadence: twice-yearly
+release_timing: Updates are incorporated in June and December.
+job: tools/refresh/jobs/eurostat-price-levels.mjs
+job_status: fixture-tested
+job_config:
+  na_item: PLI_EU27_2020
+  ppp_cat: A01
+  since_year: 2023
+  geos:
+    - {geo: BG, param: econ.eu.price_level.bg}
+    - {geo: RO, param: econ.eu.price_level.ro}
+    - {geo: EL, param: econ.eu.price_level.el}
+    - {geo: PT, param: econ.eu.price_level.pt}
+    - {geo: ES, param: econ.eu.price_level.es}
+    - {geo: IT, param: econ.eu.price_level.it}
+    - {geo: FR, param: econ.eu.price_level.fr}
+    - {geo: AT, param: econ.eu.price_level.at}
+    - {geo: NL, param: econ.eu.price_level.nl}
+status: verified
+checked: 2026-12-25
+checked_how: Read the data page and the Statistics API guide, then called the API twice through a browser. The
+  second response (nine countries, 2023 and 2024) is saved as
+  tools/refresh/fixtures/eurostat-price-levels.response.json and every value was compared with the registry.
+  The job's parser is tested against that recording; the job has not yet run against the live service.
+notes: na_item PLI_EU27_2020 is the price level index with the EU average at 100; ppp_cat A01 is actual
+  individual consumption (labels taken from the response). Eurostat's page calls prc_ppp_ind the earlier
+  dataset and names a newer one, prc_ppp_ind_1; the response said this dataset was last updated 2025-07-10
+  with 2024 as the latest year. Before relying on this job, check whether the newer dataset should replace it.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Price level indices (dataset prc_ppp_ind) (Eurostat)
+
+  Open: https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data (documentation:
+  https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api;
+  endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind)
+
+  Find: the price level index (EU27_2020 = 100, actual individual consumption) for each country under
+  job_config.geos, for the newest year
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's
+  date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | address.

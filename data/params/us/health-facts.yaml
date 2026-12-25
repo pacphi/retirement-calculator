@@ -1,0 +1,106 @@
+# Published facts about health coverage and long-term care that the app quotes in its text.
+# The engine does not calculate with these; they keep the wording on screen tied to a source.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+us.health.ltc.share_needing_care:
+  label: Share of people turning 65 who will need serious help with daily living at some point
+  unit: share
+  tier: C
+  confidence: official
+  indexation: n/a
+  cadence: ad-hoc
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: hhs-aspe.ltss-2022
+  notes: The brief words it as developing "a disability serious enough to require" long-term services and supports.
+  bounds: {min: 0, max: 1}
+  values:
+    2022-08-01: 0.56
+
+us.health.ltc.share_using_paid_care:
+  label: Share of people turning 65 who will use paid long-term care at some point
+  unit: share
+  tier: C
+  confidence: official
+  indexation: n/a
+  cadence: ad-hoc
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: hhs-aspe.ltss-2022
+  notes: Table 2 of the brief gives 45.3%. Its text says 55% will not use any paid care.
+  bounds: {min: 0, max: 1}
+  values:
+    2022-08-01: 0.453
+
+us.health.ltc.avg_years_of_need:
+  label: Average number of years long-term care is needed, among everyone turning 65
+  unit: years
+  tier: C
+  confidence: official
+  indexation: n/a
+  cadence: ad-hoc
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: hhs-aspe.ltss-2022
+  notes: An average over everyone, including people who never need care. About 22% need care for more than five years.
+  bounds: {min: 0, max: 20}
+  values:
+    2022-08-01: 3.1
+
+us.health.ltc.avg_lifetime_cost:
+  label: Average lifetime spending on long-term care for a person turning 65, from all payers
+  unit: USD
+  tier: C
+  confidence: official
+  indexation: n/a
+  cadence: ad-hoc
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: hhs-aspe.ltss-2022
+  notes: In 2020 dollars, as published. It is an average over everyone, so people who do need care spend much more.
+  bounds: {min: 0, max: 1000000}
+  values:
+    2022-08-01: 120900
+
+us.health.ltc.family_paid_share:
+  label: Share of long-term care costs that families pay themselves
+  unit: share
+  tier: C
+  confidence: official
+  indexation: n/a
+  cadence: ad-hoc
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: hhs-aspe.ltss-2022
+  bounds: {min: 0, max: 1}
+  values:
+    2022-08-01: 0.37
+
+us.health.aca.credit_income_limit_fpl:
+  label: Income, as a multiple of the poverty line, above which marketplace health plans get no premium tax credit
+  unit: multiple of the federal poverty line
+  tier: B
+  confidence: law
+  indexation: statute
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: kff.aca-2026
+  notes:
+    The larger credits of 2021 to 2025 had no upper income limit. They ended after 2025, so the limit of four
+    times the poverty line applies again from 2026. Checked against a KFF summary, not the statute itself.
+  bounds: {min: 1, max: 10}
+  values:
+    2026-01-01: 4

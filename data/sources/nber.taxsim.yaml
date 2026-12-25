@@ -1,0 +1,53 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: nber.taxsim
+publisher: National Bureau of Economic Research
+name: Internet TAXSIM
+kind: manual
+url: https://taxsim.nber.org/taxsim35
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: Not read. Older TAXSIM pages ask that the paper and address be cited when results are published.
+attribution: null
+tier: B
+cadence: ad-hoc
+release_timing: Updated irregularly.
+job: null
+status: documented
+checked: null
+checked_how: Not opened in this session. Search-result snippets of NBER's own pages say version 35 covers
+  federal law through 2023 and state law through 2021, that a beta covers 2024 law, and that web uploads are
+  limited to about 2,000 records.
+notes: By those snippets it cannot check 2026 law. Useful only for past tax years.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Internet TAXSIM (National Bureau of Economic Research)
+
+  Open: https://taxsim.nber.org/taxsim35
+
+  Find: the newest tax year covered for federal and for state law
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's
+  date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | address.

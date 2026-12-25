@@ -1,0 +1,121 @@
+# State Teachers Retirement System of Ohio.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+pension.ohio-strs.multiplier:
+  label: "STRS Ohio: Pension earned per year of service"
+  unit: rate
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: strs-ohio.eligibility
+    title: Eligibility requirements
+  notes: "STRS Ohio plan summary: all years of service x 2.2% of a five-year final average salary. Read 2026-12-25 from a stored copy of
+    the 2024-2025 edition; the plan's March 2026 board news repeats the 2.2% figure."
+  values:
+    2026-01-01: 0.022
+
+pension.ohio-strs.unreduced_age:
+  label: "STRS Ohio: Age for an unreduced pension"
+  unit: age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: strs-ohio.eligibility
+    title: Eligibility requirements
+  notes: "'Age 65 and 5 years' for an unreduced benefit. Read 2026-12-25 on stored copies of STRS Ohio's eligibility page and plan
+    summary; the same wording appears in every edition seen."
+  values:
+    2026-01-01: 65
+
+pension.ohio-strs.unreduced_min_years:
+  label: "STRS Ohio: Service needed at the unreduced age"
+  unit: years
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-12-25
+  source:
+    id: strs-ohio.eligibility
+    title: Eligibility requirements
+  notes: Five years of qualifying service credit at age 65. Read 2026-12-25 on stored copies of STRS Ohio's eligibility page and plan
+    summary.
+  values:
+    2026-01-01: 5
+
+pension.ohio-strs.unreduced_long_service_years:
+  label: "STRS Ohio: Service that allows an unreduced pension at any age"
+  unit: years
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: null
+  source:
+    id: strs-ohio.eligibility
+    title: 32-Year Unreduced Retirement Eligibility Extended to 2035 (newsroom, March 2026)
+    url: https://www.strsoh.org/newsroom/2026/32-year-unreduced-retirement-eligibility-extended-to-2035.html
+  notes: "NOT verified at the live page. The schedule here (32 years for retirements June 1, 2025 to May 1, 2035; 33 from June 1, 2035;
+    34 from June 1, 2037) was read on 2026-12-25 in search-engine excerpts of STRS Ohio's own pages: the newsroom item '32-Year
+    Unreduced Retirement Eligibility Extended to 2035' (March 2026), the plan summary and the 'Benefit changes' page. The live site
+    sits behind a human check that an automated reader may not pass, and the stored copies that could be opened were older editions
+    that still say 34 years. The board has changed this rule four times since 2022 and says it wants 32 years to become permanent:
+    re-read it every year. The app looks the rule up by calendar year, so it applies 33 years to all of 2035 and 34 to all of 2037,
+    a few months early. WHAT IS VERIFIED: STRS Ohio's own 2025 annual report (dated December 11, 2025, read on 2026-12-25 on the
+    Ohio Retirement Study Council's site, source orsc.strs-ohio-reports) gives the schedule before that extension: 32 years from
+    June 1, 2025 through May 1, 2030; 33 through May 1, 2032; 34 from June 1, 2032. The two schedules agree for every retirement
+    through May 1, 2030. Only retirements from June 2030 on rest on the unverified extension. A newspaper report of the board's
+    vote gives the same 2035 and 2037 dates as the search excerpts."
+  values:
+    2025-06-01: 32
+    2035-06-01: 33
+    2037-06-01: 34
+
+pension.ohio-strs.cola:
+  label: "STRS Ohio: yearly cost-of-living adjustment after retirement"
+  unit: rule
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: strs-ohio.cola
+  notes: The board may grant an increase in any year, so treating the pension as never rising is the cautious reading. Increases the
+    board grants are not modeled.
+  values:
+    2026-01-01:
+      type: none
+      summary: No automatic increase. The board decides year by year; it granted 3% for fiscal 2023 and 1% for fiscal 2024.
+
+pension.ohio-strs.social_security_covered:
+  label: "STRS Ohio: does this job pay into Social Security?"
+  unit: yes or no
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: strs-ohio.social-security
+  notes: Used as the starting answer to the question in the app; the user can change it.
+  values:
+    2026-01-01: false

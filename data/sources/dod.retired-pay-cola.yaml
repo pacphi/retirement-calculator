@@ -1,0 +1,51 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source and compared it with the registry on the
+# "checked" date. "documented" means the link is recorded but was not re-read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by tools/refresh and by maintainers, and nothing else depends on its wording.
+
+id: dod.retired-pay-cola
+publisher: US Department of Defense
+name: Military retired pay and COLA
+kind: web-page
+url: https://militarypay.defense.gov/pay/retirement
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: US government work; no licence needed.
+attribution: null
+tier: C
+cadence: on-law-change
+release_timing: Changes only when the law or plan rules change
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read through a web fetch tool on 2026-12-25 (stored copy, fetch date not given): under the Final
+  Pay, High-36 and BRS plans the annual COLA equals the percentage increase in the CPI; under REDUX it is
+  normally one point lower. The department's COLA page (https://militarypay.defense.gov/Pay/Retirement/Cola/)
+  was also read: the adjustment takes effect each December 1 and is never negative."
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Military retired pay and COLA (US Department of Defense),
+  https://militarypay.defense.gov/Pay/Retirement/calc
+
+  Find: the annual COLA rule for the High-36 and Blended Retirement System plans and for REDUX
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence or table row it came from, the page address, and today's date.
+
+  3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+
+  5. Say which year each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | page address.

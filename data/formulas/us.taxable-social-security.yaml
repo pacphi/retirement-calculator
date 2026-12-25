@@ -1,0 +1,34 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: us.taxable-social-security
+name: How much of Social Security is taxed
+statement: Add half of the year's Social Security to the other income. Below the first line none of the benefit is
+  taxed. Between the two lines up to half is. Above the second line up to 85% is.
+code:
+  - file: src/finance/tax.js
+    exports: [taxableSS]
+inputs: [other income, Social Security for the year, filing status]
+parameters:
+  - us.fed.ss_benefit_tax.thresholds.single
+  - us.fed.ss_benefit_tax.thresholds.married
+basis: rule
+rule_source:
+  id: ssa.benefit-taxation
+simplifications:
+  - Tax-exempt interest and the other add-backs in the law's income test are not modeled.
+  - The income lines are fixed dollars in law and have never been raised. The year-by-year plan shrinks them by the
+    plan's inflation rate each year. If Congress ever indexes them, this tax will be lower than shown.
+tests: [src/calculatorCore.test.js, test/oracles/federal-tax.test.js]
+referee:
+  name: PolicyEngine US
+  status: run
+  vectors: test/oracles/federal-tax/vectors.json
+  test: test/oracles/federal-tax.test.js
+  note: Taxable Social Security matches within $1 for all 204 households in the base year.
+last_verified: 2026-12-25
+verified_how: Read line by line and run directly in the December 2026 audit. The base-year result also matches
+  PolicyEngine US 2.276.19 on all 204 households.
+known_issues: []

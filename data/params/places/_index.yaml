@@ -1,0 +1,46 @@
+# Places in display order.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+places.index:
+  label: Places, in display order
+  unit: list
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-06-30
+  rationale: Curated list of retirement destinations.
+  values:
+    2026-01-01:
+      [
+        bulgaria-romania,
+        greece,
+        portugal,
+        spain,
+        italy,
+        france,
+        austria,
+        netherlands,
+        us-low-cost-wv-ok-ms,
+        us-texas-florida,
+        us-national-average,
+        bahamas,
+        us-california,
+        us-hawaii-nyc,
+        mexico,
+        panama,
+        costa-rica,
+        thailand,
+        vietnam,
+        malaysia,
+        philippines,
+        australia,
+        uruguay,
+        south-africa,
+        colombia,
+        new-zealand,
+        japan
+      ]

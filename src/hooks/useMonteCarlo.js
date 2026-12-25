@@ -40,9 +40,9 @@ export function useMonteCarlo(s) {
   const post = () => {
     if (!workerRef.current) return;
     setMcRunning(true);
-    const volatility = (s.volatility != null && s.volatility !== "")
-      ? Number(s.volatility) : MC_DEFAULTS.volatility;
-    workerRef.current.postMessage({ state: s, mcOpt: { ...MC_DEFAULTS, volatility } });
+    // The yearly swing is resolved from the plan itself (its return preset, or the user's own
+    // figure) inside runMonteCarlo, so the worker and the tests cannot disagree.
+    workerRef.current.postMessage({ state: s, mcOpt: { paths: MC_DEFAULTS.paths, seed: MC_DEFAULTS.seed } });
   };
 
   const runMc = () => { setMc(null); post(); };

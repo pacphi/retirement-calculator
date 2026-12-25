@@ -1,0 +1,87 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: bls.public-data-api
+publisher: U.S. Bureau of Labor Statistics
+name: BLS Public Data API (consumer price indexes)
+kind: api
+url: https://www.bls.gov/developers/api_faqs.htm
+docs: https://www.bls.gov/developers/api_signature_v2.htm
+endpoint: https://api.bls.gov/publicAPI/v2/timeseries/data/
+auth:
+  type: api-key
+  env: BLS_API_KEY
+  renewal: At least once a year (the FAQ says registration must be renewed yearly).
+signup:
+  url: https://data.bls.gov/registrationEngine/
+  priority: first
+  steps:
+    - Open the BLS Public Data API 2.0 registration page.
+    - Enter your email address and your organization name.
+    - Complete the CAPTCHA and submit.
+    - Wait for an email from labstat@bls.gov. It holds your registration key.
+  what_you_get: A registration key, sent by email from labstat@bls.gov.
+  cost: The FAQ does not mention a charge.
+  renewal: At least once a year. The FAQ does not say how you are reminded, so put a yearly reminder in your own
+    calendar.
+  where_used: Sent as registrationkey in the request body to https://api.bls.gov/publicAPI/v2/timeseries/data/.
+    No fetch job uses it yet.
+  unlocks: "Consumer price indexes from BLS: the inflation record behind the app's inflation settings and
+    lessons. With the key, record a real response first; the fetch job is written against that recording."
+  read_from: The BLS API FAQ and the version 2 signature page, read on 2026-12-25 through a web fetch tool
+    (stored copies). The registration form itself was not opened.
+limits: "Version 2 (registered): 500 queries a day, 50 series per query, 20 years per query. Version 1
+  (unregistered): 25 queries a day, 25 series per query, 10 years per query."
+terms: Not stated on the FAQ page. It links to a Terms of Service page that was not read.
+attribution: null
+tier: A
+cadence: monthly
+release_timing: Monthly. The release calendar was not read in this check.
+job: null
+probes:
+  - name: one-series
+    method: POST
+    url: https://api.bls.gov/publicAPI/v2/timeseries/data/
+    headers:
+      Content-Type: application/json
+    body: '{"seriesid":["CUUR0000SA0"],"registrationkey":"{KEY}"}'
+    read_from: "Version 2 signature page: the multiple-series address, the seriesid and registrationkey fields,
+      and the series id CUUR0000SA0, which appears in the page's own sample output. The page does not say what
+      that series measures; the recording will."
+status: verified
+checked: 2026-12-25
+checked_how: Read the API FAQ and the version 2 signature page. Two calls without a key, made through a shared
+  browser address, were refused with a daily-threshold message, so no data response was obtained. No fetch job
+  is written and no CPI value was entered.
+notes: Series ids for CPI-U, CPI-W and R-CPI-E were not confirmed in this check. Confirm them on bls.gov
+  before writing a job.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: BLS Public Data API (consumer price indexes) (U.S. Bureau of Labor Statistics)
+
+  Open: https://www.bls.gov/developers/api_faqs.htm (documentation:
+  https://www.bls.gov/developers/api_signature_v2.htm; endpoint:
+  https://api.bls.gov/publicAPI/v2/timeseries/data/)
+
+  Find: the series ids for CPI-U, CPI-W and R-CPI-E (all items, U.S. city average, not seasonally adjusted)
+  and the newest monthly index level for each; and the request fields the version 2 endpoint needs (seriesid,
+  startyear, endyear, registrationkey)
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's
+  date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | address.

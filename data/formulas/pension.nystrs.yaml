@@ -1,0 +1,50 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: pension.nystrs
+name: New York teachers' pension (NYSTRS Tier 6)
+statement: Pension = a pension factor based on years of service, times final average salary. Retiring before 63 cuts it
+  by 6.5% for each year early, unless you are 58 or older with 30 years.
+code:
+  - file: src/finance/pension.js
+    exports:
+      - nystrsPensionFactor
+      - nystrsEarlyRetirementFactor
+      - nystrsEligible
+      - nystrsPensionAnnual
+      - nystrsEligibilityNote
+inputs: [age at retirement, years of service, final average salary]
+parameters:
+  - pension.nystrs.tier6_factor
+  - pension.nystrs.min_age
+  - pension.nystrs.min_years
+  - pension.nystrs.unreduced_age
+  - pension.nystrs.long_service_unreduced_age
+  - pension.nystrs.long_service_years
+  - pension.nystrs.early_reduction_per_year
+basis: rule
+rule_source:
+  id: nystrs.tier6
+  url: https://nystrs.org/Employers/Tier-6-Contributions
+simplifications:
+  - Only Tier 6 is modeled (members who joined on or after April 1, 2012).
+  - For a member with 30 or more years who retires before 58, the reduction is still measured from age 63. NYSTRS's
+    pages on the 2026 law do not say how that case is cut, so this may understate that member's pension.
+  - Final average salary is the five highest consecutive school years. Pay above the plan's caps is not removed.
+  - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as
+    prices rise" for what that rule leaves out.
+tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
+referee:
+  name: Age factor table and examples on NYSTRS's Tier 6 page
+  status: run
+  vectors: test/oracles/pensions/published.json
+  test: test/oracles/pensions.test.js
+  note: The pension factor (55% for 30 years), the unreduced example ($57,000), the age-factor table at every age from 55
+    to 62 (48% at 55, 87% at 61) and the 30-years-at-55 example (26.4% of salary) all reproduce.
+last_verified: 2026-12-25
+verified_how: The pension factor, the age-factor table and two worked examples printed in NYSTRS's Tier 6 overview
+  reproduce (read again 2026-12-25). The rule that 30 years allows an unreduced pension at 58 was read on NYSTRS's news
+  and legislation pages for Chapter 58 of the Laws of 2026.
+known_issues: []

@@ -18,16 +18,41 @@ describe("InvestmentRecommendations", () => {
     expect(screen.getByText(/decumulation/i)).toBeInTheDocument();
   });
 
-  it("omits accredited-only funds when accreditedInvestor is false", () => {
-    const s = { ...makeDefaultPlan(), riskTolerance: "aggressive", accreditedInvestor: false, ageA: 50, stopA: 65, ageB: 48, stopB: 62 };
+  it("shows one S&P 500 fund and names the others as the same thing", () => {
+    const s = { ...makeDefaultPlan(), ageA: 50, stopA: 65, ageB: 48, stopB: 62 };
     render(<InvestmentRecommendations s={s} />);
-    expect(screen.queryByText("BXPE")).not.toBeInTheDocument();
+    expect(screen.getByText("VOO")).toBeInTheDocument();
+    expect(screen.queryByText("FXAIX")).not.toBeInTheDocument();
+    expect(screen.getByText(/Same thing from another company: FXAIX \(Fidelity\), SWPPX \(Charles Schwab\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Owning all of them does not spread your risk/)).toBeInTheDocument();
   });
 
-  it("includes accredited-only funds when accreditedInvestor is true", () => {
+  it("shows what each fund holds and costs, and no past returns", () => {
+    const s = { ...makeDefaultPlan(), riskTolerance: "aggressive", ageA: 50, stopA: 65, ageB: 48, stopB: 62 };
+    render(<InvestmentRecommendations s={s} />);
+    expect(screen.getByRole("columnheader", { name: "What it holds" })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Yearly cost" })).toBeInTheDocument();
+    expect(screen.getByText(/about 500 of the largest US companies/)).toBeInTheDocument();
+    expect(screen.getAllByText(/0\.03% a year \(\$3 per \$10,000\)/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/0\.18% a year \(\$18 per \$10,000\)/)).toBeInTheDocument();
+    expect(screen.queryByText(/annualized/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/CAGR/)).not.toBeInTheDocument();
+    expect(screen.getByText(/We do not show past returns/)).toBeInTheDocument();
+  });
+
+  it("no longer lists the private-equity fund or the single-company 'bond' holding", () => {
     const s = { ...makeDefaultPlan(), riskTolerance: "aggressive", accreditedInvestor: true, ageA: 50, stopA: 65, ageB: 48, stopB: 62 };
     render(<InvestmentRecommendations s={s} />);
-    expect(screen.getByText("BXPE")).toBeInTheDocument();
+    expect(screen.queryByText("BXPE")).not.toBeInTheDocument();
+    expect(screen.queryByText("ARCC")).not.toBeInTheDocument();
+    expect(screen.queryByText(/accredited-investor status/i)).not.toBeInTheDocument();
+  });
+
+  it("marks the stock and bond mix as an assumption", () => {
+    const s = { ...makeDefaultPlan(), ageA: 50, stopA: 65, ageB: 48, stopB: 62 };
+    render(<InvestmentRecommendations s={s} />);
+    expect(screen.getByText("Our assumption")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Where these funds and mixes come from" })).toBeInTheDocument();
   });
 
   it("shows a per-account breakdown when accounts are present", () => {

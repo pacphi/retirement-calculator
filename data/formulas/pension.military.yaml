@@ -1,0 +1,37 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: pension.military
+name: Military retired pay
+statement: "After 20 years of service: 50% of your highest three-year average pay, plus 2.5% for each extra year. Under
+  the newer Blended Retirement System it is 2% for each year instead. Under 20 years there is no pension."
+code:
+  - file: src/finance/pension.js
+    exports: [militaryEligible, militaryPensionAnnual, militaryEligibilityNote]
+inputs: [years of service, highest three-year average basic pay, retirement system]
+parameters:
+  - pension.military.min_years
+  - pension.military.high3_base
+  - pension.military.high3_per_year
+  - pension.military.brs_multiplier
+basis: rule
+rule_source:
+  id: army.retired-pay
+simplifications:
+  - Final Pay, REDUX, reserve (points-based) and disability retirement are not modeled.
+  - The Blended Retirement System's savings-plan match and lump-sum option are not part of this formula.
+  - The cost of the Survivor Benefit Plan is not modeled.
+tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
+referee:
+  name: Examples printed by the US Army and the Department of Defense
+  status: run
+  vectors: test/oracles/pensions/published.json
+  test: test/oracles/pensions.test.js
+  note: "Three printed examples reproduce: 60% at 24 years and 50% at 20 years under High-3, 40% at 20 years under the
+    Blended system."
+last_verified: 2026-12-25
+verified_how: Three printed examples reproduce. The formulas and the 20-year requirement were read on the US Army's
+  Retired Pay page and the Department of Defense military pay site on 2026-12-25.
+known_issues: []

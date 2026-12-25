@@ -71,6 +71,8 @@
   - [UC-43 Opt-In Glidepath and By-Bucket Return Model (Advanced)](#uc-43-opt-in-glidepath-and-by-bucket-return-model-advanced)
   - [UC-44 Opt-In Guyton-Klinger Guardrails (E2)](#uc-44-opt-in-guyton-klinger-guardrails-e2)
   - [UC-45 Austria Net-of-Treaty Rate (T7)](#uc-45-austria-net-of-treaty-rate-t7)
+- [11. Profiles](#11-profiles)
+  - [UC-46 Example Household and Saved Profiles](#uc-46-example-household-and-saved-profiles)
 
 ---
 
@@ -443,7 +445,7 @@ record row { aA, aB, cal, salA, salB, rent, pens, ssAy, ssBy, wd, bal, need, sel
 
 **Outputs.** An array of yearly rows; `depAge` (or "beyond 95"); `fullyRetAge` and `balAtFullRet` (used by UC‑12).
 
-**Edge cases.** Withdrawals never exceed the available balance. Contributions are split half per still‑working spouse, so they taper rather than cliff when spouses retire in different years. A sale lump sum is available to offset that year's draw. Balances below $1 are snapped to 0.
+**Edge cases.** Withdrawals never exceed the available balance. In simple mode, contributions follow the pay that funds them: each still‑working spouse's share of household pay (half each when no pay is on file), so they taper rather than cliff when spouses retire in different years. By default they keep pace with prices; the user can choose the same dollar amount every year instead. A sale lump sum is available to offset that year's draw. Balances below $1 are snapped to 0.
 
 ---
 
@@ -466,7 +468,7 @@ effCutYear = ssMode == "full" ? 9999 : (ssCutYear || 2034)
 
 The simulation (UC‑10) multiplies each spouse's benefit by `effHaircut` for all years `cal ≥ effCutYear`. The steady state (UC‑12) applies `effHaircut` directly, since the long run is past the cut year.
 
-**Logic — risk comparison.** Four simulations and steady states are computed: **Full (100%)**, **Trustees (81% from cut year)**, **Custom/Chosen**, and **None (0%)**. The risk panel tabulates, for 100% / 81% / 0%: household Social Security, after‑tax income, and the age savings last; and computes a takeaway:
+**Logic — risk comparison.** Four simulations and steady states are computed: **Full (100%)**, **Trustees (the registry's payable share from the cut year; 83% from 2034 in the 2026 report)**, **Custom/Chosen**, and **None (0%)**. The risk panel tabulates, for 100% / Trustees' share / 0%: household Social Security, after‑tax income, and the age savings last; and computes a takeaway:
 
 ```js
 ssShareOfIncome = sFull.ssHouse / sFull.gross
@@ -788,7 +790,7 @@ The surplus compounds inside the portfolio rather than being paid out. It repres
 
 ### 4.6 Long-Term Care
 
-Long-term care (LTC) is **off by default** and surfaced as a persistent disclaimer (≈70% of 65-year-olds need some LTC; an episode can run $50k–$200k/yr). When enabled, the model adds one LTC episode to spending need — keyed to the older spouse reaching `startAge` (default 80) for `years` (default 3) — which forces grossed-up portfolio withdrawals and shows the drawdown.
+Long-term care (LTC) is **off by default** and surfaced as a persistent disclaimer. The disclaimer quotes HHS ASPE (2022): about 56% of people turning 65 will need serious help with daily living at some point, about 45% will use paid care, and the need lasts about 3 years on average. These figures live in the registry (`data/params/us/health-facts.yaml`), not in UI text. When enabled, the model adds one LTC episode to spending need — keyed to the older spouse reaching `startAge` (default 80) for `years` (default 3) — which forces grossed-up portfolio withdrawals and shows the drawdown.
 
 The annual cost **defaults to the selected location** (the private-pay nursing-home figure on each `LOCATIONS` entry, `ltcAnnual`), overrideable per scenario:
 
@@ -805,13 +807,15 @@ Figures are private-pay, pre-subsidy, in today's dollars; public LTC programs (A
 
 ## 5. Worked Example: The Default Scenario
 
+> The app now opens on the **Example household** (UC-46). The scenario worked through below is an older version of the household that ships today as the built-in profile "Sample: couple retiring abroad"; its figures have not been re-derived for the current sample.
+
 Using the shipped defaults (both spouses 45; incomes $90k and $75k; savings $300k; saving $18k/yr; 30% spending goal; stop work at 62/60; claim Social Security at 67; Plan 2 pension, 20 years, AFC $78k, start 65; Social Security modeled at the Trustees' 81% from 2034; Texas home rented, Klagenfurt home lived‑in; U.S.‑national healthcare basis):
 
 1. **Spending base** = $165,000 × 30% = **$49,500/yr**.
 2. **Pre‑65 bump** (U.S. national basis): per‑person premium = ($2,450 − $1,000)/2 = $725/mo; with both under 65 → +$17,400/yr. So the **need before 65 ≈ $66,900**, before the live‑in saving.
 3. **Klagenfurt live‑in** saving ≈ $19,800 − ($324,000 × 1.2%) ≈ **+$15,900/yr**, applied from receipt; it pulls the pre‑65 need down to ≈ **$50,988** and the post‑65 need to ≈ **$33,588**.
 4. **Texas rental** ≈ $790,000 × 3.5% ≈ **$27,650/yr** of income from receipt, covering most of the need so portfolio draws stay small.
-5. **Social Security** at 81% from 2034 trims household benefits ~19% versus full funding; the risk panel shows the plan stays on track and that even a 0% scenario leaves savings lasting beyond 95 — because the pension, rental, and savings carry the load.
+5. **Social Security** at the Trustees' share (83% from 2034 in the 2026 report) trims household benefits about 17% versus full funding; the risk panel shows the plan stays on track and that even a 0% scenario leaves savings lasting beyond 95 — because the pension, rental, and savings carry the load.
 
 This illustrates the interaction the tool is designed to expose: the pre‑65 cliff raises the early draw, the inheritance choices reshape both income and need, and the Social Security scenario stress‑tests the whole structure.
 
@@ -830,7 +834,7 @@ This illustrates the interaction the tool is designed to expose: the pre‑65 cl
 | Qualitative state tax (except WA) | Avoids a 50‑state engine | High‑tax states (CA/NY) can materially change the resident outcome |
 | Live‑in saving applied to the generic need | Captures the housing economics | For full fidelity, set the healthcare basis to the live‑in country |
 | Monte Carlo uses lognormal paths | Standard model for equity-like returns; matches CFA research | Fat tails and autocorrelation are not captured; treat bands as planning ranges |
-| Blanchett smile uses a smooth polynomial | Calibrated to published research; sufficient for planning | Individual spending trajectories vary; healthcare spikes are modeled separately |
+| Spending that eases with age uses straight lines | A simple stand-in for the "retirement spending smile" research, not the published equation; sufficient for planning | Individual spending trajectories vary; healthcare spikes are modeled separately |
 | Lifestyle steps applied outside floor base | Keeps discretionary shifts separate from the core need | A very large negative step could produce a need below the 35% floor (clamped) |
 | Emergent events excluded from baseline | Allows clean baseline vs. shock comparison | Users must actively flag events as emergent; the model does not auto-classify |
 | Accumulation IRR uses a single portfolio | Reasonable for a combined household savings view | Commingled accounts obscure per-spouse contribution timing |
@@ -895,20 +899,23 @@ The debounced runner fires on any input change. Chart renders the p50 line as th
 
 ### UC-21 Retirement Spending Smile (C1)
 
-**Purpose.** Shape the non-housing spending base to follow the Blanchett curve — declining in real terms through the go-go and slow-go phases, then upticking in the late-life no-go phase — with healthcare added on top.
+> **Naming note (December 2026 audit).** The app calls this "spending that eases with age". The code is a straight-line decline to a floor and a straight-line late rise. It is a stand-in for Blanchett's research, not his published equation, and falls less by the mid-80s than that equation does.
+
+**Purpose.** Shape the non-housing spending base so it declines in real terms through the go-go and slow-go phases, then upticks in the late-life no-go phase — with healthcare added on top.
 
 **Implements.** FR‑SMILE‑01, FR‑SMILE‑02, FR‑SMILE‑03, FR‑SMILE‑04.
 
 **Inputs.** `spendingShape` (`"flat"` | `"smile"` | `"custom"`); `retireAge` (the age the smile anchors to); per-year ages; all existing `need` inputs.
 
-**Logic** (`src/finance/spendingShape.js`).
+**Logic** (`src/finance/spending/smile.js`; defaults in parameter `model.spending.smile`).
 
 ```js
 smileMultiplier(age, retireAge, shape):
   if shape === "flat"   -> 1.0
-  if shape === "smile"  -> polynomial calibrated to Blanchett (2014)
-                           // ~1.0 at retireAge, declining to ~0.85 at retireAge+15,
-                           // rising to ~0.95 at retireAge+30
+  if shape === "smile"  -> straight lines, not a fitted curve:
+                           // 1.0 at retireAge, falling earlyDecline (1%) a year,
+                           // never below floor (0.75); from upturnAge (85) rising
+                           // lateUpturn (1%) a year, never above 1.0
   if shape === "custom" -> user-supplied multiplier table (linear interpolation)
 
 need_y = smileMultiplier(age_y, retireAge, shape) * _floorBase + hcBump_y + extraSpend_y
@@ -1632,7 +1639,7 @@ The mechanic is the generalization of the original RMD reinvest path: it fires w
 
 **Implements.** FR‑GLIDEPATH‑01..04.
 
-**Inputs.** `returnModel.mode = "glidepath"`; `GLIDEPATH_DEFAULTS`: `equityPctNow` (default 80%), `equityPctAtRetire` (default 40%), `equityReal` (default 6.5%), `bondReal` (default 2.0%); `totalAccumYears`; `yearsToRetire` (decrements each simulated year).
+**Inputs.** `returnModel.mode = "glidepath"`; `GLIDEPATH_DEFAULTS`: `equityPctNow` (default 80%), `equityPctAtRetire` (default 40%), `equityReal` (default 6.6%), `bondReal` (default 1.6%); `totalAccumYears`; `yearsToRetire` (decrements each simulated year).
 
 **Logic** (`src/finance/returns.js`).
 
@@ -1658,13 +1665,15 @@ blendedMean(i):
 
 **Outputs.** Per-year `realReturn` declines during accumulation as equity share steps from `equityPctNow` to `equityPctAtRetire`; the deterministic accumulation balance grows more slowly than the flat-return path. The MC band uses the midpoint scalar — band width is unchanged. Post-retirement years use the terminal `equityPctAtRetire` allocation.
 
-**Scenario.** *"The couple is 45 with 17 working years remaining. In year 1, progress = 0 → 80% equity → return = 0.8 × 6.5% + 0.2 × 2% = 5.6%. By year 17 (retirement), progress = 1 → 40% equity → return = 0.4 × 6.5% + 0.6 × 2% = 3.8%. The accumulation card shows a steadily declining blended return; the projected retirement balance is lower than with a flat 5% assumption, reflecting the intentional de-risking. The MC band mean = midpoint blend: 0.6 × 6.5% + 0.4 × 2% = 4.7%."*
+**Scenario.** *"The couple is 45 with 17 working years remaining. In year 1, progress = 0 → 80% equity → return = 0.8 × 6.6% + 0.2 × 1.6% = 5.6%. By year 17 (retirement), progress = 1 → 40% equity → return = 0.4 × 6.6% + 0.6 × 1.6% = 3.6%. The accumulation card shows a steadily declining blended return; the projected retirement balance is lower than with a flat 5% assumption, reflecting the intentional de-risking. The MC band mean = midpoint blend: 0.6 × 6.6% + 0.4 × 1.6% = 4.6%. The yearly investment cost comes off each of these."*
 
 **Edge cases.** With `mode = "blended"` (default) `resolveYearReturn` returns `i.realReturn` unchanged — byte-identical to pre-Wave-3. With `equityPctNow = equityPctAtRetire` the glidepath is flat (no drift). There is no post-retirement glidepath — `yearsToRetire` reaches 0 at retirement and the allocation stays at `equityPctAtRetire` thereafter. The glidepath only affects the return model; bucket balances, withdrawal order, and tax computation are unchanged.
 
 ---
 
 ### UC-44 Opt-In Guyton-Klinger Guardrails (E2)
+
+> **Naming note (December 2026 audit).** The app calls this "simple guardrails". It has one band test and one step size, measured against the user's withdrawal-rate setting. The published Guyton-Klinger method has more rules and uses the starting withdrawal rate, so the app does not use that name.
 
 **Purpose.** Provide a dynamic spending strategy that adjusts withdrawals when the current withdrawal rate drifts outside ±20% bands, and surface the realized-spending distribution from Monte Carlo paths.
 
@@ -1726,3 +1735,35 @@ The `LOCATIONS` array's `addlTaxRate: 0.05` for Austria is unchanged; this chang
 **Scenario.** *"The couple sets `retireLoc = 'Austria'` and `relocationYear = 2040` (before the steady-state year of 2043). From 2040 onward, each IRA draw incurs a 5% residence-layer charge on top of US federal tax. In the steady-state year, with $56,000 of portfolio draw and `ordinaryShare = 0.7`, the Austria residence tax adds 0.05 × $39,200 = $1,960/yr to the headline tax — visible as `stateTax` in `taxDetails`."*
 
 **Edge cases.** Plans where `startCal < relocationYear` are unaffected (typed profile not yet active at steady state). Plans using `stateRate` override bypass the typed profile entirely (flat path, `addlTaxRate = 0.05` unchanged). The WA DRS pension remains fully excluded under `pensionExclusion: "full"` regardless of this change.
+
+---
+
+## 11. Profiles
+
+### UC-46 Example Household and Saved Profiles
+
+**Purpose.** Give a first-time user a starting point that is plainly an example, keep the fuller sample available, and let people keep their own plans on their own device.
+
+**Implements.** FR‑PROFILE‑01 to FR‑PROFILE‑09, NFR‑02.
+
+**Inputs.** Registry parameters `example.us.median_household_income`, `example.us.median_retirement_account_balance` and `example.household.plain_choices` (`data/params/model/example-household.yaml`); the place's cost basket; the plan on screen; a profile file chosen by the user.
+
+**Logic** (`src/profiles/builtin.js`, `src/profiles/profileFile.js`, `src/profiles/storage.js`).
+
+```js
+// The Example household (makeExamplePlan)
+income    = param("example.us.median_household_income")            // Census Bureau
+savings   = param("example.us.median_retirement_account_balance")  // Federal Reserve
+choices   = param("example.household.plain_choices")               // our assumption: round figures
+incomeA   = incomeB = round(income / 2)
+rent      = LOCATIONS[choices.place].m.rent                        // registry cost basket
+targetPct = choices.targetTotalReplacement - rent * 12 / (incomeA + incomeB)
+```
+
+A profile file is JSON: `{ format, formatVersion, name, savedAt, appVersion, dataVersion, baseYear, plan }`. `sanitizePlan()` checks every field of a loaded plan against the app's own field list: unknown fields are dropped, missing ones are filled from the Example, a value of the wrong kind or a choice that is not on its list is replaced by the Example's value and reported. `dataVersionNotice()` compares the profile's data version with the app's.
+
+**Outputs.** The header shows the open profile and whether it has unsaved changes. A note under the header says when the user is looking at the example or the sample. Saved profiles appear under "Saved on this device".
+
+**Scenario.** *"Dana opens the app, sees the Example household, types in her own pay and savings, and chooses Save as → 'Our plan'. Next month she opens the app, picks 'Our plan' from the profile menu, and exports it as a file to open on her tablet."*
+
+**Edge cases.** The app always opens on the Example, even when profiles were saved before. Built-in profiles cannot be overwritten; "Save" on one asks for a name. If the browser refuses storage, saving still works for the visit and the app says the profile will be gone when the page closes. A file from a newer format is refused; a file saved under older data opens with a one-line notice and unchanged answers. The Example opens short of its own spending goal; nothing in it was tuned to pass or fail.

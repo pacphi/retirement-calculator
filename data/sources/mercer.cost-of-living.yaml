@@ -1,0 +1,51 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+# The "federation" block says how this source fits the cost-of-living design
+# (docs/design/cost-of-living-federation.md): what level it describes, whose costs it measures,
+# and whether it may be used as primary data, only as a cross-check, or not at all.
+
+id: mercer.cost-of-living
+publisher: Mercer
+name: Mercer Cost of Living survey (commercial)
+kind: web-page
+url: https://www.mercer.com/insights/total-rewards/talent-mobility-insights/cost-of-living/
+docs: null
+endpoint: null
+auth: {type: none, env: null, renewal: null}
+limits: null
+terms: Commercial product. Mercer's shop pages, as shown in search results, sell the data as tables or
+  subscriptions; the free pages show a ranking only.
+attribution: null
+tier: C
+cadence: yearly
+release_timing: Yearly ranking.
+job: null
+status: documented
+checked: null
+checked_how: Not opened. Search-result excerpts of Mercer's own pages on 2026-12-25 describe a paid survey for
+  setting expatriate employees' allowances, with a free top-of-ranking list.
+notes: "Recorded so nobody adds it by mistake: it is paid, it measures expatriate employees' costs, and a
+  ranking is not a price."
+federation:
+  level: city
+  coverage: Several hundred cities (per its own pages)
+  measures: Expatriate employee living costs
+  for_whom: Multinational employers
+  role: not usable
+  basket_use: None.
+prompt: |
+  You are checking one source for the Nest & Next retirement calculator.
+  Source: Mercer Cost of Living survey (commercial) (Mercer)
+  Open: https://www.mercer.com/insights/total-rewards/talent-mobility-insights/cost-of-living/
+  Find: nothing to capture; confirm it is still a paid product
+  Rules:
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+  2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+  5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+  Return a table: parameter id | value | effective date | quoted text | address.

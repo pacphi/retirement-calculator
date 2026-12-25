@@ -1,6 +1,7 @@
 import { C, FIGURE } from "../theme.js";
 import { usd0 } from "../format.js";
-import { resolveReturn } from "../../finance/returns.js";
+import { resolveAnnualFee, resolveReturn } from "../../finance/returns.js";
+import { SS_TRUSTEES_REPORT_YEAR } from "../../retirementData.js";
 
 /**
  * Headline result panel — sustainable income after benefits start.
@@ -10,7 +11,9 @@ import { resolveReturn } from "../../finance/returns.js";
 export function Headline({ steady, s, mc, onTrack, effHaircut, effCutYear }) {
   // Use the preset-resolved return the engine actually projects with (a chosen
   // preset overrides the raw realReturn slider), so the caption matches the numbers.
-  const effReturn = resolveReturn(s.returnPreset, s.realReturn);
+  const grossReturn = resolveReturn(s.returnPreset, s.realReturn);
+  // The projection compounds at the return left after yearly investment costs.
+  const effReturn = grossReturn - resolveAnnualFee(s.annualFee);
   return (
     <div className="rc-stat" style={{ background:"var(--header-bg)", borderRadius:14, borderTop:"3px double var(--header-accent)", padding:"22px 24px", color:"var(--header-ink)", marginBottom:16 }}>
       <div style={{ fontSize:11, letterSpacing:1.8, textTransform:"uppercase", color:"var(--header-accent)", fontWeight:700, marginBottom:8 }}>Sustainable income after benefits start</div>
@@ -30,10 +33,10 @@ export function Headline({ steady, s, mc, onTrack, effHaircut, effCutYear }) {
       </div>
       {!onTrack && <ShortfallWhy steady={steady} />}
       <div style={{ marginTop:10, fontSize:11.5, color:"var(--header-mut)" }}>
-        Social Security modeled at {s.ssMode==="full" ? "100% (assumes Congress acts)" : `${Math.round(effHaircut*100)}% from ${effCutYear}${s.ssMode==="trustees"?" (2025 Trustees projection)":""}`} · change it under Step two
+        Social Security modeled at {s.ssMode==="full" ? "100% (assumes Congress acts)" : `${Math.round(effHaircut*100)}% from ${effCutYear}${(s.ssMode==="trustees"||s.ssMode==="oasi")?` (${SS_TRUSTEES_REPORT_YEAR} Trustees report${s.ssMode==="oasi"?", retirement fund alone":""})`:""}`} · change it under Step two
       </div>
       <div style={{ marginTop:8, fontSize:11.5, color:"var(--header-mut)", lineHeight:1.5 }}>
-        This figure assumes a steady {(effReturn*100).toFixed(1)}% real return every year — a best-case-within-average, not a median outcome.{mc ? ` Monte Carlo median (P50): ${usd0(mc.sustainableIncome.p50)}/yr; 10th–90th pct ${usd0(mc.sustainableIncome.p10)}–${usd0(mc.sustainableIncome.p90)}/yr.` : ` Run Monte Carlo (below) for the realistic range.`}
+        This figure assumes the same {(effReturn*100).toFixed(1)}% return above inflation every single year ({(grossReturn*100).toFixed(1)}% before investment costs). Real markets rise and fall, and a bad stretch early in retirement can leave less.{mc ? ` Monte Carlo median (P50): ${usd0(mc.sustainableIncome.p50)}/yr; 10th–90th pct ${usd0(mc.sustainableIncome.p10)}–${usd0(mc.sustainableIncome.p90)}/yr.` : ` Run Monte Carlo (below) for the realistic range.`}
       </div>
     </div>
   );

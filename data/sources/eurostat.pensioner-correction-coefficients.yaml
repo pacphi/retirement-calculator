@@ -1,0 +1,89 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+# The "federation" block says how this source fits the cost-of-living design
+# (docs/design/cost-of-living-federation.md): what level it describes, whose costs it measures,
+# and whether it may be used as primary data, only as a cross-check, or not at all.
+
+id: eurostat.pensioner-correction-coefficients
+publisher: Eurostat
+name: Correction coefficients for pensioners by country (dataset prc_colc_nat, Belgium = 100)
+kind: api
+url: https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_nat_esms.htm
+docs: https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api
+endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_nat
+auth: {type: none, env: null, renewal: null}
+limits: None stated on the pages read.
+terms: Eurostat's copyright notice says re-use of its statistical data 'for commercial or non-commercial
+  purposes is authorised provided the source is acknowledged'.
+attribution: "Source: https://doi.org/10.2908/PRC_COLC_NAT, [access date]"
+tier: A
+cadence: twice-yearly
+release_timing: The metadata page says figures are yearly with a 1 July reference date, published in autumn,
+  with a possible intermediate update at 1 January.
+job: tools/refresh/jobs/eurostat-pensioner-coefficients.mjs
+job_status: fixture-tested
+job_config:
+  since_year: 2024
+  series: {TOTAL: total, TOT_X_CP041_042: excl_rent}
+  geos:
+    - {geo: BG, param: econ.eu.pensioner_coefficient.bg}
+    - {geo: RO, param: econ.eu.pensioner_coefficient.ro}
+    - {geo: EL, param: econ.eu.pensioner_coefficient.el}
+    - {geo: PT, param: econ.eu.pensioner_coefficient.pt}
+    - {geo: ES, param: econ.eu.pensioner_coefficient.es}
+    - {geo: IT, param: econ.eu.pensioner_coefficient.it}
+    - {geo: FR, param: econ.eu.pensioner_coefficient.fr}
+    - {geo: AT, param: econ.eu.pensioner_coefficient.at}
+    - {geo: NL, param: econ.eu.pensioner_coefficient.nl}
+status: verified
+checked: 2026-12-25
+checked_how: Read the metadata page and the copyright notice (through a fetch tool), then called the API once
+  through a browser for nine countries from 2024. The response is saved as
+  tools/refresh/fixtures/eurostat-pensioner-coefficients.response.json and every value was compared with the
+  registry. A second, independent reading through a fetch tool returned Bulgaria only and agreed on those ten
+  values; the other eight countries rest on one reading. The job has not yet run against the live service.
+notes: "The closest official series to the app's own question. The metadata page says these coefficients are
+  'calculated to adjust the pensions of retired international officials', that Belgium is the reference, that
+  rents ARE included (with a six-year moving average), and that tables are published for total consumption and
+  for total without rents. It is a country figure, the basket is that of retired EU officials, and it covers EU
+  member states only. The response labels periods as half-years: this registry dates S1 as 1 January and S2 as 1
+  July of that year. Luxembourg has no coefficient (deemed equal to Belgium). The response's 2024-S1 values sit
+  well above 2024-S2 for several countries (Italy 96.3 then 86.2); the reason was not found on the pages read,
+  so compare within one period only."
+federation:
+  level: country
+  coverage: "EU member states (nine captured: BG, RO, EL, PT, ES, IT, FR, AT, NL)"
+  measures: Cost of a retired official's basket including rent, Belgium = 100; also without rent
+  for_whom: Retired EU officials living in that country
+  role: primary
+  basket_use: A second official reading of the country layer for EU countries, built for pensioners and including
+    rent. The with-rent and without-rent pair shows how much of a country's gap is housing.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Correction coefficients for pensioners by country (dataset prc_colc_nat, Belgium = 100) (Eurostat)
+
+  Open: https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_nat_esms.htm (documentation:
+  https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api;
+  endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_nat)
+
+  Find: the newest coefficient for each country under job_config.geos, for 'Total' and for 'Total except actual
+  rents', and the half-year it applies to
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+
+  Return a table: parameter id | value | effective date | quoted text | address.

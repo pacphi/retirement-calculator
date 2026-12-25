@@ -1,0 +1,64 @@
+# Thailand: monthly cost basket, health and care costs, and residence tax.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+place.thailand.profile:
+  label: "Thailand: cost of living, health and long-term care"
+  unit: USD per month (basket), USD per year (care)
+  tier: C
+  confidence: estimate
+  indexation: cpi
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-06-30
+  rationale: Planning-grade basket for a couple. Sources are listed in docs/sources.md (sections 11 to 13, 17 and 23); basket vintage 2026.
+  values:
+    2026-01-01:
+      name: Thailand
+      region: Southeast Asia
+      dataAsOf: 2026
+      ltcAnnual: 15000
+      addlTaxRate: 0.03
+      hcPre: 350
+      hcPost: 300
+      m: {rent: 650, groceries: 320, utilities: 120, transport: 80, dining: 280, entertainment: 130, misc: 200}
+      vat: 7%
+      incomeTax: Remittance-basis worldwide since 2024 (Por.161/2566); US Social Security is treaty-exempt, other remitted pension income
+        is assessable -- planning-grade estimate, verify with a cross-border tax specialist
+      note: Figures are Chiang Mai-style; Bangkok runs pricier. Non-Immigrant O-A visa (50+) needs a ~$24,000 Thai bank deposit or
+        ~$1,950/mo income, plus mandatory health insurance.
+
+place.thailand.residence_tax:
+  label: "Thailand: tax a US citizen pays as a resident, net of treaty and foreign tax credit"
+  unit: profile
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-06-30
+  source:
+    id: treasury.tax-treaties
+    title: International tax and treaties
+  rationale: One effective added rate stands in for the residence country's tax after treaty relief and the US foreign tax credit. It
+    is an estimate, not a treaty article.
+  values:
+    2026-01-01:
+      name: Thailand
+      isInternational: true
+      wageRate: 0
+      taxesSS: false
+      pensionExclusion: full
+      taxesTradWithdrawal: true
+      retireRate: 0.03
+      propertyTaxRate: 0
+      exposureNotes:
+        worldwide: As a US citizen you remain liable for US federal tax on worldwide income; the US–Thailand tax treaty + Foreign Tax Credit
+          generally prevent double taxation.
+        govtPension: Your pension is a government-service pension — taxable only by the US under the treaty, not by Thailand.
+        residenceTaxed: Thailand taxes foreign-sourced income (including IRA/401(k) distributions) only when remitted, by a Thai tax
+          resident (183+ days/year); an effective incremental rate of ~3% is modeled after treaty/FTC offsets, but the
+          remittance-basis rule is genuinely fact-specific to timing -- verify with a cross-border tax specialist.
+        filing: Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually.

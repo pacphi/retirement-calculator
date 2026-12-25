@@ -1,0 +1,127 @@
+# Sample households for the impact report (pnpm data:impact).
+#
+# When data changes, the report runs each of these through the calculator before and after
+# and prints what moved. It is a report for a reviewer to read. It never passes or fails.
+#
+# These households are MADE UP for testing. They are not real people and not typical-household
+# statistics. Each one is the app's default plan with the fields under `plan` changed; any
+# field of the plan (see src/defaultPlan.js) can be set here. Keep the list short and varied:
+# the point is to see, at a glance, which kinds of plans a data change touches.
+
+- id: default-plan
+  label: The app's default plan, unchanged
+  plan: {}
+
+- id: single-renter
+  label: Single renter, 60, modest savings, retires in the US at 67
+  plan:
+    status: single
+    ageA: 60
+    ageB: 60
+    stopA: 67
+    stopB: 60
+    claimA: 67
+    claimB: 67
+    incomeA: 62000
+    incomeB: 0
+    savings: 180000
+    contrib: 6000
+    ssModeA: income
+    ssModeB: income
+    ssFraA: 0
+    ssFraB: 0
+    retireLoc: US -- national average
+    relocationYear: null
+    workLoc: TX
+    housing: {tenure: rent, rent: 1500, mortgage: {principal: 0, ratePct: 0, termYears: 0, startYear: 2026}, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0.01, relocation: {action: sell, saleValue: 0}}
+    properties: []
+
+- id: couple-with-pension
+  label: Couple, 58 and 56, one teacher pension (Washington TRS Plan 2), staying in Washington
+  plan:
+    ageA: 58
+    ageB: 56
+    stopA: 65
+    stopB: 63
+    claimA: 67
+    claimB: 67
+    incomeA: 70000
+    incomeB: 85000
+    savings: 320000
+    contrib: 12000
+    pensionOn: true
+    pensionType: drs
+    plan: 2
+    pYears: 25
+    afc: 85000
+    pensionAge: 63
+    retireLoc: US -- national average
+    relocationYear: null
+    workLoc: WA
+    properties: []
+
+- id: late-saver
+  label: Couple, both 52, small savings, saving hard, retiring at 68
+  plan:
+    ageA: 52
+    ageB: 52
+    stopA: 68
+    stopB: 68
+    claimA: 68
+    claimB: 68
+    incomeA: 55000
+    incomeB: 48000
+    savings: 40000
+    contrib: 15000
+    ssModeA: income
+    ssModeB: income
+    ssFraA: 0
+    ssFraB: 0
+    retireLoc: US -- low-cost (WV/OK/MS)
+    relocationYear: null
+    workLoc: PA
+    housing: {tenure: rent, rent: 1400, mortgage: {principal: 0, ratePct: 0, termYears: 0, startYear: 2026}, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0.01, relocation: {action: sell, saleValue: 0}}
+    properties: []
+
+- id: abroad-retiree
+  label: Couple, 62 and 60, retiring to Portugal in 2030
+  plan:
+    ageA: 62
+    ageB: 60
+    stopA: 65
+    stopB: 63
+    claimA: 67
+    claimB: 67
+    incomeA: 90000
+    incomeB: 60000
+    savings: 850000
+    contrib: 20000
+    retireLoc: Portugal
+    relocationYear: 2030
+    spendBasis: location
+    workLoc: CO
+    properties: []
+
+- id: thin-margin
+  label: Single renter, 61, stops work at 62 with little saved (a plan that runs short)
+  plan:
+    status: single
+    ageA: 61
+    ageB: 61
+    stopA: 62
+    stopB: 61
+    claimA: 62
+    claimB: 62
+    incomeA: 58000
+    incomeB: 0
+    savings: 90000
+    contrib: 3000
+    ssModeA: income
+    ssModeB: income
+    ssFraA: 0
+    ssFraB: 0
+    retireLoc: US -- national average
+    relocationYear: null
+    workLoc: FL
+    housing: {tenure: rent, rent: 1700, mortgage: {principal: 0, ratePct: 0, termYears: 0, startYear: 2026}, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0.01, relocation: {action: sell, saleValue: 0}}
+    properties: []

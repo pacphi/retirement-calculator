@@ -1,0 +1,40 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: morningstar.state-of-retirement-income
+publisher: "Morningstar"
+name: "The State of Retirement Income (yearly research on starting withdrawal rates)"
+kind: web-page
+url: https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: "Commercial research; cited by link only. Do not copy its tables."
+attribution: null
+tier: C
+cadence: yearly
+release_timing: "Published each December for people retiring the next year."
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read two Morningstar pages through a web fetch tool on 2026-12-25. The page for 2026 retirees gives 3.9% for a 30-year horizon at a 90% chance of success with 30% to 50% in stocks. The page for 2027 retirees (https://www.morningstar.com/retirement/why-starting-safe-withdrawal-rates-are-looking-better-2027-retirees) gives 4.1% for 30 years, 90%, 40% in stocks. The tables on both pages are images and could not be read. Two more figures for 2026 retirees were read only in search-result excerpts of Morningstar's own pages, not on the pages themselves: up to 5.7% with a flexible spending method, and 3.5% when the horizon is 35 years instead of 30. No 35-year or flexible figure was found for 2027 retirees."
+notes: "These are Morningstar's research estimates from its own forecasts of returns and inflation. They are not rules, and they change every year."
+prompt: |
+  You are checking one source for the Nest & Next retirement calculator.
+  Source: The State of Retirement Income (yearly research on starting withdrawal rates) (Morningstar)
+  Open: https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026
+  Find: the base-case starting withdrawal rate for a 30-year horizon, its success probability and stock share; the rate for 35- and 40-year horizons; and the highest rate from a flexible spending method, with the method's name
+  Rules:
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+  2. For each value give the sentence, table row or chart label it came from, the address, and today's date.
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+  4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+  5. Say which period each value applies to.
+  Return a table: parameter id | value | effective date | quoted text | address.

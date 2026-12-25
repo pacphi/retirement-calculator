@@ -1,0 +1,178 @@
+# Curated fund list and target mixes. Refresh process: docs/investment-data-refresh.md.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+invest.allocation_split:
+  label: Target stock and bond mix by risk level and life phase
+  unit: percent
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: House rule-of-thumb mixes. No citation.
+  values:
+    2026-01-01:
+      conservative:
+        accumulation:
+          equity: 60
+          bond: 40
+        decumulation:
+          equity: 40
+          bond: 60
+      moderate:
+        accumulation:
+          equity: 75
+          bond: 25
+        decumulation:
+          equity: 55
+          bond: 45
+      aggressive:
+        accumulation:
+          equity: 85
+          bond: 15
+        decumulation:
+          equity: 65
+          bond: 35
+
+invest.funds:
+  label: Example low-cost funds
+  unit: list
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: quarterly
+  next_expected: null
+  review_by: 2027-03-31
+  last_verified: 2026-12-25
+  rationale:
+    Hand-picked examples, not a ranking and not advice. Each fund lists what it holds and what it costs.
+    Past returns are left out on purpose because they are not forecasts. coreWeight is our own choice (see notes).
+  notes:
+    Checked on 2026-12-25 against the page in each fund's citation. Two costs had mixed evidence.
+    FXAIX is shown as 0.015% (Morningstar's adjusted figure; other pages round it to 0.01% or 0.02%).
+    VUG is shown as 0.03% (2026 pages); Vanguard's own page still showed 0.04% as of April 2025.
+    VOO, FXAIX and SWPPX all track the S&P 500, so the app shows one and lists the others as the same thing.
+    coreWeight 3 keeps the S&P 500 at the same share of the stock money it had when the three were listed
+    separately. Removed in the December 2026 audit - ARCC (one company's stock, not a bond fund) and BXPE
+    (open only to investors who are both accredited and qualified purchasers; its listed return was the firm's
+    record, not the fund's).
+  values:
+    2026-01-01:
+      # Field guide (one entry per fund):
+      #   holds        one plain sentence on what the fund owns (read from the fund's own page)
+      #   expenseRatio yearly cost as a fraction: 0.0003 means 0.03%, or $3 a year per $10,000
+      #   indexGroup   funds with the same value track the same index; the app shows the first one
+      #                and lists the rest as alternatives
+      #   coreWeight   share of its asset class relative to other funds (default 1)
+      #   citation     the page the cost and holdings were checked against
+      - id: voo
+        name: Vanguard S&P 500 ETF
+        ticker: VOO
+        provider: Vanguard
+        vehicle: ETF
+        category: S&P 500 index
+        assetClass: equity
+        holds: Stocks of about 500 of the largest US companies (the S&P 500 index).
+        indexGroup: sp500
+        coreWeight: 3
+        expenseRatio: 0.0003
+        feeNote: null
+        minInvestment: null
+        riskTiers: [conservative, moderate, aggressive]
+        phases: [accumulation, decumulation]
+        accreditedOnly: false
+        citation: https://investor.vanguard.com/investment-products/etfs/profile/VOO
+        signupUrl: https://investor.vanguard.com/investment-products/etfs/profile/voo
+      - id: fxaix
+        name: Fidelity 500 Index Fund
+        ticker: FXAIX
+        provider: Fidelity
+        vehicle: Mutual Fund
+        category: S&P 500 index
+        assetClass: equity
+        holds: Stocks of about 500 of the largest US companies (the S&P 500 index).
+        indexGroup: sp500
+        coreWeight: 3
+        expenseRatio: 0.00015
+        feeNote: null
+        minInvestment: null
+        riskTiers: [conservative, moderate, aggressive]
+        phases: [accumulation, decumulation]
+        accreditedOnly: false
+        citation: https://www.morningstar.com/funds/xnas/fxaix/quote
+        signupUrl: https://www.fidelity.com/mutual-funds/fidelity-fund-portfolios/overview
+      - id: swppx
+        name: Schwab S&P 500 Index Fund
+        ticker: SWPPX
+        provider: Charles Schwab
+        vehicle: Mutual Fund
+        category: S&P 500 index
+        assetClass: equity
+        holds: Stocks of about 500 of the largest US companies (the S&P 500 index).
+        indexGroup: sp500
+        coreWeight: 3
+        expenseRatio: 0.0002
+        feeNote: null
+        minInvestment: null
+        riskTiers: [conservative, moderate, aggressive]
+        phases: [accumulation, decumulation]
+        accreditedOnly: false
+        citation: https://schwabassetmanagement.com/products/SWPPX
+        signupUrl: https://www.schwab.com/ira
+      - id: bnd
+        name: Vanguard Total Bond Market ETF
+        ticker: BND
+        provider: Vanguard
+        vehicle: ETF
+        category: US bond index
+        assetClass: bond
+        holds: A broad mix of US government, company and mortgage bonds rated investment grade.
+        indexGroup: null
+        coreWeight: 1
+        expenseRatio: 0.0003
+        feeNote: null
+        minInvestment: null
+        riskTiers: [conservative, moderate, aggressive]
+        phases: [accumulation, decumulation]
+        accreditedOnly: false
+        citation: https://workplace.vanguard.com/investments/product-details/fund/0928
+        signupUrl: https://investor.vanguard.com/investment-products/etfs/profile/bnd
+      - id: vug
+        name: Vanguard Growth ETF
+        ticker: VUG
+        provider: Vanguard
+        vehicle: ETF
+        category: Large US growth stocks
+        assetClass: equity
+        holds: Stocks of large US companies that are growing fast (the CRSP US Large Cap Growth index).
+        indexGroup: null
+        coreWeight: 1
+        expenseRatio: 0.0003
+        feeNote: null
+        minInvestment: null
+        riskTiers: [moderate, aggressive]
+        phases: [accumulation]
+        accreditedOnly: false
+        citation: https://investor.vanguard.com/etf/profile/portfolio/vug
+        signupUrl: https://investor.vanguard.com/investment-products/etfs/profile/vug
+      - id: qqq
+        name: Invesco QQQ (Nasdaq-100)
+        ticker: QQQ
+        provider: Invesco
+        vehicle: ETF
+        category: Nasdaq-100 index
+        assetClass: equity
+        holds: Stocks of 100 of the largest non-financial companies listed on the Nasdaq exchange, mostly technology.
+        indexGroup: null
+        coreWeight: 1
+        expenseRatio: 0.0018
+        feeNote: null
+        minInvestment: null
+        riskTiers: [aggressive]
+        phases: [accumulation]
+        accreditedOnly: false
+        citation: https://www.invesco.com/qqq-etf/en/home.html
+        signupUrl: https://www.invesco.com/qqq-etf/en/home.html

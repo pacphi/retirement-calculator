@@ -1,0 +1,68 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: pension.cola
+name: What a pension buys as prices rise (cost-of-living rules)
+statement: Each pension plan has its own rule for yearly raises. If the raise is smaller than the rise in prices, the
+  pension buys a little less every year. The app applies each plan's rule from the first payment on and shows the
+  pension in today's dollars. A pension with no raise buys about 61% as much after 20 years of 2.5% inflation.
+code:
+  - file: src/finance/pension.js
+    exports: [pensionColaRule, colaYearlyRate, pensionRealFactor, pensionHasUnguaranteedFloor]
+inputs:
+  - pension type
+  - age when the pension starts
+  - the plan's inflation rate
+  - the yearly raise the user enters (for a pension typed in by hand)
+parameters:
+  - pension.wa-drs.cola
+  - pension.fers.cola
+  - pension.calstrs.cola
+  - pension.calpers.cola
+  - pension.tx-trs.cola
+  - pension.nystrs.cola
+  - pension.ohio-strs.cola
+  - pension.military.cola
+  - pension.generic.cola
+  - pension.generic.cola_default
+basis: rule
+rule_source:
+  url: https://www.opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined
+simplifications:
+  - One inflation rate is used for every year. Real inflation jumps around, and several rules behave differently in a
+    high-inflation year than in an average one.
+  - Raises are counted in whole years from the first payment. Plans pay them on set dates and often prorate the first
+    one.
+  - "Washington DRS: inflation above the 3% cap is banked by the plan and can be paid later. With one inflation rate the
+    bank never comes into play. The plan uses Seattle-area prices; the app uses the plan's one inflation rate."
+  - "FERS: no raise before 62, then the three-tier rule. Raises paid before 62 on disability, survivor and
+    special-provision retirements are not modeled."
+  - "CalSTRS: 2% of the starting benefit each year, not compounded. The 85% purchasing-power payments are counted by
+    default even though CalSTRS does not guarantee them; a switch in the Pension step turns them off. The app measures
+    buying power with its own inflation rate, not the California price index."
+  - "CalPERS: up to 2% a year, the rate most state and all school agencies contract for. Contracts of 3%, 4% or 5% and
+    the purchasing-power allowance are not modeled."
+  - "Texas TRS: no automatic raise. One-time increases passed by the legislature are not modeled."
+  - "NYSTRS: half of inflation, between 1% and 3%, on the first $18,000 of the pension, once age and years-retired tests
+    are met. The percentage is not rounded as the plan rounds it, and the $18,000 is treated as dollars of the year the
+    pension starts."
+  - "STRS Ohio: no automatic raise. The board may grant one in any year; those are not modeled."
+  - "Military: rises with prices every year (High-36 and the Blended Retirement System). The reduced raise under REDUX
+    and the smaller first raise for a mid-year retirement are not modeled."
+  - "A pension typed in by hand uses the yearly raise the user enters. A blank box keeps pace with prices; the box is
+    pre-filled with 0, because most private pensions have no automatic raise."
+  - The same rule is applied to a survivor's share of the pension.
+tests: [src/finance/audit-regressions.test.js, src/calculatorCore.test.js]
+referee:
+  name: null
+  status: none-exists
+  note: No outside calculator applies these rules to a constant inflation rate. Each rule was read at the plan's own page
+    (see the source on each pension.<system>.cola parameter); the arithmetic check is that a pension with no raise is
+    worth 1/1.025^20 = 61% after 20 years.
+last_verified: 2026-12-25
+verified_how: Each plan's rule was read at the plan's own page on 2026-12-25 and recorded on its parameter. The military
+  rule was read on the Department of Defense military pay site. The code was compared with those rules when it was
+  written; no outside calculator was run.
+known_issues: []
