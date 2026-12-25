@@ -310,6 +310,37 @@ Do this once the IRS and SSA have both published (usually by late November).
    change together.
 6. Add a section to `data/CHANGELOG.md` for the hand-entered values.
 
+## Recording what was looked at (evidence)
+
+"Verified" should mean one thing: someone compared the value with its source on
+a date, and can show what they looked at. A parameter can record that in an
+optional `evidence` block next to `last_verified`:
+
+```yaml
+us.fed.capital_gains.thresholds.single:
+  last_verified: 2026-12-25
+  evidence:
+    url: https://www.irs.gov/irb/2025-45_irb # the page or file that was read
+    captured: 2026-12-25 # the day it was read; not later than last_verified
+    method: summary-tool # raw-page | api-response | screenshot | summary-tool
+    quote: "the one line that shows the value" # optional, at most 300 characters
+  values:
+    2026-01-01: [49450, 545500]
+```
+
+The example shows the shape, using a value and an address that are on file. No
+record in the registry carries an `evidence` block yet (25 December 2026).
+
+- `raw-page` and `api-response` mean the publisher's own page or reply was read.
+- `screenshot` means a person captured the page.
+- `summary-tool` means a tool returned a summary with quotes from a stored copy.
+  Most values verified so far were read this way; say so honestly.
+
+The block is never required and never blocks the build when it is missing. When
+it is present the build checks it, and `docs/data/parameters.md` shows how the
+value was read under its "Last verified" date. Keep the quote to the one line
+that shows the value; do not paste a page.
+
 ## Adding a source
 
 1. Copy an existing file in `data/sources/` and rename it to the new id.
