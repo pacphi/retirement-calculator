@@ -4,7 +4,7 @@
 
 This is the record of every outside page, file and service the project reads. It says how each one is reached, what terms apply, whether a job fetches it, and how far that job has been proven. A source marked **documented** has its link on file but was not re-read on a recorded date.
 
-Data version **2026.3**, base year **2026**, released 2026-12-25.
+Data version **2026.4**, base year **2026**, released 2026-12-25.
 
 97 sources, 15 of them APIs.
 
@@ -1381,7 +1381,7 @@ Return a table: parameter id | value | effective date | quoted text | address.
 - Address: <https://www.numbeo.com/premium/commercial-license>
 - Published: Crowd-sourced and updated continuously.
 - Status: **verified**, checked 2026-12-25. Read the licence page. The place cost baskets in the registry were not compared with Numbeo, and which baskets came from Numbeo is not recorded.
-- Notes: OPEN DECISION for the owner: the app credits Numbeo for cost figures. Either confirm the app's use fits the free terms, or buy a licence, or rebuild the baskets on official indices (see bea.regional-price-parities, hud.fair-market-rents and eurostat.price-level-indices). No job will be written for this source.
+- Notes: See also numbeo.data-api, which records the terms of use, the paid Data API (a separate product from the data licence priced here) and the academic licence page. OPEN DECISION for the owner: the app credits Numbeo for cost figures. Either confirm the app's use fits the free terms, or buy a licence, or rebuild the baskets on official indices (see bea.regional-price-parities, hud.fair-market-rents and eurostat.price-level-indices). No job will be written for this source.
 - Feeds no parameter yet (reference or cross-check only).
 
 Review prompt:

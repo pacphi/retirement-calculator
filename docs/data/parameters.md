@@ -4,7 +4,7 @@
 
 Each row is one parameter: what it is, the value in effect for the base year, how far to trust it, where it came from, and when someone must look at it again. "Not verified" means nobody has compared the value with its source on a recorded date.
 
-Data version **2026.3**, base year **2026**, released 2026-12-25.
+Data version **2026.4**, base year **2026**, released 2026-12-25.
 
 275 parameters.
 

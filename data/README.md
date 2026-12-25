@@ -173,36 +173,38 @@ taxed for a person at or over this age).
 
 ## State tax tables
 
-Most numbers here are typed in by a person who read them at a source. State income tax is
-different: the app holds, for each state, a **table computed by a tax model**. The files under
-`data/params/us/states/` are generated. Do not edit them.
+Most numbers here are typed in by a person who read them at a source. State
+income tax is different: the app holds, for each state, a **table computed by a
+tax model**. The files under `data/params/us/states/` are generated. Do not edit
+them.
 
-**Why a table.** No state publishes its income tax in a form an app can read. PolicyEngine US,
-an open-source tax model, can compute it for any household. So a script asks the model about a
-fixed set of standard households and saves the answers. The app reads between those answers
-for a user's own income.
+**Why a table.** No state publishes its income tax in a form an app can read.
+PolicyEngine US, an open-source tax model, can compute it for any household. So
+a script asks the model about a fixed set of standard households and saves the
+answers. The app reads between those answers for a user's own income.
 
 **What is in a state file** (`us.state.<xx>.tax_profile`):
 
-| Field                         | Meaning                                                                                                    |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `basis`                       | `model` (computed) or `curated` (an older hand-set flat rate, in `us/state-tax.yaml`).                     |
-| `model`                       | Model name, version, the date it was run, and the newest dated rule in the model's files for that state.   |
-| `table`                       | State income tax by filing status, age band and kind of income, at each income level. One row per Social Security level. `=name` means "the same figures as that earlier block". |
-| `ssLevels`                    | The Social Security levels the rows stand for. `[0]` when Social Security never moves that state's tax.     |
-| `examples`                    | The model's exact answer for each named example household. These are the figures shown on screen.          |
-| `socialSecurityAdds`          | What Social Security adds to two example households' tax. The app shows this amount, not a yes or no.      |
-| `taxes65plus`                 | For each kind of income: `false` only when the model charges nothing on it, alone, at every level, at 65+. |
-| `wageRate`, `retireRate`      | The example worker's and the example retired couple's tax as a share of their total income. Display only.  |
+| Field                    | Meaning                                                                                                                                                                          |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `basis`                  | `model` (computed) or `curated` (an older hand-set flat rate, in `us/state-tax.yaml`).                                                                                           |
+| `model`                  | Model name, version, the date it was run, and the newest dated rule in the model's files for that state.                                                                         |
+| `table`                  | State income tax by filing status, age band and kind of income, at each income level. One row per Social Security level. `=name` means "the same figures as that earlier block". |
+| `ssLevels`               | The Social Security levels the rows stand for. `[0]` when Social Security never moves that state's tax.                                                                          |
+| `examples`               | The model's exact answer for each named example household. These are the figures shown on screen.                                                                                |
+| `socialSecurityAdds`     | What Social Security adds to two example households' tax. The app shows this amount, not a yes or no.                                                                            |
+| `taxes65plus`            | For each kind of income: `false` only when the model charges nothing on it, alone, at every level, at 65+.                                                                       |
+| `wageRate`, `retireRate` | The example worker's and the example retired couple's tax as a share of their total income. Display only.                                                                        |
 
-The income levels, age bands, example households, and the list of states that were **not**
-filled are in one shared record, `us.state.tax_model` (file `us/state-tax-model.yaml`, also
-generated). Its `assumptions` list says, in plain words, every choice the tables rest on.
+The income levels, age bands, example households, and the list of states that
+were **not** filled are in one shared record, `us.state.tax_model` (file
+`us/state-tax-model.yaml`, also generated). Its `assumptions` list says, in
+plain words, every choice the tables rest on.
 
 **How to tune it.** Everything a maintainer can change is in one readable file,
-`tools/oracles/state_tax_grid.yaml`: the tax year, the income levels, the age bands, the kinds
-of income and which model inputs they set, the example households, and which states to trust
-the model for. After a change:
+`tools/oracles/state_tax_grid.yaml`: the tax year, the income levels, the age
+bands, the kinds of income and which model inputs they set, the example
+households, and which states to trust the model for. After a change:
 
 ```bash
 ~/.venvs/nest-oracles/bin/python tools/oracles/policyengine_state.py   # asks the model (minutes)
@@ -210,24 +212,27 @@ pnpm data:state-tax                                                    # writes 
 pnpm test                                                              # includes the accuracy check
 ```
 
-The first command needs Python and the `policyengine-us` package (see the script's header). It
-writes `test/oracles/state-tax/model-output.json`, the model's raw answers. The second turns
-that file into the state files. A test fails if the two ever disagree.
+The first command needs Python and the `policyengine-us` package (see the
+script's header). It writes `test/oracles/state-tax/model-output.json`, the
+model's raw answers. The second turns that file into the state files. A test
+fails if the two ever disagree.
 
-**Which states are filled.** For each state the script records the newest dated rule in the
-model's own files. A state is filled only when that year is at least `require_rule_year`
-(today: the tax year). States with no income tax are always filled; the model returns zero.
-Any other state gets no numbers. To accept an older state, confirm at that state's revenue
-department that the law has not changed, write the reason, date and page under
-`accepted_older` in the grid file, and re-run.
+**Which states are filled.** For each state the script records the newest dated
+rule in the model's own files. A state is filled only when that year is at least
+`require_rule_year` (today: the tax year). States with no income tax are always
+filled; the model returns zero. Any other state gets no numbers. To accept an
+older state, confirm at that state's revenue department that the law has not
+changed, write the reason, date and page under `accepted_older` in the grid
+file, and re-run.
 
 **What the table cannot do.** It is an estimate of an estimate. The list is in
-`data/formulas/tax.residence.yaml` and on the "How we calculate" page. The measured gap
-between the app's reading and the model, on 1,840 mixed-income households, is in
-`test/oracles/state-tax/README.md`.
+`data/formulas/tax.residence.yaml` and on the "How we calculate" page. The
+measured gap between the app's reading and the model, on 1,840 mixed-income
+households, is in `test/oracles/state-tax/README.md`.
 
-**Property tax** is separate: `us.state.property_tax_rates` in `us/state-tax.yaml` holds an
-unverified rate for 15 states. Other states have none and the app says so.
+**Property tax** is separate: `us.state.property_tax_rates` in
+`us/state-tax.yaml` holds an unverified rate for 15 states. Other states have
+none and the app says so.
 
 ## A source, field by field
 
@@ -235,33 +240,34 @@ Each file in `data/sources/` describes one place numbers come from: a web page,
 a file or an API. This is the record of every outside service the project
 touches.
 
-| Field            | Meaning                                                                                         |
-| ---------------- | ----------------------------------------------------------------------------------------------- |
-| `id`             | Must match the file name. Parameters point at it.                                               |
-| `publisher`      | Who publishes it. Shown to users.                                                               |
-| `name`           | What it is called.                                                                              |
-| `kind`           | `api`, `web-page`, `file` or `manual`.                                                          |
-| `url`            | The page a person would open.                                                                   |
-| `docs`           | The API's documentation page (required for an API).                                             |
-| `endpoint`       | The API address the job calls (required for an API).                                            |
-| `auth`           | `type`: `none`, `api-key` or `token`. `env`: the name of the secret. `renewal`: how often.      |
-| `limits`         | Rate limits, in the publisher's words.                                                          |
-| `terms`          | Licence or terms of use.                                                                        |
-| `attribution`    | Exact wording the publisher requires, if any. The app prints it.                                |
-| `tier`           | Default tier of the numbers it feeds.                                                           |
-| `cadence`        | How often it changes.                                                                           |
-| `release_timing` | When in the year it is published.                                                               |
-| `job`            | Path of the fetch job under `tools/refresh/`, or `null` when a person does the reading.         |
-| `job_status`     | `live-tested`, `fixture-tested` or `untested`. Required when `job` is set.                      |
-| `job_config`     | Settings the job reads: which series or countries to fetch and the parameter each one feeds.    |
-| `signup`         | How to get the key. Required when `auth.type` is not `none`. See "A key, field by field".       |
-| `probes`         | Optional. Documented requests to send once, to record a real response before a job is written.  |
-| `paid_api`       | Optional. One plain sentence when the publisher sells an API this project does not use.         |
-| `notes`          | Anything a maintainer should know: quirks, open decisions, what the source is not good for.     |
-| `status`         | `verified` (read and compared on the `checked` date) or `documented` (link recorded, not read). |
-| `checked`        | Date of the last check. Required when `status` is `verified`.                                   |
-| `checked_how`    | One sentence saying what was actually checked. Be exact about what was not.                     |
-| `prompt`         | The instruction to give a research assistant, human or AI, when this source is reviewed.        |
+| Field            | Meaning                                                                                                                                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`             | Must match the file name. Parameters point at it.                                                                                                                                                                      |
+| `publisher`      | Who publishes it. Shown to users.                                                                                                                                                                                      |
+| `name`           | What it is called.                                                                                                                                                                                                     |
+| `kind`           | `api`, `web-page`, `file` or `manual`.                                                                                                                                                                                 |
+| `url`            | The page a person would open.                                                                                                                                                                                          |
+| `docs`           | The API's documentation page (required for an API).                                                                                                                                                                    |
+| `endpoint`       | The API address the job calls (required for an API).                                                                                                                                                                   |
+| `auth`           | `type`: `none`, `api-key` or `token`. `env`: the name of the secret. `renewal`: how often.                                                                                                                             |
+| `limits`         | Rate limits, in the publisher's words.                                                                                                                                                                                 |
+| `terms`          | Licence or terms of use.                                                                                                                                                                                               |
+| `attribution`    | Exact wording the publisher requires, if any. The app prints it.                                                                                                                                                       |
+| `tier`           | Default tier of the numbers it feeds.                                                                                                                                                                                  |
+| `cadence`        | How often it changes.                                                                                                                                                                                                  |
+| `release_timing` | When in the year it is published.                                                                                                                                                                                      |
+| `job`            | Path of the fetch job under `tools/refresh/`, or `null` when a person does the reading.                                                                                                                                |
+| `job_status`     | `live-tested`, `fixture-tested` or `untested`. Required when `job` is set.                                                                                                                                             |
+| `job_config`     | Settings the job reads: which series or countries to fetch and the parameter each one feeds.                                                                                                                           |
+| `signup`         | How to get the key. Required when `auth.type` is not `none`. See "A key, field by field".                                                                                                                              |
+| `probes`         | Optional. Documented requests to send once, to record a real response before a job is written.                                                                                                                         |
+| `paid_api`       | Optional. One plain sentence when the publisher sells an API this project does not use.                                                                                                                                |
+| `notes`          | Anything a maintainer should know: quirks, open decisions, what the source is not good for.                                                                                                                            |
+| `status`         | `verified` (read and compared on the `checked` date) or `documented` (link recorded, not read).                                                                                                                        |
+| `checked`        | Date of the last check. Required when `status` is `verified`.                                                                                                                                                          |
+| `checked_how`    | One sentence saying what was actually checked. Be exact about what was not.                                                                                                                                            |
+| `prompt`         | The instruction to give a research assistant, human or AI, when this source is reviewed.                                                                                                                               |
+| `federation`     | Optional, for cost-of-living sources: `level` (country, city, region), `coverage`, `measures`, `for_whom`, `role` (primary, cross-check, not usable) and `basket_use`. See `docs/design/cost-of-living-federation.md`. |
 
 `job_status` says how far a job has been proven, and it must be true:
 
@@ -439,19 +445,19 @@ roll it:
 
 ## Commands
 
-| Command             | What it does                                                            |
-| ------------------- | ----------------------------------------------------------------------- |
-| `pnpm data:build`   | Validate numbers, sources and formula records; rebuild the built file.  |
-| `pnpm data:check`   | Fail if the built file does not match the YAML (used in CI).            |
-| `pnpm data:docs`    | Regenerate the pages under `docs/data/`.                                |
-| `pnpm data:stale`   | List numbers past their review date or never verified.                  |
-| `pnpm data:freeze`  | Copy today's data to the frozen test fixture. Do this on purpose only.  |
-| `pnpm data:refresh` | Run the fetch jobs, check what they propose, write what passes.         |
-| `pnpm data:impact`  | Show what a data change does to the sample households.                  |
-| `pnpm data:delta`   | Report what changed since the previous release (or `-- --since <ref>`). |
-| `pnpm data:release` | Save the snapshot of the current data version under `data/releases/`.   |
-| `pnpm data:secrets` | Load keys from `.env.data-keys` into GitHub Actions secrets.            |
-| `pnpm data:watch`   | Report source pages whose wording changed since the last check.         |
-| `pnpm test:data`    | Check the live data: schema, bounds, and that the engine still runs.    |
-| `pnpm test:oracles` | Run only the referee tests under `test/oracles/`.                       |
+| Command               | What it does                                                              |
+| --------------------- | ------------------------------------------------------------------------- |
+| `pnpm data:build`     | Validate numbers, sources and formula records; rebuild the built file.    |
+| `pnpm data:check`     | Fail if the built file does not match the YAML (used in CI).              |
+| `pnpm data:docs`      | Regenerate the pages under `docs/data/`.                                  |
+| `pnpm data:stale`     | List numbers past their review date or never verified.                    |
+| `pnpm data:freeze`    | Copy today's data to the frozen test fixture. Do this on purpose only.    |
+| `pnpm data:refresh`   | Run the fetch jobs, check what they propose, write what passes.           |
+| `pnpm data:impact`    | Show what a data change does to the sample households.                    |
+| `pnpm data:delta`     | Report what changed since the previous release (or `-- --since <ref>`).   |
+| `pnpm data:release`   | Save the snapshot of the current data version under `data/releases/`.     |
+| `pnpm data:secrets`   | Load keys from `.env.data-keys` into GitHub Actions secrets.              |
+| `pnpm data:watch`     | Report source pages whose wording changed since the last check.           |
+| `pnpm test:data`      | Check the live data: schema, bounds, and that the engine still runs.      |
+| `pnpm test:oracles`   | Run only the referee tests under `test/oracles/`.                         |
 | `pnpm data:state-tax` | Rewrite the state tax files from the model's saved answers, then rebuild. |

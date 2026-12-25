@@ -32,7 +32,7 @@ status: verified
 checked: 2026-12-25
 checked_how: Read the licence page. The place cost baskets in the registry were not compared with Numbeo, and
   which baskets came from Numbeo is not recorded.
-notes: "OPEN DECISION for the owner: the app credits Numbeo for cost figures. Either confirm the app's use
+notes: "See also numbeo.data-api, which records the terms of use, the paid Data API (a separate product from the data licence priced here) and the academic licence page. OPEN DECISION for the owner: the app credits Numbeo for cost figures. Either confirm the app's use
   fits the free terms, or buy a licence, or rebuild the baskets on official indices (see
   bea.regional-price-parities, hud.fair-market-rents and eurostat.price-level-indices). No job will be written
   for this source."
