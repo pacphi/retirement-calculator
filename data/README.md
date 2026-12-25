@@ -160,6 +160,64 @@ change it. Add a record only for a plan you have checked at the source.
 `taxesTradWithdrawal`, `propertyTaxRate`, and the optional `ssExemptFromAge` (Social Security
 is not taxed for a person at or over this age).
 
+## State tax tables
+
+Most numbers here are typed in by a person who read them at a source. State income tax is
+different: the app holds, for each state, a **table computed by a tax model**. The files under
+`data/params/us/states/` are generated. Do not edit them.
+
+**Why a table.** No state publishes its income tax in a form an app can read. PolicyEngine US,
+an open-source tax model, can compute it for any household. So a script asks the model about a
+fixed set of standard households and saves the answers. The app reads between those answers
+for a user's own income.
+
+**What is in a state file** (`us.state.<xx>.tax_profile`):
+
+| Field                         | Meaning                                                                                                    |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `basis`                       | `model` (computed) or `curated` (an older hand-set flat rate, in `us/state-tax.yaml`).                     |
+| `model`                       | Model name, version, the date it was run, and the newest dated rule in the model's files for that state.   |
+| `table`                       | State income tax by filing status, age band and kind of income, at each income level. One row per Social Security level. `=name` means "the same figures as that earlier block". |
+| `ssLevels`                    | The Social Security levels the rows stand for. `[0]` when Social Security never moves that state's tax.     |
+| `examples`                    | The model's exact answer for each named example household. These are the figures shown on screen.          |
+| `socialSecurityAdds`          | What Social Security adds to two example households' tax. The app shows this amount, not a yes or no.      |
+| `taxes65plus`                 | For each kind of income: `false` only when the model charges nothing on it, alone, at every level, at 65+. |
+| `wageRate`, `retireRate`      | The example worker's and the example retired couple's tax as a share of their total income. Display only.  |
+
+The income levels, age bands, example households, and the list of states that were **not**
+filled are in one shared record, `us.state.tax_model` (file `us/state-tax-model.yaml`, also
+generated). Its `assumptions` list says, in plain words, every choice the tables rest on.
+
+**How to tune it.** Everything a maintainer can change is in one readable file,
+`tools/oracles/state_tax_grid.yaml`: the tax year, the income levels, the age bands, the kinds
+of income and which model inputs they set, the example households, and which states to trust
+the model for. After a change:
+
+```bash
+~/.venvs/nest-oracles/bin/python tools/oracles/policyengine_state.py   # asks the model (minutes)
+pnpm data:state-tax                                                    # writes the state files, rebuilds
+pnpm test                                                              # includes the accuracy check
+```
+
+The first command needs Python and the `policyengine-us` package (see the script's header). It
+writes `test/oracles/state-tax/model-output.json`, the model's raw answers. The second turns
+that file into the state files. A test fails if the two ever disagree.
+
+**Which states are filled.** For each state the script records the newest dated rule in the
+model's own files. A state is filled only when that year is at least `require_rule_year`
+(today: the tax year). States with no income tax are always filled; the model returns zero.
+Any other state gets no numbers. To accept an older state, confirm at that state's revenue
+department that the law has not changed, write the reason, date and page under
+`accepted_older` in the grid file, and re-run.
+
+**What the table cannot do.** It is an estimate of an estimate. The list is in
+`data/formulas/tax.residence.yaml` and on the "How we calculate" page. The measured gap
+between the app's reading and the model, on 1,840 mixed-income households, is in
+`test/oracles/state-tax/README.md`.
+
+**Property tax** is separate: `us.state.property_tax_rates` in `us/state-tax.yaml` holds an
+unverified rate for 15 states. Other states have none and the app says so.
+
 ## A source, field by field
 
 Each file in `data/sources/` describes one place numbers come from: a web page, a file or an
@@ -326,3 +384,4 @@ naming the issue. When the fix lands, change `it.fails` to `it` in the same pull
 | `pnpm data:watch`  | Report source pages whose wording changed since the last check.          |
 | `pnpm test:data`   | Check the live data: schema, bounds, and that the engine still runs.     |
 | `pnpm test:oracles` | Run only the referee tests under `test/oracles/`.                       |
+| `pnpm data:state-tax` | Rewrite the state tax files from the model's saved answers, then rebuild. |

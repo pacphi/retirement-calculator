@@ -19,24 +19,35 @@ limits: null
 terms: A package index listing seen in search results gives the licence as AGPL-3.0. Confirm on the project
   page before bundling any of its code or data.
 attribution: null
-tier: B
-cadence: ad-hoc
-release_timing: Released often; pin a version when generating test cases.
+tier: C
+cadence: yearly
+release_timing: Released often. Re-run the state tables once a year after states publish the new year's rules,
+  and pin the version each time.
 job: null
-status: documented
-checked: null
-checked_how: Not opened in this session. It is installed from the Python package index and run locally, so
-  there is no service to call.
-notes: Used as an outside referee for tax formulas (see the formula workstream), not as a source of registry values.
+status: verified
+checked: 2026-12-25
+checked_how: "Installed policyengine-us 2.276.19 (policyengine-core 3.50.3) from the Python package index and
+  ran it locally on 2026-12-25. It computed federal tax for 204 and 64 test households
+  (test/oracles/federal-tax) and state income tax for about 107,000 standard households in 46 states
+  (test/oracles/state-tax/model-output.json). For each state the newest dated rule in the package's own
+  parameter files was recorded. NOT done: no state's result was compared with that state's own forms or tax
+  calculator, the project's website and licence page were not opened, and the model's state rules were not
+  read line by line."
+notes: "Two uses. (1) Referee for the federal tax formulas: its answers are test vectors the app's own code
+  must match. (2) SOURCE of the state income tax tables (us.state.<xx>.tax_profile): there the app has no code
+  of its own, so the model cannot also be the referee. The state tables are estimates labeled with this
+  model's version. Settings: tools/oracles/state_tax_grid.yaml. Scripts:
+  tools/oracles/policyengine_federal.py, policyengine_capital_gains.py, policyengine_state.py."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 
   Source: PolicyEngine US (open-source tax and benefit model) (PolicyEngine)
 
-  Open: https://pypi.org/project/policyengine-us/
+  Open: https://pypi.org/project/policyengine-us/ and the project's own repository and licence page
 
-  Find: the version used, and for each test household the federal tax, standard deduction and taxable Social
-  Security it computes
+  Find: the newest released version and its date; the licence; and, for each state the registry lists under
+  us.state.tax_model "notFilled", whether the newest version now carries that state's income tax rules for the
+  registry's tax year
 
   Rules:
 
@@ -52,3 +63,7 @@ prompt: >
   5. Say which period each value applies to.
 
   Return a table: parameter id | value | effective date | quoted text | address.
+
+  Then, for three states of your choice, work one of the registry's example households through that state
+  revenue department's own form or calculator and report the state's figure next to the table's figure. Do not
+  adjust the table to match; report the difference.

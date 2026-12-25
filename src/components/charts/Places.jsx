@@ -50,7 +50,15 @@ function computeResidenceTaxNote(locName, stateCode, steadyIncomeMix) {
     || null;
   if (!profile) return null;
 
-  const { ss = 0, ssTaxablePortion, pension = 0, deferredWithdrawal = 0 } = steadyIncomeMix || {};
+  const { ss = 0, ssTaxablePortion, pension = 0, deferredWithdrawal = 0, residenceTax } = steadyIncomeMix || {};
+  if (profile.basis === "model") {
+    // A state filled from the tax model: quote the engine's own steady-year figure.
+    if (residenceTax == null) return null;
+    if (!profile.hasIncomeTax) return `${profile.name} has no state income tax on your SS, pension, or withdrawals.`;
+    return residenceTax > 0
+      ? `${profile.name}: about $${Math.round(residenceTax).toLocaleString("en-US")} a year in state income tax on your retirement income (an estimate read from a tax model's table).`
+      : null;
+  }
   const tax = residenceTaxForYear(profile, {
     isRetirement: true,
     ss,

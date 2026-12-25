@@ -1,6 +1,8 @@
 import { C } from "../theme.js";
 import { Field, NumberInput, Select, Segmented, Section } from "../atoms/index.jsx";
 import { LOCATIONS, RMD_PENALTY, RMD_START_AGE, TAX_YEAR, US_STATE_TAX } from "../../retirementData.js";
+import { workStateNote } from "../stateTaxText.js";
+import { TrustBadge, WhereFrom, stateTaxId } from "../provenance/index.jsx";
 import { rmdStartAge } from "../../calculatorCore.js";
 import { usd0 } from "../format.js";
 
@@ -69,14 +71,8 @@ function TotalReplacementField({ incomeHH, targetPct, retireHousingAnnual, onTar
 export function Household({ s, set, deferredMode, onDeferredModeChange, incomeHH, retireHousingAnnual = 0 }) {
   const workProfile = s.workLoc ? US_STATE_TAX[s.workLoc] : null;
 
-  // Plain-language summary for the work state (wage-tax face only).
-  function workProfileNote(p, name) {
-    if (!p) return null;
-    if (p.wageRate === 0) return `${name}: no wage income tax while working here.`;
-    return `${name}: ~${(p.wageRate * 100).toFixed(2)}% state wage tax applied to employment income before retirement.`;
-  }
-
-  const workNote = workProfile ? workProfileNote(workProfile, workProfile.name) : null;
+  // Plain-language summary for the work state (see stateTaxText.js).
+  const workNote = workStateNote(workProfile);
 
   const selectStyle = {
     width: "100%", boxSizing: "border-box", padding: "9px 11px",
@@ -98,7 +94,7 @@ export function Household({ s, set, deferredMode, onDeferredModeChange, incomeHH
 
       <Field
         label="Where you live & earn now"
-        hint="Your US state while employed. Sets the wage-tax rate applied to employment income before retirement."
+        hint="Your US state while you work. It sets the state income tax on your pay before you retire."
       >
         <select
           aria-label="Where you live and earn now"
@@ -122,7 +118,8 @@ export function Household({ s, set, deferredMode, onDeferredModeChange, incomeHH
             padding: "8px 10px", background: "var(--surface-2)", borderRadius: 8,
           }}
         >
-          {workNote}
+          {workNote}<TrustBadge id={stateTaxId(s.workLoc)} />
+          <WhereFrom ids={[stateTaxId(s.workLoc), "us.state.tax_model"]} label="Where the state tax figure comes from" style={{ marginTop: 4 }} />
         </div>
       )}
       <div style={{ display:"flex", marginBottom:8 }}>

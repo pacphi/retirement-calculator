@@ -282,7 +282,7 @@ actuarial guidance).
 
 A US citizen owes **US federal** income tax everywhere (always modeled). On top of that, the model applies a single **additional effective rate** on taxable income, defaulting to the selected location (overrideable in Advanced):
 
-- **US states:** the effective state income-tax rate on retirement income (pension + IRA withdrawals). Most states exempt Social Security; some exempt pensions.
+- **US states (location presets):** the table below is a rough effective rate for a *group* of states used by the location presets. When a specific state is picked, its income tax is instead read from a table computed with **[PolicyEngine US](https://pypi.org/project/policyengine-us/)** (an open-source tax model; version and run date are stored with each state's figures). Those figures are estimates, not the states' own worksheets: see `docs/data/formulas.md` ("State tax, or tax where you live abroad") and `test/oracles/state-tax/README.md`. The Colorado rule for Social Security was checked against the **[Colorado Department of Revenue — Income Tax Topics: Social Security, Pensions and Annuities](https://tax.colorado.gov/sites/tax/files/documents/ITT_Social_Security_Pensions_and_Annuities_Jan_2025.pdf)** **(primary)**.
 - **Foreign:** the *net-of-treaty/Foreign-Tax-Credit* additional burden. The FTC (IRS Form 1116) and tax treaties mean a US citizen abroad effectively pays the **higher** of US vs. local tax, **not both** — so treaty-favorable regimes land near 0 additional, and only locations whose effective rate on pension income exceeds the US federal rate carry a positive additional rate.
 
 | Location | Additional rate beyond US federal | Basis |

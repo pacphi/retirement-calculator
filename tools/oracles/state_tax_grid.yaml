@@ -1,0 +1,125 @@
+# State income tax tables: what gets computed, and for which households.
+#
+# The app does not hold each state's tax law. It holds a small table per state that says how
+# much state income tax a few standard households owe, computed with PolicyEngine US (an
+# open-source tax model). The app then reads between the table's points for a user's own
+# income. This file defines the points. Change it, then run:  pnpm data:state-tax
+#
+# Everything here is a CHOICE, not a fact. Each choice is listed in the output's
+# "assumptions" so the app and docs/data/formulas.md can show it.
+
+tax_year: 2026
+
+# --- Which states to trust the model for ------------------------------------------------
+# For every state the script records the newest dated rule in the model's own files. A state
+# is filled from the model only when that year is at least `require_rule_year`. States with
+# no income tax have no files and are always filled (the model returns zero).
+#
+# A newer date shows the state's files were updated for that year. It does not prove every
+# change is in the model. An older date does not prove the model is wrong either: many state
+# rules are fixed dollars that have not changed. So an older state can be accepted here, but
+# only with a written reason and the official page that was checked.
+require_rule_year: 2026
+accepted_older: {}
+#  XX:
+#    reason: What was confirmed, in one sentence.
+#    checked: 2026-12-25
+#    url: https://...
+
+# --- Households ------------------------------------------------------------------------
+# Age bands. Each band is computed at its YOUNGEST age (the first band at 50), and in a couple
+# both people are that age. So a tax break that starts partway through a band (say at 59 and
+# a half, or at 67) is not counted for anyone in that band: the table errs toward MORE tax.
+# The band edges sit at the ages state rules most often use (55, 60, 62, 65).
+ages:
+  under55: {from: 0, modeled_at: 50, label: under 55}
+  age55to59: {from: 55, modeled_at: 55, label: 55 to 59}
+  age60to61: {from: 60, modeled_at: 60, label: 60 or 61}
+  age62to64: {from: 62, modeled_at: 62, label: 62 to 64}
+  age65plus: {from: 65, modeled_at: 65, label: 65 or older}
+
+# Yearly income, all of one type, in dollars of the tax year. Zero is always computed too.
+income_levels: [10000, 20000, 35000, 50000, 75000, 100000, 150000, 250000]
+
+# Yearly Social Security for the household, on top of the income above.
+social_security_levels: [0, 20000, 45000, 90000]
+
+# If adding Social Security never moves a state's tax by more than this many dollars for any
+# household on the grid, that state's table leaves Social Security out (it stays one layer
+# deep instead of four). Small side effects below this line are dropped.
+social_security_min_effect: 100
+
+# Each income type and the model inputs it sets (1 = the full amount).
+income_types:
+  wages:
+    label: Wages
+    set: {employment_income: 1}
+  publicPension:
+    label: State or local government pension
+    set: {taxable_public_pension_income: 1}
+  federalPension:
+    label: Federal civilian pension (FERS)
+    set: {taxable_public_pension_income: 1, taxable_federal_pension_income: 1}
+  military:
+    label: Military retired pay
+    set: {military_retirement_pay: 1}
+  privatePension:
+    label: Private employer pension
+    set: {taxable_private_pension_income: 1}
+  ira:
+    label: Withdrawals from a pre-tax IRA or 401(k)
+    set: {taxable_ira_distributions: 1}
+  other:
+    label: Other ordinary income (modeled as taxable interest)
+    set: {taxable_interest_income: 1}
+
+# In a couple, who has the money. The app does not know, so this is fixed.
+couples:
+  income_holder: first        # all wages, pensions and withdrawals belong to one spouse
+  social_security: even       # Social Security is split half and half
+
+# --- The accuracy check ------------------------------------------------------------------
+# Households with MIXED income that are not on the grid. The model's answer for each is saved
+# and a test compares the app's table estimate with it. Fixed seed: same households each run.
+holdout:
+  seed: 20261225
+  per_state: 40
+
+# A few named households, computed exactly, for the examples shown on screen and in the docs.
+reference_households:
+  worker:
+    label: Single worker, age 45, $100,000 in wages
+    status: single
+    ages: [45]
+    income: {wages: 100000}
+    social_security: 0
+  retiredCouple:
+    label: "Retired couple, both 67: $40,000 government pension, $30,000 from an IRA, $40,000 Social Security"
+    status: married
+    ages: [67, 67]
+    income: {publicPension: 40000, ira: 30000}
+    social_security: 40000
+  retiredSingle:
+    label: "Retired single person, 67: $20,000 private pension, $20,000 from an IRA, $24,000 Social Security"
+    status: single
+    ages: [67]
+    income: {privatePension: 20000, ira: 20000}
+    social_security: 24000
+  retiredCoupleNoSocialSecurity:
+    label: "The same retired couple without Social Security (to show what Social Security adds)"
+    status: married
+    ages: [67, 67]
+    income: {publicPension: 40000, ira: 30000}
+    social_security: 0
+  retiredSingleNoSocialSecurity:
+    label: "The same retired single person without Social Security"
+    status: single
+    ages: [67]
+    income: {privatePension: 20000, ira: 20000}
+    social_security: 0
+  earlyRetiredCouple:
+    label: "Couple, both 62, living on $60,000 a year from an IRA"
+    status: married
+    ages: [62, 62]
+    income: {ira: 60000}
+    social_security: 0

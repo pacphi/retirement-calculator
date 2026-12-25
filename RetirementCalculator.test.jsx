@@ -3,6 +3,7 @@ import { fireEvent, render, screen, within, waitFor } from "@testing-library/rea
 import userEvent from "@testing-library/user-event";
 import RetirementCalculator, { mcSummaryLines } from "./RetirementCalculator.jsx";
 import { DATA_RELEASED, staleSummary } from "./src/data/registry.js";
+import { US_STATE_TAX, US_STATES_WITHOUT_PROFILE } from "./src/retirementData.js";
 
 vi.mock("recharts", () => {
   const Chart = ({ children }) => <div>{children}</div>;
@@ -789,13 +790,40 @@ describe("RetirementPlace step (Step 5 — Wave 2.5 Task 3a)", () => {
     expect(screen.getByText(/Texas.*no state income tax/i)).toBeInTheDocument();
   });
 
-  it("shows a typed-rate note when CA is selected", async () => {
+  it("shows the tax model's example households, labeled an estimate, when CA is selected", async () => {
     const user = userEvent.setup();
     render(<RetirementCalculator />);
     await gotoStep(user, /retiring to/i);
     const select = screen.getByLabelText(/retirement state/i);
     await user.selectOptions(select, "CA");
-    expect(screen.getByText(/California.*effective state income tax/i)).toBeInTheDocument();
+    const note = screen.getByRole("note", { name: /state income tax for the state you picked/i });
+    expect(within(note).getByText(/California, from a tax model's table/i)).toBeInTheDocument();
+    expect(within(note).getByText(/Retired couple, both 67.*a year in state income tax/i)).toBeInTheDocument();
+    expect(within(note).getByText(/Computed with PolicyEngine US .* An estimate, not the state's own worksheet/i)).toBeInTheDocument();
+    expect(within(note).getByText("Estimate")).toBeInTheDocument();
+    expect(within(note).getByRole("button", { name: /where the state tax figures come from/i })).toBeInTheDocument();
+  });
+
+  it("offers every state that has a profile, and names the ones it cannot offer", async () => {
+    const user = userEvent.setup();
+    render(<RetirementCalculator />);
+    await gotoStep(user, /retiring to/i);
+    const select = screen.getByLabelText(/retirement state/i);
+    const names = within(select).getAllByRole("option").map((o) => o.textContent);
+    for (const name of ["Alaska", "Colorado", "District of Columbia", "Oregon", "Wyoming", "Illinois", "Pennsylvania"]) expect(names).toContain(name);
+    expect(names).toHaveLength(Object.keys(US_STATE_TAX).length + 1); // plus the blank choice
+    for (const m of Object.values(US_STATES_WITHOUT_PROFILE)) {
+      expect(names).not.toContain(m.name);
+      expect(screen.getByText(new RegExp(`Not offered yet.*${m.name}`))).toBeInTheDocument();
+    }
+  });
+
+  it("says so when a hand-set flat rate, not the tax model, is behind a state", async () => {
+    const user = userEvent.setup();
+    render(<RetirementCalculator />);
+    await gotoStep(user, /retiring to/i);
+    await user.selectOptions(screen.getByLabelText(/retirement state/i), "IL");
+    expect(screen.getByText(/Illinois.*hand-set flat rate, not from the tax model/i)).toBeInTheDocument();
   });
 
   it("renders the relocation-year input with an accessible label", async () => {

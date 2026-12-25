@@ -6,7 +6,7 @@ This is the record of every outside page, file and service the project reads. It
 
 Data version **2026.3**, base year **2026**, released 2026-12-25.
 
-93 sources, 14 of them APIs.
+94 sources, 14 of them APIs.
 
 ## At a glance
 
@@ -28,6 +28,7 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | [Marketplace API (HealthCare.gov plans and premium estimates)](https://developer.cms.gov/marketplace-api/)<br>`cms.marketplace-api` | Centers for Medicare & Medicaid Services | api | A | yearly | none (read by a person) | verified | 2026-12-25 |
 | [National Health Expenditure projections](https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/projected)<br>`cms.nhe-projections` | Centers for Medicare & Medicaid Services, Office of the Actuary | file | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Medicare Parts A and B premiums and deductibles (yearly fact sheet)](https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles)<br>`cms.part-b-premium` | Centers for Medicare & Medicaid Services | web-page | B | yearly | none (read by a person) | documented | — |
+| [Income Tax Topics: Social Security, Pensions and Annuities](https://tax.colorado.gov/sites/tax/files/documents/ITT_Social_Security_Pensions_and_Annuities_Jan_2025.pdf)<br>`co-dor.social-security-pensions` | Colorado Department of Revenue | file | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Overseas cost-of-living allowance index by location](https://www.travel.dod.mil/Allowances/Overseas-Cost-of-Living-Allowance/Overseas-COLA-Tables/)<br>`dod.overseas-cola` | U.S. Department of Defense, Defense Travel Management Office | web-page | C | monthly | none (read by a person) | verified | 2026-12-25 |
 | [Military retired pay and COLA](https://militarypay.defense.gov/pay/retirement)<br>`dod.retired-pay-cola` | US Department of Defense | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [EIU Worldwide Cost of Living (commercial)](https://www.eiu.com)<br>`eiu.worldwide-cost-of-living` | Economist Intelligence Unit | web-page | C | yearly | none (read by a person) | documented | — |
@@ -66,7 +67,7 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | [FERS computation and eligibility](https://www.opm.gov/retirement-center/fers-information/computation/)<br>`opm.fers` | OPM | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [How the cost-of-living adjustment is determined](https://opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined)<br>`opm.fers-cola` | OPM | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [FERS eligibility](https://www.opm.gov/retirement-center/fers-information/eligibility/)<br>`opm.fers-eligibility` | OPM | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
-| [PolicyEngine US (open-source tax and benefit model)](https://pypi.org/project/policyengine-us/)<br>`policyengine.us` | PolicyEngine | manual | B | ad-hoc | none (read by a person) | documented | — |
+| [PolicyEngine US (open-source tax and benefit model)](https://pypi.org/project/policyengine-us/)<br>`policyengine.us` | PolicyEngine | manual | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Minimum wage announcement for 2026](https://portugal.gov.pt/en/gc25/communication/news/government-increases-minimum-wage-to-920-euros-in-2026)<br>`portugal-gov.minimum-wage` | Government of Portugal | web-page | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Public Plans Database API](https://publicplansdata.org/public-plans-database/api/)<br>`ppd.public-plans-data` | Public Plans Data (Center for Retirement Research at Boston College and partners) | api | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Mutual fund prospectus risk/return summary data sets](https://www.sec.gov/data-research/sec-markets-data/mutual-fund-prospectus-riskreturn-summary-data-sets)<br>`sec.mutual-fund-risk-return` | U.S. Securities and Exchange Commission | file | A | monthly | none (read by a person) | verified | 2026-12-25 |
@@ -147,6 +148,7 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | `cms.marketplace-api` | The API is designed for live access by front-end applications. It is not designed to be scraped or used to extract the whole data set. | — |
 | `cms.nhe-projections` | US government work; no licence stated or needed on the pages read. | — |
 | `cms.part-b-premium` | US government work; no licence stated or needed on the pages read. | — |
+| `co-dor.social-security-pensions` | State government publication. | — |
 | `dod.overseas-cola` | US government work; no licence statement was found on the page read. | — |
 | `dod.retired-pay-cola` | US government work; no licence needed. | — |
 | `eiu.worldwide-cost-of-living` | Commercial subscription product (per an EIU report seen in search results). Terms not read. | — |
@@ -259,7 +261,7 @@ Return a table: parameter id | value | effective date | quoted text | address.
 - Publisher: AARP
 - Address: <https://www.aarp.org/social-security/faq/which-states-do-not-tax-benefits/>
 - Published: Updated as state laws change
-- Status: **verified**, checked 2026-12-25. The December 2026 audit read the Colorado entry: residents 65 and older can deduct all of their federally taxed Social Security. This is a secondary source; replace it with the Colorado Department of Revenue page when next reviewed. Rules for Coloradans under 65 were not checked.
+- Status: **verified**, checked 2026-12-25. The December 2026 audit read the Colorado entry: residents 65 and older can deduct all of their federally taxed Social Security. A secondary source. For Colorado it has since been replaced by the Colorado Department of Revenue's own publication (source co-dor.social-security-pensions), and no registry value rests on this page any more.
 - Feeds no parameter yet (reference or cross-check only).
 
 Review prompt:
@@ -616,6 +618,32 @@ You are checking one source for the Nest & Next retirement calculator.
 Source: Medicare Parts A and B premiums and deductibles (yearly fact sheet) (Centers for Medicare & Medicaid Services)
 Open: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 Find: the standard monthly Part B premium and the yearly Part B deductible for the newest year, and the release date
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Income Tax Topics: Social Security, Pensions and Annuities
+
+- Id: `co-dor.social-security-pensions` (file `data/sources/co-dor.social-security-pensions.yaml`)
+- Publisher: Colorado Department of Revenue
+- Address: <https://tax.colorado.gov/sites/tax/files/documents/ITT_Social_Security_Pensions_and_Annuities_Jan_2025.pdf>
+- Published: Reissued when the rules change; the copy read is marked 'Revised January 2025'.
+- Status: **verified**, checked 2026-12-25. Read on 2026-12-25 through a web fetch tool, which returns a summary of a stored copy of the PDF, not the raw file. It says: from tax year 2022, people 65 or older subtract all Social Security included in federal taxable income; people 55 to 64 subtract up to $20,000, or all of it from tax year 2025 when adjusted gross income is no more than $75,000 (single) or $95,000 (joint); the pension and annuity subtraction is limited to $20,000 (under 65) or $24,000 (65 or older), and any Social Security subtracted uses up that room. The copy is the January 2025 revision; no later revision was looked for, so a change for tax year 2026 would not be seen here. Used only to check the Colorado state tax table (computed with PolicyEngine US), which agrees with it: test/oracles/state-tax.test.js.
+- Notes: A cross-check, not the source of a registry value. Replaces the AARP page the December 2026 audit used for the Colorado rule.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Income Tax Topics: Social Security, Pensions and Annuities (Colorado Department of Revenue)
+Open: https://tax.colorado.gov/individual-income-tax-guide and find the newest revision of "Income Tax Topics: Social Security, Pensions and Annuities"
+Find: for the registry's tax year, the Social Security subtraction for people 65 or older and for people 55 to 64 (dollar limit and any income condition), the pension and annuity subtraction limits by age, and how the two share one limit
 Rules:
 1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
 2. For each value give the sentence, table row or response field it came from, the address, and today's date.
@@ -1597,18 +1625,18 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 - Id: `policyengine.us` (file `data/sources/policyengine.us.yaml`)
 - Publisher: PolicyEngine
 - Address: <https://pypi.org/project/policyengine-us/>
-- Published: Released often; pin a version when generating test cases.
-- Status: **documented**. Not opened in this session. It is installed from the Python package index and run locally, so there is no service to call.
-- Notes: Used as an outside referee for tax formulas (see the formula workstream), not as a source of registry values.
-- Feeds no parameter yet (reference or cross-check only).
+- Published: Released often. Re-run the state tables once a year after states publish the new year's rules, and pin the version each time.
+- Status: **verified**, checked 2026-12-25. Installed policyengine-us 2.276.19 (policyengine-core 3.50.3) from the Python package index and ran it locally on 2026-12-25. It computed federal tax for 204 and 64 test households (test/oracles/federal-tax) and state income tax for about 107,000 standard households in 46 states (test/oracles/state-tax/model-output.json). For each state the newest dated rule in the package's own parameter files was recorded. NOT done: no state's result was compared with that state's own forms or tax calculator, the project's website and licence page were not opened, and the model's state rules were not read line by line.
+- Notes: Two uses. (1) Referee for the federal tax formulas: its answers are test vectors the app's own code must match. (2) SOURCE of the state income tax tables (us.state.<xx>.tax_profile): there the app has no code of its own, so the model cannot also be the referee. The state tables are estimates labeled with this model's version. Settings: tools/oracles/state_tax_grid.yaml. Scripts: tools/oracles/policyengine_federal.py, policyengine_capital_gains.py, policyengine_state.py.
+- Feeds 47 parameters: `us.state.ak.tax_profile`, `us.state.ar.tax_profile`, `us.state.az.tax_profile`, `us.state.ca.tax_profile`, `us.state.co.tax_profile`, `us.state.ct.tax_profile`, `us.state.dc.tax_profile`, `us.state.de.tax_profile`, `us.state.fl.tax_profile`, `us.state.ga.tax_profile`, `us.state.hi.tax_profile`, `us.state.ia.tax_profile`, `us.state.id.tax_profile`, `us.state.in.tax_profile`, `us.state.ky.tax_profile`, `us.state.la.tax_profile`, `us.state.ma.tax_profile`, `us.state.md.tax_profile`, `us.state.me.tax_profile`, `us.state.mi.tax_profile`, `us.state.mn.tax_profile`, `us.state.mo.tax_profile`, `us.state.ms.tax_profile`, `us.state.mt.tax_profile`, `us.state.nc.tax_profile`, `us.state.nd.tax_profile`, `us.state.ne.tax_profile`, `us.state.nj.tax_profile`, `us.state.nm.tax_profile`, `us.state.nv.tax_profile`, `us.state.ny.tax_profile`, `us.state.oh.tax_profile`, `us.state.ok.tax_profile`, `us.state.or.tax_profile`, `us.state.ri.tax_profile`, `us.state.sc.tax_profile`, `us.state.sd.tax_profile`, `us.state.tax_model`, `us.state.tn.tax_profile`, `us.state.tx.tax_profile`, `us.state.ut.tax_profile`, `us.state.va.tax_profile`, `us.state.vt.tax_profile`, `us.state.wa.tax_profile`, `us.state.wi.tax_profile`, `us.state.wv.tax_profile`, `us.state.wy.tax_profile`
 
 Review prompt:
 
 ```text
 You are checking one source for the Nest & Next retirement calculator.
 Source: PolicyEngine US (open-source tax and benefit model) (PolicyEngine)
-Open: https://pypi.org/project/policyengine-us/
-Find: the version used, and for each test household the federal tax, standard deduction and taxable Social Security it computes
+Open: https://pypi.org/project/policyengine-us/ and the project's own repository and licence page
+Find: the newest released version and its date; the licence; and, for each state the registry lists under us.state.tax_model "notFilled", whether the newest version now carries that state's income tax rules for the registry's tax year
 Rules:
 1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
 2. For each value give the sentence, table row or response field it came from, the address, and today's date.
@@ -1616,6 +1644,7 @@ Rules:
 4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
 5. Say which period each value applies to.
 Return a table: parameter id | value | effective date | quoted text | address.
+Then, for three states of your choice, work one of the registry's example households through that state revenue department's own form or calculator and report the state's figure next to the table's figure. Do not adjust the table to match; report the difference.
 ```
 
 ### Minimum wage announcement for 2026
@@ -2072,7 +2101,7 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 - Address: <https://taxfoundation.org/data/all/state/property-taxes-by-state-county/>
 - Published: Updated each year
 - Status: **documented**. Link carried over from the earlier source list. Not re-read in the December 2026 audit.
-- Feeds 16 parameters: `us.state.ca.tax_profile`, `us.state.co.tax_profile`, `us.state.fl.tax_profile`, `us.state.il.tax_profile`, `us.state.index`, `us.state.mn.tax_profile`, `us.state.ms.tax_profile`, `us.state.nj.tax_profile`, `us.state.nv.tax_profile`, `us.state.ny.tax_profile`, `us.state.pa.tax_profile`, `us.state.sd.tax_profile`, `us.state.tn.tax_profile`, `us.state.tx.tax_profile`, `us.state.wa.tax_profile`, `us.state.wy.tax_profile`
+- Feeds 3 parameters: `us.state.il.tax_profile`, `us.state.pa.tax_profile`, `us.state.property_tax_rates`
 
 Review prompt:
 

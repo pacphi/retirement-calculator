@@ -6,7 +6,7 @@ Each entry is one calculation the app performs: what it does in plain words, whe
 
 Data version **2026.3**, base year **2026**, released 2026-12-25.
 
-33 calculations. Referee run: 12. Partly run: 4. Not run: 2. No referee exists: 15. Verified on a recorded date: 18. Known issues still open: 2.
+33 calculations. Referee run: 12. Partly run: 4. Not run: 1. No referee exists: 16. Verified on a recorded date: 18. Known issues still open: 2.
 
 ## At a glance
 
@@ -34,7 +34,7 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | Health costs before and after 65<br>`spending.healthcare-by-age` | Our assumption | CMS Marketplace API and Medicare premium notices | Not run | not verified | none |
 | How much the household needs to spend<br>`spending.need` | Our assumption | — | None exists | not verified | 1 |
 | Spending that eases with age<br>`spending.smile` | Our assumption | — | None exists | not verified | none |
-| State tax, or tax where you live abroad<br>`tax.residence` | Our assumption | PolicyEngine US state models | Not run | not verified | none |
+| State tax, or tax where you live abroad<br>`tax.residence` | Our assumption | None independent. PolicyEngine US is now the source of the state figures, so it cannot also referee them. | None exists | not verified | none |
 | Federal income tax<br>`us.federal-income-tax` | An outside rule | PolicyEngine US | Run | 2026-12-25 | none |
 | Required withdrawals from pre-tax accounts<br>`us.rmd` | An outside rule | 26 CFR 1.401(a)(9)-9, Uniform Lifetime Table | Run | 2026-12-25 | none |
 | Claiming Social Security early or late<br>`us.ss.claiming-age` | An outside rule | SSA published table (born 1960 or later) | Run | 2026-12-25 | none |
@@ -521,25 +521,37 @@ What it leaves out:
 
 ### State tax, or tax where you live abroad
 
-On top of federal tax the app adds one flat rate for the state or country you live in. For each place it knows whether Social Security, pensions and pre-tax withdrawals are taxed there.
+For a US state the app looks up your state income tax in a table. The table was worked out ahead of time by an open-source tax model (PolicyEngine US) for standard households, and the app reads between its points for your own income. A few states are not in the table yet and use one flat rate. So does every country outside the US.
 
 - Id: `tax.residence` (file `data/formulas/tax.residence.yaml`)
-- Code: `src/finance/residenceTax.js` (`residenceTaxForYear`, `ssExemptShareFor`); `src/finance/jurisdiction.js` (`activeJurisdiction`)
-- Based on: our assumption. One effective rate per place stands in for its full tax schedule. For countries it stands in for the tax left after treaty relief and the US foreign tax credit. Every rate is an estimate (see docs/data/assumptions.md).
-- Inputs: state or country before and after the move; wages; pension; Social Security; pre-tax withdrawals; each person's age; rental income
-- Reads 2 registry values: `us.state.index`, `places.index`
-- Referee: **Not run** (PolicyEngine US state models). PolicyEngine US also computes state income tax and could referee the US state profiles. Not run in this pass. No referee exists for the foreign rates.
-- Tests: `src/finance/residenceTax.test.js`, `src/finance/jurisdiction.test.js`, `src/finance/plan.wave2.test.js`
+- Code: `src/finance/residenceTax.js` (`residenceTaxForYear`, `ssExemptShareFor`, `stateTaxFromTable`, `stateAgeBand`, `pensionKindFor`, `STATE_TAX_INCOME_TYPES`); `src/finance/jurisdiction.js` (`activeJurisdiction`)
+- Based on: our assumption. No state publishes its tax as a table an app can read, so the app borrows the answers of an open-source model for a fixed set of households and reads between them. That makes every state figure an estimate of an estimate. The households, the model version and the run date are in the registry (us.state.tax_model); the settings that produced them are in tools/oracles/state_tax_grid.yaml. For countries, one effective rate stands in for the tax left after treaty relief and the US foreign tax credit.
+- Inputs: state or country before and after the move; filing status and each person's age; wages; pension, and what kind it is (state or local government, federal, military, private); Social Security; pre-tax withdrawals; rental income and realized investment gains
+- Reads 3 registry values: `us.state.tax_model`, `us.state.property_tax_rates`, `places.index`
+- Referee: **None exists** (None independent. PolicyEngine US is now the source of the state figures, so it cannot also referee them.). The test checks the app's reading of the table against the model's own answers for mixed households. That measures the reading error, not whether the model is right. An independent check would be each state revenue department's own worksheet or tax calculator, worked for a few households; none has been done. No referee exists for the foreign rates.
+- Referee answers: `test/oracles/state-tax/model-output.json`, checked by `test/oracles/state-tax.test.js`
+- Tests: `src/finance/residenceTax.test.js`, `src/finance/stateTaxTable.test.js`, `src/finance/jurisdiction.test.js`, `src/finance/plan.wave2.test.js`, `test/oracles/state-tax.test.js`, `tools/oracles/state_tax_to_registry.test.js`, `src/components/stateTaxText.test.js`
 - Not verified against its rule source on a recorded date.
 
 What it leaves out:
 
-- A single flat rate, not brackets.
-- Only 15 US states have a profile.
-- Rental income is taxed at the same flat rate as other retirement income, wherever the property is.
+- The state figures come from a model, not from each state's own forms. Nobody has compared them with a state worksheet.
+- The table holds tax for ONE kind of income at a time. For a mix, the app blends the one-kind tables by each kind's share, each read at the household's total income. Exclusions with a dollar cap on one kind of income are only roughly captured this way. The measured gap from the model on 1,840 mixed households is in test/oracles/state-tax/README.md.
+- One age stands for each age band (50 for under 60, 62 for 60 to 64, 67 for 65 or older). Rules that start at other ages, such as 55 or 59 and a half, are missed inside a band.
+- A couple in two different age bands gets the average of the two bands.
+- In a couple one person is treated as having all the wages, pensions and withdrawals. States that give each spouse their own exclusion will tax a real couple less than the table says.
+- Local income taxes (city, county, school district) are not included.
+- No dependants, no itemized deductions, and no credits that depend on rent or property tax paid.
+- A refundable credit larger than the tax counts as zero tax, never as money back.
+- A government pension is treated the same whether it was earned in that state or another. Some states exempt only their own plans.
+- Rental income and realized investment gains are treated like interest. States with special rules for gains, including Washington's tax on large gains, are not captured.
+- The tables are in tax-year dollars and are assumed to keep pace with prices. A state that does not index its brackets will tax more over time than shown.
+- Income above $250,000, or Social Security above $90,000, continues at the last step's rate.
+- Five states with an income tax were not filled from the model, because the newest dated rule in the model's files for them is older than 2026 and nobody has confirmed the law is unchanged: Alabama, Illinois, Kansas, New Hampshire, Pennsylvania. Illinois and Pennsylvania keep an older hand-set flat rate. The other three are not offered.
+- Property tax rates exist for 15 states only and have never been checked against a source.
 - Roth withdrawals are never taxed by the place of residence.
 - Foreign rates are estimates, not treaty articles.
-- An age rule for taxing Social Security exists only where a profile has one (Colorado, 65 and older). Other states' age and income tests are not modeled.
+- For a hand-set (flat rate) profile, an age rule for taxing Social Security exists only where the profile has one.
 
 ### Federal income tax
 

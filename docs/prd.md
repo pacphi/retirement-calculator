@@ -114,7 +114,7 @@ The product is intentionally **planning‑grade, not advice‑grade**: it is tra
 - **NG1** — Not a tax return, filing tool, or a substitute for a CPA, attorney, or financial advisor.
 - **NG2** — ~~Not a Monte‑Carlo / sequence‑of‑returns simulator~~ — Monte Carlo with p10–p90 bands is now built (B1); sequence-of-returns stress is also built (B2). A single deterministic steady-state path remains the default entry point.
 - **NG3** — Not a multi‑household or multi‑scenario saver; it models one household at a time and holds no persistent storage.
-- **NG4** — Not a state‑income‑tax engine for all 50 states; Wave 2 adds typed residence tax for ~14 curated US states and planning‑grade treaty‑aware international rates; the remaining ~36 states remain qualitative.
+- **NG4** — Not a state‑income‑tax engine. State income tax is read from tables computed with the open‑source PolicyEngine US model for standard households (46 states and DC filled as of data version 2026.3; see `test/oracles/state-tax/README.md` for the states not filled and why). Every state figure is an estimate; international rates remain planning‑grade, treaty‑aware flat rates.
 - **NG5** — Not an estate‑planning or probate tool; it covers the tax economics of inherited real estate, not the legal mechanics of transfer.
 
 ---
@@ -406,7 +406,9 @@ Each capability area below lists functional requirements (FR‑*) and, where use
 
 ### 6.26 Typed Residence Tax — US States (Wave 2 — T1)
 
-**Description.** Replace the flat `addlTaxRate` override with an income-type-aware residence-tax layer for ~14 curated US states, composing on the federal engine without forking it.
+**Description.** Replace the flat `addlTaxRate` override with an income-type-aware residence-tax layer for US states, composing on the federal engine without forking it.
+
+> **December 2026 update.** The ~14 hand-curated flat-rate state profiles described below were replaced by tables computed with PolicyEngine US (`data/formulas/tax.residence.yaml` is the current description; `test/oracles/state-tax/README.md` has the coverage, the measured accuracy and the comparison with the old rates). FR-RES-01, -02 and the AC below describe the earlier design and are kept for history: the picker now offers every state with a profile, a state holds a table (not per-type rates), and switching states changes the tax by the table's figures (not by one marginal rate).
 
 - **FR‑RES‑01** — Provide a **US state picker** covering ~14 states with meaningful retirement-income tax profiles (e.g. WA — no income tax; TX — no income tax; CA — highest marginal rate; FL — no income tax; NV — no income tax; OR, MN, VT — tax most retirement income; IL, PA — flat rate, exempt pension; and others).
 - **FR‑RES‑02** — For each state, hold per-income-type rates or exemptions: ordinary income rate, pension exemption flag, Social Security exemption flag, and capital-gains treatment.

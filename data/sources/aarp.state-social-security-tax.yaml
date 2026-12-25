@@ -25,8 +25,9 @@ job: null
 status: verified
 checked: 2026-12-25
 checked_how: "The December 2026 audit read the Colorado entry: residents 65 and older can deduct all of their
-  federally taxed Social Security. This is a secondary source; replace it with the Colorado Department of
-  Revenue page when next reviewed. Rules for Coloradans under 65 were not checked."
+  federally taxed Social Security. A secondary source. For Colorado it has since been replaced by the Colorado
+  Department of Revenue's own publication (source co-dor.social-security-pensions), and no registry value
+  rests on this page any more."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 
