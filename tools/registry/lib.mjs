@@ -27,6 +27,8 @@ export const SOURCE_KINDS = ["api", "web-page", "file", "manual"];
 export const SOURCE_STATUS = ["verified", "documented"];
 export const JOB_STATUS = ["live-tested", "fixture-tested", "untested"];
 export const AUTH_TYPES = ["none", "api-key", "token"];
+// first: the owner registers this key now.  later: optional, nothing depends on it yet.
+export const SIGNUP_PRIORITY = ["first", "later"];
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const ID_RE = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/;
@@ -114,6 +116,42 @@ export function validateSource(id, rec) {
   if (rec.job != null) {
     if (typeof rec.job !== "string") err("job must be a path or null");
     if (!JOB_STATUS.includes(rec.job_status)) err(`a source with a job needs job_status: ${JOB_STATUS.join(" | ")}`);
+  }
+  // A source that needs a key must tell the maintainer how to get one. Every field may be
+  // null when the publisher's page did not say (never guess), but read_from must say which
+  // page the steps were read on, or that the page could not be opened.
+  if (rec.auth && AUTH_TYPES.includes(rec.auth.type) && rec.auth.type !== "none") {
+    const s = rec.signup;
+    if (!s || typeof s !== "object" || Array.isArray(s)) err("a source that needs a key needs a signup block (see data/README.md)");
+    else {
+      if (s.url != null && !/^https:\/\//.test(s.url)) err("signup.url must be an https URL or null");
+      if (!SIGNUP_PRIORITY.includes(s.priority)) err(`signup.priority must be one of ${SIGNUP_PRIORITY.join(", ")}`);
+      if (s.steps != null && !(Array.isArray(s.steps) && s.steps.length && s.steps.every((x) => typeof x === "string" && x.trim()))) {
+        err("signup.steps must be a list of sentences or null");
+      }
+      for (const k of ["what_you_get", "cost", "renewal", "where_used"]) {
+        if (s[k] != null && typeof s[k] !== "string") err(`signup.${k} must be text or null`);
+      }
+      for (const k of ["unlocks", "read_from"]) {
+        if (!s[k] || typeof s[k] !== "string") err(`signup.${k} is required`);
+      }
+    }
+  } else if (rec.signup != null) {
+    err("signup is only for a source that needs a key (auth.type is none)");
+  }
+  // Probes: the documented requests `pnpm data:refresh --record-fixture` may send to capture a
+  // real response. {KEY} stands for the secret and is never written to disk.
+  if (rec.probes != null) {
+    if (!Array.isArray(rec.probes) || !rec.probes.length) err("probes must be a non-empty list or null");
+    else {
+      rec.probes.forEach((p, i) => {
+        if (!p || typeof p !== "object") return err(`probes[${i}] must be a map`);
+        if (!/^[a-z0-9-]+$/.test(p.name || "")) err(`probes[${i}].name must be lower-case words joined by -`);
+        if (!["GET", "POST"].includes(p.method)) err(`probes[${i}].method must be GET or POST`);
+        if (!/^https:\/\//.test(p.url || "")) err(`probes[${i}].url must be an https URL`);
+        if (!p.read_from || typeof p.read_from !== "string") err(`probes[${i}].read_from must say where this request is documented`);
+      });
+    }
   }
   return e;
 }

@@ -15,6 +15,25 @@ auth:
   type: api-key
   env: CMS_MARKETPLACE_API_KEY
   renewal: Keys expire every 60 days. CMS emails a new key automatically when one expires.
+signup:
+  url: https://developer.cms.gov/marketplace-api/key-request.html
+  priority: later
+  steps:
+    - Open the Marketplace API key request form.
+    - Fill in your name, email, a phone number that can receive text messages, and how you will use the API.
+      Company and application address are optional.
+    - Submit. CMS says keys can be issued to anyone who requests access and is granted a key.
+  what_you_get: An API key. The form page does not say how the first key is delivered; the overview page says a
+    replacement arrives by email when a key expires.
+  cost: The form mentions only that carrier rates may apply to text messages.
+  renewal: Keys expire every 60 days. CMS emails a new key automatically when the current one expires, and the
+    GitHub secret must be updated each time.
+  where_used: Sent as the apikey query parameter to https://marketplace.api.healthcare.gov/api/v1. No fetch job
+    uses it yet.
+  unlocks: "HealthCare.gov plan and premium estimates for the years before Medicare. Optional: nothing depends
+    on it yet, and the 60-day key is a recurring chore."
+  read_from: The key request form and the Marketplace API overview page, read through a web fetch tool (stored
+    copies dated 2026-12-19 and 2026-12-25). The form was not submitted.
 limits: Keys are rate limited and the limit is passed in the response headers. No number is given.
 terms: The API is designed for live access by front-end applications. It is not designed to be scraped or used
   to extract the whole data set.

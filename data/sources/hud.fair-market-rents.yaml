@@ -9,12 +9,31 @@ publisher: U.S. Department of Housing and Urban Development (HUD User)
 name: Fair Market Rents
 kind: api
 url: https://www.huduser.gov/portal/datasets/fmr.html
-docs: https://www.huduser.gov/portal/node/8148
+docs: https://www.huduser.gov/portal/dataset/fmr-api.html
 endpoint: https://www.huduser.gov/hudapi/public/fmr
 auth:
   type: token
   env: HUD_API_TOKEN
   renewal: null
+signup:
+  url: https://www.huduser.gov/hudapi/public/register?comingfrom=2,3
+  priority: first
+  steps:
+    - Open the HUD User sign-up page and create an account. Select the Datasets API you want to access (Fair
+      Market Rents).
+    - If the account is new, confirm it from the email HUD User sends.
+    - Log in at https://www.huduser.gov/hudapi/public/login and click Create New Token.
+    - Copy the token.
+  what_you_get: An access token, created on the site after you log in.
+  cost: The API page does not mention a charge.
+  renewal: The API page does not say whether a token expires.
+  where_used: "Sent in the request header as 'Authorization: Bearer <token>' to addresses under
+    https://www.huduser.gov/hudapi/public/fmr. Only GET is supported and the Accept header must be
+    application/json. No fetch job uses it yet."
+  unlocks: "Fair Market Rents: HUD's yearly rent figures by county and metro area. These feed the rent line of
+    US place costs. With the token, record a real response first; the fetch job is written against that
+    recording. The app must then show HUD's required notice (see attribution)."
+  read_from: HUD's Fair Market Rents API page, opened in a browser on 2026-12-25. The sign-up form was not submitted.
 limits: The terms of service say the limit is 60 queries a minute.
 terms: HUD User API Terms of Service (https://huduser.gov/portal/node/9108).
 attribution: This product uses the HUD User Data API but is not endorsed or certified by HUD User.
@@ -23,6 +42,15 @@ cadence: yearly
 release_timing: Each federal fiscal year. Rents take effect October 1 and must be posted at least 30 days
   earlier; some areas are revised mid-year.
 job: null
+probes:
+  - name: list-states
+    method: GET
+    url: https://www.huduser.gov/hudapi/public/fmr/listStates
+    headers:
+      Authorization: Bearer {KEY}
+      Accept: application/json
+    body: null
+    read_from: "HUD's Fair Market Rents API page: base address, the fmr/listStates endpoint and the header to send."
 status: verified
 checked: 2026-12-25
 checked_how: "Read the dataset page, the API page (endpoints and token use) and the terms of service. The API

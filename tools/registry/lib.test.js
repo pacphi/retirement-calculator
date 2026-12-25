@@ -52,6 +52,7 @@ describe("validateSource", () => {
     endpoint: "https://api.bls.gov/publicAPI/v2/timeseries/data/", auth: { type: "api-key", env: "BLS_API_KEY" },
     terms: "Public domain.", tier: "A", cadence: "monthly", release_timing: "Mid-month", status: "documented",
     checked_how: "Read the FAQ.", prompt: "Check it.", job: "tools/refresh/jobs/bls-cpi.mjs", job_status: "untested",
+    signup: { url: "https://data.bls.gov/registrationEngine/", priority: "first", steps: null, unlocks: "Consumer prices.", read_from: "The FAQ." },
   });
   it("accepts a complete API record", () => {
     expect(validateSource("bls.cpi", src())).toEqual([]);
@@ -68,6 +69,45 @@ describe("validateSource", () => {
     const out = validateSource("bls.cpi", s).join("\n");
     expect(out).toMatch(/verified source needs a checked date/);
     expect(out).toMatch(/needs job_status/);
+  });
+});
+
+describe("validateSource: a keyed source must say how to get the key", () => {
+  const keyed = () => ({
+    publisher: "BLS", name: "CPI", kind: "api", url: "https://www.bls.gov/cpi/", docs: "https://www.bls.gov/developers/",
+    endpoint: "https://api.bls.gov/publicAPI/v2/timeseries/data/", auth: { type: "api-key", env: "BLS_API_KEY" },
+    terms: "Public domain.", tier: "A", cadence: "monthly", release_timing: "Mid-month", status: "documented",
+    checked_how: "Read the FAQ.", prompt: "Check it.", job: null,
+    signup: { url: "https://data.bls.gov/registrationEngine/", priority: "first", steps: ["Open the page.", "Enter your email."], what_you_get: "A key by email.", cost: null, renewal: "Yearly.", where_used: "registrationkey", unlocks: "Consumer prices.", read_from: "The FAQ, read 2026-12-25." },
+  });
+  it("accepts a complete sign-up block, with null where the publisher's page was silent", () => {
+    expect(validateSource("bls.cpi", keyed())).toEqual([]);
+  });
+  it("requires the block, its priority, what it unlocks and where the steps were read", () => {
+    const none = keyed(); delete none.signup;
+    expect(validateSource("bls.cpi", none).join()).toMatch(/needs a signup block/);
+    const thin = keyed(); thin.signup = { url: "ftp://x", priority: "soon", steps: [] };
+    const out = validateSource("bls.cpi", thin).join("\n");
+    expect(out).toMatch(/signup\.url must be an https URL or null/);
+    expect(out).toMatch(/signup\.priority must be one of first, later/);
+    expect(out).toMatch(/signup\.steps must be a list of sentences or null/);
+    expect(out).toMatch(/signup\.unlocks is required/);
+    expect(out).toMatch(/signup\.read_from is required/);
+  });
+  it("refuses a sign-up block on a source that needs no key", () => {
+    const s = keyed(); s.auth = { type: "none", env: null };
+    expect(validateSource("bls.cpi", s).join()).toMatch(/signup is only for a source that needs a key/);
+  });
+  it("checks each documented probe request", () => {
+    const s = keyed();
+    s.probes = [{ name: "one-series", method: "POST", url: "https://api.bls.gov/publicAPI/v2/timeseries/data/", read_from: "Signature page." }];
+    expect(validateSource("bls.cpi", s)).toEqual([]);
+    s.probes = [{ name: "Bad Name", method: "DELETE", url: "http://x" }];
+    const out = validateSource("bls.cpi", s).join("\n");
+    expect(out).toMatch(/probes\[0\]\.name/);
+    expect(out).toMatch(/probes\[0\]\.method must be GET or POST/);
+    expect(out).toMatch(/probes\[0\]\.url must be an https URL/);
+    expect(out).toMatch(/probes\[0\]\.read_from/);
   });
 });
 

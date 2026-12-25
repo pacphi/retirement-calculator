@@ -15,6 +15,26 @@ auth:
   type: api-key
   env: BEA_API_KEY
   renewal: null
+signup:
+  url: https://apps.bea.gov/api/signup/
+  priority: first
+  steps:
+    - Open the BEA API sign-up page.
+    - Enter your name (or organization name) and a valid email address. BEA does not accept disposable email
+      addresses.
+    - Tick the box to agree to the terms of service (a PDF linked beside the box) and submit.
+    - Open the email BEA sends. It holds your UserID and an activation link.
+    - Click the activation link. The UserID does not work until you do.
+  what_you_get: A 36-character UserID, sent by email.
+  cost: The sign-up page and the user guide do not mention a charge.
+  renewal: No expiry or renewal is stated in the user guide. It says registrations made with disposable email
+    addresses may be removed without notice.
+  where_used: Sent as the UserID query parameter to https://apps.bea.gov/api/data. No fetch job uses it yet.
+  unlocks: "Regional Price Parities: how prices in each US state and metro area compare with the national
+    average. These feed US place costs. With the key, record a real response first; the fetch job is written
+    against that recording."
+  read_from: The sign-up page and the API user guide (PDF dated November 12, 2024), read on 2026-12-25 through a
+    web fetch tool. The form was not submitted.
 limits: 100 requests a minute, 100 MB of data a minute, and 30 errors a minute. Going over returns HTTP 429
   with a RETRY-AFTER header; the timeout is currently one minute.
 terms: Users agree to BEA's published terms of service when registering. The terms text was not read.
@@ -23,13 +43,36 @@ tier: A
 cadence: yearly
 release_timing: December. The product page showed the current release as December 10, 2026 and the next as December 15, 2027.
 job: null
+job_config:
+  draft: true
+  dataset: Regional
+  tables:
+    - name: SARPP
+      what: Regional Price Parities by state
+    - name: MARPP
+      what: Regional Price Parities by MSA
+    - name: PARPP
+      what: Regional Price Parities by portion
+  line_codes: null
+  geo_fips: null
+probes:
+  - name: sarpp-line-codes
+    method: GET
+    url: https://apps.bea.gov/api/data?UserID={KEY}&method=GetParameterValuesFiltered&datasetname=Regional&TargetParameter=LineCode&TableName=SARPP&ResultFormat=json
+    headers: {}
+    body: null
+    read_from: "API user guide, Appendix N (Regional): table names SARPP, MARPP and PARPP, and the
+      GetParameterValuesFiltered method for listing a table's line codes. The line codes themselves are not
+      printed in the guide; this request asks the API for them."
 status: verified
 checked: 2026-12-25
-checked_how: "Read the product page and the first part of the API user guide. The API was not called: it needs
-  a 36-character UserID. The table names for price parities were not in the part of the guide that was read,
-  so no job is written."
-notes: The key is called a UserID and is passed as the UserID query parameter. Regional requests need
-  TableName, LineCode and GeoFips.
+checked_how: "Read the product page, the sign-up page and the API user guide, including Appendix N for the
+  Regional dataset. The API was not called: it needs a 36-character UserID. The line codes for the
+  price-parity tables are not printed in the guide, so no job is written."
+notes: "The key is called a UserID and is passed as the UserID query parameter. Regional requests need
+  TableName, LineCode and GeoFips; Year is optional and defaults to the last five years. job_config is a
+  DRAFT: the table names were read in the user guide (Appendix N), but the line codes and area codes were not,
+  so they are null until a recorded response supplies them."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 
