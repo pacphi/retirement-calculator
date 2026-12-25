@@ -16,15 +16,17 @@ econ.us.tips_10y_real_yield:
   review_by: 2027-03-31
   last_verified: 2026-12-25
   source:
-    id: fred.dfii10
-    title: Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Inflation-Indexed (DFII10)
-    url: https://fred.stlouisfed.org/graph/?id=DFII10
+    id: treasury.real-yield-curve
+    title: Daily Treasury Par Real Yield Curve Rates, 10-year
+    url: https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics
   bounds: {min: -3, max: 8}
   notes: Reference only; not yet used by the engine. It is what the market pays above inflation for ten years with no stock risk, so
-    it is a reality check on the low-risk return preset. Typed from the FRED series page on 2026-12-25; there is no fetch job
-    because the FRED API needs a key.
+    it is a reality check on the low-risk return preset. Read from the US Treasury's own feed, which needs no key. The 2026-12-22
+    line was first typed from the FRED series page; Treasury's feed shows the same 2.86 for that day. The feed is daily, but one
+    line is kept per refresh.
   values:
     2026-12-22: 2.86
+    2026-12-24: 2.87
 
 econ.fx.eur_per_usd:
   label: Euros per one US dollar (Treasury reporting rate)

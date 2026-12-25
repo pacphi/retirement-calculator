@@ -1,0 +1,70 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: treasury.real-yield-curve
+publisher: U.S. Department of the Treasury
+name: Daily Treasury Par Real Yield Curve Rates (interest rate XML feed)
+kind: api
+url: https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics
+docs: https://home.treasury.gov/treasury-daily-interest-rate-xml-feed
+endpoint: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: None stated on the feed pages.
+terms: No terms of use or licence statement is on the feed documentation page or the developer notice. Treasury's
+  site-wide legal notices were not read.
+attribution: null
+tier: A
+cadence: daily
+release_timing: Each business day. Treasury's page says the real yields are derived from market quotations obtained
+  at approximately 3:30 PM. The recorded feed entries carry update times between 19:47 and 20:56 UTC.
+job: tools/refresh/jobs/treasury-real-yield.mjs
+job_status: fixture-tested
+job_config:
+  data: daily_treasury_real_yield_curve
+  # Which maturities to read, and the parameter each one feeds. Field names are the ones in the feed.
+  series:
+    - {field: TC_10YEAR, param: econ.us.tips_10y_real_yield}
+  # The feed is daily; the registry keeps one line per refresh. "latest" proposes only the newest day.
+  keep: latest
+status: verified
+checked: 2026-12-25
+checked_how: Read the feed documentation page and the developer notice through a web fetch tool, then opened the
+  December 2026 feed in a browser. The 18 entries it showed (2026-12-01 to 2026-12-24) are saved as
+  tools/refresh/fixtures/treasury-real-yield.response.xml, rebuilt from the browser's document tree (see the
+  fixtures README), and the job's parser is tested against that file. The job has not yet run against the live
+  service.
+notes: The request is endpoint?data=daily_treasury_real_yield_curve&field_tdr_date_value_month=YYYYMM. The job
+  asks for the current month and, when that has no entries yet, the month before. Each entry has NEW_DATE and
+  TC_5YEAR, TC_7YEAR, TC_10YEAR, TC_20YEAR and TC_30YEAR, in percent. Treasury calls these "Real Constant
+  Maturity Treasury" rates. The 10-year figure for 2026-12-22 (2.86) equals the figure the FRED series page
+  showed for that day.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Daily Treasury Par Real Yield Curve Rates (U.S. Department of the Treasury)
+
+  Open: https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics and follow
+  "View the Daily Treasury Par Real Yield Curve Rates" (feed documentation:
+  https://home.treasury.gov/treasury-daily-interest-rate-xml-feed)
+
+  Find: the newest date in the table and its 10-year real yield
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the table row or feed entry it came from, the address, and today's date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or feed has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which day each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | address.
