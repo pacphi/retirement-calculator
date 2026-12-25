@@ -1,0 +1,3596 @@
+{
+ "snapshot": 1,
+ "dataVersion": "2026.1",
+ "baseYear": 2026,
+ "released": "2026-12-25",
+ "contentHash": "6fc0a5ef99b9",
+ "params": {
+  "econ.eu.price_level.at": {
+   "label": "Austria: consumer price level, EU average = 100",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "eurostat.price-level-indices",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-09-30",
+   "values": [
+    [
+     "2023-01-01",
+     117.9
+    ],
+    [
+     "2024-01-01",
+     119.7
+    ]
+   ]
+  },
+  "econ.eu.price_level.bg": {
+   "label": "Bulgaria: consumer price level, EU average = 100",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "eurostat.price-level-indices",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-09-30",
+   "values": [
+    [
+     "2023-01-01",
+     55.8
+    ],
+    [
+     "2024-01-01",
+     56.9
+    ]
+   ]
+  },
+  "econ.eu.price_level.el": {
+   "label": "Greece: consumer price level, EU average = 100",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "eurostat.price-level-indices",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-09-30",
+   "values": [
+    [
+     "2023-01-01",
+     82.9
+    ],
+    [
+     "2024-01-01",
+     83
+    ]
+   ]
+  },
+  "econ.eu.price_level.es": {
+   "label": "Spain: consumer price level, EU average = 100",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "eurostat.price-level-indices",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-09-30",
+   "values": [
+    [
+     "2023-01-01",
+     91.1
+    ],
+    [
+     "2024-01-01",
+     90.7
+    ]
+   ]
+  },
+  "econ.eu.price_level.fr": {
+   "label": "France: consumer price level, EU average = 100",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "eurostat.price-level-indices",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-09-30",
+   "values": [
+    [
+     "2023-01-01",
+     109.1
+    ],
+    [
+     "2024-01-01",
+     107.9
+    ]
+   ]
+  },
+  "econ.eu.price_level.it": {
+   "label": "Italy: consumer price level, EU average = 100",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "eurostat.price-level-indices",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-09-30",
+   "values": [
+    [
+     "2023-01-01",
+     98.4
+    ],
+    [
+     "2024-01-01",
+     98.1
+    ]
+   ]
+  },
+  "econ.eu.price_level.nl": {
+   "label": "Netherlands: consumer price level, EU average = 100",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "eurostat.price-level-indices",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-09-30",
+   "values": [
+    [
+     "2023-01-01",
+     121.1
+    ],
+    [
+     "2024-01-01",
+     121
+    ]
+   ]
+  },
+  "econ.eu.price_level.pt": {
+   "label": "Portugal: consumer price level, EU average = 100",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "eurostat.price-level-indices",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-09-30",
+   "values": [
+    [
+     "2023-01-01",
+     84.6
+    ],
+    [
+     "2024-01-01",
+     85
+    ]
+   ]
+  },
+  "econ.eu.price_level.ro": {
+   "label": "Romania: consumer price level, EU average = 100",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "eurostat.price-level-indices",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-09-30",
+   "values": [
+    [
+     "2023-01-01",
+     54.7
+    ],
+    [
+     "2024-01-01",
+     57.4
+    ]
+   ]
+  },
+  "econ.fx.eur_per_usd": {
+   "label": "Euros per one US dollar (Treasury reporting rate)",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "treasury.fiscal-data-fx",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-03-31",
+     0.87
+    ],
+    [
+     "2026-06-30",
+     0.877
+    ],
+    [
+     "2026-09-30",
+     0.881
+    ]
+   ]
+  },
+  "econ.fx.mxn_per_usd": {
+   "label": "Mexican pesos per one US dollar (Treasury reporting rate)",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "treasury.fiscal-data-fx",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-03-31",
+     18.028
+    ],
+    [
+     "2026-06-30",
+     17.454
+    ],
+    [
+     "2026-09-30",
+     18.134
+    ]
+   ]
+  },
+  "econ.us.tips_10y_real_yield": {
+   "label": "Yield on a 10-year inflation-protected US Treasury bond",
+   "tier": "A",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "fred.dfii10",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-03-31",
+   "values": [
+    [
+     "2026-12-22",
+     2.86
+    ]
+   ]
+  },
+  "invest.allocation_split": {
+   "label": "Target stock and bond mix by risk level and life phase",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "3ca06083a1b3",
+      "kind": "table of 3"
+     }
+    ]
+   ]
+  },
+  "invest.funds": {
+   "label": "Example low-cost funds",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": null,
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-03-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "7b176953d599",
+      "kind": "list of 6"
+     }
+    ]
+   ]
+  },
+  "model.guardrails": {
+   "label": "Simple spending guardrails: band width and step size",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "source": "kitces.guardrails",
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "upperPct": 20,
+      "lowerPct": 20,
+      "cutPct": 10,
+      "raisePct": 10
+     }
+    ]
+   ]
+  },
+  "model.housing.home_rent_yield": {
+   "label": "Net yearly rent from a kept home as a share of its value",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     0.035
+    ]
+   ]
+  },
+  "model.housing.home_sell_net": {
+   "label": "Share of a home's price kept after selling costs",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     0.93
+    ]
+   ]
+  },
+  "model.inheritance.foreign": {
+   "label": "Inherited foreign home: sale proceeds kept, net rent, and yearly carrying cost",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "sellNet": 0.9,
+      "rentYield": 0.02,
+      "ownRate": 0.012
+     }
+    ]
+   ]
+  },
+  "model.inheritance.us": {
+   "label": "Inherited US home: sale proceeds kept, net rent, and yearly carrying cost",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "sellNet": 0.93,
+      "rentYield": 0.035,
+      "ownRate": 0.027
+     }
+    ]
+   ]
+  },
+  "model.returns.glidepath": {
+   "label": "Glide path: stock share now and at retirement, and the return of each part",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "source": "cfa.60-40",
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "equityPctNow": 80,
+      "equityPctAtRetire": 40,
+      "equityReal": 0.065,
+      "bondReal": 0.02
+     }
+    ]
+   ]
+  },
+  "model.returns.real.balanced": {
+   "label": "Yearly return above inflation, Balanced preset",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "source": "cfa.60-40",
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     0.05
+    ]
+   ]
+  },
+  "model.returns.real.conservative": {
+   "label": "Yearly return above inflation, Conservative preset",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "source": "cfa.60-40",
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     0.035
+    ]
+   ]
+  },
+  "model.returns.real.growth": {
+   "label": "Yearly return above inflation, Growth preset",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "source": "cfa.60-40",
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     0.065
+    ]
+   ]
+  },
+  "model.returns.volatility": {
+   "label": "Yearly swing in returns used by the what-if simulation",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     0.12
+    ]
+   ]
+  },
+  "model.spending.essential_floor": {
+   "label": "Smallest share of non-housing spending the plan will cut to",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     0.35
+    ]
+   ]
+  },
+  "model.spending.single_cost_factor": {
+   "label": "Cost of a one-person household as a share of a couple's",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     0.64
+    ]
+   ]
+  },
+  "model.spending.smile": {
+   "label": "Spending that eases with age: yearly decline, floor, and late-life upturn",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "source": "kitces.spending-smile",
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "earlyDecline": 0.01,
+      "upturnAge": 85,
+      "lateUpturn": 0.01,
+      "floor": 0.75
+     }
+    ]
+   ]
+  },
+  "model.stress.early_drop": {
+   "label": "Market drop applied in the first retirement years of the stress test",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     -0.1
+    ]
+   ]
+  },
+  "pension.calpers.age_factor_classic_2at55": {
+   "label": "CalPERS: Benefit factor, Local Miscellaneous 2% at 55",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "calpers.benefit-factors",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "388668c14942",
+      "kind": "table of 14"
+     }
+    ]
+   ]
+  },
+  "pension.calpers.age_factor_pepra_2at62": {
+   "label": "CalPERS: Benefit factor, State Miscellaneous 2% at 62",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "calpers.benefit-factors",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "389cbab2b476",
+      "kind": "table of 16"
+     }
+    ]
+   ]
+  },
+  "pension.calstrs.age_factor_2at60": {
+   "label": "CalSTRS: Age factor, 2% at 60",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "calstrs.age-factor",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "25c8953254b0",
+      "kind": "table of 14"
+     }
+    ]
+   ]
+  },
+  "pension.calstrs.age_factor_2at62": {
+   "label": "CalSTRS: Age factor, 2% at 62",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "calstrs.age-factor",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "55": 0.0116,
+      "56": 0.0128,
+      "57": 0.014,
+      "58": 0.0152,
+      "59": 0.0164,
+      "60": 0.0176,
+      "61": 0.0188,
+      "62": 0.02,
+      "63": 0.02133,
+      "64": 0.02267,
+      "65": 0.024
+     }
+    ]
+   ]
+  },
+  "pension.calstrs.age_factor_cap": {
+   "label": "CalSTRS: Highest age factor with the career bonus",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "calstrs.age-factor",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     0.024
+    ]
+   ]
+  },
+  "pension.calstrs.career_factor_bonus": {
+   "label": "CalSTRS: Career factor added at 30 or more years (2% at 60)",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "calstrs.age-factor",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     0.002
+    ]
+   ]
+  },
+  "pension.fers.enhanced_multiplier": {
+   "label": "FERS: Pension earned per year at 62 or older with 20 or more years",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "opm.fers",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     0.011
+    ]
+   ]
+  },
+  "pension.fers.mra": {
+   "label": "FERS: Minimum retirement age (born 1970 or later)",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "opm.fers",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     57
+    ]
+   ]
+  },
+  "pension.fers.standard_multiplier": {
+   "label": "FERS: Pension earned per year of service",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "opm.fers",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     0.01
+    ]
+   ]
+  },
+  "pension.military.brs_multiplier": {
+   "label": "Military: Blended Retirement System share per year",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "army.retired-pay",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     0.02
+    ]
+   ]
+  },
+  "pension.military.high3_base": {
+   "label": "Military: High-3 share of pay at 20 years",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "army.retired-pay",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     0.5
+    ]
+   ]
+  },
+  "pension.military.high3_per_year": {
+   "label": "Military: High-3 share added per year past 20",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "army.retired-pay",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     0.025
+    ]
+   ]
+  },
+  "pension.military.min_years": {
+   "label": "Military: Service needed for retired pay",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "army.retired-pay",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     20
+    ]
+   ]
+  },
+  "pension.nystrs.early_retirement_anchors": {
+   "label": "NYSTRS Tier 6: Share of pension paid at early retirement ages",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "nystrs.tier6",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "55": 0.73,
+      "61": 0.94,
+      "63": 1
+     }
+    ]
+   ]
+  },
+  "pension.nystrs.long_service_unreduced_age": {
+   "label": "NYSTRS Tier 6: Age for an unreduced pension with long service",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "nystrs.tier6",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     58
+    ]
+   ]
+  },
+  "pension.nystrs.long_service_years": {
+   "label": "NYSTRS Tier 6: Service needed for the earlier unreduced age",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "nystrs.tier6",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     30
+    ]
+   ]
+  },
+  "pension.nystrs.min_age": {
+   "label": "NYSTRS Tier 6: Earliest retirement age",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "nystrs.tier6",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     55
+    ]
+   ]
+  },
+  "pension.nystrs.min_years": {
+   "label": "NYSTRS Tier 6: Years of service needed to vest",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "nystrs.tier6",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     5
+    ]
+   ]
+  },
+  "pension.nystrs.tier6_factor": {
+   "label": "NYSTRS Tier 6: Tier 6 pension factor by years of service",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "nystrs.tier6",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "under20": 0.0167,
+      "at20": 0.0175,
+      "over20Base": 0.35,
+      "over20PerYear": 0.02
+     }
+    ]
+   ]
+  },
+  "pension.nystrs.unreduced_age": {
+   "label": "NYSTRS Tier 6: Age for an unreduced pension",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "nystrs.tier6",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     63
+    ]
+   ]
+  },
+  "pension.ohio-strs.multiplier": {
+   "label": "STRS Ohio: Pension earned per year of service",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "strs-ohio.eligibility",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     0.022
+    ]
+   ]
+  },
+  "pension.ohio-strs.unreduced_age": {
+   "label": "STRS Ohio: Age for an unreduced pension",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "strs-ohio.eligibility",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     65
+    ]
+   ]
+  },
+  "pension.ohio-strs.unreduced_long_service_years": {
+   "label": "STRS Ohio: Service that allows an unreduced pension at any age",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "strs-ohio.eligibility",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     32
+    ]
+   ]
+  },
+  "pension.ohio-strs.unreduced_min_years": {
+   "label": "STRS Ohio: Service needed at the unreduced age",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "strs-ohio.eligibility",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     5
+    ]
+   ]
+  },
+  "pension.tx-trs.early_reduction_per_year": {
+   "label": "Texas TRS: Reduction per year before normal age",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "tx-trs.eligibility",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     0.05
+    ]
+   ]
+  },
+  "pension.tx-trs.long_service_floor_age": {
+   "label": "Texas TRS: Age below which the long-service reduction applies",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "tx-trs.eligibility",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     50
+    ]
+   ]
+  },
+  "pension.tx-trs.long_service_reduction_per_year": {
+   "label": "Texas TRS: Reduction per year below the long-service floor age",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "tx-trs.eligibility",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     0.02
+    ]
+   ]
+  },
+  "pension.tx-trs.long_service_years": {
+   "label": "Texas TRS: Service that allows retirement at any age",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "tx-trs.eligibility",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     30
+    ]
+   ]
+  },
+  "pension.tx-trs.min_early_age": {
+   "label": "Texas TRS: Earliest age for a reduced pension",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "tx-trs.eligibility",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     55
+    ]
+   ]
+  },
+  "pension.tx-trs.min_years": {
+   "label": "Texas TRS: Years of service needed to vest",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "tx-trs.eligibility",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     5
+    ]
+   ]
+  },
+  "pension.tx-trs.multiplier": {
+   "label": "Texas TRS: Pension earned per year of service",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "tx-trs.eligibility",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     0.023
+    ]
+   ]
+  },
+  "pension.tx-trs.normal_age": {
+   "label": "Texas TRS: Normal retirement age for the Rule of 80 path",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "tx-trs.eligibility",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     62
+    ]
+   ]
+  },
+  "pension.tx-trs.rule_of_80": {
+   "label": "Texas TRS: Age plus service needed for an unreduced pension",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "tx-trs.eligibility",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     80
+    ]
+   ]
+  },
+  "pension.wa-drs.erf_30_plus": {
+   "label": "Washington DRS: Early-retirement factor by age, 30 or more years of service",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "wa-drs.admin-factors",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "55": 0.5,
+      "56": 0.55,
+      "57": 0.6,
+      "58": 0.65,
+      "59": 0.7,
+      "60": 0.75,
+      "61": 0.8,
+      "62": 0.85,
+      "63": 0.9,
+      "64": 0.95,
+      "65": 1
+     }
+    ]
+   ]
+  },
+  "pension.wa-drs.erf_under_30": {
+   "label": "Washington DRS: Early-retirement factor by age, under 30 years of service",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "wa-drs.admin-factors",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "55": 0.4092,
+      "56": 0.445,
+      "57": 0.4844,
+      "58": 0.528,
+      "59": 0.576,
+      "60": 0.6292,
+      "61": 0.6882,
+      "62": 0.7538,
+      "63": 0.8269,
+      "64": 0.9085,
+      "65": 1
+     }
+    ]
+   ]
+  },
+  "pension.wa-drs.survivor_factors": {
+   "label": "Washington DRS: Joint-and-survivor option factors by age difference",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "source": "wa-drs.admin-factors",
+   "lastVerified": "2026-07-09",
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "62cdcf55d04e",
+      "kind": "table of 5"
+     }
+    ]
+   ]
+  },
+  "place.australia.profile": {
+   "label": "Australia: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "1099c0659a62",
+      "kind": "table of 11"
+     }
+    ]
+   ]
+  },
+  "place.australia.residence_tax": {
+   "label": "Australia: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "fae15195e0e7",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.austria.profile": {
+   "label": "Austria: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "c6238a4fcd08",
+      "kind": "table of 10"
+     }
+    ]
+   ]
+  },
+  "place.austria.residence_tax": {
+   "label": "Austria: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "9f7e9e34674b",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.bahamas.profile": {
+   "label": "Bahamas: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "70bc674dca4c",
+      "kind": "table of 10"
+     }
+    ]
+   ]
+  },
+  "place.bahamas.residence_tax": {
+   "label": "Bahamas: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "bf2583375d6d",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.bulgaria-romania.profile": {
+   "label": "Bulgaria / Romania: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "ab3281fb74f1",
+      "kind": "table of 10"
+     }
+    ]
+   ]
+  },
+  "place.bulgaria-romania.residence_tax": {
+   "label": "Bulgaria / Romania: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "d238e1d933ff",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.colombia.profile": {
+   "label": "Colombia: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "1d9786285579",
+      "kind": "table of 11"
+     }
+    ]
+   ]
+  },
+  "place.colombia.residence_tax": {
+   "label": "Colombia: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "71ec0a6a8a67",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.costa-rica.profile": {
+   "label": "Costa Rica: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "3768635da421",
+      "kind": "table of 11"
+     }
+    ]
+   ]
+  },
+  "place.costa-rica.residence_tax": {
+   "label": "Costa Rica: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "9305ceb11b79",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.france.profile": {
+   "label": "France: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "40afe57bec58",
+      "kind": "table of 10"
+     }
+    ]
+   ]
+  },
+  "place.france.residence_tax": {
+   "label": "France: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "8b93ddea6897",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.greece.profile": {
+   "label": "Greece: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "c469474605c1",
+      "kind": "table of 10"
+     }
+    ]
+   ]
+  },
+  "place.greece.residence_tax": {
+   "label": "Greece: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "5229211abcce",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.italy.profile": {
+   "label": "Italy: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "f1ee6112ae8f",
+      "kind": "table of 10"
+     }
+    ]
+   ]
+  },
+  "place.italy.residence_tax": {
+   "label": "Italy: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "f524940d6ad2",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.japan.profile": {
+   "label": "Japan: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "223955bfb3e7",
+      "kind": "table of 11"
+     }
+    ]
+   ]
+  },
+  "place.japan.residence_tax": {
+   "label": "Japan: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "06ad5a08e576",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.malaysia.profile": {
+   "label": "Malaysia: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "a612f00bf489",
+      "kind": "table of 11"
+     }
+    ]
+   ]
+  },
+  "place.malaysia.residence_tax": {
+   "label": "Malaysia: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "1f683f1b3ada",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.mexico.profile": {
+   "label": "Mexico: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "8a5770a87e71",
+      "kind": "table of 11"
+     }
+    ]
+   ]
+  },
+  "place.mexico.residence_tax": {
+   "label": "Mexico: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "adda19800e40",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.netherlands.profile": {
+   "label": "Netherlands: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "3e4ba4e1e94f",
+      "kind": "table of 10"
+     }
+    ]
+   ]
+  },
+  "place.netherlands.residence_tax": {
+   "label": "Netherlands: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "261e21f2061f",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.new-zealand.profile": {
+   "label": "New Zealand: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "00390bc38db7",
+      "kind": "table of 11"
+     }
+    ]
+   ]
+  },
+  "place.new-zealand.residence_tax": {
+   "label": "New Zealand: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "b51300ca1b98",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.panama.profile": {
+   "label": "Panama: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "d9e644d21c72",
+      "kind": "table of 11"
+     }
+    ]
+   ]
+  },
+  "place.panama.residence_tax": {
+   "label": "Panama: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "859c68df2b86",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.philippines.profile": {
+   "label": "Philippines: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "ee42bb1c6353",
+      "kind": "table of 11"
+     }
+    ]
+   ]
+  },
+  "place.philippines.residence_tax": {
+   "label": "Philippines: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "441a38996013",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.portugal.profile": {
+   "label": "Portugal: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "61dc894da3af",
+      "kind": "table of 10"
+     }
+    ]
+   ]
+  },
+  "place.portugal.residence_tax": {
+   "label": "Portugal: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "27e4ada8c092",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.south-africa.profile": {
+   "label": "South Africa: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "e58b4cc18138",
+      "kind": "table of 11"
+     }
+    ]
+   ]
+  },
+  "place.south-africa.residence_tax": {
+   "label": "South Africa: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "f32cc02f3c8c",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.spain.profile": {
+   "label": "Spain: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "d836eabc8681",
+      "kind": "table of 10"
+     }
+    ]
+   ]
+  },
+  "place.spain.residence_tax": {
+   "label": "Spain: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "467aa59c9319",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.thailand.profile": {
+   "label": "Thailand: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "7947262eccfa",
+      "kind": "table of 11"
+     }
+    ]
+   ]
+  },
+  "place.thailand.residence_tax": {
+   "label": "Thailand: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "fcebf72c67c9",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.uruguay.profile": {
+   "label": "Uruguay: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "97543e6125f3",
+      "kind": "table of 11"
+     }
+    ]
+   ]
+  },
+  "place.uruguay.residence_tax": {
+   "label": "Uruguay: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "f278a8f4344a",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "place.us-california.profile": {
+   "label": "US -- California: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "50a0e26982aa",
+      "kind": "table of 10"
+     }
+    ]
+   ]
+  },
+  "place.us-hawaii-nyc.profile": {
+   "label": "US -- Hawaii / NYC: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "a206525735cb",
+      "kind": "table of 10"
+     }
+    ]
+   ]
+  },
+  "place.us-low-cost-wv-ok-ms.profile": {
+   "label": "US -- low-cost (WV/OK/MS): cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "77ef1319fdfc",
+      "kind": "table of 10"
+     }
+    ]
+   ]
+  },
+  "place.us-national-average.profile": {
+   "label": "US -- national average: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "90213e7bec23",
+      "kind": "table of 10"
+     }
+    ]
+   ]
+  },
+  "place.us-texas-florida.profile": {
+   "label": "US -- Texas / Florida: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "80f11784781f",
+      "kind": "table of 10"
+     }
+    ]
+   ]
+  },
+  "place.vietnam.profile": {
+   "label": "Vietnam: cost of living, health and long-term care",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "cpi",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "713077c7b025",
+      "kind": "table of 11"
+     }
+    ]
+   ]
+  },
+  "place.vietnam.residence_tax": {
+   "label": "Vietnam: tax a US citizen pays as a resident, net of treaty and foreign tax credit",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "treasury.tax-treaties",
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "ab0e2f774934",
+      "kind": "table of 9"
+     }
+    ]
+   ]
+  },
+  "places.index": {
+   "label": "Places, in display order",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": null,
+   "lastVerified": null,
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "digest": "74f7e04802f1",
+      "kind": "list of 27"
+     }
+    ]
+   ]
+  },
+  "us.fed.income_tax.brackets.married": {
+   "label": "Federal income tax brackets (married filing jointly)",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "cpi",
+   "source": "irs.inflation-adjustments",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2026-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     [
+      [
+       0,
+       0.1
+      ],
+      [
+       24800,
+       0.12
+      ],
+      [
+       100800,
+       0.22
+      ],
+      [
+       211400,
+       0.24
+      ],
+      [
+       403550,
+       0.32
+      ],
+      [
+       512450,
+       0.35
+      ],
+      [
+       768700,
+       0.37
+      ]
+     ]
+    ]
+   ]
+  },
+  "us.fed.income_tax.brackets.single": {
+   "label": "Federal income tax brackets (single)",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "cpi",
+   "source": "irs.inflation-adjustments",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2026-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     [
+      [
+       0,
+       0.1
+      ],
+      [
+       12400,
+       0.12
+      ],
+      [
+       50400,
+       0.22
+      ],
+      [
+       105700,
+       0.24
+      ],
+      [
+       201775,
+       0.32
+      ],
+      [
+       256225,
+       0.35
+      ],
+      [
+       640600,
+       0.37
+      ]
+     ]
+    ]
+   ]
+  },
+  "us.fed.senior_bonus.amount": {
+   "label": "Temporary senior deduction, per eligible person",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "none",
+   "source": "irs.inflation-adjustments",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2025-01-01",
+     6000
+    ]
+   ]
+  },
+  "us.fed.senior_bonus.last_year": {
+   "label": "Senior deduction: last tax year it applies",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "statute",
+   "source": "irs.inflation-adjustments",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2025-01-01",
+     2028
+    ]
+   ]
+  },
+  "us.fed.senior_bonus.phaseout_rate": {
+   "label": "Senior deduction: reduction per dollar of income over the start",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "n/a",
+   "source": "irs.inflation-adjustments",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2025-01-01",
+     0.06
+    ]
+   ]
+  },
+  "us.fed.senior_bonus.phaseout_start.married": {
+   "label": "Senior deduction: income where the phase-out starts (married)",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "none",
+   "source": "irs.inflation-adjustments",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2025-01-01",
+     150000
+    ]
+   ]
+  },
+  "us.fed.senior_bonus.phaseout_start.single": {
+   "label": "Senior deduction: income where the phase-out starts (single)",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "none",
+   "source": "irs.inflation-adjustments",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2025-01-01",
+     75000
+    ]
+   ]
+  },
+  "us.fed.ss_benefit_tax.thresholds.married": {
+   "label": "Income lines where Social Security starts being taxed (married)",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "none",
+   "source": "ssa.benefit-taxation",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "1994-01-01",
+     [
+      32000,
+      44000
+     ]
+    ]
+   ]
+  },
+  "us.fed.ss_benefit_tax.thresholds.single": {
+   "label": "Income lines where Social Security starts being taxed (single)",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "none",
+   "source": "ssa.benefit-taxation",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "1994-01-01",
+     [
+      25000,
+      34000
+     ]
+    ]
+   ]
+  },
+  "us.fed.std_deduction.married": {
+   "label": "Standard deduction (married filing jointly)",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "cpi",
+   "source": "irs.inflation-adjustments",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2026-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     32200
+    ]
+   ]
+  },
+  "us.fed.std_deduction.senior_addon.married_per_person": {
+   "label": "Extra standard deduction at 65 or older (married, per spouse)",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "cpi",
+   "source": "irs.inflation-adjustments",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2026-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     1650
+    ]
+   ]
+  },
+  "us.fed.std_deduction.senior_addon.single": {
+   "label": "Extra standard deduction at 65 or older (single)",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "cpi",
+   "source": "irs.inflation-adjustments",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2026-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     2050
+    ]
+   ]
+  },
+  "us.fed.std_deduction.single": {
+   "label": "Standard deduction (single)",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "cpi",
+   "source": "irs.inflation-adjustments",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2026-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     16100
+    ]
+   ]
+  },
+  "us.health.aca.credit_income_limit_fpl": {
+   "label": "Income, as a multiple of the poverty line, above which marketplace health plans get no premium tax credit",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "statute",
+   "source": "kff.aca-2026",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-06-30",
+   "values": [
+    [
+     "2026-01-01",
+     4
+    ]
+   ]
+  },
+  "us.health.ltc.avg_lifetime_cost": {
+   "label": "Average lifetime spending on long-term care for a person turning 65, from all payers",
+   "tier": "C",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "hhs-aspe.ltss-2022",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2022-08-01",
+     120900
+    ]
+   ]
+  },
+  "us.health.ltc.avg_years_of_need": {
+   "label": "Average number of years long-term care is needed, among everyone turning 65",
+   "tier": "C",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "hhs-aspe.ltss-2022",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2022-08-01",
+     3.1
+    ]
+   ]
+  },
+  "us.health.ltc.family_paid_share": {
+   "label": "Share of long-term care costs that families pay themselves",
+   "tier": "C",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "hhs-aspe.ltss-2022",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2022-08-01",
+     0.37
+    ]
+   ]
+  },
+  "us.health.ltc.share_needing_care": {
+   "label": "Share of people turning 65 who will need serious help with daily living at some point",
+   "tier": "C",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "hhs-aspe.ltss-2022",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2022-08-01",
+     0.56
+    ]
+   ]
+  },
+  "us.health.ltc.share_using_paid_care": {
+   "label": "Share of people turning 65 who will use paid long-term care at some point",
+   "tier": "C",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "hhs-aspe.ltss-2022",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2022-08-01",
+     0.453
+    ]
+   ]
+  },
+  "us.ret.high_earner_roth_catchup_wage_floor": {
+   "label": "Prior-year wages above which 401(k) catch-ups must be Roth",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "cpi",
+   "source": "fidelity.catch-up",
+   "lastVerified": null,
+   "reviewBy": "2026-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     150000
+    ]
+   ]
+  },
+  "us.ret.limits.401k": {
+   "label": "401(k) yearly contribution limits",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "cpi",
+   "source": "irs.retirement-plan-limits",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2026-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "base": 24500,
+      "catchUp50": 8000,
+      "superCatchUp60to63": 11250
+     }
+    ]
+   ]
+  },
+  "us.ret.limits.hsa_family": {
+   "label": "HSA yearly limit (family coverage)",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "cpi",
+   "source": "irs.retirement-plan-limits",
+   "lastVerified": null,
+   "reviewBy": "2026-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "base": 8750,
+      "catchUp55": 1000
+     }
+    ]
+   ]
+  },
+  "us.ret.limits.hsa_self": {
+   "label": "HSA yearly limit (self-only coverage)",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "cpi",
+   "source": "irs.retirement-plan-limits",
+   "lastVerified": null,
+   "reviewBy": "2026-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "base": 4400,
+      "catchUp55": 1000
+     }
+    ]
+   ]
+  },
+  "us.ret.limits.ira": {
+   "label": "IRA yearly contribution limits",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "cpi",
+   "source": "irs.retirement-plan-limits",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2026-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "base": 7500,
+      "catchUp50": 1100,
+      "superCatchUp60to63": 0
+     }
+    ]
+   ]
+  },
+  "us.ret.rmd.penalty": {
+   "label": "Penalty on a missed required withdrawal",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "n/a",
+   "source": "irs.rmd",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2023-01-01",
+     {
+      "rate": 0.25,
+      "correctedRate": 0.1
+     }
+    ]
+   ]
+  },
+  "us.ret.rmd.start_age": {
+   "label": "Age required withdrawals begin, by birth year",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "statute",
+   "source": "irs.rmd",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2023-01-01",
+     {
+      "bornBefore1960": 73,
+      "born1960OrLater": 75
+     }
+    ]
+   ]
+  },
+  "us.ret.rmd.uniform_lifetime": {
+   "label": "Required-withdrawal divisor by age (Uniform Lifetime Table)",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "n/a",
+   "source": "irs.rmd",
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "2022-01-01",
+     {
+      "digest": "41af1a51a7d9",
+      "kind": "table of 29"
+     }
+    ]
+   ]
+  },
+  "us.ret.roth_ira_phaseout": {
+   "label": "Income range where Roth IRA contributions phase out",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "cpi",
+   "source": "irs.retirement-plan-limits",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2026-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "single": [
+       153000,
+       168000
+      ],
+      "married": [
+       242000,
+       252000
+      ]
+     }
+    ]
+   ]
+  },
+  "us.ss.full_retirement_age": {
+   "label": "Full retirement age for people born in 1960 or later",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "statute",
+   "source": "ssa.retirement-age",
+   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "1983-01-01",
+     67
+    ]
+   ]
+  },
+  "us.ss.pia.bend_points": {
+   "label": "Benefit formula bend points (monthly earnings)",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "wage",
+   "source": "ssa.bend-points",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2026-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     [
+      1286,
+      7749
+     ]
+    ]
+   ]
+  },
+  "us.ss.pia.factors": {
+   "label": "Benefit formula percentages for each earnings band",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "n/a",
+   "source": "ssa.pia-formula",
+   "lastVerified": "2026-12-25",
+   "reviewBy": "2027-12-31",
+   "values": [
+    [
+     "1979-01-01",
+     [
+      0.9,
+      0.32,
+      0.15
+     ]
+    ]
+   ]
+  },
+  "us.ss.trust_fund.payable_share": {
+   "label": "Share of scheduled benefits payable after the trust funds run short",
+   "tier": "B",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "ssa.trustees-report",
+   "lastVerified": null,
+   "reviewBy": "2026-07-31",
+   "values": [
+    [
+     "2025-06-18",
+     0.81
+    ]
+   ]
+  },
+  "us.ss.trust_fund.shortfall_year": {
+   "label": "First year benefits are projected to be cut",
+   "tier": "B",
+   "confidence": "official",
+   "indexation": "n/a",
+   "source": "ssa.trustees-report",
+   "lastVerified": null,
+   "reviewBy": "2026-07-31",
+   "values": [
+    [
+     "2025-06-18",
+     2034
+    ]
+   ]
+  },
+  "us.ss.wage_base": {
+   "label": "Highest yearly earnings that count toward Social Security",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "wage",
+   "source": "ssa.wage-base",
+   "lastVerified": null,
+   "reviewBy": "2026-12-31",
+   "values": [
+    [
+     "2026-01-01",
+     184500
+    ]
+   ]
+  },
+  "us.state.ca.tax_profile": {
+   "label": "California: income and property tax profile",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "name": "California",
+      "wageRate": 0.08,
+      "taxesSS": false,
+      "pensionExclusion": 0,
+      "taxesTradWithdrawal": true,
+      "retireRate": 0.08,
+      "propertyTaxRate": 0.0068
+     }
+    ]
+   ]
+  },
+  "us.state.co.tax_profile": {
+   "label": "Colorado: income and property tax profile",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "name": "Colorado",
+      "wageRate": 0.044,
+      "taxesSS": true,
+      "pensionExclusion": 24000,
+      "taxesTradWithdrawal": true,
+      "retireRate": 0.044,
+      "propertyTaxRate": 0.0049
+     }
+    ]
+   ]
+  },
+  "us.state.fl.tax_profile": {
+   "label": "Florida: income and property tax profile",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "name": "Florida",
+      "wageRate": 0,
+      "taxesSS": false,
+      "pensionExclusion": "full",
+      "taxesTradWithdrawal": false,
+      "retireRate": 0,
+      "propertyTaxRate": 0.0082
+     }
+    ]
+   ]
+  },
+  "us.state.il.tax_profile": {
+   "label": "Illinois: income and property tax profile",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "name": "Illinois",
+      "wageRate": 0.0495,
+      "taxesSS": false,
+      "pensionExclusion": "full",
+      "taxesTradWithdrawal": false,
+      "retireRate": 0.0495,
+      "propertyTaxRate": 0.0208
+     }
+    ]
+   ]
+  },
+  "us.state.index": {
+   "label": "States with a tax profile, in display order",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     [
+      "WA",
+      "TX",
+      "FL",
+      "NV",
+      "WY",
+      "SD",
+      "TN",
+      "IL",
+      "PA",
+      "MS",
+      "CO",
+      "CA",
+      "NY",
+      "NJ",
+      "MN"
+     ]
+    ]
+   ]
+  },
+  "us.state.mn.tax_profile": {
+   "label": "Minnesota: income and property tax profile",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "name": "Minnesota",
+      "wageRate": 0.068,
+      "taxesSS": true,
+      "pensionExclusion": 0,
+      "taxesTradWithdrawal": true,
+      "retireRate": 0.068,
+      "propertyTaxRate": 0.0102
+     }
+    ]
+   ]
+  },
+  "us.state.ms.tax_profile": {
+   "label": "Mississippi: income and property tax profile",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "name": "Mississippi",
+      "wageRate": 0.044,
+      "taxesSS": false,
+      "pensionExclusion": "full",
+      "taxesTradWithdrawal": false,
+      "retireRate": 0.044,
+      "propertyTaxRate": 0.0079
+     }
+    ]
+   ]
+  },
+  "us.state.nj.tax_profile": {
+   "label": "New Jersey: income and property tax profile",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "name": "New Jersey",
+      "wageRate": 0.06,
+      "taxesSS": false,
+      "pensionExclusion": 100000,
+      "taxesTradWithdrawal": true,
+      "retireRate": 0.06,
+      "propertyTaxRate": 0.0223
+     }
+    ]
+   ]
+  },
+  "us.state.nv.tax_profile": {
+   "label": "Nevada: income and property tax profile",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "name": "Nevada",
+      "wageRate": 0,
+      "taxesSS": false,
+      "pensionExclusion": "full",
+      "taxesTradWithdrawal": false,
+      "retireRate": 0,
+      "propertyTaxRate": 0.0048
+     }
+    ]
+   ]
+  },
+  "us.state.ny.tax_profile": {
+   "label": "New York: income and property tax profile",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "name": "New York",
+      "wageRate": 0.065,
+      "taxesSS": false,
+      "pensionExclusion": 20000,
+      "taxesTradWithdrawal": true,
+      "retireRate": 0.065,
+      "propertyTaxRate": 0.0172
+     }
+    ]
+   ]
+  },
+  "us.state.pa.tax_profile": {
+   "label": "Pennsylvania: income and property tax profile",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "name": "Pennsylvania",
+      "wageRate": 0.0307,
+      "taxesSS": false,
+      "pensionExclusion": "full",
+      "taxesTradWithdrawal": false,
+      "retireRate": 0.0307,
+      "propertyTaxRate": 0.0149
+     }
+    ]
+   ]
+  },
+  "us.state.sd.tax_profile": {
+   "label": "South Dakota: income and property tax profile",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "name": "South Dakota",
+      "wageRate": 0,
+      "taxesSS": false,
+      "pensionExclusion": "full",
+      "taxesTradWithdrawal": false,
+      "retireRate": 0,
+      "propertyTaxRate": 0.0108
+     }
+    ]
+   ]
+  },
+  "us.state.tn.tax_profile": {
+   "label": "Tennessee: income and property tax profile",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "name": "Tennessee",
+      "wageRate": 0,
+      "taxesSS": false,
+      "pensionExclusion": "full",
+      "taxesTradWithdrawal": false,
+      "retireRate": 0,
+      "propertyTaxRate": 0.0066
+     }
+    ]
+   ]
+  },
+  "us.state.tx.tax_profile": {
+   "label": "Texas: income and property tax profile",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "name": "Texas",
+      "wageRate": 0,
+      "taxesSS": false,
+      "pensionExclusion": "full",
+      "taxesTradWithdrawal": false,
+      "retireRate": 0,
+      "propertyTaxRate": 0.0163
+     }
+    ]
+   ]
+  },
+  "us.state.wa.tax_profile": {
+   "label": "Washington: income and property tax profile",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "name": "Washington",
+      "wageRate": 0,
+      "taxesSS": false,
+      "pensionExclusion": "full",
+      "taxesTradWithdrawal": false,
+      "retireRate": 0,
+      "propertyTaxRate": 0.0087
+     }
+    ]
+   ]
+  },
+  "us.state.wy.tax_profile": {
+   "label": "Wyoming: income and property tax profile",
+   "tier": "C",
+   "confidence": "estimate",
+   "indexation": "n/a",
+   "source": "taxfoundation.property-tax",
+   "lastVerified": null,
+   "reviewBy": "2027-01-31",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "name": "Wyoming",
+      "wageRate": 0,
+      "taxesSS": false,
+      "pensionExclusion": "full",
+      "taxesTradWithdrawal": false,
+      "retireRate": 0,
+      "propertyTaxRate": 0.0056
+     }
+    ]
+   ]
+  }
+ },
+ "sources": {
+  "army.retired-pay": {
+   "publisher": "US Army",
+   "name": "Retired pay benefit fact sheet",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "US government work; no licence needed.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "bea.regional-price-parities": {
+   "publisher": "U.S. Bureau of Economic Analysis",
+   "name": "Regional Price Parities by state and metro area",
+   "kind": "api",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "Users agree to BEA's published terms of service when registering. The terms text was not read.",
+   "endpoint": "https://apps.bea.gov/api/data",
+   "docs": "https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf",
+   "key": "BEA_API_KEY",
+   "job": null,
+   "job_status": null
+  },
+  "bls.public-data-api": {
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "name": "BLS Public Data API (consumer price indexes)",
+   "kind": "api",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "Not stated on the FAQ page. It links to a Terms of Service page that was not read.",
+   "endpoint": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+   "docs": "https://www.bls.gov/developers/api_signature_v2.htm",
+   "key": "BLS_API_KEY",
+   "job": null,
+   "job_status": null
+  },
+  "calpers.benefit-factors": {
+   "publisher": "CalPERS",
+   "name": "Benefit factor charts",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "State agency publication.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "calstrs.age-factor": {
+   "publisher": "CalSTRS",
+   "name": "The Age Factor",
+   "kind": "file",
+   "status": "documented",
+   "checked": null,
+   "terms": "State agency publication.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "carescout.cost-of-care": {
+   "publisher": "CareScout",
+   "name": "Cost of Care Survey",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "Copyright CareScout Holdings, Inc. Cite by link. Reuse terms were not read.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "cfa.60-40": {
+   "publisher": "CFA Institute",
+   "name": "Performance of the 60/40 portfolio",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "Cited by link only.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "cms.marketplace-api": {
+   "publisher": "Centers for Medicare & Medicaid Services",
+   "name": "Marketplace API (HealthCare.gov plans and premium estimates)",
+   "kind": "api",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "The API is designed for live access by front-end applications. It is not designed to be scraped or used to extract the whole data set.",
+   "endpoint": "https://marketplace.api.healthcare.gov/api/v1",
+   "docs": "https://developer.cms.gov/marketplace-api/api-spec",
+   "key": "CMS_MARKETPLACE_API_KEY",
+   "job": null,
+   "job_status": null
+  },
+  "cms.nhe-projections": {
+   "publisher": "Centers for Medicare & Medicaid Services, Office of the Actuary",
+   "name": "National Health Expenditure projections",
+   "kind": "file",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "US government work; no licence stated or needed on the pages read.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "cms.part-b-premium": {
+   "publisher": "Centers for Medicare & Medicaid Services",
+   "name": "Medicare Parts A and B premiums and deductibles (yearly fact sheet)",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "US government work; no licence stated or needed on the pages read.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "eurostat.price-level-indices": {
+   "publisher": "Eurostat",
+   "name": "Price level indices (dataset prc_ppp_ind)",
+   "kind": "api",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "Not stated on the pages read. Eurostat links to a separate copyright and re-use notice that was not read.",
+   "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind",
+   "docs": "https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api",
+   "key": null,
+   "job": "tools/refresh/jobs/eurostat-price-levels.mjs",
+   "job_status": "fixture-tested"
+  },
+  "fidelity.catch-up": {
+   "publisher": "Fidelity",
+   "name": "Catch-up contributions for high earners (explainer)",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "Commercial site; cited by link only.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "fred.dfii10": {
+   "publisher": "Federal Reserve Bank of St. Louis (FRED); data from the Federal Reserve Board",
+   "name": "10-year inflation-indexed Treasury yield (series DFII10)",
+   "kind": "api",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "FRED API Terms of Use (https://fred.stlouisfed.org/docs/api/terms_of_use.html). For third-party series, anything beyond personal use needs the data owner's permission. The series page asks for a citation to the Board of Governors, retrieved from FRED.",
+   "endpoint": "https://api.stlouisfed.org/fred/series/observations",
+   "docs": "https://fred.stlouisfed.org/docs/api/fred/series_observations.html",
+   "key": "FRED_API_KEY",
+   "job": null,
+   "job_status": null
+  },
+  "hhs-aspe.ltss-2022": {
+   "publisher": "HHS ASPE",
+   "name": "Long-Term Services and Supports for Older Americans: Risks and Financing, 2022",
+   "kind": "file",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "US government work; no licence needed.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "hhs.poverty-guidelines-api": {
+   "publisher": "U.S. Department of Health and Human Services (ASPE)",
+   "name": "Poverty Guidelines API",
+   "kind": "api",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "None stated on the page.",
+   "endpoint": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/api/",
+   "docs": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api",
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "hud.fair-market-rents": {
+   "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
+   "name": "Fair Market Rents",
+   "kind": "api",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "HUD User API Terms of Service (https://huduser.gov/portal/node/9108).",
+   "endpoint": "https://www.huduser.gov/hudapi/public/fmr",
+   "docs": "https://www.huduser.gov/portal/node/8148",
+   "key": "HUD_API_TOKEN",
+   "job": null,
+   "job_status": null
+  },
+  "irs.inflation-adjustments": {
+   "publisher": "IRS",
+   "name": "Tax inflation adjustments (yearly news release and revenue procedure)",
+   "kind": "web-page",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "US government work; no licence needed.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "irs.retirement-plan-limits": {
+   "publisher": "IRS",
+   "name": "Retirement plan contribution limits (yearly news release)",
+   "kind": "web-page",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "US government work; no licence needed.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "irs.rmd": {
+   "publisher": "IRS",
+   "name": "Required minimum distribution FAQs and Publication 590-B",
+   "kind": "web-page",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "US government work; no licence needed.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "kff.aca-2026": {
+   "publisher": "KFF",
+   "name": "What We Know So Far About 2026 ACA Marketplace Enrollment, Premiums, and Deductibles",
+   "kind": "web-page",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "Non-profit publisher; cited by link only.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "kitces.guardrails": {
+   "publisher": "Kitces",
+   "name": "Guyton-Klinger guardrails",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "Cited by link only.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "kitces.spending-smile": {
+   "publisher": "Kitces",
+   "name": "The retirement spending smile",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "Cited by link only.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "nber.taxsim": {
+   "publisher": "National Bureau of Economic Research",
+   "name": "Internet TAXSIM",
+   "kind": "manual",
+   "status": "documented",
+   "checked": null,
+   "terms": "Not read. Older TAXSIM pages ask that the paper and address be cited when results are published.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "numbeo.cost-of-living": {
+   "publisher": "Numbeo",
+   "name": "Cost of living data (licence terms)",
+   "kind": "web-page",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "Free for personal, academic and journalistic use with appropriate credit. The page says commercial use, including internal business applications, requires a paid subscription. Plans shown on 2026-12-25: 3,000 USD a year (single user) and 6,400 USD a year (multiple users), before VAT. The data API is a separate subscription.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "nystrs.tier6": {
+   "publisher": "NYSTRS",
+   "name": "Tier 6 overview",
+   "kind": "file",
+   "status": "documented",
+   "checked": null,
+   "terms": "State agency publication.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "opm.fers": {
+   "publisher": "OPM",
+   "name": "FERS computation and eligibility",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "US government work; no licence needed.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "policyengine.us": {
+   "publisher": "PolicyEngine",
+   "name": "PolicyEngine US (open-source tax and benefit model)",
+   "kind": "manual",
+   "status": "documented",
+   "checked": null,
+   "terms": "A package index listing seen in search results gives the licence as AGPL-3.0. Confirm on the project page before bundling any of its code or data.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "ppd.public-plans-data": {
+   "publisher": "Public Plans Data (Center for Retirement Research at Boston College and partners)",
+   "name": "Public Plans Database API",
+   "kind": "api",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "Terms of Use are at https://publicplansdata.org/terms-of-use. They were not read.",
+   "endpoint": "https://publicplansdata.org/api/",
+   "docs": "https://publicplansdata.org/public-plans-database/api/",
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "sec.mutual-fund-risk-return": {
+   "publisher": "U.S. Securities and Exchange Commission",
+   "name": "Mutual fund prospectus risk/return summary data sets",
+   "kind": "file",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "No licence is stated on the page. The SEC says it does not guarantee the accuracy of the data.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "shiller.stock-market-data": {
+   "publisher": "Robert Shiller (Yale), as packaged by DataHub",
+   "name": "U.S. stock market data since 1871",
+   "kind": "file",
+   "status": "documented",
+   "checked": null,
+   "terms": "Not read.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "ssa.automatic-determinations": {
+   "publisher": "SSA",
+   "name": "Automatic determinations (COLA, wage base and bend points for the coming year)",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "US government work; no licence stated or needed on the pages read.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "ssa.bend-points": {
+   "publisher": "SSA",
+   "name": "Benefit formula bend points",
+   "kind": "web-page",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "US government work; no licence needed.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "ssa.benefit-taxation": {
+   "publisher": "SSA",
+   "name": "Income taxes on Social Security benefits",
+   "kind": "web-page",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "US government work; no licence needed.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "ssa.detailed-calculator": {
+   "publisher": "SSA, Office of the Chief Actuary",
+   "name": "Social Security Detailed Calculator (AnyPIA)",
+   "kind": "manual",
+   "status": "documented",
+   "checked": null,
+   "terms": "SSA's user guide says the source program is not copyrighted and asks for acknowledgment to the Office of the Chief Actuary (from a search-result snippet; the guide was not opened).",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "ssa.period-life-table": {
+   "publisher": "SSA, Office of the Chief Actuary",
+   "name": "Actuarial (period) life table",
+   "kind": "web-page",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "US government work; no licence stated or needed on the pages read.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "ssa.pia-formula": {
+   "publisher": "SSA",
+   "name": "Primary insurance amount formula",
+   "kind": "web-page",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "US government work; no licence needed.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "ssa.retirement-age": {
+   "publisher": "SSA",
+   "name": "Retirement Benefits booklet",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "US government work; no licence needed.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "ssa.trustees-report": {
+   "publisher": "SSA",
+   "name": "Social Security Trustees report",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "US government work; no licence needed.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "ssa.wage-base": {
+   "publisher": "SSA",
+   "name": "Contribution and benefit base",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "US government work; no licence needed.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "strs-ohio.eligibility": {
+   "publisher": "STRS Ohio",
+   "name": "Eligibility requirements",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "State agency publication.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "taxfoundation.property-tax": {
+   "publisher": "Tax Foundation",
+   "name": "Property taxes by state and county",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "Cited by link; check the site's reuse terms before copying tables.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "treasury.fiscal-data-avg-interest-rates": {
+   "publisher": "U.S. Treasury, Bureau of the Fiscal Service",
+   "name": "Average Interest Rates on U.S. Treasury Securities (Fiscal Data API)",
+   "kind": "api",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "The API documentation says the data is free and without restriction, for commercial or non-commercial use.",
+   "endpoint": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates",
+   "docs": "https://fiscaldata.treasury.gov/api-documentation/",
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "treasury.fiscal-data-fx": {
+   "publisher": "U.S. Treasury, Bureau of the Fiscal Service",
+   "name": "Treasury Reporting Rates of Exchange (Fiscal Data API)",
+   "kind": "api",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "terms": "The API documentation says the data is free and without restriction, for commercial or non-commercial use.",
+   "endpoint": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange",
+   "docs": "https://fiscaldata.treasury.gov/api-documentation/",
+   "key": null,
+   "job": "tools/refresh/jobs/treasury-fx.mjs",
+   "job_status": "fixture-tested"
+  },
+  "treasury.tax-treaties": {
+   "publisher": "US Treasury",
+   "name": "International tax and treaties",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "US government work; no licence needed.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "tx-trs.eligibility": {
+   "publisher": "Texas TRS",
+   "name": "Retirement eligibility requirements",
+   "kind": "web-page",
+   "status": "documented",
+   "checked": null,
+   "terms": "State agency publication.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  },
+  "wa-drs.admin-factors": {
+   "publisher": "Washington DRS",
+   "name": "Administrative factors (early-retirement and survivor option tables)",
+   "kind": "file",
+   "status": "documented",
+   "checked": "2026-07-09",
+   "terms": "State government publication.",
+   "endpoint": null,
+   "docs": null,
+   "key": null,
+   "job": null,
+   "job_status": null
+  }
+ }
+}
