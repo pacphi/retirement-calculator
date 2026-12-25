@@ -147,18 +147,27 @@ describe("refresh runner", () => {
 
   it("a value that fails a check is rejected and nothing is written for it", async () => {
     const before = read("data/params/synthetic.yaml");
-    const r = await run([
-      { paramId: "synthetic.rate", effective: "2027-01-01", value: 40, evidence: ev },      // above max
-      { paramId: "synthetic.rate", effective: "2027-01-01", value: 3.5, evidence: ev },     // +75% in one step
-      { paramId: "synthetic.unknown", effective: "2027-01-01", value: 1, evidence: ev },     // not in the registry
-      { paramId: "synthetic.rate", effective: "2027-01-01", value: 2.5 },                    // no evidence
+    // One run per bad value: a job that gives two different values for one figure in the same
+    // run is stopped as a whole (see hardening.test.js), which is a different rule.
+    const cases = [
+      [{ paramId: "synthetic.rate", effective: "2027-01-01", value: 40, evidence: ev }, /above bounds\.max 10/],      // above max
+      [{ paramId: "synthetic.rate", effective: "2027-01-01", value: 3.5, evidence: ev }, /moved 75\.0% from 2/],      // +75% in one step
+      [{ paramId: "synthetic.unknown", effective: "2027-01-01", value: 1, evidence: ev }, /unknown parameter "synthetic.unknown"/], // not in the registry
+      [{ paramId: "synthetic.rate", effective: "2027-01-01", value: 2.5 }, /evidence is required/],                    // no evidence
+    ];
+    for (const [bad, message] of cases) {
+      const r = await run([bad]);
+      expect(r.changed).toBe(false);
+      expect(read("data/params/synthetic.yaml")).toBe(before);
+      expect(r.report).toMatch(message);
+    }
+    // Good and bad values for different figures in one run: the bad one is dropped, the run goes on.
+    const mixed = await run([
+      { paramId: "synthetic.unknown", effective: "2027-01-01", value: 1, evidence: ev },
+      { paramId: "synthetic.rate", effective: "2027-01-01", value: 40, evidence: ev },
     ]);
-    expect(r.changed).toBe(false);
-    expect(read("data/params/synthetic.yaml")).toBe(before);
-    expect(r.report).toMatch(/above bounds\.max 10/);
-    expect(r.report).toMatch(/moved 75\.0% from 2/);
-    expect(r.report).toMatch(/unknown parameter "synthetic.unknown"/);
-    expect(r.report).toMatch(/evidence is required/);
+    expect(mixed.jobs[0].status).toBe("ok");
+    expect(mixed.changed).toBe(false);
   });
 
   it("an unchanged value only moves the verification dates: no version bump, no log entry", async () => {

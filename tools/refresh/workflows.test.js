@@ -7,6 +7,8 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import YAML from "yaml";
 import { loadSources } from "../registry/lib.mjs";
+import { linksMap, sourceLinks } from "./links.mjs";
+import { loadSettings } from "./settings.mjs";
 
 const root = resolve(import.meta.dirname, "..", "..");
 const dir = join(root, ".github", "workflows");
@@ -80,5 +82,54 @@ describe("workflow files", () => {
   it("CODEOWNERS covers the data, the tools and the automation", () => {
     const owners = readFileSync(join(root, ".github", "CODEOWNERS"), "utf8");
     for (const path of ["/data/", "/tools/", "/.github/"]) expect(owners).toMatch(new RegExp(`^${path}\\s+@pacphi`, "m"));
+  });
+});
+
+describe("first-run safety of the scheduled workflows", () => {
+  it("every data workflow has a time limit, so a site that never answers cannot hold a run open", () => {
+    for (const f of ["data-refresh.yml", "data-stale.yml", "links-online.yml"]) {
+      for (const [name, job] of Object.entries(load(f).jobs)) {
+        expect(Number.isInteger(job["timeout-minutes"]), `${f} ${name}`).toBe(true);
+        expect(job["timeout-minutes"]).toBeLessThanOrEqual(60);
+      }
+    }
+  });
+  it("the link check opens the generated list of pages, not the data files (which also hold API endpoints and key placeholders)", () => {
+    const steps = load("links-online.yml").jobs.links.steps;
+    const list = steps.findIndex((s) => /tools\/refresh\/links\.mjs --out/.test(s.run ?? ""));
+    const check = steps.findIndex((s) => s.id === "lychee");
+    const install = steps.findIndex((s) => /pnpm install --frozen-lockfile/.test(s.run ?? ""));
+    expect(install).toBeGreaterThan(-1);
+    expect(list).toBeGreaterThan(install);
+    expect(check).toBeGreaterThan(list);
+    expect(steps[check].run).toContain('"$RUNNER_TEMP/links.txt"');
+    expect(steps[check].run).not.toMatch(/data\/sources|docs\/data/);
+    // Refused is not broken: the same answers the page watch calls "could not be read".
+    const { watch } = loadSettings(root);
+    for (const code of watch.blockedStatuses) expect(steps[check].run).toContain(String(code));
+    expect(steps[check].run).toContain(loadSettings(root).network.userAgent);
+  });
+  it("the page list holds pages and files only", () => {
+    const links = sourceLinks(join(root, "data"));
+    const { sources } = loadSources(join(root, "data"));
+    expect(links.size).toBeGreaterThan(80);
+    for (const url of links.keys()) {
+      expect(url, url).toMatch(/^https:\/\//);
+      expect(url).not.toMatch(/[{}\s]/);
+    }
+    for (const [id, s] of Object.entries(sources)) {
+      expect(links.has(s.url), `${id} url`).toBe(true);
+      // An endpoint is on the list only if it is also somebody's page address.
+      if (s.endpoint && links.has(s.endpoint)) expect(links.get(s.endpoint).every((w) => !w.includes("endpoint"))).toBe(true);
+      for (const p of s.probes ?? []) expect(links.has(p.url), `${id} probe`).toBe(false);
+    }
+    expect(linksMap(links)).toContain("| Address | Used by |");
+    expect(linksMap(new Map([["https://example.org/a", ["source x (url)", "b", "c", "d", "e", "f"]]]))).toContain("source x (url); b; c; d; and 2 more");
+  });
+  it("the page watch stores its records on a side branch and the health report is still written when the watch finds problems", () => {
+    const steps = load("data-stale.yml").jobs.health.steps;
+    const watchStep = steps.find((s) => /tools\/refresh\/watch\.mjs/.test(s.run ?? ""));
+    expect(watchStep.run).toContain('--report "$RUNNER_TEMP/watch.md"');
+    expect(text("data-stale.yml")).toContain("data-watch-state");
   });
 });

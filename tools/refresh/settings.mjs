@@ -25,14 +25,54 @@ export function validateSettings(s) {
     for (const k of Object.keys(w)) if (k !== "rationale" && !CADENCES.includes(k)) e.push(`review_window_days.${k}: not a cadence the registry uses`);
     if (!w.rationale) e.push("review_window_days.rationale: say why (this is a choice)");
   }
+  const n = s.network;
+  if (!n || typeof n !== "object") e.push("network: must be a map (timeout_seconds, user_agent, rationale)");
+  else {
+    if (!Number.isInteger(n.timeout_seconds) || n.timeout_seconds < 1 || n.timeout_seconds > 300) e.push("network.timeout_seconds: must be a whole number from 1 to 300");
+    if (typeof n.user_agent !== "string" || !n.user_agent.trim()) e.push("network.user_agent: say who is calling");
+    if (!n.rationale) e.push("network.rationale: say why (this is a choice)");
+  }
+  const wt = s.watch;
+  if (!wt || typeof wt !== "object") e.push("watch: must be a map (blocked_statuses, blocked_markers, ...)");
+  else {
+    if (!Array.isArray(wt.blocked_statuses) || wt.blocked_statuses.some((x) => !Number.isInteger(x) || x < 400 || x > 599)) e.push("watch.blocked_statuses: must be a list of HTTP error numbers");
+    if (!Array.isArray(wt.blocked_markers) || wt.blocked_markers.some((x) => typeof x !== "string" || x.trim().length < 6)) e.push("watch.blocked_markers: must be a list of phrases of six characters or more");
+    if (!Number.isInteger(wt.blocked_marker_window_chars) || wt.blocked_marker_window_chars < 1) e.push("watch.blocked_marker_window_chars: must be a whole number of characters");
+    if (!Number.isInteger(wt.noisy_after_changes) || wt.noisy_after_changes < 2) e.push("watch.noisy_after_changes: must be a whole number, 2 or more");
+    if (!wt.rationale) e.push("watch.rationale: say why (this is a choice)");
+  }
   return e;
 }
 
-/** @returns {{ autoMergeOnWords: string[], reviewWindowDays: Record<string, number> }} */
+// The values used when a data folder has no settings file (a test's temporary copy). A test
+// keeps them the same as data/refresh-settings.yaml.
+export const DEFAULT_NETWORK = { timeoutSeconds: 30, userAgent: "nest-and-next-data-refresh (+https://github.com/pacphi/retirement-calculator)" };
+export const DEFAULT_WATCH = {
+  blockedStatuses: [401, 403, 429],
+  blockedMarkers: ["Verify you are human", "Just a moment...", "Attention Required!", "Access Denied"],
+  blockedMarkerWindowChars: 600,
+  noisyAfterChanges: 3,
+};
+
+/**
+ * @returns {{ autoMergeOnWords: string[], reviewWindowDays: Record<string, number>,
+ *   network: { timeoutSeconds: number, userAgent: string },
+ *   watch: { blockedStatuses: number[], blockedMarkers: string[], blockedMarkerWindowChars: number, noisyAfterChanges: number } }}
+ */
 export function loadSettings(root = ROOT) {
   const raw = YAML.parse(readFileSync(join(root, SETTINGS_FILE), "utf8"));
   const problems = validateSettings(raw);
   if (problems.length) throw new Error(`${SETTINGS_FILE} is not usable:\n- ${problems.join("\n- ")}`);
   const reviewWindowDays = Object.fromEntries(CADENCES.map((c) => [c, raw.review_window_days[c]]));
-  return { autoMergeOnWords: raw.auto_merge.on_words.map((x) => x.trim().toLowerCase()), reviewWindowDays };
+  return {
+    autoMergeOnWords: raw.auto_merge.on_words.map((x) => x.trim().toLowerCase()),
+    reviewWindowDays,
+    network: { timeoutSeconds: raw.network.timeout_seconds, userAgent: raw.network.user_agent.trim() },
+    watch: {
+      blockedStatuses: raw.watch.blocked_statuses,
+      blockedMarkers: raw.watch.blocked_markers.map((x) => x.trim()),
+      blockedMarkerWindowChars: raw.watch.blocked_marker_window_chars,
+      noisyAfterChanges: raw.watch.noisy_after_changes,
+    },
+  };
 }
