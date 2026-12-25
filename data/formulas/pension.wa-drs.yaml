@@ -40,10 +40,11 @@ referee:
   vectors: test/oracles/pensions/published.json
   test: test/oracles/pensions.test.js
   note: Two printed examples reproduce to the cent ($648.17 and $2,244 a month). The 30-or-more-years table matches at
-    every age. The under-30 table is within one point of the page's whole-percent table. The survivor factors have no
-    referee case.
+    every age. The under-30 table matches the worked example at 55 and is within one point of the page's whole-percent
+    table at the other ages. The survivor factors have no referee case.
 last_verified: 2026-12-25
-verified_how: Two worked examples and the 30-or-more-years factor table on the plan's own page reproduce. The
-  survivor-option table was compared with the 2026 DRS workbook on 2026-07-09 (recorded in the repository) and not
-  re-read since.
+verified_how: Two worked examples and the 30-or-more-years factor table on DRS's TRS Plan 2 and Plan 3 pages reproduce
+  (read again 2026-12-25). The four-decimal under-30 factors and the survivor-option table live in the DRS workbook,
+  which could not be opened on 2026-12-25; the survivor table was compared with the 2026 workbook on 2026-07-09
+  (recorded in the repository).
 known_issues: []

@@ -31,6 +31,7 @@ referee:
   status: none-exists
   note: OPM prints the formula in words; no worked dollar example was found on its computation page. The rule as printed
     is checked as a rule.
-last_verified: null
-verified_how: null
+last_verified: 2026-12-25
+verified_how: The two formula rows and the minimum retirement age table were read on OPM's FERS Computation and FERS
+  Eligibility pages on 2026-12-25. OPM prints no worked dollar example.
 known_issues: []

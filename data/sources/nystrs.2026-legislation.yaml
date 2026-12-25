@@ -1,0 +1,53 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: nystrs.2026-legislation
+publisher: NYSTRS
+name: New Law Impacts Tier 6 Members (Chapter 58 of the Laws of 2026)
+kind: web-page
+url: https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: State agency publication.
+attribution: null
+tier: C
+cadence: on-law-change
+release_timing: One-off notice of a law change
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read through a web fetch tool on 2026-12-25 (stored copy fetched the same day), together with
+  NYSTRS's 2026 Legislation page (https://www.nystrs.org/legislation/2026-legislation/): Tier 6 members with
+  30 or more years may retire at 58 without an age-related reduction, effective April 1, 2026; others at 63.
+  Neither page says how a 30-year member who retires before 58 is reduced."
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: New Law Impacts Tier 6 Members (Chapter 58 of the Laws of 2026) (NYSTRS)
+
+  Open: https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/
+
+  Find: the age and service at which a Tier 6 member may retire without an age-related reduction, the
+  effective date, and how the pension is reduced for a member with 30 or more years who retires before 58
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence or table row it came from, the page address, and today's date.
+
+  3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+
+  5. Say which year or membership tier each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | page address.

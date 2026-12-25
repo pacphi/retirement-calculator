@@ -10,10 +10,12 @@ pension.military.min_years:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: army.retired-pay
     title: Retired pay
+  notes: At least 20 years of active duty or equivalent for regular retired pay. US Army 'Retired Pay' fact sheet and the Department of
+    Defense military pay site, read 2026-12-25.
   values:
     2026-01-01: 20
 
@@ -26,10 +28,12 @@ pension.military.high3_base:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: army.retired-pay
     title: Retired pay
+  notes: "High-36: 50% of the average of the highest 36 months of basic pay at 20 years (2.5% a year). US Army 'Retired Pay' fact sheet
+    and the Department of Defense military pay site, read 2026-12-25."
   values:
     2026-01-01: 0.5
 
@@ -42,10 +46,12 @@ pension.military.high3_per_year:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: army.retired-pay
     title: Retired pay
+  notes: 2.5% for each additional year (24 years pays 60%). US Army 'Retired Pay' fact sheet and the Department of Defense military pay
+    site, read 2026-12-25. REDUX (40% at 20 years, 3.5% a year after) and Final Pay are not modeled.
   values:
     2026-01-01: 0.025
 
@@ -58,10 +64,12 @@ pension.military.brs_multiplier:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: army.retired-pay
     title: Retired pay
+  notes: "Blended Retirement System: years of creditable service x 2.0% x the average of the highest 36 months of basic pay (20 years
+    pays 40%). US Army 'Retired Pay' fact sheet and the Department of Defense military pay site, read 2026-12-25."
   values:
     2026-01-01: 0.02
 
@@ -77,7 +85,9 @@ pension.military.cola:
   last_verified: 2026-12-25
   source:
     id: dod.retired-pay-cola
-  notes: "Not modeled: the reduced COLA for members who took the Career Status Bonus (REDUX), and the smaller first-year adjustment."
+  notes: "Department of Defense military pay site, read 2026-12-25: under the Final Pay, High-36 and BRS plans the annual COLA equals
+    the percentage increase in the CPI. Under REDUX it is normally one point lower; REDUX is not modeled. A member who retires
+    partway through a year gets a smaller first adjustment; not modeled."
   values:
     2026-01-01:
       type: full

@@ -5,8 +5,10 @@
 
 id: pension.tx-trs
 name: Texas teachers' pension (TRS)
-statement: Pension = 2.3% for each year of service, times the average of your five highest salaries. Retiring before you
-  qualify for the full amount shrinks it.
+statement: "Pension = 2.3% for each year of service, times the average of your five highest salaries. It is paid in full
+  at 65, or at 62 or older once your age plus your years of service reach 80. Retire earlier and it is cut: 5% for each
+  year under 62 if you meet that 80 test or have 30 years; otherwise by TRS's own table, which pays 47% at 55 and 93% at
+  64."
 code:
   - file: src/finance/pension.js
     exports:
@@ -18,35 +20,44 @@ code:
 inputs: [age at retirement, years of service, average of the five highest salaries]
 parameters:
   - pension.tx-trs.multiplier
+  - pension.tx-trs.unreduced_age
   - pension.tx-trs.normal_age
   - pension.tx-trs.rule_of_80
-  - pension.tx-trs.early_reduction_per_year
+  - pension.tx-trs.rule_of_80_reduction_per_year
+  - pension.tx-trs.early_age_table
   - pension.tx-trs.min_early_age
   - pension.tx-trs.min_years
   - pension.tx-trs.long_service_years
-  - pension.tx-trs.long_service_reduction_per_year
-  - pension.tx-trs.long_service_floor_age
 basis: rule
 rule_source:
-  id: tx-trs.eligibility
+  id: tx-trs.tier-guide
 simplifications:
-  - Only the newest membership tier is modeled. Members who joined earlier have different rules and a three-salary
-    average.
-  - The early-retirement cut is a flat 5% a year below 65 when the Rule of 80 is not met. TRS uses age-and-service
-    tables for this, and says the cut can be as large as 53%. The flat rate has not been compared with those tables.
+  - "Only Tier 5 is modeled: members who joined on or after September 1, 2014, or who had under five years of credit on
+    August 31, 2014. Earlier members have different ages, a 2% a year rule below 50, gentler tables for 20 to 24 years
+    of service, and in some tiers a three-salary average."
+  - The cut of 5% for each year under 62 counts whole years of age. TRS's own table for that case was not read month by
+    month.
+  - TRS's early-age table was read at every whole age from 55 to 64 and month by month at 55, 60 and 64 only. The app
+    fills the months between whole ages in a straight line, which is what those three rows do.
   - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as
     prices rise" for what that rule leaves out.
   - Most Texas school employers do not pay into Social Security, but some do. The app asks about this in the Social
     Security step and sets the income-based estimate to zero unless the user says the job is covered.
-  - The age 65 used for the unreduced benefit and for the reduction is written in the code, not in the registry.
-tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
+  - The cost of leaving a survivor benefit and the partial lump sum option are not modeled.
+tests:
+  - src/calculatorCore.test.js
+  - src/finance/pension-depth.test.js
+  - test/oracles/pensions.test.js
 referee:
-  name: Worked examples printed by Texas TRS
-  status: partly-run
+  name: Worked examples printed by Texas TRS, and TRS's early-age reduction table
+  status: run
   vectors: test/oracles/pensions/published.json
   test: test/oracles/pensions.test.js
-  note: Two printed examples of the unreduced formula reproduce ($25,300 and $26,918 a year). The early-retirement
-    reduction has no referee case.
-last_verified: null
-verified_how: null
+  note: Three printed examples of the standard formula reproduce ($25,300, $26,918 and $29,624 a year). The early-age
+    table (47% at 55 to 93% at 64) is compared at every whole age and at the three monthly rows that were read. TRS
+    prints no worked dollar example of an early retirement, so the 5% a year rule is checked as a rule.
+last_verified: 2026-12-25
+verified_how: Rules read in TRS's Benefits Tier Guide, Benefits Handbook and eligibility page, and the table in the
+  Texas Register figure for TRS Rule 29.11(b), on 2026-12-25 through a web fetch tool (stored copies). This replaced a
+  flat 5% a year cut below 65 that did not match TRS's table.
 known_issues: []

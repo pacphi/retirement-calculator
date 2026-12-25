@@ -26,12 +26,13 @@ simplifications:
   - The five-year service minimum is written in the code, not in the registry.
 tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
 referee:
-  name: Worked example in CalPERS PERSpective
-  status: partly-run
+  name: CalPERS benefit factor charts and a worked example in CalPERS PERSpective
+  status: run
   vectors: test/oracles/pensions/published.json
   test: test/oracles/pensions.test.js
-  note: One printed example reproduces (25 years at age 55 pays 50%). The other ages in both factor tables have no referee
-    case.
-last_verified: null
-verified_how: null
+  note: "One printed example reproduces (25 years at age 55 pays 50%). Both factor tables match CalPERS's charts at every
+    whole age: Local Miscellaneous 2% at 55 (read live) and State Miscellaneous & Industrial 2% at 62."
+last_verified: 2026-12-25
+verified_how: Every whole-age row of both benefit factor charts was read on 2026-12-25 (the 2% at 55 chart live in a
+  browser, the 2% at 62 chart from a stored copy) and matches the registry.
 known_issues: []

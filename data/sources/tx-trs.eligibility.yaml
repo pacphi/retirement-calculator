@@ -22,9 +22,11 @@ tier: C
 cadence: on-law-change
 release_timing: Changes only with legislation
 job: null
-status: documented
-checked: null
-checked_how: Link carried over from the earlier research brief. Not re-read in the December 2026 audit.
+status: verified
+checked: 2026-12-25
+checked_how: "Read through a web fetch tool on 2026-12-25 (stored copy fetched 2026-11-25): normal-age and
+  early-age rules for each membership group, including 65 with five years, 62 with the Rule of 80 for the
+  newest group, and 5% for each year under 62. The page has no table of early-age percentages and no formula."
 prompt: |
   You are checking one source for the Nest & Next retirement calculator.
   Source: Retirement eligibility requirements (Texas TRS), https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements

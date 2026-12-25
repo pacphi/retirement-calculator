@@ -3,13 +3,13 @@ import {
   FERS_MRA, FERS_STANDARD_MULTIPLIER, FERS_ENHANCED_MULTIPLIER,
   CALSTRS_AGE_FACTOR_2AT60, CALSTRS_AGE_FACTOR_2AT62, CALSTRS_CAREER_FACTOR_BONUS, CALSTRS_CAP,
   CALPERS_AGE_FACTOR_CLASSIC_2AT55, CALPERS_AGE_FACTOR_PEPRA_2AT62,
-  TX_TRS_MULTIPLIER, TX_TRS_NORMAL_AGE, TX_TRS_RULE_OF_80, TX_TRS_EARLY_REDUCTION_PER_YEAR,
+  TX_TRS_MULTIPLIER, TX_TRS_UNREDUCED_AGE, TX_TRS_NORMAL_AGE, TX_TRS_RULE_OF_80,
+  TX_TRS_RULE_OF_80_REDUCTION_PER_YEAR, TX_TRS_EARLY_AGE_TABLE,
   TX_TRS_MIN_EARLY_AGE, TX_TRS_MIN_YEARS, TX_TRS_LONG_SERVICE_YEARS,
-  TX_TRS_LONG_SERVICE_REDUCTION_PER_YEAR, TX_TRS_LONG_SERVICE_FLOOR_AGE,
   NYSTRS_TIER6, NYSTRS_MIN_AGE, NYSTRS_MIN_YEARS, NYSTRS_UNREDUCED_AGE,
   NYSTRS_LONG_SERVICE_UNREDUCED_AGE, NYSTRS_LONG_SERVICE_YEARS, NYSTRS_EARLY_REDUCTION_PER_YEAR,
   OHIO_STRS_MULTIPLIER, OHIO_STRS_UNREDUCED_AGE, OHIO_STRS_UNREDUCED_MIN_YEARS,
-  OHIO_STRS_UNREDUCED_LONG_SERVICE_YEARS,
+  ohioStrsLongServiceYears,
   MILITARY_MIN_YEARS, MILITARY_HIGH3_BASE, MILITARY_HIGH3_PER_YEAR, MILITARY_BRS_MULTIPLIER,
   PENSION_COLA,
 } from "../pensionData.js";
@@ -167,33 +167,51 @@ export const calpersEligibilityNote = (age, years, tier = "classic2at55") => {
     : "This representative CalPERS Classic tier (2% at 55) starts at age 50 with 5+ years of service.";
 };
 
-// --- Texas TRS. Source: docs/research/pension-systems-data.md §5. Current (post-Sept-2014) tier.
+// --- Texas TRS, Tier 5 (joined on or after September 1, 2014). Each rule below was read in
+// TRS's own material; see data/params/pensions/tx-trs.yaml for where. --------------------------
 
 export const txTrsRuleOf80Met = (age, years) => (Number(age) || 0) + (Number(years) || 0) >= TX_TRS_RULE_OF_80;
 
 export const txTrsEligible = (age, years) => {
   const a = Number(age) || 0, y = Number(years) || 0;
-  if (a >= 65 && y >= TX_TRS_MIN_YEARS) return true;
-  if (a >= TX_TRS_NORMAL_AGE && y >= TX_TRS_MIN_YEARS && txTrsRuleOf80Met(a, y)) return true;
-  if (a >= TX_TRS_MIN_EARLY_AGE && y >= TX_TRS_MIN_YEARS) return true; // early, reduced
-  if (y >= TX_TRS_LONG_SERVICE_YEARS) return true; // early, reduced (any age)
+  if (y < TX_TRS_MIN_YEARS) return false;
+  if (a >= TX_TRS_UNREDUCED_AGE) return true; // normal age: 65 with five years
+  if (txTrsRuleOf80Met(a, y)) return true; // normal at 62+, early (cut 5% a year) under 62
+  if (a >= TX_TRS_MIN_EARLY_AGE) return true; // early, by TRS's table
+  if (y >= TX_TRS_LONG_SERVICE_YEARS) return true; // early with 30+ years, cut 5% a year under 62
   return false;
 };
 
-// Reduction: 2%/yr below age 50 under the 30+-years-any-age path. Otherwise (the 55+/5yr
-// early path), 5%/yr below the member's actual unreduced age -- which, absent Rule of 80,
-// is 65 (NOT 62: without Rule of 80 there is no unreduced path at 62, only at 65). A member
-// aged 62-64 who hasn't met Rule of 80 is therefore still reduced, against the 65 floor, not
-// given a full pension. Unreduced (factor 1) at 65+5yrs, or 62+ meeting Rule of 80.
+// TRS's early-age table gives a percentage for each whole age from 55 to 64 and steps up in
+// equal monthly amounts to the next age (100% at 65). Whole ages come straight from the table.
+const txTrsEarlyAgeShare = (age) => {
+  const whole = Math.floor(age);
+  const lower = TX_TRS_EARLY_AGE_TABLE[whole];
+  if (lower == null) return 0;
+  const upper = TX_TRS_EARLY_AGE_TABLE[whole + 1] ?? 1;
+  const months = Math.floor((age - whole) * 12 + 1e-9);
+  return lower + (upper - lower) * (months / 12);
+};
+
+/**
+ * Share of the standard Texas TRS pension paid at a given age and service (Tier 5):
+ *   - 1 at 65, or at 62 or older with the Rule of 80;
+ *   - Rule of 80 under 62, or 30+ years without the Rule of 80: 5% off for each year under 62
+ *     (whole years of age; TRS's own 30-year table is not read month by month here);
+ *   - otherwise, 55 to 64 with five years: TRS's early-age table (47% at 55 ... 93% at 64).
+ * Returns 0 when no path applies.
+ */
 export const txTrsReductionFactor = (age, years) => {
   const a = Number(age) || 0, y = Number(years) || 0;
-  if (a >= 65 || (a >= TX_TRS_NORMAL_AGE && txTrsRuleOf80Met(a, y))) return 1;
-  if (y >= TX_TRS_LONG_SERVICE_YEARS) {
-    const shortfall = Math.max(0, TX_TRS_LONG_SERVICE_FLOOR_AGE - a);
-    return Math.max(0, 1 - shortfall * TX_TRS_LONG_SERVICE_REDUCTION_PER_YEAR);
+  if (a >= TX_TRS_UNREDUCED_AGE) return 1;
+  const ruleOf80 = txTrsRuleOf80Met(a, y);
+  if (ruleOf80 && a >= TX_TRS_NORMAL_AGE) return 1;
+  if (ruleOf80 || y >= TX_TRS_LONG_SERVICE_YEARS) {
+    const yearsUnder = Math.max(0, TX_TRS_NORMAL_AGE - Math.floor(a));
+    return Math.max(0, 1 - yearsUnder * TX_TRS_RULE_OF_80_REDUCTION_PER_YEAR);
   }
-  const shortfall = Math.max(0, 65 - a);
-  return Math.max(0, 1 - shortfall * TX_TRS_EARLY_REDUCTION_PER_YEAR);
+  if (a >= TX_TRS_MIN_EARLY_AGE) return txTrsEarlyAgeShare(a);
+  return 0;
 };
 
 export const txTrsPensionAnnual = (age, years, avgSalary5) =>
@@ -201,10 +219,17 @@ export const txTrsPensionAnnual = (age, years, avgSalary5) =>
     ? TX_TRS_MULTIPLIER * (Number(years) || 0) * (Number(avgSalary5) || 0) * txTrsReductionFactor(age, years)
     : 0;
 
-export const txTrsEligibilityNote = (age, years) =>
-  txTrsEligible(age, years)
-    ? ""
-    : `Texas TRS retirement in this simplified model needs age 55+ with ${TX_TRS_MIN_YEARS}+ years, ${TX_TRS_LONG_SERVICE_YEARS}+ years at any age, or age 65+ with ${TX_TRS_MIN_YEARS}+ years.`;
+export const txTrsEligibilityNote = (age, years) => {
+  if (!txTrsEligible(age, years)) {
+    return `Texas TRS retirement needs ${TX_TRS_MIN_YEARS} or more years of service and one of: age ${TX_TRS_UNREDUCED_AGE}; age plus service of ${TX_TRS_RULE_OF_80} or more; age ${TX_TRS_MIN_EARLY_AGE} or older; or ${TX_TRS_LONG_SERVICE_YEARS} or more years of service.`;
+  }
+  const f = txTrsReductionFactor(age, years);
+  if (f >= 1) return "";
+  const a = Number(age) || 0, y = Number(years) || 0;
+  return txTrsRuleOf80Met(a, y) || y >= TX_TRS_LONG_SERVICE_YEARS
+    ? `Early retirement: TRS cuts the pension ${Math.round(TX_TRS_RULE_OF_80_REDUCTION_PER_YEAR * 100)}% for each year under ${TX_TRS_NORMAL_AGE}. This pension is paid at ${Math.round(f * 100)}%.`
+    : `Early retirement without the Rule of 80: TRS's own table pays ${Math.round(f * 100)}% of the standard pension at this age.`;
+};
 
 // --- NYSTRS Tier 6. Source: docs/research/pension-systems-data.md §6. -----------------------
 
@@ -239,22 +264,23 @@ export const nystrsEligibilityNote = (age, years) =>
     ? ""
     : `NYSTRS Tier 6 retirement needs age ${NYSTRS_MIN_AGE}+ with ${NYSTRS_MIN_YEARS}+ years of service.`;
 
-// --- Ohio STRS. Source: docs/research/pension-systems-data.md §7. Unreduced path ONLY -- the
-// reduced/actuarial path has no published per-year table (see the OHIO_STRS_* comment in
-// retirementData.js), so it is deliberately NOT modeled here rather than guessed.
+// --- STRS Ohio. Unreduced path ONLY -- the reduced path is actuarial with no published
+// table, so it is deliberately not modeled here rather than guessed. The service needed for
+// an unreduced pension at any age follows a dated schedule (see pensionData.js); `startYear`
+// is the calendar year the pension starts (default: the base year).
 
-export const ohioStrsUnreducedEligible = (age, years) => {
+export const ohioStrsUnreducedEligible = (age, years, startYear) => {
   const a = Number(age) || 0, y = Number(years) || 0;
-  return (a >= OHIO_STRS_UNREDUCED_AGE && y >= OHIO_STRS_UNREDUCED_MIN_YEARS) || y >= OHIO_STRS_UNREDUCED_LONG_SERVICE_YEARS;
+  return (a >= OHIO_STRS_UNREDUCED_AGE && y >= OHIO_STRS_UNREDUCED_MIN_YEARS) || y >= ohioStrsLongServiceYears(startYear);
 };
 
-export const ohioStrsPensionAnnual = (age, years, fas5) =>
-  ohioStrsUnreducedEligible(age, years) ? OHIO_STRS_MULTIPLIER * (Number(years) || 0) * (Number(fas5) || 0) : 0;
+export const ohioStrsPensionAnnual = (age, years, fas5, startYear) =>
+  ohioStrsUnreducedEligible(age, years, startYear) ? OHIO_STRS_MULTIPLIER * (Number(years) || 0) * (Number(fas5) || 0) : 0;
 
-export const ohioStrsEligibilityNote = (age, years) =>
-  ohioStrsUnreducedEligible(age, years)
+export const ohioStrsEligibilityNote = (age, years, startYear) =>
+  ohioStrsUnreducedEligible(age, years, startYear)
     ? ""
-    : `Ohio STRS in this simplified model only computes the unreduced benefit: age ${OHIO_STRS_UNREDUCED_AGE}+ with ${OHIO_STRS_UNREDUCED_MIN_YEARS}+ years, or ${OHIO_STRS_UNREDUCED_LONG_SERVICE_YEARS}+ years at any age. The reduced/early path isn't modeled because STRS Ohio doesn't publish a flat per-year reduction table (it's actuarial, via the plan's own estimator) -- use the generic defined-benefit pension instead if you qualify only for reduced retirement.`;
+    : `STRS Ohio: this app only works out the unreduced pension. That needs age ${OHIO_STRS_UNREDUCED_AGE} with ${OHIO_STRS_UNREDUCED_MIN_YEARS} or more years, or ${ohioStrsLongServiceYears(startYear)} or more years at any age for a pension starting ${startYear ? `in ${startYear}` : "this year"}. A reduced early pension exists, but STRS Ohio works it out person by person and publishes no table, so it is not guessed here. Use the plan's own estimator, then enter the result as an "Other / generic" pension.`;
 
 // --- Military (Legacy High-3 / BRS). Source: docs/research/pension-systems-data.md §8. Hard
 // 20-year cliff under EITHER system -- no partial vesting below 20 years, unlike every other
@@ -283,8 +309,22 @@ export const militaryEligibilityNote = (years) =>
 
 const clampRate = (x, floor, cap) => Math.min(cap ?? Infinity, Math.max(floor ?? -Infinity, x));
 
-/** The COLA rule for a pensionType (absent or unknown type -> the WA DRS default). */
-export const pensionColaRule = (pensionType) => PENSION_COLA[pensionType || DEFAULT_PENSION_TYPE] ?? PENSION_COLA[DEFAULT_PENSION_TYPE];
+/**
+ * The COLA rule for a pensionType (absent or unknown type -> the WA DRS default).
+ *
+ * Some rules include a protection the plan does not guarantee (today only CalSTRS's 85%
+ * purchasing-power payments). `opts.unguaranteedFloor: false` returns the rule without it, so
+ * the plan can be shown with only what is promised. The default keeps it on.
+ */
+export const pensionColaRule = (pensionType, { unguaranteedFloor = true } = {}) => {
+  const rule = PENSION_COLA[pensionType || DEFAULT_PENSION_TYPE] ?? PENSION_COLA[DEFAULT_PENSION_TYPE];
+  if (!unguaranteedFloor && rule.purchasingPowerFloor != null) return { ...rule, purchasingPowerFloor: null };
+  return rule;
+};
+
+/** Does this pension's rule carry a purchasing-power floor the plan does not guarantee? */
+export const pensionHasUnguaranteedFloor = (pensionType) =>
+  (PENSION_COLA[pensionType || DEFAULT_PENSION_TYPE] ?? {}).purchasingPowerFloor != null;
 
 /**
  * The yearly adjustment, as a decimal, that a rule pays when prices rise by `inflation`.

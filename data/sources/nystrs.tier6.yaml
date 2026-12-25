@@ -22,11 +22,12 @@ tier: C
 cadence: on-law-change
 release_timing: Changes only with legislation
 job: null
-status: documented
-checked: null
-checked_how: Link carried over from the earlier research brief. The December 2026 audit found the
-  early-retirement figures in the registry do not match the published rule; see the correction in the change
-  log.
+status: verified
+checked: 2026-12-25
+checked_how: "Read through a web fetch tool on 2026-12-25 (stored copy fetched the same day): the pension
+  factor by years of service, five-year vesting, reduced benefit from 55, unreduced at 63, the age factor
+  table from 48% at 55 to 100% at 63, the five-year final average salary, and the worked examples. The
+  overview predates the 2026 law that allows 58 with 30 years."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 

@@ -22,9 +22,13 @@ tier: C
 cadence: on-law-change
 release_timing: Changes only with legislation or contract
 job: null
-status: documented
-checked: null
-checked_how: Link carried over from the earlier research brief. Not re-read in the December 2026 audit.
+status: verified
+checked: 2026-12-25
+checked_how: Opened the chart list in a browser on 2026-12-25. Read the Local Miscellaneous 2% at 55 chart
+  live as a page image (every row of the exact-year column), and the State Miscellaneous & Industrial 2% at 62
+  chart through a web fetch tool (stored copy fetched 2026-10-19). The registry's two tables are these two
+  charts; no other CalPERS formula was read. The older address ending benefit-factors-local-misc-2-at-55 no
+  longer opens.
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 

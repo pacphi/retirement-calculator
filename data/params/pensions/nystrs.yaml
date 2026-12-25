@@ -10,10 +10,12 @@ pension.nystrs.tier6_factor:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: nystrs.tier6
     title: Tier 6 overview
+  notes: 1.67% a year under 20 years, 1.75% a year at 20 years, 2% for each year beyond 20 (so 35% plus 2% a year). NYSTRS Tier 6
+    overview, read 2026-12-25 from a stored copy fetched the same day.
   values:
     2026-01-01: {under20: 0.0167, at20: 0.0175, over20Base: 0.35, over20PerYear: 0.02}
 
@@ -26,10 +28,12 @@ pension.nystrs.min_age:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: nystrs.tier6
     title: Tier 6 overview
+  notes: A reduced lifetime benefit is available from age 55. NYSTRS Tier 6 overview, read 2026-12-25 from a stored copy fetched the same
+    day.
   values:
     2026-01-01: 55
 
@@ -42,10 +46,11 @@ pension.nystrs.min_years:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: nystrs.tier6
     title: Tier 6 overview
+  notes: Vested after five years of credited service. NYSTRS Tier 6 overview, read 2026-12-25 from a stored copy fetched the same day.
   values:
     2026-01-01: 5
 
@@ -58,10 +63,12 @@ pension.nystrs.unreduced_age:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: nystrs.tier6
     title: Tier 6 overview
+  notes: Unreduced benefit at 63. The overview's age factors run from 48% at 55 to 100% at 63 in steps of 6.5 points. NYSTRS Tier 6
+    overview, read 2026-12-25 from a stored copy fetched the same day.
   values:
     2026-01-01: 63
 
@@ -74,10 +81,14 @@ pension.nystrs.long_service_unreduced_age:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
-    id: nystrs.tier6
-    title: Tier 6 overview
+    id: nystrs.2026-legislation
+    title: New Law Impacts Tier 6 Members
+  notes: "Chapter 58 of the Laws of 2026 (Part XX), signed May 26, 2026 and effective April 1, 2026: a Tier 6 member with at least 30
+    years of credited service may retire as early as 58 without an age-related reduction. Read on NYSTRS's news and legislation
+    pages, 2026-12-25. NOT settled: neither page says how the pension is cut for a 30-year member who retires at 55 to 57. The app
+    still measures that cut from 63 (6.5% a year), which may understate that member's pension."
   values:
     2026-01-01: 58
 
@@ -90,10 +101,11 @@ pension.nystrs.long_service_years:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
-    id: nystrs.tier6
-    title: Tier 6 overview
+    id: nystrs.2026-legislation
+    title: New Law Impacts Tier 6 Members
+  notes: 30 or more years of credited service (Chapter 58 of the Laws of 2026). Read on NYSTRS's news and legislation pages, 2026-12-25.
   values:
     2026-01-01: 30
 

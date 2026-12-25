@@ -5,8 +5,9 @@
 
 id: pension.ohio-strs
 name: Ohio teachers' pension (STRS Ohio)
-statement: Pension = 2.2% for each year of service, times final average salary. The app only works out the full,
-  unreduced pension.
+statement: "Pension = 2.2% for each year of service, times final average salary (your five highest years). The app only
+  works out the full, unreduced pension: age 65 with five years, or enough years of service at any age. 'Enough' is 32
+  years for pensions starting through May 2035, then 33, then 34 from June 2037."
 code:
   - file: src/finance/pension.js
     exports: [ohioStrsUnreducedEligible, ohioStrsPensionAnnual, ohioStrsEligibilityNote]
@@ -20,20 +21,29 @@ basis: rule
 rule_source:
   id: strs-ohio.eligibility
 simplifications:
-  - A reduced early pension is not modeled. A member who qualifies only for a reduced pension shows $0.
-  - The years of service needed for a full pension at any age are 32 in the registry. An STRS Ohio page read on
-    2026-12-25 said 34. This has not been resolved against the board's current rule.
+  - A reduced early pension is not modeled. A member who qualifies only for a reduced pension shows $0 and is pointed to
+    the plan's own estimator.
+  - The years of service needed at any age follow a dated schedule in the registry (32, then 33 from June 1, 2035, then
+    34 from June 1, 2037). It was read in search-engine excerpts of STRS Ohio's own pages, not on the live pages, which
+    sit behind a human check. It is not marked verified.
+  - The schedule is looked up by calendar year, so the step to 33 years is applied to all of 2035 and the step to 34 to
+    all of 2037, a few months early.
+  - The board has changed this rule four times since 2022. Treat any figure for 2035 or later as likely to change.
   - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as
     prices rise" for what that rule leaves out.
   - STRS Ohio members do not pay into Social Security in this job. The app asks about this in the Social Security step
     and sets the income-based estimate to zero unless the user says the job is covered.
-tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
+tests:
+  - src/calculatorCore.test.js
+  - src/finance/pension-depth.test.js
+  - test/oracles/pensions.test.js
 referee:
   name: Worked example on STRS Ohio's Defined Benefit Plan page
   status: partly-run
   vectors: test/oracles/pensions/published.json
   test: test/oracles/pensions.test.js
-  note: One printed example reproduces (34 years pays 74.8%). The eligibility ages have no referee case.
+  note: One printed example reproduces (34 years pays 74.8%). The eligibility schedule has no referee case and could not
+    be read on the live page.
 last_verified: null
 verified_how: null
 known_issues: []

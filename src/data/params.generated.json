@@ -2,7 +2,7 @@
  "dataVersion": "2026.3",
  "baseYear": 2026,
  "released": "2026-12-25",
- "contentHash": "8256cdf3d79f",
+ "contentHash": "cf00586d688c",
  "sources": {
   "247wallst.part-b-premium-growth": {
    "publisher": "24/7 Wall St",
@@ -33,8 +33,8 @@
    "url": "https://myarmybenefits.us.army.mil/Benefit-Library/Federal-Benefits/Retired-Pay?serv=122",
    "tier": "C",
    "cadence": "on-law-change",
-   "status": "documented",
-   "checked": null,
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "bea.regional-price-parities": {
@@ -66,8 +66,8 @@
    "url": "https://www.calpers.ca.gov/members/retirement-benefits/benefit-factor-charts",
    "tier": "C",
    "cadence": "on-law-change",
-   "status": "documented",
-   "checked": null,
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "calpers.cola": {
@@ -88,8 +88,8 @@
    "url": "https://www.calstrs.com/files/27c793b44/theagefactor.pdf",
    "tier": "C",
    "cadence": "on-law-change",
-   "status": "documented",
-   "checked": null,
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "calstrs.inflation-protection": {
@@ -173,7 +173,7 @@
    "publisher": "US Department of Defense",
    "name": "Military retired pay and COLA",
    "kind": "web-page",
-   "url": "https://militarypay.defense.gov/Pay/Retirement/calc",
+   "url": "https://militarypay.defense.gov/pay/retirement",
    "tier": "C",
    "cadence": "on-law-change",
    "status": "verified",
@@ -367,6 +367,17 @@
    "checked": "2026-12-25",
    "attribution": null
   },
+  "nystrs.2026-legislation": {
+   "publisher": "NYSTRS",
+   "name": "New Law Impacts Tier 6 Members (Chapter 58 of the Laws of 2026)",
+   "kind": "web-page",
+   "url": "https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
   "nystrs.cola": {
    "publisher": "NYSTRS",
    "name": "Cost-of-living adjustment",
@@ -385,8 +396,8 @@
    "url": "https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf",
    "tier": "C",
    "cadence": "on-law-change",
-   "status": "documented",
-   "checked": null,
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "nystrs.tier6-early-retirement": {
@@ -407,8 +418,8 @@
    "url": "https://www.opm.gov/retirement-center/fers-information/computation/",
    "tier": "C",
    "cadence": "on-law-change",
-   "status": "documented",
-   "checked": null,
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "opm.fers-cola": {
@@ -416,6 +427,17 @@
    "name": "How the cost-of-living adjustment is determined",
    "kind": "web-page",
    "url": "https://opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "opm.fers-eligibility": {
+   "publisher": "OPM",
+   "name": "FERS eligibility",
+   "kind": "web-page",
+   "url": "https://www.opm.gov/retirement-center/fers-information/eligibility/",
    "tier": "C",
    "cadence": "on-law-change",
    "status": "verified",
@@ -664,6 +686,28 @@
    "checked": "2026-12-25",
    "attribution": null
   },
+  "tx-trs.benefits-handbook": {
+   "publisher": "Texas TRS",
+   "name": "TRS Benefits Handbook",
+   "kind": "file",
+   "url": "https://trs.texas.gov/TRS%20Documents/benefits_handbook.pdf",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "tx-trs.early-age-factors": {
+   "publisher": "Texas Secretary of State (Texas Register), for Texas TRS",
+   "name": "TRS early-age reduction factors, figure for 34 TAC 29.11(b)",
+   "kind": "file",
+   "url": "https://texreg.sos.state.tx.us/fids/202302757-1.pdf",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
   "tx-trs.eligibility": {
    "publisher": "Texas TRS",
    "name": "Retirement eligibility requirements",
@@ -671,8 +715,8 @@
    "url": "https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements",
    "tier": "C",
    "cadence": "on-law-change",
-   "status": "documented",
-   "checked": null,
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "tx-trs.social-security": {
@@ -680,6 +724,17 @@
    "name": "New hire information (Social Security participation)",
    "kind": "web-page",
    "url": "https://www.trs.texas.gov/learning-resources/life-and-job-changes/job-changes/new-hire",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "tx-trs.tier-guide": {
+   "publisher": "Texas TRS",
+   "name": "TRS Benefits Tier Guide",
+   "kind": "file",
+   "url": "https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf",
    "tier": "C",
    "cadence": "on-law-change",
    "status": "verified",
@@ -713,6 +768,17 @@
    "name": "Cost-of-living adjustments (COLA)",
    "kind": "web-page",
    "url": "https://www.drs.wa.gov/life/retired/cola/",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "wa-drs.trs-plan-pages": {
+   "publisher": "Washington DRS",
+   "name": "TRS Plan 2 and Plan 3 member pages",
+   "kind": "web-page",
+   "url": "https://www.drs.wa.gov/plan/trs2/",
    "tier": "C",
    "cadence": "on-law-change",
    "status": "verified",
@@ -2200,15 +2266,15 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "calpers.benefit-factors",
     "publisher": "CalPERS",
-    "title": "Benefit factor charts",
-    "url": "https://www.calpers.ca.gov/members/retirement-benefits/benefit-factor-charts"
+    "title": "Local Miscellaneous Members: 2% at 55 benefit factors",
+    "url": "https://www.calpers.ca.gov/documents/local-miscellaneous-member-2-at-55-benefit-factors-pdf/download?inline"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Every row of the 'Exact Year' column matches the CalPERS chart, opened live in a browser on 2026-12-25 (1.426% at 50, 2.000% at 55, 2.418% at 63 or older; minimum retirement age 50). The chart also prints quarter-year steps; the app uses the whole-age value. This is ONE employer formula. CalPERS has many, and the State Miscellaneous 2% at 55 formula uses different factors.",
    "bounds": null,
    "file": "params/pensions/calpers.yaml",
    "values": [
@@ -2242,15 +2308,15 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "calpers.benefit-factors",
     "publisher": "CalPERS",
-    "title": "Benefit factor charts",
-    "url": "https://www.calpers.ca.gov/members/retirement-benefits/benefit-factor-charts"
+    "title": "State Miscellaneous & Industrial Members: 2% at 62 benefit factors",
+    "url": "https://www.calpers.ca.gov/documents/state-miscellaneous-industrial-member-2-at-62-benefit-factors-pdf/download?inline="
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Every whole-age row matches the CalPERS chart (1.000% at 52, 2.000% at 62, 2.500% at 67 or older; minimum retirement age 52), read 2026-12-25 from a stored copy fetched 2026-10-19. The chart also prints quarter-year steps; the app uses the whole-age value.",
    "bounds": null,
    "file": "params/pensions/calpers.yaml",
    "values": [
@@ -2318,7 +2384,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "calstrs.age-factor",
     "publisher": "CalSTRS",
@@ -2326,7 +2392,7 @@
     "url": "https://www.calstrs.com/files/27c793b44/theagefactor.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Every whole-age row matches CalSTRS's 'The Age Factor' (stored copy fetched 2026-12-24, read 2026-12-25). The source also steps the factor up by month within a year of age; the app uses the whole-age value, which slightly understates a pension that starts partway through a year of age.",
    "bounds": null,
    "file": "params/pensions/calstrs.yaml",
    "values": [
@@ -2360,7 +2426,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "calstrs.age-factor",
     "publisher": "CalSTRS",
@@ -2368,7 +2434,7 @@
     "url": "https://www.calstrs.com/files/27c793b44/theagefactor.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Every whole-age row matches CalSTRS's 'The Age Factor' (stored copy fetched 2026-12-24, read 2026-12-25). The source also steps the factor up by month within a year of age; the app uses the whole-age value, which slightly understates a pension that starts partway through a year of age.",
    "bounds": null,
    "file": "params/pensions/calstrs.yaml",
    "values": [
@@ -2399,7 +2465,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "calstrs.age-factor",
     "publisher": "CalSTRS",
@@ -2407,7 +2473,7 @@
     "url": "https://www.calstrs.com/files/27c793b44/theagefactor.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "CalSTRS, 'The Age Factor': the highest age factor, with the career factor, is 2.4%. Read 2026-12-25.",
    "bounds": null,
    "file": "params/pensions/calstrs.yaml",
    "values": [
@@ -2426,7 +2492,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "calstrs.age-factor",
     "publisher": "CalSTRS",
@@ -2434,7 +2500,7 @@
     "url": "https://www.calstrs.com/files/27c793b44/theagefactor.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "CalSTRS, 'The Age Factor': members under 2% at 60 with 30 or more years of service credit add 0.2 percentage points to the age factor. Read 2026-12-25.",
    "bounds": null,
    "file": "params/pensions/calstrs.yaml",
    "values": [
@@ -2548,7 +2614,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "opm.fers",
     "publisher": "OPM",
@@ -2556,7 +2622,7 @@
     "url": "https://www.opm.gov/retirement-center/fers-information/computation/"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "OPM, FERS Computation: 1.1 percent for each year of service at age 62 or older at separation with 20 or more years. Read 2026-12-25.",
    "bounds": null,
    "file": "params/pensions/fers.yaml",
    "values": [
@@ -2575,15 +2641,15 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
-    "id": "opm.fers",
+    "id": "opm.fers-eligibility",
     "publisher": "OPM",
-    "title": "FERS computation",
-    "url": "https://www.opm.gov/retirement-center/fers-information/computation/"
+    "title": "FERS eligibility: minimum retirement age table",
+    "url": "https://www.opm.gov/retirement-center/fers-information/eligibility/"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "OPM's table gives 57 for people born in 1970 or later, read 2026-12-25. It is lower for earlier birth years: 55 before 1948, rising to 56 for 1953 to 1964 and to 56 and 10 months for 1969. The app has no birth-year input and uses 57 for everyone, so it can show an older member as not yet eligible. OPM also allows retirement at this age with 10 to 29 years, cut 5% for each year under 62; the app does not model that path and treats such a member as not eligible.",
    "bounds": null,
    "file": "params/pensions/fers.yaml",
    "values": [
@@ -2602,7 +2668,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "opm.fers",
     "publisher": "OPM",
@@ -2610,7 +2676,7 @@
     "url": "https://www.opm.gov/retirement-center/fers-information/computation/"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "OPM, FERS Computation: 1 percent of high-3 average salary for each year of service (under 62 at separation, or 62 or older with less than 20 years). Read 2026-12-25.",
    "bounds": null,
    "file": "params/pensions/fers.yaml",
    "values": [
@@ -2679,7 +2745,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "army.retired-pay",
     "publisher": "US Army",
@@ -2687,7 +2753,7 @@
     "url": "https://myarmybenefits.us.army.mil/Benefit-Library/Federal-Benefits/Retired-Pay?serv=122"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Blended Retirement System: years of creditable service x 2.0% x the average of the highest 36 months of basic pay (20 years pays 40%). US Army 'Retired Pay' fact sheet and the Department of Defense military pay site, read 2026-12-25.",
    "bounds": null,
    "file": "params/pensions/military.yaml",
    "values": [
@@ -2711,10 +2777,10 @@
     "id": "dod.retired-pay-cola",
     "publisher": "US Department of Defense",
     "title": "Military retired pay and COLA",
-    "url": "https://militarypay.defense.gov/Pay/Retirement/calc"
+    "url": "https://militarypay.defense.gov/pay/retirement"
    },
    "rationale": null,
-   "notes": "Not modeled: the reduced COLA for members who took the Career Status Bonus (REDUX), and the smaller first-year adjustment.",
+   "notes": "Department of Defense military pay site, read 2026-12-25: under the Final Pay, High-36 and BRS plans the annual COLA equals the percentage increase in the CPI. Under REDUX it is normally one point lower; REDUX is not modeled. A member who retires partway through a year gets a smaller first adjustment; not modeled.",
    "bounds": null,
    "file": "params/pensions/military.yaml",
    "values": [
@@ -2736,7 +2802,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "army.retired-pay",
     "publisher": "US Army",
@@ -2744,7 +2810,7 @@
     "url": "https://myarmybenefits.us.army.mil/Benefit-Library/Federal-Benefits/Retired-Pay?serv=122"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "High-36: 50% of the average of the highest 36 months of basic pay at 20 years (2.5% a year). US Army 'Retired Pay' fact sheet and the Department of Defense military pay site, read 2026-12-25.",
    "bounds": null,
    "file": "params/pensions/military.yaml",
    "values": [
@@ -2763,7 +2829,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "army.retired-pay",
     "publisher": "US Army",
@@ -2771,7 +2837,7 @@
     "url": "https://myarmybenefits.us.army.mil/Benefit-Library/Federal-Benefits/Retired-Pay?serv=122"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "2.5% for each additional year (24 years pays 60%). US Army 'Retired Pay' fact sheet and the Department of Defense military pay site, read 2026-12-25. REDUX (40% at 20 years, 3.5% a year after) and Final Pay are not modeled.",
    "bounds": null,
    "file": "params/pensions/military.yaml",
    "values": [
@@ -2790,7 +2856,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "army.retired-pay",
     "publisher": "US Army",
@@ -2798,7 +2864,7 @@
     "url": "https://myarmybenefits.us.army.mil/Benefit-Library/Federal-Benefits/Retired-Pay?serv=122"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "At least 20 years of active duty or equivalent for regular retired pay. US Army 'Retired Pay' fact sheet and the Department of Defense military pay site, read 2026-12-25.",
    "bounds": null,
    "file": "params/pensions/military.yaml",
    "values": [
@@ -2888,15 +2954,15 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
-    "id": "nystrs.tier6",
+    "id": "nystrs.2026-legislation",
     "publisher": "NYSTRS",
-    "title": "Tier 6 overview",
-    "url": "https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf"
+    "title": "New Law Impacts Tier 6 Members",
+    "url": "https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Chapter 58 of the Laws of 2026 (Part XX), signed May 26, 2026 and effective April 1, 2026: a Tier 6 member with at least 30 years of credited service may retire as early as 58 without an age-related reduction. Read on NYSTRS's news and legislation pages, 2026-12-25. NOT settled: neither page says how the pension is cut for a 30-year member who retires at 55 to 57. The app still measures that cut from 63 (6.5% a year), which may understate that member's pension.",
    "bounds": null,
    "file": "params/pensions/nystrs.yaml",
    "values": [
@@ -2915,15 +2981,15 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
-    "id": "nystrs.tier6",
+    "id": "nystrs.2026-legislation",
     "publisher": "NYSTRS",
-    "title": "Tier 6 overview",
-    "url": "https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf"
+    "title": "New Law Impacts Tier 6 Members",
+    "url": "https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "30 or more years of credited service (Chapter 58 of the Laws of 2026). Read on NYSTRS's news and legislation pages, 2026-12-25.",
    "bounds": null,
    "file": "params/pensions/nystrs.yaml",
    "values": [
@@ -2942,7 +3008,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "nystrs.tier6",
     "publisher": "NYSTRS",
@@ -2950,7 +3016,7 @@
     "url": "https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "A reduced lifetime benefit is available from age 55. NYSTRS Tier 6 overview, read 2026-12-25 from a stored copy fetched the same day.",
    "bounds": null,
    "file": "params/pensions/nystrs.yaml",
    "values": [
@@ -2969,7 +3035,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "nystrs.tier6",
     "publisher": "NYSTRS",
@@ -2977,7 +3043,7 @@
     "url": "https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Vested after five years of credited service. NYSTRS Tier 6 overview, read 2026-12-25 from a stored copy fetched the same day.",
    "bounds": null,
    "file": "params/pensions/nystrs.yaml",
    "values": [
@@ -2996,7 +3062,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "nystrs.tier6",
     "publisher": "NYSTRS",
@@ -3004,7 +3070,7 @@
     "url": "https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "1.67% a year under 20 years, 1.75% a year at 20 years, 2% for each year beyond 20 (so 35% plus 2% a year). NYSTRS Tier 6 overview, read 2026-12-25 from a stored copy fetched the same day.",
    "bounds": null,
    "file": "params/pensions/nystrs.yaml",
    "values": [
@@ -3028,7 +3094,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "nystrs.tier6",
     "publisher": "NYSTRS",
@@ -3036,7 +3102,7 @@
     "url": "https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Unreduced benefit at 63. The overview's age factors run from 48% at 55 to 100% at 63 in steps of 6.5 points. NYSTRS Tier 6 overview, read 2026-12-25 from a stored copy fetched the same day.",
    "bounds": null,
    "file": "params/pensions/nystrs.yaml",
    "values": [
@@ -3085,7 +3151,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "strs-ohio.eligibility",
     "publisher": "STRS Ohio",
@@ -3093,7 +3159,7 @@
     "url": "https://www.strsoh.org/during-your-career/eligibility-requirements.html"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "STRS Ohio plan summary: all years of service x 2.2% of a five-year final average salary. Read 2026-12-25 from a stored copy of the 2024-2025 edition; the plan's March 2026 board news repeats the 2.2% figure.",
    "bounds": null,
    "file": "params/pensions/ohio-strs.yaml",
    "values": [
@@ -3139,7 +3205,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "strs-ohio.eligibility",
     "publisher": "STRS Ohio",
@@ -3147,7 +3213,7 @@
     "url": "https://www.strsoh.org/during-your-career/eligibility-requirements.html"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "'Age 65 and 5 years' for an unreduced benefit. Read 2026-12-25 on stored copies of STRS Ohio's eligibility page and plan summary; the same wording appears in every edition seen.",
    "bounds": null,
    "file": "params/pensions/ohio-strs.yaml",
    "values": [
@@ -3170,17 +3236,25 @@
    "source": {
     "id": "strs-ohio.eligibility",
     "publisher": "STRS Ohio",
-    "title": "Eligibility requirements",
-    "url": "https://www.strsoh.org/during-your-career/eligibility-requirements.html"
+    "title": "32-Year Unreduced Retirement Eligibility Extended to 2035 (newsroom, March 2026)",
+    "url": "https://www.strsoh.org/newsroom/2026/32-year-unreduced-retirement-eligibility-extended-to-2035.html"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "NOT verified at the live page. The schedule here (32 years for retirements June 1, 2025 to May 1, 2035; 33 from June 1, 2035; 34 from June 1, 2037) was read on 2026-12-25 in search-engine excerpts of STRS Ohio's own pages: the newsroom item '32-Year Unreduced Retirement Eligibility Extended to 2035' (March 2026), the plan summary and the 'Benefit changes' page. The live site sits behind a human check that an automated reader may not pass, and the stored copies that could be opened were older editions that still say 34 years. The board has changed this rule four times since 2022 and says it wants 32 years to become permanent: re-read it every year. The app looks the rule up by calendar year, so it applies 33 years to all of 2035 and 34 to all of 2037, a few months early.",
    "bounds": null,
    "file": "params/pensions/ohio-strs.yaml",
    "values": [
     [
-     "2026-01-01",
+     "2025-06-01",
      32
+    ],
+    [
+     "2035-06-01",
+     33
+    ],
+    [
+     "2037-06-01",
+     34
     ]
    ]
   },
@@ -3193,7 +3267,7 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "strs-ohio.eligibility",
     "publisher": "STRS Ohio",
@@ -3201,7 +3275,7 @@
     "url": "https://www.strsoh.org/during-your-career/eligibility-requirements.html"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Five years of qualifying service credit at age 65. Read 2026-12-25 on stored copies of STRS Ohio's eligibility page and plan summary.",
    "bounds": null,
    "file": "params/pensions/ohio-strs.yaml",
    "values": [
@@ -3241,84 +3315,41 @@
     ]
    ]
   },
-  "pension.tx-trs.early_reduction_per_year": {
-   "label": "Texas TRS: Reduction per year before normal age",
-   "unit": "rate",
+  "pension.tx-trs.early_age_table": {
+   "label": "Texas TRS: Share of the standard pension paid at early retirement, by age (55 to 64, no Rule of 80)",
+   "unit": "share by age",
    "tier": "C",
    "confidence": "plan-rule",
    "indexation": "n/a",
    "cadence": "on-law-change",
    "nextExpected": null,
-   "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
    "source": {
-    "id": "tx-trs.eligibility",
-    "publisher": "Texas TRS",
-    "title": "Retirement eligibility requirements",
-    "url": "https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements"
+    "id": "tx-trs.early-age-factors",
+    "publisher": "Texas Secretary of State (Texas Register), for Texas TRS",
+    "title": "Early-age reduction factors, 34 TAC 29.11(b), effective September 1, 2023",
+    "url": "https://texreg.sos.state.tx.us/fids/202302757-1.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Whole-age values from the table for 5 to 15 years of service (reduction measured from age 65) in the Texas Register figure for TRS Rule 29.11(b), read 2026-12-25 through a web fetch tool from a stored copy. The same figure says its tables for 5 to 19 years also apply to non-grandfathered members 55 or older with 20 or more years who are under 65 and below the Rule of 80, which is the Tier 5 case the app models. The figure steps by month; the rows read for ages 55, 60 and 64 rise in equal monthly steps to the next age, so the app fills months in a straight line. This replaces a flat 5% a year cut the app used before, which overstated early pensions (it paid 50% at 55 where TRS pays 47%, and 95% at 64 where TRS pays 93%). The grandfathered tiers have gentler tables for 20 to 24 years of service; not modeled.",
    "bounds": null,
    "file": "params/pensions/tx-trs.yaml",
    "values": [
     [
-     "2026-01-01",
-     0.05
-    ]
-   ]
-  },
-  "pension.tx-trs.long_service_floor_age": {
-   "label": "Texas TRS: Age below which the long-service reduction applies",
-   "unit": "age",
-   "tier": "C",
-   "confidence": "plan-rule",
-   "indexation": "n/a",
-   "cadence": "on-law-change",
-   "nextExpected": null,
-   "reviewBy": "2027-06-30",
-   "lastVerified": null,
-   "source": {
-    "id": "tx-trs.eligibility",
-    "publisher": "Texas TRS",
-    "title": "Retirement eligibility requirements",
-    "url": "https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements"
-   },
-   "rationale": null,
-   "notes": null,
-   "bounds": null,
-   "file": "params/pensions/tx-trs.yaml",
-   "values": [
-    [
-     "2026-01-01",
-     50
-    ]
-   ]
-  },
-  "pension.tx-trs.long_service_reduction_per_year": {
-   "label": "Texas TRS: Reduction per year below the long-service floor age",
-   "unit": "rate",
-   "tier": "C",
-   "confidence": "plan-rule",
-   "indexation": "n/a",
-   "cadence": "on-law-change",
-   "nextExpected": null,
-   "reviewBy": "2027-06-30",
-   "lastVerified": null,
-   "source": {
-    "id": "tx-trs.eligibility",
-    "publisher": "Texas TRS",
-    "title": "Retirement eligibility requirements",
-    "url": "https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements"
-   },
-   "rationale": null,
-   "notes": null,
-   "bounds": null,
-   "file": "params/pensions/tx-trs.yaml",
-   "values": [
-    [
-     "2026-01-01",
-     0.02
+     "2023-09-01",
+     {
+      "55": 0.47,
+      "56": 0.51,
+      "57": 0.55,
+      "58": 0.59,
+      "59": 0.63,
+      "60": 0.67,
+      "61": 0.73,
+      "62": 0.8,
+      "63": 0.87,
+      "64": 0.93
+     }
     ]
    ]
   },
@@ -3331,15 +3362,15 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
-    "id": "tx-trs.eligibility",
+    "id": "tx-trs.tier-guide",
     "publisher": "Texas TRS",
-    "title": "Retirement eligibility requirements",
-    "url": "https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements"
+    "title": "TRS Benefits Tier Guide (Tier 5)",
+    "url": "https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Tier 5: 30 or more years of service credit without the Rule of 80 allows early-age retirement before 62, cut 5% for each year under 62. Read 2026-12-25.",
    "bounds": null,
    "file": "params/pensions/tx-trs.yaml",
    "values": [
@@ -3358,15 +3389,15 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
-    "id": "tx-trs.eligibility",
+    "id": "tx-trs.tier-guide",
     "publisher": "Texas TRS",
-    "title": "Retirement eligibility requirements",
-    "url": "https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements"
+    "title": "TRS Benefits Tier Guide (Tier 5)",
+    "url": "https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Early-age retirement: at least 55 with five or more years of service credit, without the Rule of 80. Read 2026-12-25.",
    "bounds": null,
    "file": "params/pensions/tx-trs.yaml",
    "values": [
@@ -3385,15 +3416,15 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
-    "id": "tx-trs.eligibility",
+    "id": "tx-trs.tier-guide",
     "publisher": "Texas TRS",
-    "title": "Retirement eligibility requirements",
-    "url": "https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements"
+    "title": "TRS Benefits Tier Guide (Tier 5)",
+    "url": "https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Five years of service credit to qualify for any service retirement. Read 2026-12-25.",
    "bounds": null,
    "file": "params/pensions/tx-trs.yaml",
    "values": [
@@ -3412,15 +3443,15 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
-    "id": "tx-trs.eligibility",
+    "id": "tx-trs.benefits-handbook",
     "publisher": "Texas TRS",
-    "title": "Retirement eligibility requirements",
-    "url": "https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements"
+    "title": "TRS Benefits Handbook: standard annuity formula",
+    "url": "https://trs.texas.gov/TRS%20Documents/benefits_handbook.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "TRS Benefits Handbook, page 32: average of the highest five annual salaries x (years of service x 2.3%). Read 2026-12-25 from a stored copy fetched 2026-12-22. Members in the grandfathered tiers use a three-year average; the app models Tier 5 (five-year average).",
    "bounds": null,
    "file": "params/pensions/tx-trs.yaml",
    "values": [
@@ -3431,7 +3462,7 @@
    ]
   },
   "pension.tx-trs.normal_age": {
-   "label": "Texas TRS: Normal retirement age for the Rule of 80 path",
+   "label": "Texas TRS: Youngest age for an unreduced pension under the Rule of 80 (Tier 5)",
    "unit": "age",
    "tier": "C",
    "confidence": "plan-rule",
@@ -3439,15 +3470,15 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
-    "id": "tx-trs.eligibility",
+    "id": "tx-trs.tier-guide",
     "publisher": "Texas TRS",
-    "title": "Retirement eligibility requirements",
-    "url": "https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements"
+    "title": "TRS Benefits Tier Guide (Tier 5)",
+    "url": "https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Tier 5 (joined on or after September 1, 2014, or under five years of credit on August 31, 2014): normal-age retirement at 62 or older with the Rule of 80 and five years. Earlier tiers use 60 or no minimum age; the app models Tier 5 only. Read 2026-12-25.",
    "bounds": null,
    "file": "params/pensions/tx-trs.yaml",
    "values": [
@@ -3466,21 +3497,48 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
-    "id": "tx-trs.eligibility",
+    "id": "tx-trs.tier-guide",
     "publisher": "Texas TRS",
-    "title": "Retirement eligibility requirements",
-    "url": "https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements"
+    "title": "TRS Benefits Tier Guide (Tier 5)",
+    "url": "https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Age plus years of service credit of 80 or more. Read 2026-12-25.",
    "bounds": null,
    "file": "params/pensions/tx-trs.yaml",
    "values": [
     [
      "2026-01-01",
      80
+    ]
+   ]
+  },
+  "pension.tx-trs.rule_of_80_reduction_per_year": {
+   "label": "Texas TRS: Cut for each year under 62 when retiring early with the Rule of 80 or with 30 years (Tier 5)",
+   "unit": "rate",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "cadence": "on-law-change",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "tx-trs.tier-guide",
+    "publisher": "Texas TRS",
+    "title": "TRS Benefits Tier Guide (Tier 5)",
+    "url": "https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf"
+   },
+   "rationale": null,
+   "notes": "Tier 5: a member who meets the Rule of 80 with five years but is under 62, or who has 30 or more years without the Rule of 80, loses 5% for each year under 62. The Texas Register figure for 34 TAC 29.11(b) states the same rule. Read 2026-12-25. The app counts whole years of age; it does not prorate by month.",
+   "bounds": null,
+   "file": "params/pensions/tx-trs.yaml",
+   "values": [
+    [
+     "2014-09-01",
+     0.05
     ]
    ]
   },
@@ -3508,6 +3566,33 @@
     [
      "2026-01-01",
      false
+    ]
+   ]
+  },
+  "pension.tx-trs.unreduced_age": {
+   "label": "Texas TRS: Age for an unreduced pension with five years of service",
+   "unit": "age",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "cadence": "on-law-change",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "tx-trs.tier-guide",
+    "publisher": "Texas TRS",
+    "title": "TRS Benefits Tier Guide (Tier 5)",
+    "url": "https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf"
+   },
+   "rationale": null,
+   "notes": "Normal-age retirement at 65 with at least five years of service credit, in every tier. Read 2026-12-25.",
+   "bounds": null,
+   "file": "params/pensions/tx-trs.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     65
     ]
    ]
   },
@@ -3552,15 +3637,15 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
-    "id": "wa-drs.admin-factors",
+    "id": "wa-drs.trs-plan-pages",
     "publisher": "Washington DRS",
-    "title": "Administrative factors",
-    "url": "https://www.drs.wa.gov/sitemap/adminfactors/"
+    "title": "TRS Plan 2: early retirement factors (5% ERF table)",
+    "url": "https://www.drs.wa.gov/plan/trs2/"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Every age matches the table DRS prints on its TRS Plan 2 and TRS Plan 3 pages for members who joined on or after May 1, 2013 (the 5% early-retirement factor), read 2026-12-25. Members who joined before that date with 30 or more years use a gentler table (80% at 55, full at 62). The app does not model that table, so it understates their pension.",
    "bounds": null,
    "file": "params/pensions/wa-drs.yaml",
    "values": [
@@ -3599,7 +3684,7 @@
     "url": "https://www.drs.wa.gov/sitemap/adminfactors/"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Partly checked on 2026-12-25. The age-55 factor (40.92%) matches the worked example on DRS's TRS Plan 2 and Plan 3 pages. Those pages print the other ages in whole percents (40, 44, 48, 52, 57, 62, 68, 75, 82, 91), which agree with these values to within one point. The four-decimal factors live in the DRS Administrative Factors workbook, which could not be opened in this check, so this table is not marked verified. DRS has posted a 2027 workbook: compare it at the yearly roll.",
    "bounds": null,
    "file": "params/pensions/wa-drs.yaml",
    "values": [
@@ -3638,7 +3723,7 @@
     "url": "https://www.drs.wa.gov/sitemap/adminfactors/"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Checked against the 2026 Administrative Factors workbook, sheet 'Appx G (J&S)', on 2026-07-09 (recorded in the repo). The workbook could not be reopened on 2026-12-25. DRS has posted a 2027 workbook: compare it at the yearly roll.",
    "bounds": null,
    "file": "params/pensions/wa-drs.yaml",
    "values": [

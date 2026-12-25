@@ -10,15 +10,18 @@ pension.tx-trs.multiplier:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
-    id: tx-trs.eligibility
-    title: Retirement eligibility requirements
+    id: tx-trs.benefits-handbook
+    title: "TRS Benefits Handbook: standard annuity formula"
+  notes: "TRS Benefits Handbook, page 32: average of the highest five annual salaries x (years of service x 2.3%). Read 2026-12-25 from a
+    stored copy fetched 2026-12-22. Members in the grandfathered tiers use a three-year average; the app models Tier 5 (five-year
+    average)."
   values:
     2026-01-01: 0.023
 
 pension.tx-trs.normal_age:
-  label: "Texas TRS: Normal retirement age for the Rule of 80 path"
+  label: "Texas TRS: Youngest age for an unreduced pension under the Rule of 80 (Tier 5)"
   unit: age
   tier: C
   confidence: plan-rule
@@ -26,10 +29,12 @@ pension.tx-trs.normal_age:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
-    id: tx-trs.eligibility
-    title: Retirement eligibility requirements
+    id: tx-trs.tier-guide
+    title: TRS Benefits Tier Guide (Tier 5)
+  notes: "Tier 5 (joined on or after September 1, 2014, or under five years of credit on August 31, 2014): normal-age retirement at 62 or
+    older with the Rule of 80 and five years. Earlier tiers use 60 or no minimum age; the app models Tier 5 only. Read 2026-12-25."
   values:
     2026-01-01: 62
 
@@ -42,28 +47,13 @@ pension.tx-trs.rule_of_80:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
-    id: tx-trs.eligibility
-    title: Retirement eligibility requirements
+    id: tx-trs.tier-guide
+    title: TRS Benefits Tier Guide (Tier 5)
+  notes: Age plus years of service credit of 80 or more. Read 2026-12-25.
   values:
     2026-01-01: 80
-
-pension.tx-trs.early_reduction_per_year:
-  label: "Texas TRS: Reduction per year before normal age"
-  unit: rate
-  tier: C
-  confidence: plan-rule
-  indexation: n/a
-  cadence: on-law-change
-  next_expected: null
-  review_by: 2027-06-30
-  last_verified: null
-  source:
-    id: tx-trs.eligibility
-    title: Retirement eligibility requirements
-  values:
-    2026-01-01: 0.05
 
 pension.tx-trs.min_early_age:
   label: "Texas TRS: Earliest age for a reduced pension"
@@ -74,10 +64,11 @@ pension.tx-trs.min_early_age:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
-    id: tx-trs.eligibility
-    title: Retirement eligibility requirements
+    id: tx-trs.tier-guide
+    title: TRS Benefits Tier Guide (Tier 5)
+  notes: "Early-age retirement: at least 55 with five or more years of service credit, without the Rule of 80. Read 2026-12-25."
   values:
     2026-01-01: 55
 
@@ -90,10 +81,11 @@ pension.tx-trs.min_years:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
-    id: tx-trs.eligibility
-    title: Retirement eligibility requirements
+    id: tx-trs.tier-guide
+    title: TRS Benefits Tier Guide (Tier 5)
+  notes: Five years of service credit to qualify for any service retirement. Read 2026-12-25.
   values:
     2026-01-01: 5
 
@@ -106,44 +98,14 @@ pension.tx-trs.long_service_years:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
-    id: tx-trs.eligibility
-    title: Retirement eligibility requirements
+    id: tx-trs.tier-guide
+    title: TRS Benefits Tier Guide (Tier 5)
+  notes: "Tier 5: 30 or more years of service credit without the Rule of 80 allows early-age retirement before 62, cut 5% for each year
+    under 62. Read 2026-12-25."
   values:
     2026-01-01: 30
-
-pension.tx-trs.long_service_reduction_per_year:
-  label: "Texas TRS: Reduction per year below the long-service floor age"
-  unit: rate
-  tier: C
-  confidence: plan-rule
-  indexation: n/a
-  cadence: on-law-change
-  next_expected: null
-  review_by: 2027-06-30
-  last_verified: null
-  source:
-    id: tx-trs.eligibility
-    title: Retirement eligibility requirements
-  values:
-    2026-01-01: 0.02
-
-pension.tx-trs.long_service_floor_age:
-  label: "Texas TRS: Age below which the long-service reduction applies"
-  unit: age
-  tier: C
-  confidence: plan-rule
-  indexation: n/a
-  cadence: on-law-change
-  next_expected: null
-  review_by: 2027-06-30
-  last_verified: null
-  source:
-    id: tx-trs.eligibility
-    title: Retirement eligibility requirements
-  values:
-    2026-01-01: 50
 
 pension.tx-trs.cola:
   label: "Texas TRS: yearly cost-of-living adjustment after retirement"
@@ -179,3 +141,62 @@ pension.tx-trs.social_security_covered:
     'no' and asks the user to confirm with their district."
   values:
     2026-01-01: false
+
+pension.tx-trs.unreduced_age:
+  label: "Texas TRS: Age for an unreduced pension with five years of service"
+  unit: age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: tx-trs.tier-guide
+    title: TRS Benefits Tier Guide (Tier 5)
+  notes: Normal-age retirement at 65 with at least five years of service credit, in every tier. Read 2026-12-25.
+  values:
+    2026-01-01: 65
+
+pension.tx-trs.rule_of_80_reduction_per_year:
+  label: "Texas TRS: Cut for each year under 62 when retiring early with the Rule of 80 or with 30 years (Tier 5)"
+  unit: rate
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: tx-trs.tier-guide
+    title: TRS Benefits Tier Guide (Tier 5)
+  notes: "Tier 5: a member who meets the Rule of 80 with five years but is under 62, or who has 30 or more years without the Rule of
+    80, loses 5% for each year under 62. The Texas Register figure for 34 TAC 29.11(b) states the same rule. Read 2026-12-25. The
+    app counts whole years of age; it does not prorate by month."
+  values:
+    2014-09-01: 0.05
+
+pension.tx-trs.early_age_table:
+  label: "Texas TRS: Share of the standard pension paid at early retirement, by age (55 to 64, no Rule of 80)"
+  unit: share by age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: tx-trs.early-age-factors
+    title: Early-age reduction factors, 34 TAC 29.11(b), effective September 1, 2023
+  notes: Whole-age values from the table for 5 to 15 years of service (reduction measured from age 65) in the Texas Register figure
+    for TRS Rule 29.11(b), read 2026-12-25 through a web fetch tool from a stored copy. The same figure says its tables for 5 to 19
+    years also apply to non-grandfathered members 55 or older with 20 or more years who are under 65 and below the Rule of 80, which
+    is the Tier 5 case the app models. The figure steps by month; the rows read for ages 55, 60 and 64 rise in equal monthly steps
+    to the next age, so the app fills months in a straight line. This replaces a flat 5% a year cut the app used before, which
+    overstated early pensions (it paid 50% at 55 where TRS pays 47%, and 95% at 64 where TRS pays 93%). The grandfathered tiers have
+    gentler tables for 20 to 24 years of service; not modeled.
+  values:
+    2023-09-01: {"55": 0.47, "56": 0.51, "57": 0.55, "58": 0.59, "59": 0.63, "60": 0.67, "61": 0.73, "62": 0.8, "63": 0.87, "64": 0.93}

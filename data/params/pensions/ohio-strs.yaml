@@ -10,10 +10,12 @@ pension.ohio-strs.multiplier:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: strs-ohio.eligibility
     title: Eligibility requirements
+  notes: "STRS Ohio plan summary: all years of service x 2.2% of a five-year final average salary. Read 2026-12-25 from a stored copy of
+    the 2024-2025 edition; the plan's March 2026 board news repeats the 2.2% figure."
   values:
     2026-01-01: 0.022
 
@@ -26,10 +28,12 @@ pension.ohio-strs.unreduced_age:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: strs-ohio.eligibility
     title: Eligibility requirements
+  notes: "'Age 65 and 5 years' for an unreduced benefit. Read 2026-12-25 on stored copies of STRS Ohio's eligibility page and plan
+    summary; the same wording appears in every edition seen."
   values:
     2026-01-01: 65
 
@@ -42,10 +46,12 @@ pension.ohio-strs.unreduced_min_years:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: strs-ohio.eligibility
     title: Eligibility requirements
+  notes: Five years of qualifying service credit at age 65. Read 2026-12-25 on stored copies of STRS Ohio's eligibility page and plan
+    summary.
   values:
     2026-01-01: 5
 
@@ -61,9 +67,19 @@ pension.ohio-strs.unreduced_long_service_years:
   last_verified: null
   source:
     id: strs-ohio.eligibility
-    title: Eligibility requirements
+    title: 32-Year Unreduced Retirement Eligibility Extended to 2035 (newsroom, March 2026)
+    url: https://www.strsoh.org/newsroom/2026/32-year-unreduced-retirement-eligibility-extended-to-2035.html
+  notes: "NOT verified at the live page. The schedule here (32 years for retirements June 1, 2025 to May 1, 2035; 33 from June 1, 2035;
+    34 from June 1, 2037) was read on 2026-12-25 in search-engine excerpts of STRS Ohio's own pages: the newsroom item '32-Year
+    Unreduced Retirement Eligibility Extended to 2035' (March 2026), the plan summary and the 'Benefit changes' page. The live site
+    sits behind a human check that an automated reader may not pass, and the stored copies that could be opened were older editions
+    that still say 34 years. The board has changed this rule four times since 2022 and says it wants 32 years to become permanent:
+    re-read it every year. The app looks the rule up by calendar year, so it applies 33 years to all of 2035 and 34 to all of 2037,
+    a few months early."
   values:
-    2026-01-01: 32
+    2025-06-01: 32
+    2035-06-01: 33
+    2037-06-01: 34
 
 pension.ohio-strs.cola:
   label: "STRS Ohio: yearly cost-of-living adjustment after retirement"

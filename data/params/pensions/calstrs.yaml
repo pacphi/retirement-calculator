@@ -10,10 +10,13 @@ pension.calstrs.age_factor_2at60:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: calstrs.age-factor
     title: The Age Factor
+  notes: Every whole-age row matches CalSTRS's 'The Age Factor' (stored copy fetched 2026-12-24, read 2026-12-25). The source also steps
+    the factor up by month within a year of age; the app uses the whole-age value, which slightly understates a pension that starts
+    partway through a year of age.
   values:
     2026-01-01:
       {
@@ -42,10 +45,13 @@ pension.calstrs.age_factor_2at62:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: calstrs.age-factor
     title: The Age Factor
+  notes: Every whole-age row matches CalSTRS's 'The Age Factor' (stored copy fetched 2026-12-24, read 2026-12-25). The source also steps
+    the factor up by month within a year of age; the app uses the whole-age value, which slightly understates a pension that starts
+    partway through a year of age.
   values:
     2026-01-01:
       {
@@ -71,10 +77,12 @@ pension.calstrs.career_factor_bonus:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: calstrs.age-factor
     title: The Age Factor
+  notes: "CalSTRS, 'The Age Factor': members under 2% at 60 with 30 or more years of service credit add 0.2 percentage points to the age
+    factor. Read 2026-12-25."
   values:
     2026-01-01: 0.002
 
@@ -87,10 +95,11 @@ pension.calstrs.age_factor_cap:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-06-30
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: calstrs.age-factor
     title: The Age Factor
+  notes: "CalSTRS, 'The Age Factor': the highest age factor, with the career factor, is 2.4%. Read 2026-12-25."
   values:
     2026-01-01: 0.024
 
