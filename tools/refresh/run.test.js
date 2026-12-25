@@ -110,13 +110,14 @@ describe("refresh runner", () => {
     expect(before.params["synthetic.rate"].values).toEqual([["2026-12-01", 2]]);
     expect(after.params["synthetic.rate"].values).toEqual([["2026-12-01", 2], ["2027-01-01", 2.5]]);
     expect(after.dataVersion).toBe("2026.2");
-    // A newest value of a tier A series, inside its bounds: this one may merge by itself...
-    expect(r.plan).toMatchObject({ mode: "auto", label: "data:auto" });
-    // ...unless the owner has switched that off.
+    // A newest value of a tier A series, inside its bounds. Nobody has switched automatic
+    // merging on, so it waits for a person, and the note says it would otherwise qualify.
+    expect(r.plan).toMatchObject({ mode: "review", label: "data:review", eligible: true });
+    // With the switch on, the same change may merge by itself.
     rmSync(root, { recursive: true, force: true });
     setup();
-    const off = await run([{ paramId: "synthetic.rate", effective: "2027-01-01", value: 2.5, evidence: ev }], { autoMergeSwitch: "off" });
-    expect(off.plan.mode).toBe("review");
+    const on = await run([{ paramId: "synthetic.rate", effective: "2027-01-01", value: 2.5, evidence: ev }], { autoMergeSwitch: "on" });
+    expect(on.plan).toMatchObject({ mode: "auto", label: "data:auto" });
   });
 
   it("never overwrites a snapshot of the outgoing release that is already on file", async () => {

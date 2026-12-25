@@ -83,11 +83,22 @@ what it answers. It answers "auto" when **all** of these hold:
 - every new value is newer than everything on file for its series;
 - every value passed its checks (bounds, largest believable move, shape);
 - no proposed value was rejected and no job failed;
-- the switch is not off.
+- the switch is on.
 
-**The switch.** Set the repository variable `DATA_AUTO_MERGE` to `off` and every
-refresh pull request waits for a person. Remove it, or set it to `on`, to allow
-automatic merging again. No file changes.
+**The switch.** Automatic merging is off until the repository variable
+`DATA_AUTO_MERGE` is set to `on` (Settings, Secrets and variables, Actions,
+Variables). Not set, empty, misspelled or `off`: every refresh pull request
+waits for a person. A new repository, a fork, or a variable deleted by mistake
+therefore never merges data by itself. No file changes are needed to switch it.
+
+When a run would have qualified but the switch is not on, the pull request is
+labeled `data:review` and its first lines say so: "It would qualify to merge by
+itself, but automatic merging is not switched on." The same note is in the
+workflow's summary under "What happens to the pull request", including on a dry
+run, so you can see what a run would have done before you switch anything on.
+
+Switch it on only after two clean runs done by hand. The words that count as
+"on" (`on`, `true`, `1`, `yes`) are listed in `data/refresh-settings.yaml`.
 
 **What the workflow does when the answer is "auto".** It opens the pull request,
 then asks GitHub to merge it once the branch's requirements are met
@@ -238,8 +249,8 @@ Do these once, in this order.
 4. **Allow the workflow to open pull requests.** Settings, Actions, General:
    "Allow GitHub Actions to create and approve pull requests".
 5. **Decide on automatic merging** and set the repository settings listed under
-   "Automatic merging" above. To keep every change waiting for you, set the
-   repository variable `DATA_AUTO_MERGE` to `off`.
+   "Automatic merging" above. Every change waits for you until you set the
+   repository variable `DATA_AUTO_MERGE` to `on`.
 6. **Run each workflow once by hand** (Actions tab, "Run workflow"), the refresh
    with "dry run" ticked, and read the output.
 

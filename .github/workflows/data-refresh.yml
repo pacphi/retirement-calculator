@@ -3,11 +3,12 @@ name: Data refresh
 # Runs the fetch jobs under tools/refresh/jobs, checks what they propose, and opens a pull
 # request with the change log and a "what changed since last time" report.
 #
-# Merging: a pull request merges by itself ONLY when every touched number is an official data
-# series (tier A), every new value is the newest for its series and passed every check, no job
-# failed and nothing was rejected. Anything else waits for a person. The rule is the function
-# mergePlan() in tools/refresh/lib.mjs, with tests. To switch automatic merging off, set the
-# repository variable DATA_AUTO_MERGE to "off".
+# Merging: automatic merging is OFF until the repository variable DATA_AUTO_MERGE is set to
+# "on". Not set, empty or any other word: every pull request waits for a person. When it is on,
+# a pull request merges by itself ONLY when every touched number is an official data series
+# (tier A), every new value is the newest for its series and passed every check, no job failed
+# and nothing was rejected. The rule is the function mergePlan() in tools/refresh/lib.mjs, with
+# tests; the words that count as "on" are in data/refresh-settings.yaml.
 # How it works, the repository settings it needs, and what to do when it fails:
 # docs/data-operations.md.
 
@@ -73,7 +74,7 @@ jobs:
           CMS_MARKETPLACE_API_KEY: ${{ secrets.CMS_MARKETPLACE_API_KEY }}
           SOURCE: ${{ inputs.source }}
           DRY_RUN: ${{ inputs.dry_run }}
-          # Kill switch for automatic merging (a repository variable, not a secret).
+          # The switch for automatic merging (a repository variable, not a secret). Off unless "on".
           DATA_AUTO_MERGE: ${{ vars.DATA_AUTO_MERGE }}
         run: |
           args=(--report "$RUNNER_TEMP/refresh.md" --plan "$RUNNER_TEMP/plan.json")
