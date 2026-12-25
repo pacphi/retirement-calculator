@@ -443,7 +443,7 @@ record row { aA, aB, cal, salA, salB, rent, pens, ssAy, ssBy, wd, bal, need, sel
 
 **Outputs.** An array of yearly rows; `depAge` (or "beyond 95"); `fullyRetAge` and `balAtFullRet` (used by UC‑12).
 
-**Edge cases.** Withdrawals never exceed the available balance. Contributions are split half per still‑working spouse, so they taper rather than cliff when spouses retire in different years. A sale lump sum is available to offset that year's draw. Balances below $1 are snapped to 0.
+**Edge cases.** Withdrawals never exceed the available balance. In simple mode, contributions follow the pay that funds them: each still‑working spouse's share of household pay (half each when no pay is on file), so they taper rather than cliff when spouses retire in different years. By default they keep pace with prices; the user can choose the same dollar amount every year instead. A sale lump sum is available to offset that year's draw. Balances below $1 are snapped to 0.
 
 ---
 
@@ -1635,7 +1635,7 @@ The mechanic is the generalization of the original RMD reinvest path: it fires w
 
 **Implements.** FR‑GLIDEPATH‑01..04.
 
-**Inputs.** `returnModel.mode = "glidepath"`; `GLIDEPATH_DEFAULTS`: `equityPctNow` (default 80%), `equityPctAtRetire` (default 40%), `equityReal` (default 6.5%), `bondReal` (default 2.0%); `totalAccumYears`; `yearsToRetire` (decrements each simulated year).
+**Inputs.** `returnModel.mode = "glidepath"`; `GLIDEPATH_DEFAULTS`: `equityPctNow` (default 80%), `equityPctAtRetire` (default 40%), `equityReal` (default 6.6%), `bondReal` (default 1.6%); `totalAccumYears`; `yearsToRetire` (decrements each simulated year).
 
 **Logic** (`src/finance/returns.js`).
 
@@ -1661,7 +1661,7 @@ blendedMean(i):
 
 **Outputs.** Per-year `realReturn` declines during accumulation as equity share steps from `equityPctNow` to `equityPctAtRetire`; the deterministic accumulation balance grows more slowly than the flat-return path. The MC band uses the midpoint scalar — band width is unchanged. Post-retirement years use the terminal `equityPctAtRetire` allocation.
 
-**Scenario.** *"The couple is 45 with 17 working years remaining. In year 1, progress = 0 → 80% equity → return = 0.8 × 6.5% + 0.2 × 2% = 5.6%. By year 17 (retirement), progress = 1 → 40% equity → return = 0.4 × 6.5% + 0.6 × 2% = 3.8%. The accumulation card shows a steadily declining blended return; the projected retirement balance is lower than with a flat 5% assumption, reflecting the intentional de-risking. The MC band mean = midpoint blend: 0.6 × 6.5% + 0.4 × 2% = 4.7%."*
+**Scenario.** *"The couple is 45 with 17 working years remaining. In year 1, progress = 0 → 80% equity → return = 0.8 × 6.6% + 0.2 × 1.6% = 5.6%. By year 17 (retirement), progress = 1 → 40% equity → return = 0.4 × 6.6% + 0.6 × 1.6% = 3.6%. The accumulation card shows a steadily declining blended return; the projected retirement balance is lower than with a flat 5% assumption, reflecting the intentional de-risking. The MC band mean = midpoint blend: 0.6 × 6.6% + 0.4 × 1.6% = 4.6%. The yearly investment cost comes off each of these."*
 
 **Edge cases.** With `mode = "blended"` (default) `resolveYearReturn` returns `i.realReturn` unchanged — byte-identical to pre-Wave-3. With `equityPctNow = equityPctAtRetire` the glidepath is flat (no drift). There is no post-retirement glidepath — `yearsToRetire` reaches 0 at retirement and the allocation stays at `equityPctAtRetire` thereafter. The glidepath only affects the return model; bucket balances, withdrawal order, and tax computation are unchanged.
 
