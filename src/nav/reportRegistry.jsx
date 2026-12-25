@@ -129,8 +129,8 @@ export function buildReportSections(ctx) {
       id: "risks", num: 7, title: "Risks", icon: ShieldAlert,
       render: () => (
         <RiskTable
-          sFull={ctx.sFull} sTrust={ctx.sTrust} sNone={ctx.sNone} simFull={ctx.simFull} simTrust={ctx.simTrust}
-          simNone={ctx.simNone} s={s} effHaircut={ctx.effHaircut} horizon={ctx.horizon}
+          sFull={ctx.sFull} sTrust={ctx.sTrust} sNone={ctx.sNone} sChosen={ctx.steady} simFull={ctx.simFull} simTrust={ctx.simTrust}
+          simNone={ctx.simNone} simChosen={ctx.simSS} s={s} effHaircut={ctx.effHaircut} effCutYear={ctx.effCutYear} horizon={ctx.horizon}
         />
       ),
     },
