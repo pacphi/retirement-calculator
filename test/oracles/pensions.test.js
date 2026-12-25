@@ -2,7 +2,7 @@
 // pensions/published.json with the page and quote for each. See the README there.
 import { describe, expect, it } from "vitest";
 import {
-  calpersAgeFactor, calpersPensionAnnual, calstrsAgeFactor, calstrsPensionAnnual, fersEligible, fersMultiplier, militaryPensionAnnual,
+  calpersAgeFactor, calpersPensionAnnual, calstrsAgeFactor, calstrsPensionAnnual, fersEligible, fersMultiplier, fersPensionAnnual, militaryPensionAnnual,
   nystrsEarlyRetirementFactor, nystrsPensionAnnual, nystrsPensionFactor, ohioStrsPensionAnnual, ohioStrsUnreducedEligible,
   pensionColaRule, pensionERF, txTrsPensionAnnual, txTrsReductionFactor,
 } from "../../src/finance/pension.js";
@@ -171,8 +171,16 @@ describe("Military: cost-of-living rule", () => {
   });
 });
 
-// Not a referee case: OPM prints the FERS rule in words with no worked dollar example.
-describe("FERS: the rule as OPM states it (rule check, not a worked example)", () => {
+describe("FERS: worked examples printed by OPM", () => {
+  it("each printed annual amount is reproduced", () => {
+    expect(doc.fers.examples.length).toBe(3);
+    for (const ex of doc.fers.examples) {
+      expect(fersPensionAnnual(ex.age, ex.years, ex.high3), ex.id).toBeCloseTo(ex.annual, 6);
+    }
+  });
+});
+
+describe("FERS: the rule as OPM states it (rule check)", () => {
   it("1% a year, or 1.1% at 62 or older with 20 or more years", () => {
     const [standard, enhanced] = doc.fers.rule;
     expect(fersMultiplier(61, 30)).toBe(standard.multiplier);

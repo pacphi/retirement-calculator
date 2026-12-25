@@ -18,7 +18,7 @@
 | STRS Ohio       | One example (34 years pays 74.8%)                                                           | Match                                                    |
 | STRS Ohio       | Service schedule (32, 33 from June 2035, 34 from June 2037), from search excerpts only      | Applied as recorded; NOT read on the live page           |
 | Military        | Three examples (60% at 24 years, 50% and 40% at 20 years); the cost-of-living rule in words | Match                                                    |
-| FERS            | The rule in words and the minimum retirement age table; no worked dollar example found      | Rule checked as a rule, not as a referee case            |
+| FERS            | Three worked examples ($16,200, $19,800 and $22,500 a year); the rule and age table          | Match                                                    |
 
 ## How each page was read (2026-12-25)
 
@@ -38,6 +38,9 @@
 
 ## Published but not used
 
+- **FERS:** OPM's letter 21-102 also pays the same person on 29 years and 8 months of
+  service ($22,250) while eligibility still rests on 30 years. The app uses one service
+  figure for both eligibility and the amount, so it cannot represent that case.
 - **NYSTRS:** two further examples on the same page (age 55 with 23 years; age 59 with 27
   years) cannot be reproduced from the whole-year ages and service printed with them, so
   they are recorded and not tested.

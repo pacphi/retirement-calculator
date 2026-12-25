@@ -29,11 +29,13 @@ job: null
 status: verified
 checked: 2026-12-25
 checked_how: "Read the release and compared the 401(k), IRA and Roth IRA phase-out figures with the registry. HSA limits are
-  published separately and were not checked. 2027 release (IR-2026-136, November 12, 2026; Notice 2026-66,
+  published separately (see the end of this note). 2027 release (IR-2026-136, November 12, 2026; Notice 2026-66,
   https://www.irs.gov/pub/irs-drop/n-26-66.pdf): read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored
   copy, not the raw page). The release and the notice agree on the 401(k), catch-up, IRA and Roth phase-out figures; the notice also
-  gives the Roth catch-up wage threshold. HSA limits come from a separate document (Rev. Proc. 2026-24); only its 2027 figures were
-  read."
+  gives the Roth catch-up wage threshold. HSA limits come from separate documents, both read on 2026-12-25 the same way: Rev. Proc. 2026-24 for 2027 (Internal
+  Revenue Bulletin 2026-25) and Rev. Proc. 2025-19 for 2026 (Internal Revenue Bulletin 2025-21,
+  https://www.irs.gov/irb/2025-21_IRB: $4,400 self-only, $8,750 family). The $1,000 HSA catch-up at 55 was read in the
+  Instructions for Form 8889 (2026), https://www.irs.gov/pub/irs-pdf/i8889.pdf."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 

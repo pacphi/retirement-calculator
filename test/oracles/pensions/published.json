@@ -122,7 +122,7 @@
     "id": "txtrs-faq",
     "source": "Texas TRS, Estimates and Benefit Calculator FAQs",
     "url": "https://trs.texas.gov/learning-resources/faqs/estimates-and-benefit-calculator-faqs",
-    "quote": "2.3% \u00d7 $50,000 \u00d7 22 = $25,300 gross annual annuity, or $2,108.33 gross monthly annuity.",
+    "quote": "2.3% × $50,000 × 22 = $25,300 gross annual annuity, or $2,108.33 gross monthly annuity.",
     "years": 22,
     "averageSalary": 50000,
     "annualAnnuity": 25300,
@@ -323,7 +323,7 @@
   "examples": [
    {
     "id": "calpers-carla",
-    "quote": "25 years \u00d7 2% benefit factor = 50%",
+    "quote": "25 years × 2% benefit factor = 50%",
     "age": 55,
     "years": 25,
     "shareOfFinalCompensation": 0.5,
@@ -493,13 +493,45 @@
      "note": "reduced 5% for each year under 62"
     }
    ]
-  }
+  },
+  "examples": [
+   {
+    "id": "opm-62-18",
+    "source": "OPM, FERS Information: Types of Retirement (Disability section, where OPM applies the general formula to a person 62 or older)",
+    "url": "https://www.opm.gov/retirement-center/fers-information/types-of-retirement/",
+    "heading": "Example 1 – Age 62 or older at retirement with less than 20 years of service:",
+    "quote": "1% x $90,000 x 18 = $16,200 (annual amount)",
+    "age": 62,
+    "years": 18,
+    "high3": 90000,
+    "annual": 16200
+   },
+   {
+    "id": "opm-62-20",
+    "source": "OPM, FERS Information: Types of Retirement (Disability section, where OPM applies the general formula to a person 62 or older)",
+    "url": "https://www.opm.gov/retirement-center/fers-information/types-of-retirement/",
+    "heading": "Example 2 – Age 62 or older at separation with 20 or more years of service:",
+    "quote": "1.1% x $90,000 x 20 = $19,800 (annual amount)",
+    "age": 62,
+    "years": 20,
+    "high3": 90000,
+    "annual": 19800
+   },
+   {
+    "id": "opm-bal-21-102",
+    "source": "OPM Benefits Administration Letter 21-102 (April 29, 2021)",
+    "url": "https://www.opm.gov/retirement-center/publications-forms/benefits-administration-letters/2021/21-102.pdf",
+    "heading": "An employee covered by FERS retires at age 57 with 30 years of service and a high-3 average salary of $75,000:",
+    "quote": "1% of $75,000 x 30 years of service = $22,500",
+    "age": 57,
+    "years": 30,
+    "high3": 75000,
+    "annual": 22500
+   }
+  ],
+  "examplesReadNote": "Read 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy of each page, not the raw file). The first two examples sit in OPM's disability retirement section; they are the general formula applied at age 62 or older, which is what the app computes. The letter's second calculation ($22,250 on 29 years and 8 months, for a person still eligible on 30 years) is not used: the app uses one service figure for both eligibility and the amount."
  },
  "noPublishedExample": [
-  {
-   "plan": "FERS",
-   "note": "OPM's computation page prints the formula in words but no worked dollar example was found. The rule itself is recorded above and tested as a rule, not as a referee case."
-  },
   {
    "plan": "Generic pension",
    "note": "A user-entered monthly amount; there is no formula to referee."

@@ -40,12 +40,19 @@ simplifications:
   - Savings keep pace with prices by default (flat in today's dollars). The user can choose the same dollar amount every
     year instead, which shrinks with inflation.
   - The rule that high earners' 401(k) catch-up contributions must be Roth is shown as a flag, not enforced.
-tests: [src/finance/contributions.test.js, src/finance/audit-regressions.test.js]
+  - The Roth IRA income phase-out is a straight line with no rounding. The IRS worksheet rounds the ratio to three
+    decimals, rounds the allowed amount up to the next $10 and never goes below $200, so the app can allow up to $10
+    less than the worksheet, and less than $200 near the top of the range.
+tests: [src/finance/contributions.test.js, src/finance/audit-regressions.test.js, test/oracles/contributions.test.js]
 referee:
-  name: null
-  status: none-exists
-  note: The limits are data, compared with the IRS release in the December 2026 audit. No outside calculator applies them
-    the same way.
+  name: IRS Publication 590-A (2025), Worksheet 2-2 illustrated
+  status: partly-run
+  vectors: test/oracles/contributions/published.json
+  test: test/oracles/contributions.test.js
+  note: "The Roth IRA income phase-out only: for a single filer at $151,000 in 2025 the worksheet allows $6,540 and the
+    app $6,533.33, inside the worksheet's $10 rounding step. The yearly limits are data, compared with the IRS
+    releases. How savings are split between accounts and spouses is this project's choice; nothing outside referees
+    it."
 last_verified: null
 verified_how: null
 known_issues: []

@@ -68,7 +68,7 @@ us.ret.limits.hsa_self:
     id: irs.retirement-plan-limits
     title: Rev. Proc. 2026-24 (Internal Revenue Bulletin 2026-25, June 15, 2026)
     url: https://www.irs.gov/irb/2026-25_irb
-  last_verified: null
+  last_verified: 2026-12-25
   values:
     2026-01-01:
       base: 4400
@@ -76,9 +76,12 @@ us.ret.limits.hsa_self:
     2027-01-01:
       base: 4500
       catchUp55: 1000
-  notes: "2027: Rev. Proc. 2026-24: self-only coverage $4,500. The $1,000 catch-up at 55 is set in the statute and is not on that
-    page; it was not re-read. The 2026 figure on file ($4,400) has still not been compared with its source. Read on 2026-12-25
-    through a web fetch tool (a summary with quotes from a stored copy, not the raw file)."
+  notes: "2026: Rev. Proc. 2025-19, section 2.01(1) (Internal Revenue Bulletin 2025-21, May 19, 2025,
+    https://www.irs.gov/irb/2025-21_IRB) sets the self-only limit at $4,400; the IRS Instructions for Form 8889 (2026) print the same
+    figure and say a person 55 or older 'can make an additional contribution of $1,000'. 2027: Rev. Proc. 2026-24 sets the
+    self-only limit at $4,500. The $1,000 catch-up is fixed in the statute, not indexed; it was read for 2026 only (the 2027 form
+    instructions are not out). All read on 2026-12-25 through a web fetch tool (summaries with quotes from stored copies, not
+    the raw files)."
 
 us.ret.limits.hsa_family:
   label: HSA yearly limit (family coverage)
@@ -93,7 +96,7 @@ us.ret.limits.hsa_family:
     id: irs.retirement-plan-limits
     title: Rev. Proc. 2026-24 (Internal Revenue Bulletin 2026-25, June 15, 2026)
     url: https://www.irs.gov/irb/2026-25_irb
-  last_verified: null
+  last_verified: 2026-12-25
   values:
     2026-01-01:
       base: 8750
@@ -101,9 +104,12 @@ us.ret.limits.hsa_family:
     2027-01-01:
       base: 9000
       catchUp55: 1000
-  notes: "2027: Rev. Proc. 2026-24: family coverage $9,000. The $1,000 catch-up at 55 is set in the statute and is not on that page;
-    it was not re-read. The 2026 figure on file ($8,750) has still not been compared with its source. Read on 2026-12-25 through a
-    web fetch tool (a summary with quotes from a stored copy, not the raw file)."
+  notes: "2026: Rev. Proc. 2025-19, section 2.01(1) (Internal Revenue Bulletin 2025-21, May 19, 2025,
+    https://www.irs.gov/irb/2025-21_IRB) sets the family limit at $8,750; the IRS Instructions for Form 8889 (2026) print the same
+    figure and say a person 55 or older 'can make an additional contribution of $1,000'. 2027: Rev. Proc. 2026-24 sets the
+    family limit at $9,000. The $1,000 catch-up is fixed in the statute, not indexed; it was read for 2026 only (the 2027 form
+    instructions are not out). All read on 2026-12-25 through a web fetch tool (summaries with quotes from stored copies, not
+    the raw files)."
 
 us.ret.roth_ira_phaseout:
   label: Income range where Roth IRA contributions phase out

@@ -32,7 +32,9 @@ also run as part of `pnpm test`.
 | CalPERS pension                     | Worked example in CalPERS PERSpective                    | published | Partly run: 1 example.                                                                   |
 | STRS Ohio pension                   | Worked example on the plan's Defined Benefit page        | published | Partly run: 1 example.                                                                   |
 | Military retired pay                | Examples printed by the Army and Department of Defense   | published | Run: 3 examples match.                                                                   |
-| FERS pension                        | none found                                               | —         | None exists: OPM prints the rule in words with no worked dollar example.                 |
+| FERS pension                        | Worked examples printed by OPM                           | published | Run: 3 examples match.                                                                   |
+| Loan payment and balance            | CFPB sample Loan Estimate, form H-24(B)                  | published | Partly run: the payment and the five-year balance match. Other housing costs: none.      |
+| Roth IRA income phase-out           | IRS Publication 590-A (2025), Worksheet 2-2 illustrated  | published | Partly run: within the worksheet's $10 rounding step. Savings split: none.               |
 | Returns and "money lasts" odds      | Shiller US stock market data, 1871 to 2025               | generated | Partly run: real history is replayed for sane behavior. The odds are not refereed.       |
 | Yearly swing of each return preset  | Shiller data: shares and 10-year Treasury yields         | generated | Run: the registry figures equal the measured swing of 40%, 60% and 80% stock mixes.     |
 | Capital gains tax                   | PolicyEngine US                                          | generated | Run: 64 households with long-term gains match within $1.                                 |

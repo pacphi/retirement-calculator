@@ -70,11 +70,16 @@ us.ss.full_retirement_age:
   cadence: on-law-change
   next_expected: null
   review_by: 2027-12-31
-  last_verified: null
+  last_verified: 2026-12-25
   source:
     id: ssa.retirement-age
-    title: Retirement benefits
+    title: Normal retirement age (SSA, Office of the Chief Actuary)
+    url: https://www.ssa.gov/oact/progdata/nra.html
   notes: People born before 1960 have a lower full retirement age. The app has no birth-year input, so it uses 67 for everyone.
+    Read on 2026-12-25 through a web fetch tool (a summary of a stored copy of SSA's normal retirement age table, not the raw
+    page) - the row for people born in "1960 and later" gives 67; earlier years run from 65 up in two-month steps. SSA's
+    Retirement Benefits booklet (EN-05-10035) could not be opened by the fetch tool that day; a search-engine excerpt of it
+    shows the same row.
   values:
     1983-01-01: 67
 
