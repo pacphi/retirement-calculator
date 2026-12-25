@@ -48,6 +48,8 @@ export function Housing({ s, set }) {
   // Property-tax read-out: shown when stateCode is set and homeValue > 0.
   // US_STATE_TAX carries propertyTaxRate for every US state; international = 0 (bundled in PROP.ownRate).
   const propTaxRate = (s.stateCode && US_STATE_TAX[s.stateCode]?.propertyTaxRate) || 0;
+  // A state with no figure on the (15-state, unverified) property tax list: say so plainly.
+  const propTaxMissing = Boolean(s.stateCode && US_STATE_TAX[s.stateCode] && US_STATE_TAX[s.stateCode].propertyTaxRate == null);
   const propTaxAnnual = propTaxRate * (Number(h.homeValue) || 0);
   const showPropTax = propTaxRate > 0 && (Number(h.homeValue) || 0) > 0;
 
@@ -183,6 +185,12 @@ export function Housing({ s, set }) {
                   <span style={{ color: C.mut }}>{" — "}county-local; state figure is a planning-grade approximation.</span>
                 </>
               )}
+              {propTaxMissing && (Number(h.homeValue) || 0) > 0 && (
+                <>
+                  <br />
+                  <span style={{ color: C.mut }}>No property tax figure is available for this state, so none is counted. Add your home&apos;s yearly property tax to the insurance line to include it.</span>
+                </>
+              )}
             </div>
           )}
           <div className="rc-inputs">
@@ -243,6 +251,12 @@ export function Housing({ s, set }) {
                   Property tax ≈&nbsp;<b style={{ color: C.ink }}>${Math.round(propTaxAnnual).toLocaleString()}/yr</b>
                   {" "}({(propTaxRate * 100).toFixed(2)}% state rate)
                   <span style={{ color: C.mut }}>{" — "}county-local; state figure is a planning-grade approximation.</span>
+                </>
+              )}
+              {propTaxMissing && (Number(h.homeValue) || 0) > 0 && (
+                <>
+                  <br />
+                  <span style={{ color: C.mut }}>No property tax figure is available for this state, so none is counted. Add your home&apos;s yearly property tax to the insurance line to include it.</span>
                 </>
               )}
             </div>

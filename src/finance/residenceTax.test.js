@@ -11,46 +11,31 @@ describe("residenceTaxForYear (flat fallback — Task 2)", () => {
   });
 });
 
-describe("residenceTaxForYear (typed dispatch smoke test — Task 6)", () => {
-  it("a typed profile dispatches to the typed branch, not the flat fallback", () => {
-    // CA has retireRate 0.08 and taxesTradWithdrawal:true, pensionExclusion:0, taxesSS:false.
-    // Flat fallback would apply 0.08 × taxableIncome; typed branch applies 0.08 × (pension+deferred).
-    // With taxableIncome=200000 but pension+deferred=50000, only the typed branch gives 4000.
+// A hand-set flat-rate profile, as used for foreign countries and for the few US states that
+// are not filled from the tax model. These are made-up rates for the arithmetic, not any
+// state's figures. (States filled from the model are tested in stateTaxTable.test.js.)
+const FLAT = { name: "Flatland", basis: "curated", wageRate: 0.08, taxesSS: false, pensionExclusion: 0, taxesTradWithdrawal: true, retireRate: 0.08 };
+
+describe("residenceTaxForYear (hand-set flat-rate profile)", () => {
+  it("a profile goes to the income-type-aware branch, not the flat fallback", () => {
+    // The flat fallback would apply 0.08 × taxableIncome (16,000). The profile branch applies
+    // 0.08 × (pension + pre-tax withdrawal) = 4,000.
     const result = residenceTaxForYear(
-      US_STATE_TAX.CA,
+      FLAT,
       { isRetirement: true, ss: 40000, pension: 30000, deferredWithdrawal: 20000, taxableIncome: 200000 },
     );
-    // Typed: 0.08 × (0 + 30000 + 20000) = 4000; flat fallback would give 0.08 × 200000 = 16000.
     expect(result).toBeCloseTo(4000, 6);
   });
-});
 
-describe("residenceTaxForYear (US state typed cases — Task 6)", () => {
-  it("a no-tax state yields zero on any retirement mix", () => {
-    expect(
-      residenceTaxForYear(US_STATE_TAX.WA, {
-        isRetirement: true,
-        ss: 40000,
-        pension: 30000,
-        deferredWithdrawal: 20000,
-        taxableIncome: 90000,
-      }),
-    ).toBe(0);
-  });
-
-  it("CA taxes pension + deferred withdrawal but exempts SS", () => {
-    const t = residenceTaxForYear(US_STATE_TAX.CA, {
-      isRetirement: true,
-      ss: 40000,
-      pension: 30000,
-      deferredWithdrawal: 20000,
-      ssTaxablePortion: 34000,
+  it("leaves Social Security out when the profile says it is not taxed", () => {
+    const t = residenceTaxForYear(FLAT, {
+      isRetirement: true, ss: 40000, pension: 30000, deferredWithdrawal: 20000, ssTaxablePortion: 34000,
     });
-    // SS excluded (taxesSS:false), pensionExclusion:0 → full pension taxed, deferred taxed.
     expect(t).toBeCloseTo(0.08 * (30000 + 20000), 6);
   });
 
-  it("IL exempts all retirement income", () => {
+  it("IL (still a hand-set profile) exempts all retirement income", () => {
+    expect(US_STATE_TAX.IL.basis).toBe("curated");
     expect(
       residenceTaxForYear(US_STATE_TAX.IL, {
         isRetirement: true,
@@ -61,10 +46,8 @@ describe("residenceTaxForYear (US state typed cases — Task 6)", () => {
     ).toBe(0);
   });
 
-  it("taxes wages by the work-state rate in working years", () => {
-    expect(
-      residenceTaxForYear(US_STATE_TAX.CA, { isRetirement: false, wages: 100000 }),
-    ).toBeCloseTo(8000, 6);
+  it("taxes wages by the wage rate in working years", () => {
+    expect(residenceTaxForYear(FLAT, { isRetirement: false, wages: 100000 })).toBeCloseTo(8000, 6);
   });
 });
 

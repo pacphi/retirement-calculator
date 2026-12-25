@@ -1,9 +1,18 @@
-# Planning-grade US state tax profiles. Rates are EFFECTIVE approximations, not statutory brackets.
+# US state taxes: the hand-maintained part.
+
+# Most states' income tax comes from model-computed tables: one GENERATED file per state under
+# data/params/us/states/, described by data/params/us/state-tax-model.yaml. Do not edit those.
+
+# This file holds what the model does not give:
+#   - property tax rates (15 states, unverified), and
+#   - a hand-curated flat-rate profile for each state that has an income tax but was NOT
+#     filled from the model (see each record's notes for why).
+# States with neither a generated file nor a profile here are not offered in the app.
 # Field reference: data/README.md. Edit here, then run: pnpm data:build
 
-us.state.index:
-  label: States with a tax profile, in display order
-  unit: list
+us.state.property_tax_rates:
+  label: Yearly property tax as a share of a home's value, by state (15 states only)
+  unit: share of home value a year, by state
   tier: C
   confidence: estimate
   indexation: n/a
@@ -14,188 +23,31 @@ us.state.index:
   source:
     id: taxfoundation.property-tax
     title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
-  values:
-    2026-01-01: [WA, TX, FL, NV, WY, SD, TN, IL, PA, MS, CO, CA, NY, NJ, MN]
-
-us.state.wa.tax_profile:
-  label: "Washington: income and property tax profile"
-  unit: profile
-  tier: C
-  confidence: estimate
-  indexation: n/a
-  cadence: yearly
-  next_expected: 2027-01-15
-  review_by: 2027-01-31
-  last_verified: null
-  source:
-    id: taxfoundation.property-tax
-    title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
+  rationale: One statewide effective rate stands in for county and city rates, which vary widely. Carried over
+    from the earlier hand-curated state profiles; never compared with the source on a recorded date.
+  notes: Only these 15 states have a figure. For any other state the app says the property tax rate is not
+    available and counts none; enter the home's own tax in the housing step. These rates do not come from
+    PolicyEngine.
   values:
     2026-01-01:
-      name: Washington
-      wageRate: 0
-      taxesSS: false
-      pensionExclusion: full
-      taxesTradWithdrawal: false
-      retireRate: 0
-      propertyTaxRate: 0.0087
-
-us.state.tx.tax_profile:
-  label: "Texas: income and property tax profile"
-  unit: profile
-  tier: C
-  confidence: estimate
-  indexation: n/a
-  cadence: yearly
-  next_expected: 2027-01-15
-  review_by: 2027-01-31
-  last_verified: null
-  source:
-    id: taxfoundation.property-tax
-    title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
-  values:
-    2026-01-01:
-      name: Texas
-      wageRate: 0
-      taxesSS: false
-      pensionExclusion: full
-      taxesTradWithdrawal: false
-      retireRate: 0
-      propertyTaxRate: 0.0163
-
-us.state.fl.tax_profile:
-  label: "Florida: income and property tax profile"
-  unit: profile
-  tier: C
-  confidence: estimate
-  indexation: n/a
-  cadence: yearly
-  next_expected: 2027-01-15
-  review_by: 2027-01-31
-  last_verified: null
-  source:
-    id: taxfoundation.property-tax
-    title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
-  values:
-    2026-01-01:
-      name: Florida
-      wageRate: 0
-      taxesSS: false
-      pensionExclusion: full
-      taxesTradWithdrawal: false
-      retireRate: 0
-      propertyTaxRate: 0.0082
-
-us.state.nv.tax_profile:
-  label: "Nevada: income and property tax profile"
-  unit: profile
-  tier: C
-  confidence: estimate
-  indexation: n/a
-  cadence: yearly
-  next_expected: 2027-01-15
-  review_by: 2027-01-31
-  last_verified: null
-  source:
-    id: taxfoundation.property-tax
-    title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
-  values:
-    2026-01-01:
-      name: Nevada
-      wageRate: 0
-      taxesSS: false
-      pensionExclusion: full
-      taxesTradWithdrawal: false
-      retireRate: 0
-      propertyTaxRate: 0.0048
-
-us.state.wy.tax_profile:
-  label: "Wyoming: income and property tax profile"
-  unit: profile
-  tier: C
-  confidence: estimate
-  indexation: n/a
-  cadence: yearly
-  next_expected: 2027-01-15
-  review_by: 2027-01-31
-  last_verified: null
-  source:
-    id: taxfoundation.property-tax
-    title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
-  values:
-    2026-01-01:
-      name: Wyoming
-      wageRate: 0
-      taxesSS: false
-      pensionExclusion: full
-      taxesTradWithdrawal: false
-      retireRate: 0
-      propertyTaxRate: 0.0056
-
-us.state.sd.tax_profile:
-  label: "South Dakota: income and property tax profile"
-  unit: profile
-  tier: C
-  confidence: estimate
-  indexation: n/a
-  cadence: yearly
-  next_expected: 2027-01-15
-  review_by: 2027-01-31
-  last_verified: null
-  source:
-    id: taxfoundation.property-tax
-    title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
-  values:
-    2026-01-01:
-      name: South Dakota
-      wageRate: 0
-      taxesSS: false
-      pensionExclusion: full
-      taxesTradWithdrawal: false
-      retireRate: 0
-      propertyTaxRate: 0.0108
-
-us.state.tn.tax_profile:
-  label: "Tennessee: income and property tax profile"
-  unit: profile
-  tier: C
-  confidence: estimate
-  indexation: n/a
-  cadence: yearly
-  next_expected: 2027-01-15
-  review_by: 2027-01-31
-  last_verified: null
-  source:
-    id: taxfoundation.property-tax
-    title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
-  values:
-    2026-01-01:
-      name: Tennessee
-      wageRate: 0
-      taxesSS: false
-      pensionExclusion: full
-      taxesTradWithdrawal: false
-      retireRate: 0
-      propertyTaxRate: 0.0066
+      WA: 0.0087
+      TX: 0.0163
+      FL: 0.0082
+      NV: 0.0048
+      WY: 0.0056
+      SD: 0.0108
+      TN: 0.0066
+      IL: 0.0208
+      PA: 0.0149
+      MS: 0.0079
+      CO: 0.0049
+      CA: 0.0068
+      NY: 0.0172
+      NJ: 0.0223
+      MN: 0.0102
 
 us.state.il.tax_profile:
-  label: "Illinois: income and property tax profile"
+  label: "Illinois: income tax profile (hand-curated, not from the model)"
   unit: profile
   tier: C
   confidence: estimate
@@ -207,8 +59,8 @@ us.state.il.tax_profile:
   source:
     id: taxfoundation.property-tax
     title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
+  rationale: One effective rate stands in for the full schedule. Hand-curated and never compared with the
+    state's own publications on a recorded date.
   values:
     2026-01-01:
       name: Illinois
@@ -217,10 +69,14 @@ us.state.il.tax_profile:
       pensionExclusion: full
       taxesTradWithdrawal: false
       retireRate: 0.0495
-      propertyTaxRate: 0.0208
+      basis: curated
+  notes: Not from the model. The newest dated rule in the model's files for this state is 2025, before 2026.
+    That may only mean the law has not changed, but nobody has confirmed it, so no numbers are taken from the
+    model. To use the model for this state, confirm at the state's revenue department that nothing changed,
+    record it under accepted_older in tools/oracles/state_tax_grid.yaml, and re-run.
 
 us.state.pa.tax_profile:
-  label: "Pennsylvania: income and property tax profile"
+  label: "Pennsylvania: income tax profile (hand-curated, not from the model)"
   unit: profile
   tier: C
   confidence: estimate
@@ -232,8 +88,8 @@ us.state.pa.tax_profile:
   source:
     id: taxfoundation.property-tax
     title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
+  rationale: One effective rate stands in for the full schedule. Hand-curated and never compared with the
+    state's own publications on a recorded date.
   values:
     2026-01-01:
       name: Pennsylvania
@@ -242,168 +98,8 @@ us.state.pa.tax_profile:
       pensionExclusion: full
       taxesTradWithdrawal: false
       retireRate: 0.0307
-      propertyTaxRate: 0.0149
-
-us.state.ms.tax_profile:
-  label: "Mississippi: income and property tax profile"
-  unit: profile
-  tier: C
-  confidence: estimate
-  indexation: n/a
-  cadence: yearly
-  next_expected: 2027-01-15
-  review_by: 2027-01-31
-  last_verified: null
-  source:
-    id: taxfoundation.property-tax
-    title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
-  notes: The income tax rate fell from 4.4% (2025) to 4% for 2026, read at the Mississippi Department of Revenue
-    (https://www.dor.ms.gov/general-information) in the December 2026 audit. The other fields were not re-checked.
-  values:
-    2025-01-01:
-      name: Mississippi
-      wageRate: 0.044
-      taxesSS: false
-      pensionExclusion: full
-      taxesTradWithdrawal: false
-      retireRate: 0.044
-      propertyTaxRate: 0.0079
-    2026-01-01:
-      name: Mississippi
-      wageRate: 0.04
-      taxesSS: false
-      pensionExclusion: full
-      taxesTradWithdrawal: false
-      retireRate: 0.04
-      propertyTaxRate: 0.0079
-
-us.state.co.tax_profile:
-  label: "Colorado: income and property tax profile"
-  unit: profile
-  tier: C
-  confidence: estimate
-  indexation: n/a
-  cadence: yearly
-  next_expected: 2027-01-15
-  review_by: 2027-01-31
-  last_verified: null
-  source:
-    id: taxfoundation.property-tax
-    title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
-  notes: "Corrected December 2026: Coloradans 65 or older can deduct all of their federally taxed Social Security (ssExemptFromAge:
-    65), read at AARP's state list, a secondary source. Before that this profile taxed everyone's benefits. Not modeled: the partial
-    deduction for people under 65, and the pension figure and tax rate, which were not re-checked."
-  values:
-    2026-01-01:
-      name: Colorado
-      wageRate: 0.044
-      taxesSS: true
-      pensionExclusion: 24000
-      taxesTradWithdrawal: true
-      retireRate: 0.044
-      propertyTaxRate: 0.0049
-      ssExemptFromAge: 65
-
-us.state.ca.tax_profile:
-  label: "California: income and property tax profile"
-  unit: profile
-  tier: C
-  confidence: estimate
-  indexation: n/a
-  cadence: yearly
-  next_expected: 2027-01-15
-  review_by: 2027-01-31
-  last_verified: null
-  source:
-    id: taxfoundation.property-tax
-    title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
-  values:
-    2026-01-01:
-      name: California
-      wageRate: 0.08
-      taxesSS: false
-      pensionExclusion: 0
-      taxesTradWithdrawal: true
-      retireRate: 0.08
-      propertyTaxRate: 0.0068
-
-us.state.ny.tax_profile:
-  label: "New York: income and property tax profile"
-  unit: profile
-  tier: C
-  confidence: estimate
-  indexation: n/a
-  cadence: yearly
-  next_expected: 2027-01-15
-  review_by: 2027-01-31
-  last_verified: null
-  source:
-    id: taxfoundation.property-tax
-    title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
-  values:
-    2026-01-01:
-      name: New York
-      wageRate: 0.065
-      taxesSS: false
-      pensionExclusion: 20000
-      taxesTradWithdrawal: true
-      retireRate: 0.065
-      propertyTaxRate: 0.0172
-
-us.state.nj.tax_profile:
-  label: "New Jersey: income and property tax profile"
-  unit: profile
-  tier: C
-  confidence: estimate
-  indexation: n/a
-  cadence: yearly
-  next_expected: 2027-01-15
-  review_by: 2027-01-31
-  last_verified: null
-  source:
-    id: taxfoundation.property-tax
-    title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
-  values:
-    2026-01-01:
-      name: New Jersey
-      wageRate: 0.06
-      taxesSS: false
-      pensionExclusion: 100000
-      taxesTradWithdrawal: true
-      retireRate: 0.06
-      propertyTaxRate: 0.0223
-
-us.state.mn.tax_profile:
-  label: "Minnesota: income and property tax profile"
-  unit: profile
-  tier: C
-  confidence: estimate
-  indexation: n/a
-  cadence: yearly
-  next_expected: 2027-01-15
-  review_by: 2027-01-31
-  last_verified: null
-  source:
-    id: taxfoundation.property-tax
-    title: Property taxes by state and county
-  rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
-    listed in docs/sources.md section 18.
-  values:
-    2026-01-01:
-      name: Minnesota
-      wageRate: 0.068
-      taxesSS: true
-      pensionExclusion: 0
-      taxesTradWithdrawal: true
-      retireRate: 0.068
-      propertyTaxRate: 0.0102
+      basis: curated
+  notes: Not from the model. The newest dated rule in the model's files for this state is 2025, before 2026.
+    That may only mean the law has not changed, but nobody has confirmed it, so no numbers are taken from the
+    model. To use the model for this state, confirm at the state's revenue department that nothing changed,
+    record it under accepted_older in tools/oracles/state_tax_grid.yaml, and re-run.

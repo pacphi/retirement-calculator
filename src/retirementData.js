@@ -1,7 +1,7 @@
 // Sourced numbers live in the parameter registry (data/params/**/*.yaml, compiled by
 // `pnpm data:build`). This module keeps the names the rest of the app imports and reads
 // each value from the registry, so a data refresh never edits code.
-import { BASE_YEAR, hasParam, param, paramEntry } from "./data/registry.js";
+import { BASE_YEAR, hasParam, listParamIds, param, paramEntry } from "./data/registry.js";
 
 // The tax year the model treats as "today". Set by data/meta.yaml (base_year).
 export const TAX_YEAR = BASE_YEAR;
@@ -288,14 +288,29 @@ export const TIERS = [
 
 // --- Wave 2: location tax + housing ------------------------------------------
 
-// Curated planning-grade US state income-tax profiles (2026). Rates are EFFECTIVE
-// approximations on the relevant base, not statutory brackets — state income/property
-// tax is county-local and varies; captioned in-app. `wageRate` applies to wages
-// (working years); `retireRate` applies to the retirement taxable base after the
-// per-type rules (taxesSS, pensionExclusion, taxesTradWithdrawal); Roth is always exempt.
-// Sources: SOURCES.kiplingerStateTax, SOURCES.taxFoundationProperty, SOURCES.incomeLabStates.
+// US state income tax profiles, keyed by two-letter code. Two kinds, told apart by `basis`:
+//   - "model":   a table of state income tax computed with PolicyEngine US for standard
+//                households (data/params/us/states/<xx>.yaml, generated). The engine reads
+//                between the table's points (stateTaxFromTable in finance/residenceTax.js).
+//   - "curated": a hand-set flat rate, kept only for states that have an income tax but were
+//                not filled from the model (data/params/us/state-tax.yaml).
+// Every profile is an estimate. `propertyTaxRate` comes from a separate, unverified list that
+// covers 15 states; it is null elsewhere and the app then says "not available".
+export const STATE_TAX_MODEL = param("us.state.tax_model");
+const STATE_PROPERTY_TAX_RATES = param("us.state.property_tax_rates");
 export const US_STATE_TAX = Object.fromEntries(
-  param("us.state.index").map((code) => [code, param(`us.state.${code.toLowerCase()}.tax_profile`)]),
+  listParamIds()
+    .map((id) => /^us\.state\.([a-z]{2})\.tax_profile$/.exec(id))
+    .filter(Boolean)
+    .map((m) => {
+      const code = m[1].toUpperCase();
+      return [code, { ...param(m[0]), propertyTaxRate: STATE_PROPERTY_TAX_RATES[code] ?? null }];
+    })
+    .sort((a, b) => a[1].name.localeCompare(b[1].name)),
+);
+// States with an income tax that have no profile at all: code -> { name, why }.
+export const US_STATES_WITHOUT_PROFILE = Object.fromEntries(
+  Object.entries(STATE_TAX_MODEL.notFilled).filter(([code]) => !US_STATE_TAX[code]),
 );
 
 // Treaty-aware international residence-tax profiles, keyed by LOCATIONS name. SAME typed

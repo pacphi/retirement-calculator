@@ -23,6 +23,7 @@ import { netOfFee, resolveAnnualFee, resolveVolatility } from "./returns.js";
 import { composeNeed, healthCostFactor, spendingComponents, yearReturn } from "./seams.js";
 import { contributionPlan, savingsGrowthFactor, simpleSavingsShare, vehicleLimit } from "./contributions.js";
 import { runMonteCarlo } from "./monteCarlo.js";
+import oldCuratedProfiles from "../../test/oracles/state-tax/old-curated-profiles.json" with { type: "json" };
 
 describe("audit issue 1: senior deduction phases out per person", () => {
   // IRS, tax inflation adjustments for 2026: $6,000 per eligible person, reduced by 6% of
@@ -277,7 +278,8 @@ describe("audit issue 12: rental income is taxed by the state or country of resi
       ...makeDefaultPlan(), life: { on: false, deathAgeA: 95, deathAgeB: 95, pensionPct: 0 },
       ageA: 68, ageB: 68, stopA: 60, stopB: 60, claimA: 67, claimB: 67,
       retireLoc: "US -- California", stateCode: "CA", relocationYear: TAX_YEAR, workLoc: "CA",
-      properties: [{ id: "p", label: "Rental", place: "US -- California", value: 600000, year: TAX_YEAR, strategy: "rent", on: true }],
+      // A large rental: the state table (from the tax model) charges nothing on a small one.
+      properties: [{ id: "p", label: "Rental", place: "US -- California", value: 4000000, year: TAX_YEAR, strategy: "rent", on: true }],
     };
     const inp = buildPlanInputs(s);
     const withRent = simulate(inp, { haircut: 1, cutYear: 9999 }).rows[0];
@@ -330,23 +332,42 @@ describe("audit claim 4: NYSTRS Tier 6 early retirement is 6.5% a year before 63
 });
 
 describe("audit claim 16: Colorado, Mississippi and Portugal figures", () => {
+  // Colorado and Mississippi are now read from tables computed with PolicyEngine US (see
+  // data/formulas/tax.residence.yaml). The audit's two facts are checked against those tables.
   it("Colorado does not tax the Social Security of people 65 or older", () => {
+    // Colorado Department of Revenue ("Income Tax Topics: Social Security, Pensions and
+    // Annuities", revised January 2025): from 2022, people 65 or older subtract all federally
+    // taxable benefits; people 55 to 64 subtract up to $20,000 (all of it, from 2025, when
+    // income is no more than $75,000 single or $95,000 joint).
     const co = US_STATE_TAX.CO;
-    expect(co.ssExemptFromAge).toBe(65);
-    expect(ssExemptShareFor(co, [{ age: 66, amount: 30000 }, { age: 67, amount: 20000 }])).toBe(1);
-    expect(ssExemptShareFor(co, [{ age: 66, amount: 30000 }, { age: 62, amount: 10000 }])).toBeCloseTo(0.75, 12);
-    expect(ssExemptShareFor(co, [{ age: 62, amount: 30000 }])).toBe(0);
-    expect(ssExemptShareFor(US_STATE_TAX.MN, [{ age: 70, amount: 30000 }])).toBe(0); // no age rule there
+    expect(co.basis).toBe("model");
+    const wages = 100000; // above the 55-to-64 income line, well below Colorado's high-income add-back
+    const at = (age, ss) => residenceTaxForYear(co, { status: "single", ages: [age], wages, ss });
+    // At 66, adding $45,000 of benefits moves the tax by less than a cent per benefit dollar.
+    expect(at(66, 45000) - at(66, 0)).toBeLessThan(450);
+    // At 62 the same benefits add real tax: about 4% of what is over the $20,000 limit.
+    expect(at(62, 45000) - at(62, 0)).toBeGreaterThan(600);
+    // The age rule for a hand-set profile still works the way it did.
+    const flat = { taxesSS: true, ssExemptFromAge: 65, retireRate: 0.04, pensionExclusion: 0, taxesTradWithdrawal: true };
+    expect(ssExemptShareFor(flat, [{ age: 66, amount: 30000 }, { age: 67, amount: 20000 }])).toBe(1);
+    expect(ssExemptShareFor(flat, [{ age: 66, amount: 30000 }, { age: 62, amount: 10000 }])).toBeCloseTo(0.75, 12);
+    expect(ssExemptShareFor(flat, [{ age: 62, amount: 30000 }])).toBe(0);
+    expect(ssExemptShareFor({ ...flat, ssExemptFromAge: undefined }, [{ age: 70, amount: 30000 }])).toBe(0); // no age rule
     const base = { isRetirement: true, ss: 50000, ssTaxablePortion: 40000 };
-    expect(residenceTaxForYear(co, { ...base, ssExemptShare: 1 })).toBe(0);
-    expect(residenceTaxForYear(co, { ...base, ssExemptShare: 0 })).toBeCloseTo(40000 * co.retireRate, 6);
-    expect(residenceTaxForYear(co, { ...base, ssExemptShare: 0.75 })).toBeCloseTo(10000 * co.retireRate, 6);
+    expect(residenceTaxForYear(flat, { ...base, ssExemptShare: 1 })).toBe(0);
+    expect(residenceTaxForYear(flat, { ...base, ssExemptShare: 0 })).toBeCloseTo(40000 * 0.04, 6);
+    expect(residenceTaxForYear(flat, { ...base, ssExemptShare: 0.75 })).toBeCloseTo(10000 * 0.04, 6);
   });
 
   it("Mississippi's rate is 4% for 2026 (4.4% in 2025)", () => {
-    expect(US_STATE_TAX.MS.wageRate).toBe(0.04);
-    expect(US_STATE_TAX.MS.retireRate).toBe(0.04);
-    expect(param("us.state.ms.tax_profile", 2025).wageRate).toBe(0.044);
+    const ms = US_STATE_TAX.MS;
+    expect(ms.basis).toBe("model");
+    // Each extra dollar of wages at the top of the table is taxed at 4%.
+    const at = (wages) => residenceTaxForYear(ms, { status: "single", ages: [50], wages });
+    expect((at(250000) - at(150000)) / 100000).toBeCloseTo(0.04, 4);
+    // The hand-set 2025 figure (4.4%) is kept on record with the other retired profiles.
+    expect(oldCuratedProfiles.states.MS.datedValues["2025-01-01"].wageRate).toBe(0.044);
+    expect(oldCuratedProfiles.states.MS.datedValues["2026-01-01"].wageRate).toBe(0.04);
   });
 
   it("Portugal's D7 visa note uses the 2026 minimum wage", () => {

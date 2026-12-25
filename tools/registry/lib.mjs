@@ -279,7 +279,10 @@ export function buildRegistry(dataDir) {
   };
 }
 
-export const serialize = (registry) => `${JSON.stringify(registry, null, 1)}\n`;
+// Lists that hold only numbers (a tax table row, a bracket) stay on one line, so the file is
+// readable in a diff and a large table does not become thousands of lines.
+export const serialize = (registry) =>
+  `${JSON.stringify(registry, null, 1).replace(/\[\n\s+(-?[\d.e+-]+(?:,\n\s+-?[\d.e+-]+)*)\n\s+\]/g, (_, body) => `[${body.replace(/,\n\s+/g, ", ")}]`)}\n`;
 
 /** The value in effect during `year`: the last entry dated on or before 31 Dec of that year. */
 export function valueFor(record, year) {

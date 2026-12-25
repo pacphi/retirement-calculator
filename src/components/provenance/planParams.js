@@ -82,6 +82,10 @@ export function planParamIds(s = {}) {
 
   // Where the household works and retires.
   add(stateTaxId(s.workLoc), stateTaxId(s.stateCode));
+  // The state tables share one description of how they were computed; a home in a state
+  // also uses the (separate, unverified) property tax list.
+  if (stateTaxId(s.workLoc) || stateTaxId(s.stateCode)) add("us.state.tax_model");
+  if (stateTaxId(s.stateCode)) add("us.state.property_tax_rates");
   for (const place of [s.retireLoc, s.workLoc]) add(placeProfileId(place), placeResidenceTaxId(place));
 
   // Homes the plan includes: the inherited or owned property rules for each place.

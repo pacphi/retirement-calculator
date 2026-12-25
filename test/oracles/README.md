@@ -36,7 +36,8 @@ also run as part of `pnpm test`.
 | Returns and "money lasts" odds      | Shiller US stock market data, 1871 to 2025               | generated | Partly run: real history is replayed for sane behavior. The odds are not refereed.       |
 | Yearly swing of each return preset  | Shiller data: shares and 10-year Treasury yields         | generated | Run: the registry figures equal the measured swing of 40%, 60% and 80% stock mixes.     |
 | Capital gains tax                   | PolicyEngine US                                          | generated | Run: 64 households with long-term gains match within $1.                                 |
-| State and foreign tax               | PolicyEngine US state models (states only)               | —         | Not run.                                                                                 |
+| State income tax                    | none independent (PolicyEngine US is the source)         | —         | None exists. The tables come from the model, so it cannot referee them. See `state-tax/README.md`. |
+| Foreign tax                         | none found                                               | —         | None exists.                                                                             |
 
 `docs/data/formulas.md` shows the same status beside every calculation, with what each one
 leaves out.

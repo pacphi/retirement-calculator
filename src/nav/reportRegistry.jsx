@@ -94,6 +94,9 @@ export function buildReportSections(ctx) {
               ssTaxablePortion: ctx.steady.taxDetails?.taxableSocialSecurity,
               pension: ctx.steady.pension,
               deferredWithdrawal: ctx.steady.wd * (s.tradFrac || 0.7),
+              // The engine's own figure and the household it was figured for (state tables need these).
+              residenceTax: ctx.steady.taxDetails?.stateTax,
+              ...ctx.steady.residence,
             }}
           />
           <Places
@@ -106,6 +109,9 @@ export function buildReportSections(ctx) {
               ssTaxablePortion: ctx.steady.taxDetails?.taxableSocialSecurity,
               pension: ctx.steady.pension,
               deferredWithdrawal: ctx.steady.wd * (s.tradFrac || 0.7),
+              // The engine's own figure and the household it was figured for (state tables need these).
+              residenceTax: ctx.steady.taxDetails?.stateTax,
+              ...ctx.steady.residence,
             }}
           />
           <Compare
