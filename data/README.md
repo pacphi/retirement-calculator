@@ -1,16 +1,18 @@
 # The data behind the calculator
 
-Every sourced number the calculator uses lives in this folder. Code never holds a tax
-bracket, a benefit rule or a cost figure; it asks the registry for it.
+Every sourced number the calculator uses lives in this folder. Code never holds
+a tax bracket, a benefit rule or a cost figure; it asks the registry for it.
 
-This page is the maintainer's guide: how the files are laid out, what each field means, and
-how to change a number safely.
+This page is the maintainer's guide: how the files are laid out, what each field
+means, and how to change a number safely.
 
 ## The five-minute version
 
 1. Find the number in `data/params/`. File names say what is inside
-   (`us/federal-income-tax.yaml`, `pensions/nystrs.yaml`, `places/portugal.yaml`).
-2. Add a new dated line under `values:`. Do not edit an old line unless it was wrong.
+   (`us/federal-income-tax.yaml`, `pensions/nystrs.yaml`,
+   `places/portugal.yaml`).
+2. Add a new dated line under `values:`. Do not edit an old line unless it was
+   wrong.
 3. Update `last_verified` to today and move `review_by` forward.
 4. Run `pnpm data:build`, then `pnpm test:data`.
 5. Open a pull request. The diff is the review.
@@ -26,43 +28,47 @@ data/
   sources/               one file per source: where it is, its terms, and its review prompt
   sample-households.yaml made-up households the impact report runs before and after a change
   CHANGELOG.md           every value change: was, now, date, source, evidence
+  releases/              one small snapshot per data version; the delta report compares them
   .watch/                page hashes written by the page watch (not data; safe to delete)
   formulas/              one file per calculation: what it does, what it leaves out, who referees it
   README.md              this guide
 ```
 
-How refreshes run, how to add a source or a fetch job, and what to do when one fails is in
-[`docs/data-operations.md`](../docs/data-operations.md).
+How refreshes run, how to add a source or a fetch job, and what to do when one
+fails is in [`docs/data-operations.md`](../docs/data-operations.md).
 
 Generated from these files (do not edit by hand):
 
-| File                             | Made by           | What it is                               |
-| -------------------------------- | ----------------- | ---------------------------------------- |
-| `src/data/params.generated.json` | `pnpm data:build` | The single file the app imports          |
-| `docs/data/parameters.md`        | `pnpm data:docs`  | Every number, its source and review date |
-| `docs/data/sources.md`           | `pnpm data:docs`  | Every source and API, with terms         |
-| `docs/data/assumptions.md`       | `pnpm data:docs`  | Every assumption and estimate, with why  |
-| `docs/data/formulas.md`          | `pnpm data:docs`  | "How we calculate": every formula        |
+| File                             | Made by                                | What it is                               |
+| -------------------------------- | -------------------------------------- | ---------------------------------------- |
+| `src/data/params.generated.json` | `pnpm data:build`                      | The single file the app imports          |
+| `docs/data/parameters.md`        | `pnpm data:docs`                       | Every number, its source and review date |
+| `docs/data/sources.md`           | `pnpm data:docs`                       | Every source and API, with terms         |
+| `docs/data/assumptions.md`       | `pnpm data:docs`                       | Every assumption and estimate, with why  |
+| `docs/data/formulas.md`          | `pnpm data:docs`                       | "How we calculate": every formula        |
+| `docs/data/keys.md`              | `pnpm data:docs`                       | Every key: who gives it, how to get it   |
+| `docs/data/changes.md`           | `pnpm data:docs`                       | What changed since the previous release  |
+| `.env.data-keys.example`         | `pnpm data:secrets -- --write-example` | The key names to fill in, no values      |
 
 ## A parameter, field by field
 
 ```yaml
-us.fed.ss_benefit_tax.thresholds.married:     # the id code uses to ask for this number
+us.fed.ss_benefit_tax.thresholds.married: # the id code uses to ask for this number
   label: Income lines where Social Security starts being taxed (married)
-  unit: USD pair                               # what the value is measured in
-  tier: B                                      # how it refreshes (see "Tiers")
-  confidence: law                              # how far to trust it (see "Confidence")
-  indexation: none                             # how it moves with inflation (see "Indexation")
-  cadence: on-law-change                       # how often the source changes
-  next_expected: null                          # date the next release is due, if known
-  review_by: 2027-12-31                        # a person must look again by this date
-  last_verified: 2026-12-25                    # last time someone compared it with the source
+  unit: USD pair # what the value is measured in
+  tier: B # how it refreshes (see "Tiers")
+  confidence: law # how far to trust it (see "Confidence")
+  indexation: none # how it moves with inflation (see "Indexation")
+  cadence: on-law-change # how often the source changes
+  next_expected: null # date the next release is due, if known
+  review_by: 2027-12-31 # a person must look again by this date
+  last_verified: 2026-12-25 # last time someone compared it with the source
   source:
-    id: ssa.benefit-taxation                   # a file in data/sources/
+    id: ssa.benefit-taxation # a file in data/sources/
     title: Income taxes on Social Security benefits
   notes: Fixed dollars since 1984 and 1994. Never indexed.
   values:
-    1994-01-01: [32000, 44000]                 # effective date: value
+    1994-01-01: [32000, 44000] # effective date: value
 ```
 
 | Field           | Required | Meaning                                                                                                       |
@@ -83,10 +89,11 @@ us.fed.ss_benefit_tax.thresholds.married:     # the id code uses to ask for this
 | `notes`         | no       | Anything a maintainer should know, such as what is not modeled.                                               |
 | `bounds`        | no       | `min`, `max`, `max_change_pct`. A value outside them fails the build or blocks an automatic refresh.          |
 
-Note on `source` and `rationale`: a value marked `law`, `official` or `plan-rule` must have a
-`source`. A value marked `estimate`, `assumption` or `placeholder` must have a `rationale`, and a
-tier D value must have one even when it also cites a source. The build refuses anything else. This
-is how the project keeps facts and choices apart.
+Note on `source` and `rationale`: a value marked `law`, `official` or
+`plan-rule` must have a `source`. A value marked `estimate`, `assumption` or
+`placeholder` must have a `rationale`, and a tier D value must have one even
+when it also cites a source. The build refuses anything else. This is how the
+project keeps facts and choices apart.
 
 ### Tiers: who approves a change
 
@@ -110,55 +117,59 @@ is how the project keeps facts and choices apart.
 
 ### Indexation: how a number moves with inflation
 
-The calculator works in today's dollars. A number that rises with prices stays flat in that
-view; a number fixed in law shrinks.
+The calculator works in today's dollars. A number that rises with prices stays
+flat in that view; a number fixed in law shrinks.
 
-| Value     | Meaning                                                    | In today's dollars     |
-| --------- | ---------------------------------------------------------- | ---------------------- |
-| `cpi`     | Adjusted for inflation each year (tax brackets)            | Flat                   |
-| `wage`    | Adjusted for wage growth (Social Security bend points)     | Rises slowly           |
-| `none`    | Fixed dollars in law (Social Security tax lines)           | Shrinks by inflation   |
-| `statute` | Changes only on dates written in law                       | Follows the dated list |
-| `n/a`     | Not a dollar amount, or a table that does not scale        | Flat                   |
+| Value     | Meaning                                                | In today's dollars     |
+| --------- | ------------------------------------------------------ | ---------------------- |
+| `cpi`     | Adjusted for inflation each year (tax brackets)        | Flat                   |
+| `wage`    | Adjusted for wage growth (Social Security bend points) | Rises slowly           |
+| `none`    | Fixed dollars in law (Social Security tax lines)       | Shrinks by inflation   |
+| `statute` | Changes only on dates written in law                   | Follows the dated list |
+| `n/a`     | Not a dollar amount, or a table that does not scale    | Flat                   |
 
 ## Value shapes worth knowing
 
-Most values are a number or a small table. Three kinds carry a rule instead, and the engine
-reads these exact field names.
+Most values are a number or a small table. Three kinds carry a rule instead, and
+the engine reads these exact field names.
 
-**A pension's cost-of-living rule** (`pension.<system>.cola`): what happens to the pension's
-buying power after it starts.
+**A pension's cost-of-living rule** (`pension.<system>.cola`): what happens to
+the pension's buying power after it starts.
 
-| Field                  | Used by             | Meaning                                                                                   |
-| ---------------------- | ------------------- | ----------------------------------------------------------------------------------------- |
-| `type`                 | all                 | `full`, `none`, `compound`, `simple`, `fers` or `user` (see below).                       |
-| `summary`              | all                 | One or two plain sentences. Shown to users in the Pension step.                           |
-| `cap`                  | `compound`, `simple`| The most the yearly adjustment can be (0.03 = 3%).                                        |
-| `floor`                | `compound`, `simple`| The least it can be.                                                                      |
-| `share`                | `compound`, `simple`| The part of inflation passed through (0.5 = half). Default 1.                             |
-| `fixedRate`            | `compound`, `simple`| A fixed yearly percent that ignores inflation.                                            |
-| `firstYear`            | `compound`, `simple`| Whole years after the pension starts when the first adjustment shows up. Default 1.       |
-| `baseLimit`            | `simple`            | Only this many dollars of the starting benefit earn the adjustment.                       |
-| `eligibility`          | `simple`            | List of `{ minAge, minYearsRetired }`. Any one being met is enough.                       |
-| `purchasingPowerFloor` | `simple`            | The pension never buys less than this share of its first year. Set `null` to turn it off. |
-| `startAge` and tiers   | `fers`              | No adjustment before `startAge`; then `fullUpTo`, `flatUpTo`, `flatRate`, `reduction`.    |
+| Field                  | Used by              | Meaning                                                                                   |
+| ---------------------- | -------------------- | ----------------------------------------------------------------------------------------- |
+| `type`                 | all                  | `full`, `none`, `compound`, `simple`, `fers` or `user` (see below).                       |
+| `summary`              | all                  | One or two plain sentences. Shown to users in the Pension step.                           |
+| `cap`                  | `compound`, `simple` | The most the yearly adjustment can be (0.03 = 3%).                                        |
+| `floor`                | `compound`, `simple` | The least it can be.                                                                      |
+| `share`                | `compound`, `simple` | The part of inflation passed through (0.5 = half). Default 1.                             |
+| `fixedRate`            | `compound`, `simple` | A fixed yearly percent that ignores inflation.                                            |
+| `firstYear`            | `compound`, `simple` | Whole years after the pension starts when the first adjustment shows up. Default 1.       |
+| `baseLimit`            | `simple`             | Only this many dollars of the starting benefit earn the adjustment.                       |
+| `eligibility`          | `simple`             | List of `{ minAge, minYearsRetired }`. Any one being met is enough.                       |
+| `purchasingPowerFloor` | `simple`             | The pension never buys less than this share of its first year. Set `null` to turn it off. |
+| `startAge` and tiers   | `fers`               | No adjustment before `startAge`; then `fullUpTo`, `flatUpTo`, `flatRate`, `reduction`.    |
 
 - `full`: keeps pace with prices. `none`: never rises.
-- `compound`: each adjustment builds on the last. `simple`: each adjustment is a share of the
-  *starting* benefit, so the pension rises by the same dollars each year.
+- `compound`: each adjustment builds on the last. `simple`: each adjustment is a
+  share of the _starting_ benefit, so the pension rises by the same dollars each
+  year.
 - `user`: the yearly increase the user types into the app.
 
-To tune a plan, change the numbers, not the code. For example, a CalPERS agency that contracts
-for a 3% adjustment is `cap: 0.03`. Anything a rule leaves out goes in the record's `notes`.
+To tune a plan, change the numbers, not the code. For example, a CalPERS agency
+that contracts for a 3% adjustment is `cap: 0.03`. Anything a rule leaves out
+goes in the record's `notes`.
 
-**A job that does not pay into Social Security** (`pension.<system>.social_security_covered`):
-`true` or `false`. It is only the starting answer to a question the app asks; the user can
-change it. Add a record only for a plan you have checked at the source.
+**A job that does not pay into Social Security**
+(`pension.<system>.social_security_covered`): `true` or `false`. It is only the
+starting answer to a question the app asks; the user can change it. Add a record
+only for a plan you have checked at the source.
 
-**A state or country tax profile** (`us.state.<xx>.tax_profile`, `place.<slug>.residence_tax`):
-`wageRate`, `retireRate`, `taxesSS`, `pensionExclusion` (`full` or a dollar amount),
-`taxesTradWithdrawal`, `propertyTaxRate`, and the optional `ssExemptFromAge` (Social Security
-is not taxed for a person at or over this age).
+**A state or country tax profile** (`us.state.<xx>.tax_profile`,
+`place.<slug>.residence_tax`): `wageRate`, `retireRate`, `taxesSS`,
+`pensionExclusion` (`full` or a dollar amount), `taxesTradWithdrawal`,
+`propertyTaxRate`, and the optional `ssExemptFromAge` (Social Security is not
+taxed for a person at or over this age).
 
 ## State tax tables
 
@@ -220,8 +231,9 @@ unverified rate for 15 states. Other states have none and the app says so.
 
 ## A source, field by field
 
-Each file in `data/sources/` describes one place numbers come from: a web page, a file or an
-API. This is the record of every outside service the project touches.
+Each file in `data/sources/` describes one place numbers come from: a web page,
+a file or an API. This is the record of every outside service the project
+touches.
 
 | Field            | Meaning                                                                                         |
 | ---------------- | ----------------------------------------------------------------------------------------------- |
@@ -242,6 +254,9 @@ API. This is the record of every outside service the project touches.
 | `job`            | Path of the fetch job under `tools/refresh/`, or `null` when a person does the reading.         |
 | `job_status`     | `live-tested`, `fixture-tested` or `untested`. Required when `job` is set.                      |
 | `job_config`     | Settings the job reads: which series or countries to fetch and the parameter each one feeds.    |
+| `signup`         | How to get the key. Required when `auth.type` is not `none`. See "A key, field by field".       |
+| `probes`         | Optional. Documented requests to send once, to record a real response before a job is written.  |
+| `paid_api`       | Optional. One plain sentence when the publisher sells an API this project does not use.         |
 | `notes`          | Anything a maintainer should know: quirks, open decisions, what the source is not good for.     |
 | `status`         | `verified` (read and compared on the `checked` date) or `documented` (link recorded, not read). |
 | `checked`        | Date of the last check. Required when `status` is `verified`.                                   |
@@ -251,21 +266,59 @@ API. This is the record of every outside service the project touches.
 `job_status` says how far a job has been proven, and it must be true:
 
 - `live-tested`: the job itself has run against the real service.
-- `fixture-tested`: its parser is tested against a real response saved in `tools/refresh/fixtures/`.
+- `fixture-tested`: its parser is tested against a real response saved in
+  `tools/refresh/fixtures/`.
 - `untested`: neither. Do not schedule it.
 
-To change what a job fetches, edit `job_config` in the source file, not the job's code. For
-example, to follow another currency, add its parameter under `data/params/econ/` and then one
-line under `job_config.series` in `data/sources/treasury.fiscal-data-fx.yaml`.
+To change what a job fetches, edit `job_config` in the source file, not the
+job's code. For example, to follow another currency, add its parameter under
+`data/params/econ/` and then one line under `job_config.series` in
+`data/sources/treasury.fiscal-data-fx.yaml`.
 
-Keys are never stored here. `auth.env` only names the secret; the value lives in the
-repository's GitHub Actions secrets and never reaches the browser.
+Keys are never stored here. `auth.env` only names the secret; the value lives in
+the repository's GitHub Actions secrets and never reaches the browser. The app
+needs no keys.
+
+### A key, field by field
+
+Every source that needs a key says how to get it, in a `signup` block. The build
+refuses a keyed source without one, and refuses one on a source that needs no
+key. `pnpm data:docs` turns these blocks into
+[`docs/data/keys.md`](../docs/data/keys.md).
+
+| Field          | Meaning                                                                                       |
+| -------------- | --------------------------------------------------------------------------------------------- |
+| `url`          | The publisher's sign-up page (`https://`), or `null` if it was not found.                     |
+| `priority`     | `first` (register now) or `later` (optional; nothing depends on it yet).                      |
+| `steps`        | The steps a person follows, in order, as the publisher's page gives them. `null` if not read. |
+| `what_you_get` | What arrives and how (for example "a key by email"). `null` if the page does not say.         |
+| `cost`         | What it costs, in the publisher's words. `null` if the page does not say.                     |
+| `renewal`      | When the key expires or must be renewed. `null` if the page does not say.                     |
+| `where_used`   | How the key is sent: the parameter or header name. `null` if not read in the documentation.   |
+| `unlocks`      | What the project gains from this key, in one plain sentence. Required.                        |
+| `read_from`    | Which pages these facts were read from, and when. Say what the pages do not state. Required.  |
+
+Write only what the publisher's own pages say. Where a page is silent, write
+`null` and say so in `read_from`. Do not guess a cost or an expiry.
+
+A `probes` entry is one documented request: `name` (lower-case, used in the file
+name), `method` (`GET` or `POST`), `url` (`https://`), optional `headers` and
+`body`, and `read_from` (where the request shape was read). Write `{KEY}` where
+the key goes. `pnpm data:refresh --source <id> --record-fixture` sends each
+probe with your local key and saves the reply under `tools/refresh/fixtures/`
+with the key replaced by `REDACTED`. It changes no data.
+
+To load keys into GitHub: copy `.env.data-keys.example` to `.env.data-keys`
+(ignored by git), fill in the values, run `chmod 600 .env.data-keys`, then
+`pnpm data:secrets`. The script accepts only names a source file declares and
+never prints a value. The steps are in
+[`docs/data/keys.md`](../docs/data/keys.md).
 
 ### Tuning a prompt
 
-A prompt has three parts: what to open, what to find, and the rules. Change the "Find" line
-when the source starts publishing something new. Keep the rules. They are what stops an
-assistant from filling a gap with a plausible number:
+A prompt has three parts: what to open, what to find, and the rules. Change the
+"Find" line when the source starts publishing something new. Keep the rules.
+They are what stops an assistant from filling a gap with a plausible number:
 
 - copy values exactly;
 - quote the text each value came from;
@@ -274,33 +327,34 @@ assistant from filling a gap with a plausible number:
 
 ## A formula, field by field
 
-Each file in `data/formulas/` describes one calculation the app performs. The numbers a
-calculation reads live in `data/params/`; this record is about the calculation itself. The
-build checks every record against the code, so the "How we calculate" page cannot drift.
+Each file in `data/formulas/` describes one calculation the app performs. The
+numbers a calculation reads live in `data/params/`; this record is about the
+calculation itself. The build checks every record against the code, so the "How
+we calculate" page cannot drift.
 
 ```yaml
-id: us.taxable-social-security            # must match the file name
+id: us.taxable-social-security # must match the file name
 name: How much of Social Security is taxed
-statement: Add half of the year's Social Security to the other income. ...   # shown to users
+statement: Add half of the year's Social Security to the other income. ... # shown to users
 code:
-  - file: src/finance/tax.js              # the file must exist ...
-    exports: [taxableSS]                  # ... and must export these names
+  - file: src/finance/tax.js # the file must exist ...
+    exports: [taxableSS] # ... and must export these names
 inputs: [other income, Social Security for the year, filing status]
-parameters:                               # registry ids it reads; each must exist
+parameters: # registry ids it reads; each must exist
   - us.fed.ss_benefit_tax.thresholds.single
-basis: rule                               # rule | method | assumption
+basis: rule # rule | method | assumption
 rule_source:
-  id: ssa.benefit-taxation                # a file in data/sources/ (and/or a url)
-simplifications:                          # what is NOT modeled. At least one. Be blunt.
+  id: ssa.benefit-taxation # a file in data/sources/ (and/or a url)
+simplifications: # what is NOT modeled. At least one. Be blunt.
   - Tax-exempt interest is not modeled.
-tests: [src/calculatorCore.test.js]       # each file must exist
+tests: [src/calculatorCore.test.js] # each file must exist
 referee:
   name: PolicyEngine US
-  status: run                             # run | partly-run | not-run | none-exists
+  status: run # run | partly-run | not-run | none-exists
   vectors: test/oracles/federal-tax/vectors.json
   test: test/oracles/federal-tax.test.js
   note: Matches within $1 for all 204 households.
-last_verified: 2026-12-25                 # null unless someone compared code with the rule
+last_verified: 2026-12-25 # null unless someone compared code with the rule
 verified_how: Read line by line in the audit; matches the referee.
 known_issues:
   - audit: issue 2
@@ -325,63 +379,79 @@ known_issues:
 | `verified_how`    | with date | One or two sentences on exactly what was compared. Required with a date, forbidden without one.            |
 | `known_issues`    | yes       | Open problems, each with a `summary` and, when it came from the audit, an `audit` reference. May be empty. |
 
-When a formula's rule changes, change the code, the tests and this record in the same pull
-request. When you close a known issue, delete it from `known_issues`.
+When a formula's rule changes, change the code, the tests and this record in the
+same pull request. When you close a known issue, delete it from `known_issues`.
 
 ### Referees
 
-A referee is an independent calculator or a worked example printed by the authority that
-owns the rule. Its answers are stored under `test/oracles/` and the app's code is tested
-against them. `test/oracles/README.md` lists every referee and how to refresh it.
+A referee is an independent calculator or a worked example printed by the
+authority that owns the rule. Its answers are stored under `test/oracles/` and
+the app's code is tested against them. `test/oracles/README.md` lists every
+referee and how to refresh it.
 
-| Status        | Meaning                                                                                    |
-| ------------- | ------------------------------------------------------------------------------------------ |
-| `run`         | Answers are stored and the code is tested against them. `vectors` and `test` must exist.   |
-| `partly-run`  | Part of the calculation is refereed. The `note` says which part is not.                    |
-| `not-run`     | A referee exists and has not been run. The `note` says why.                                |
-| `none-exists` | Nothing outside can check it: a user input, a display step, or this project's own choice.  |
+| Status        | Meaning                                                                                   |
+| ------------- | ----------------------------------------------------------------------------------------- |
+| `run`         | Answers are stored and the code is tested against them. `vectors` and `test` must exist.  |
+| `partly-run`  | Part of the calculation is refereed. The `note` says which part is not.                   |
+| `not-run`     | A referee exists and has not been run. The `note` says why.                               |
+| `none-exists` | Nothing outside can check it: a user input, a display step, or this project's own choice. |
 
 Two kinds of answer file exist, and neither is ever edited by hand:
 
-- **Generated** (`vectors.json`, `annual-real-stock-returns.json`): written by a script under
-  `tools/oracles/`. To change one, re-run the script and commit what it writes.
-- **Published** (`published.json`): numbers transcribed from a publisher's page, each with the
-  page address and the text it came from. To change one, re-read the page.
+- **Generated** (`vectors.json`, `annual-real-stock-returns.json`): written by a
+  script under `tools/oracles/`. To change one, re-run the script and commit
+  what it writes.
+- **Published** (`published.json`): numbers transcribed from a publisher's page,
+  each with the page address and the text it came from. To change one, re-read
+  the page.
 
-A test that is known to fail because of an open issue is written with `it.fails` and a comment
-naming the issue. When the fix lands, change `it.fails` to `it` in the same pull request.
+A test that is known to fail because of an open issue is written with `it.fails`
+and a comment naming the issue. When the fix lands, change `it.fails` to `it` in
+the same pull request.
 
 ## Rules that keep the data honest
 
-1. **Never enter a number you did not read at the source.** If you cannot verify it, leave
-   `last_verified: null` and say so in `notes`.
-2. **A missing value stays missing.** A failed fetch never changes data. The old value stays
-   and is reported as stale.
-3. **Label every choice.** If a number is a judgment call, it is tier D with a rationale.
-4. **Add, do not overwrite.** A new year gets a new dated line. Old lines are history.
+1. **Never enter a number you did not read at the source.** If you cannot verify
+   it, leave `last_verified: null` and say so in `notes`.
+2. **A missing value stays missing.** A failed fetch never changes data. The old
+   value stays and is reported as stale.
+3. **Label every choice.** If a number is a judgment call, it is tier D with a
+   rationale.
+4. **Add, do not overwrite.** A new year gets a new dated line. Old lines are
+   history.
 5. **Say what is not modeled.** Use `notes`.
+6. **Keep the release snapshots.** `data/releases/<version>.json` is how the
+   project answers "what changed since last time". The refresh runner writes
+   them. After a hand change that bumps `data_version`, run `pnpm data:release`.
+   Do not edit one by hand.
 
 ## Rolling to a new year
 
-`data/meta.yaml` holds `base_year`, the tax year the model treats as "today". To roll it:
+`data/meta.yaml` holds `base_year`, the tax year the model treats as "today". To
+roll it:
 
-1. Add the new year's dated values for every yearly parameter (`pnpm data:stale` lists them).
+1. Add the new year's dated values for every yearly parameter (`pnpm data:stale`
+   lists them).
 2. Change `base_year` and bump `data_version`.
 3. Run `pnpm data:build`. Run `pnpm test:data`.
-4. Run `pnpm data:freeze` and update the golden test expectations in the same pull request.
+4. Run `pnpm data:freeze` and update the golden test expectations in the same
+   pull request.
 
 ## Commands
 
-| Command            | What it does                                                             |
-| ------------------ | ------------------------------------------------------------------------ |
-| `pnpm data:build`  | Validate numbers, sources and formula records; rebuild the built file.   |
-| `pnpm data:check`  | Fail if the built file does not match the YAML (used in CI).             |
-| `pnpm data:docs`   | Regenerate the pages under `docs/data/`.                                 |
-| `pnpm data:stale`  | List numbers past their review date or never verified.                   |
-| `pnpm data:freeze` | Copy today's data to the frozen test fixture. Do this on purpose only.   |
+| Command             | What it does                                                            |
+| ------------------- | ----------------------------------------------------------------------- |
+| `pnpm data:build`   | Validate numbers, sources and formula records; rebuild the built file.  |
+| `pnpm data:check`   | Fail if the built file does not match the YAML (used in CI).            |
+| `pnpm data:docs`    | Regenerate the pages under `docs/data/`.                                |
+| `pnpm data:stale`   | List numbers past their review date or never verified.                  |
+| `pnpm data:freeze`  | Copy today's data to the frozen test fixture. Do this on purpose only.  |
 | `pnpm data:refresh` | Run the fetch jobs, check what they propose, write what passes.         |
-| `pnpm data:impact` | Show what a data change does to the sample households.                   |
-| `pnpm data:watch`  | Report source pages whose wording changed since the last check.          |
-| `pnpm test:data`   | Check the live data: schema, bounds, and that the engine still runs.     |
+| `pnpm data:impact`  | Show what a data change does to the sample households.                  |
+| `pnpm data:delta`   | Report what changed since the previous release (or `-- --since <ref>`). |
+| `pnpm data:release` | Save the snapshot of the current data version under `data/releases/`.   |
+| `pnpm data:secrets` | Load keys from `.env.data-keys` into GitHub Actions secrets.            |
+| `pnpm data:watch`   | Report source pages whose wording changed since the last check.         |
+| `pnpm test:data`    | Check the live data: schema, bounds, and that the engine still runs.    |
 | `pnpm test:oracles` | Run only the referee tests under `test/oracles/`.                       |
 | `pnpm data:state-tax` | Rewrite the state tax files from the model's saved answers, then rebuild. |

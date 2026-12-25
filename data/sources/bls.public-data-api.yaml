@@ -15,6 +15,24 @@ auth:
   type: api-key
   env: BLS_API_KEY
   renewal: At least once a year (the FAQ says registration must be renewed yearly).
+signup:
+  url: https://data.bls.gov/registrationEngine/
+  priority: first
+  steps:
+    - Open the BLS Public Data API 2.0 registration page.
+    - Enter your email address and your organization name.
+    - Complete the CAPTCHA and submit.
+    - Wait for an email from labstat@bls.gov. It holds your registration key.
+  what_you_get: A registration key, sent by email from labstat@bls.gov.
+  cost: The FAQ does not mention a charge.
+  renewal: At least once a year. The FAQ does not say how you are reminded, so put a yearly reminder in your own
+    calendar.
+  where_used: Sent as registrationkey in the request body to https://api.bls.gov/publicAPI/v2/timeseries/data/.
+    No fetch job uses it yet.
+  unlocks: "Consumer price indexes from BLS: the inflation record behind the app's inflation settings and
+    lessons. With the key, record a real response first; the fetch job is written against that recording."
+  read_from: The BLS API FAQ and the version 2 signature page, read on 2026-12-25 through a web fetch tool
+    (stored copies). The registration form itself was not opened.
 limits: "Version 2 (registered): 500 queries a day, 50 series per query, 20 years per query. Version 1
   (unregistered): 25 queries a day, 25 series per query, 10 years per query."
 terms: Not stated on the FAQ page. It links to a Terms of Service page that was not read.
@@ -23,6 +41,16 @@ tier: A
 cadence: monthly
 release_timing: Monthly. The release calendar was not read in this check.
 job: null
+probes:
+  - name: one-series
+    method: POST
+    url: https://api.bls.gov/publicAPI/v2/timeseries/data/
+    headers:
+      Content-Type: application/json
+    body: '{"seriesid":["CUUR0000SA0"],"registrationkey":"{KEY}"}'
+    read_from: "Version 2 signature page: the multiple-series address, the seriesid and registrationkey fields,
+      and the series id CUUR0000SA0, which appears in the page's own sample output. The page does not say what
+      that series measures; the recording will."
 status: verified
 checked: 2026-12-25
 checked_how: Read the API FAQ and the version 2 signature page. Two calls without a key, made through a shared

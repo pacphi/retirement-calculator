@@ -289,6 +289,90 @@ export function isAutoMergeable(jobs) {
   return written.length > 0 && written.every((r) => r.decision.auto) && jobs.every((j) => j.status !== "failed");
 }
 
+const OFF = new Set(["off", "false", "0", "no"]);
+
+/**
+ * Decide what happens to the pull request a refresh run opens. Pure, so the rule is tested.
+ *
+ *   mode "auto"    merge by itself once checks pass: every touched number is a tier A series,
+ *                  every new value is the newest for its series and passed every check, no job
+ *                  failed and nothing was rejected.
+ *   mode "review"  a person must look. `reasons` says why, in plain words.
+ *   mode "none"    nothing changed; no pull request.
+ *
+ * `switchValue` is the DATA_AUTO_MERGE repository variable: off / false / 0 / no turns
+ * automatic merging off without touching the workflow.
+ * @param {Array<object>} jobs as returned by refresh(): each result has { decision, proposal, tier }
+ * @param {{ switchValue?: string }} [opts]
+ */
+export function mergePlan(jobs, { switchValue = "" } = {}) {
+  const all = jobs.flatMap((j) => j.results);
+  const written = all.filter((r) => ["add", "revise"].includes(r.decision.action));
+  const confirmed = all.filter((r) => r.decision.action === "confirm");
+  const rejected = all.filter((r) => r.decision.action === "reject");
+  const failed = jobs.filter((j) => j.status === "failed");
+  if (!written.length && !confirmed.length) {
+    return { mode: "none", label: null, reasons: [], note: "Nothing changed." };
+  }
+  const reasons = [];
+  const notA = [...written, ...confirmed].filter((r) => r.tier !== "A");
+  if (notA.length) reasons.push(`${notA.length} touched number${notA.length === 1 ? " is" : "s are"} not a tier A series (a law, a plan rule, an estimate or an assumption)`);
+  const revised = written.filter((r) => r.decision.action === "revise");
+  if (revised.length) reasons.push(`${revised.length} value${revised.length === 1 ? "" : "s"} already on file would be revised`);
+  const backfill = written.filter((r) => r.decision.action === "add" && !r.decision.auto && r.tier === "A");
+  if (backfill.length) reasons.push(`${backfill.length} new value${backfill.length === 1 ? " is" : "s are"} older than the newest on file`);
+  if (rejected.length) reasons.push(`${rejected.length} proposed value${rejected.length === 1 ? "" : "s"} failed a check (bounds, size of move, shape or second source)`);
+  if (failed.length) reasons.push(`${failed.length} fetch job${failed.length === 1 ? "" : "s"} failed`);
+  if (!reasons.length && OFF.has(String(switchValue ?? "").trim().toLowerCase())) {
+    reasons.push("automatic merging is switched off (repository variable DATA_AUTO_MERGE)");
+  }
+  if (reasons.length) {
+    return { mode: "review", label: "data:review", reasons, note: `**A person must review this.** ${reasons.map((r) => r[0].toUpperCase() + r.slice(1)).join(". ")}.` };
+  }
+  const what = written.length
+    ? `Every change is the newest value of an official data series, inside its bounds.`
+    : `No value changed; only verification dates moved on official data series.`;
+  return { mode: "auto", label: "data:auto", reasons: [], note: `${what} This pull request merges by itself once its checks pass. To stop that, set the repository variable DATA_AUTO_MERGE to off.` };
+}
+
+/** The environment a job may see: only the one secret its own source record names. */
+export function envFor(src, env) {
+  const name = src?.auth?.type && src.auth.type !== "none" ? src.auth.env : null;
+  return name && env[name] ? { [name]: env[name] } : {};
+}
+
+// ---------- recording a real response (pnpm data:refresh --source <id> --record-fixture) ----------
+
+export const REDACTED = "REDACTED";
+
+/** Put the key into a probe's address, headers and body. `{KEY}` is the placeholder. */
+export function fillProbe(probe, key) {
+  const fill = (v) => (typeof v === "string" ? v.split("{KEY}").join(key ?? "") : v);
+  const headers = Object.fromEntries(Object.entries(probe.headers ?? {}).map(([k, v]) => [k, fill(v)]));
+  return { method: probe.method, url: fill(probe.url), headers, body: probe.body == null ? undefined : fill(probe.body) };
+}
+
+/** Remove every copy of the key (plain and URL-encoded) from text before it is saved or printed. */
+export function redact(text, key) {
+  if (!key) return String(text);
+  let out = String(text).split(key).join(REDACTED);
+  const enc = encodeURIComponent(key);
+  if (enc !== key) out = out.split(enc).join(REDACTED);
+  return out;
+}
+
+/** File extension for a recorded body. */
+export function recordingExt(contentType, body) {
+  const ct = String(contentType ?? "").toLowerCase();
+  if (ct.includes("json")) return "json";
+  if (ct.includes("xml")) return "xml";
+  if (ct.includes("csv")) return "csv";
+  const t = String(body).trimStart();
+  if (t.startsWith("{") || t.startsWith("[")) return "json";
+  if (t.startsWith("<")) return "xml";
+  return "txt";
+}
+
 /** Text of a page with tags, scripts and runs of whitespace removed, for change detection. */
 export function pageText(body) {
   return String(body)

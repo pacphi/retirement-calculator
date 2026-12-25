@@ -15,6 +15,22 @@ auth:
   type: api-key
   env: FRED_API_KEY
   renewal: null
+signup:
+  url: https://fredaccount.stlouisfed.org/apikeys
+  priority: later
+  steps:
+    - Create or log in to a fredaccount.stlouisfed.org user account. You cannot request or view keys without
+      it.
+    - Open the API keys page and request a key. FRED asks for a distinct key for each application.
+  what_you_get: A 32-character lower-case alphanumeric key.
+  cost: The API key page does not mention a charge.
+  renewal: The API key page does not state an expiry.
+  where_used: Sent as the api_key query parameter to https://api.stlouisfed.org/fred/series/observations.
+    Nothing uses it.
+  unlocks: Nothing the project needs today. The real yield now comes from the US Treasury's own feed
+    (treasury.real-yield-curve), which needs no key. Register only if a FRED-only series is added later, and
+    read the terms first.
+  read_from: FRED's API key page, read on 2026-12-25 through a web fetch tool (stored copy).
 limits: No number given. The API terms say the bank may impose or adjust limits.
 terms: FRED API Terms of Use (https://fred.stlouisfed.org/docs/api/terms_of_use.html). For third-party series,
   anything beyond personal use needs the data owner's permission. The series page asks for a citation to the
@@ -29,8 +45,11 @@ checked: 2026-12-25
 checked_how: "Read the series page (latest value 2.86 percent for 2026-12-22, updated 2026-12-23), the API key
   page and the API terms of use. The API was not called: it needs a key. The value in the registry was typed
   from the series page, not fetched by a job."
-notes: The key is a 32-character string passed as api_key. The companion 10-year breakeven inflation series
-  (T10YIE) was not read in this check. The attribution line is required only if the API is used.
+notes: "NOT USED. FRED's API terms say that for third-party series anything beyond personal use needs the data
+  owner's permission, so the project reads this figure from its original publisher instead: see
+  treasury.real-yield-curve. This record is kept so the decision and the terms stay on file. The key is a
+  32-character string passed as api_key. The companion 10-year breakeven inflation series (T10YIE) was not
+  read. The attribution line is required only if the API is used."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 

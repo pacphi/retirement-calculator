@@ -50,6 +50,13 @@ jobs:
             echo '```'
           } > "$RUNNER_TEMP/stale.md"
 
+      # What changed since the previous data release (values, sources, review dates).
+      - name: What changed since the last release
+        run: |
+          if ! node tools/refresh/delta.mjs --no-impact --report "$RUNNER_TEMP/delta.md" > /dev/null; then
+            echo "No earlier release snapshot is on file under data/releases." > "$RUNNER_TEMP/delta.md"
+          fi
+
       # Page hashes live on a side branch so the main branch gets no weekly commits.
       - name: Restore last week's page hashes
         run: |
@@ -87,6 +94,8 @@ jobs:
             cat "$RUNNER_TEMP/stale.md"
             echo
             cat "$RUNNER_TEMP/watch.md"
+            echo
+            cat "$RUNNER_TEMP/delta.md"
           } > "$RUNNER_TEMP/body.md"
           gh label create "data:health" --color 1D76DB --description "Weekly data health report" --force
           number="$(gh issue list --label "data:health" --state open --json number --jq '.[0].number')"

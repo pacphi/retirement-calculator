@@ -1,8 +1,15 @@
 name: Data refresh
 
 # Runs the fetch jobs under tools/refresh/jobs, checks what they propose, and opens a pull
-# request with the change log and an impact table. It NEVER merges anything by itself.
-# How it works and what to do when it fails: docs/data-operations.md.
+# request with the change log and a "what changed since last time" report.
+#
+# Merging: a pull request merges by itself ONLY when every touched number is an official data
+# series (tier A), every new value is the newest for its series and passed every check, no job
+# failed and nothing was rejected. Anything else waits for a person. The rule is the function
+# mergePlan() in tools/refresh/lib.mjs, with tests. To switch automatic merging off, set the
+# repository variable DATA_AUTO_MERGE to "off".
+# How it works, the repository settings it needs, and what to do when it fails:
+# docs/data-operations.md.
 
 on:
   schedule:
@@ -66,8 +73,10 @@ jobs:
           CMS_MARKETPLACE_API_KEY: ${{ secrets.CMS_MARKETPLACE_API_KEY }}
           SOURCE: ${{ inputs.source }}
           DRY_RUN: ${{ inputs.dry_run }}
+          # Kill switch for automatic merging (a repository variable, not a secret).
+          DATA_AUTO_MERGE: ${{ vars.DATA_AUTO_MERGE }}
         run: |
-          args=(--report "$RUNNER_TEMP/refresh.md")
+          args=(--report "$RUNNER_TEMP/refresh.md" --plan "$RUNNER_TEMP/plan.json")
           if [ -n "$SOURCE" ]; then args+=(--source "$SOURCE"); fi
           if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           node tools/refresh/run.mjs "${args[@]}"
@@ -84,17 +93,23 @@ jobs:
       - name: Run the logic tests
         run: pnpm test
 
-      - name: Impact on sample households
+      # What changed since the last commit: values, sources, review dates, and the effect on
+      # the sample households. This is the body of the pull request.
+      - name: What changed since last time
         run: |
-          node tools/refresh/impact.mjs --base HEAD --report "$RUNNER_TEMP/impact.md"
-          cat "$RUNNER_TEMP/impact.md" >> "$GITHUB_STEP_SUMMARY"
+          node tools/refresh/delta.mjs --since HEAD --report "$RUNNER_TEMP/delta.md"
+          cat "$RUNNER_TEMP/delta.md" >> "$GITHUB_STEP_SUMMARY"
 
+      # DATA_REFRESH_TOKEN is optional. GitHub holds the CI checks of a pull request opened with
+      # the built-in token until a person approves them; with a GitHub App or personal access
+      # token they start by themselves. Either way the tests above have already run here.
       - name: Open a pull request
+        id: pr
         if: ${{ inputs.dry_run != true }}
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.DATA_REFRESH_TOKEN || github.token }}
           CHANGED: ${{ steps.run.outputs.changed }}
-          AUTO: ${{ steps.run.outputs.auto }}
+          MERGE: ${{ steps.run.outputs.merge }}
           VERSION: ${{ steps.run.outputs.version }}
         run: |
           if [ -z "$(git status --porcelain)" ]; then
@@ -108,19 +123,15 @@ jobs:
           else
             title="data: sources re-checked $today, no value changed"
           fi
-          if [ "$CHANGED" = "true" ] && [ "$AUTO" != "true" ]; then
-            label="data:review"
-            note="**A person must review this.** At least one change is a law, a plan rule, a revision of an earlier value, or a job failed."
-          else
-            label="data:auto"
-            note="Every change is an official data series inside its bounds, or only verification dates moved. It still needs a person to press merge."
-          fi
+          # The label and the opening note come from mergePlan() (tools/refresh/lib.mjs).
+          label="$(node -e 'const p=require(process.argv[1]); console.log(p.label ?? "data:review")' "$RUNNER_TEMP/plan.json")"
+          note="$(node -e 'const p=require(process.argv[1]); console.log(p.note)' "$RUNNER_TEMP/plan.json")"
           {
             echo "$note"
             echo
             cat "$RUNNER_TEMP/refresh.md"
             echo
-            cat "$RUNNER_TEMP/impact.md"
+            cat "$RUNNER_TEMP/delta.md"
             echo
             echo "Opened by the Data refresh workflow. Rules: docs/data-operations.md."
           } > "$RUNNER_TEMP/body.md"
@@ -130,6 +141,27 @@ jobs:
           git add -A data src/data docs/data
           git commit -m "$title"
           git push origin "$branch"
-          gh label create "data:auto" --color 0E8A16 --description "Data refresh: official series inside bounds" --force
+          gh label create "data:auto" --color 0E8A16 --description "Data refresh: official series inside bounds; merges by itself" --force
           gh label create "data:review" --color D93F0B --description "Data refresh: needs a person to check the source" --force
-          gh pr create --base "${GITHUB_REF_NAME}" --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/body.md" --label "$label"
+          url="$(gh pr create --base "${GITHUB_REF_NAME}" --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/body.md" --label "$label")"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Opened $url ($label)" >> "$GITHUB_STEP_SUMMARY"
+
+      # Runs only when mergePlan() said "auto". First ask GitHub to merge once the branch's
+      # requirements are met. If there is nothing to wait for (no required checks or reviews),
+      # merge now: the tests have already run in this workflow. If neither works, say so on the
+      # pull request and leave it for a person.
+      - name: Merge by itself when the rule allows
+        if: ${{ inputs.dry_run != true && steps.run.outputs.merge == 'auto' && steps.pr.outputs.url != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.DATA_REFRESH_TOKEN || github.token }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+        run: |
+          if gh pr merge "$PR_URL" --auto --squash; then
+            echo "Automatic merge is on for $PR_URL: it merges once its checks pass." >> "$GITHUB_STEP_SUMMARY"
+          elif gh pr merge "$PR_URL" --squash; then
+            echo "Merged $PR_URL: nothing was left to wait for." >> "$GITHUB_STEP_SUMMARY"
+          else
+            gh pr comment "$PR_URL" --body "This change qualified to merge by itself, but GitHub would not merge it (see the workflow run). It now waits for a person. Likely causes are listed in docs/data-operations.md under 'Automatic merging'."
+            echo "Could not merge $PR_URL automatically; left for a person." >> "$GITHUB_STEP_SUMMARY"
+          fi

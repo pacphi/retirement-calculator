@@ -21,6 +21,9 @@ terms: "Free for personal, academic and journalistic use with appropriate credit
   3,000 USD a year (single user) and 6,400 USD a year (multiple users), before VAT. The data API is a separate
   subscription."
 attribution: null
+paid_api: Numbeo has a data API. It needs a key and is sold as a paid product, separate from the data licence;
+  the page for a free academic API licence said 'Temporary unavailable' on 2026-12-25 (read in search-result
+  excerpts of Numbeo's own pages). This project has no Numbeo key and no Numbeo job.
 tier: C
 cadence: ad-hoc
 release_timing: Crowd-sourced and updated continuously.

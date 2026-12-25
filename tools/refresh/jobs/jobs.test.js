@@ -9,6 +9,7 @@ import YAML from "yaml";
 import { buildRegistry, loadSources } from "../../registry/lib.mjs";
 import * as treasury from "./treasury-fx.mjs";
 import * as eurostat from "./eurostat-price-levels.mjs";
+import * as realYield from "./treasury-real-yield.mjs";
 
 const root = resolve(import.meta.dirname, "..", "..", "..");
 const fixture = (name) => JSON.parse(readFileSync(join(root, "tools", "refresh", "fixtures", name), "utf8"));
@@ -101,7 +102,8 @@ describe("every job named in a source record", () => {
     const readme = readFileSync(join(root, "tools", "refresh", "fixtures", "README.md"), "utf8");
     for (const s of Object.values(sources)) {
       if (s.job_status !== "fixture-tested") continue;
-      const name = s.job.split("/").pop().replace(".mjs", ".response.json");
+      // The recording may be JSON or XML; its name starts with the job's name.
+      const name = s.job.split("/").pop().replace(".mjs", ".response.");
       expect(readme, `${name} missing from fixtures/README.md`).toContain(name);
     }
   });
@@ -111,5 +113,65 @@ describe("every job named in a source record", () => {
       expect(rec.prompt, s.id).toMatch(/NOT FOUND/);
       expect(rec.prompt, s.id).toMatch(/Copy each value exactly/);
     }
+  });
+});
+
+describe("treasury-real-yield job, against the recorded response", () => {
+  const src = sources[realYield.source];
+  const xml = readFileSync(join(root, "tools", "refresh", "fixtures", "treasury-real-yield.response.xml"), "utf8");
+  const ctxXml = { url: "https://example.org/recorded", retrieved: "2026-12-25" };
+
+  it("is the job its source record names, and that source needs no key", () => {
+    expect(src.job).toBe("tools/refresh/jobs/treasury-real-yield.mjs");
+    expect(src.job_status).toBe("fixture-tested");
+    expect(src.auth.type).toBe("none");
+  });
+  it("builds the request from the source record: one month of the real yield curve", () => {
+    expect(realYield.requestUrl(src, "202612")).toBe("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value_month=202612");
+    expect(realYield.previousMonth("2027-01-04")).toBe("202612");
+    expect(realYield.previousMonth("2026-03-31")).toBe("202602");
+  });
+  it("reads every day and every maturity exactly as the feed gives them", () => {
+    const entries = realYield.readEntries(xml);
+    expect(entries).toHaveLength(18);
+    expect(entries[0]).toMatchObject({ date: "2026-12-01", fields: { TC_5YEAR: "2.69", TC_7YEAR: "2.77", TC_10YEAR: "2.88", TC_20YEAR: "3.12", TC_30YEAR: "3.25" } });
+    expect(entries.at(-1)).toMatchObject({ date: "2026-12-24", fields: { TC_10YEAR: "2.87" } });
+    expect(entries.find((e) => e.date === "2026-12-22").fields.TC_10YEAR).toBe("2.86");
+  });
+  it("proposes only the newest day for the maturities listed in job_config", () => {
+    const proposals = realYield.parse(xml, src, ctxXml);
+    expect(proposals).toHaveLength(1);
+    expect(proposals[0]).toMatchObject({ paramId: "econ.us.tips_10y_real_yield", effective: "2026-12-24", value: 2.87 });
+    expect(proposals[0].evidence.excerpt).toContain('<d:TC_10YEAR m:type="Edm.Double">2.87</d:TC_10YEAR>');
+  });
+  it("matches what the registry holds: both dated values on file are in the recording", () => {
+    const file = onFile("econ.us.tips_10y_real_yield");
+    const byDate = Object.fromEntries(realYield.readEntries(xml).map((e) => [e.date, Number(e.fields.TC_10YEAR)]));
+    for (const [date, value] of Object.entries(file)) expect(byDate[date], date).toBe(value);
+    expect(registry.params["econ.us.tips_10y_real_yield"].source.id).toBe("treasury.real-yield-curve");
+  });
+  it("can keep every day when the source record asks for it", () => {
+    const all = realYield.parse(xml, { ...src, job_config: { ...src.job_config, keep: "all" } }, ctxXml);
+    expect(all).toHaveLength(18);
+    expect(all.map((p) => p.effective)).toEqual([...all.map((p) => p.effective)].sort());
+  });
+  it("an empty month proposes nothing, and the job then asks for the month before", async () => {
+    const empty = xml.replace(/<entry>[\s\S]*<\/entry>\n/, "");
+    expect(realYield.parse(empty, src, ctxXml)).toEqual([]);
+    const asked = [];
+    const fetch = async (url) => { asked.push(url); return { ok: true, status: 200, text: async () => (url.endsWith("202701") ? empty : xml) }; };
+    const proposals = await realYield.fetchLatest({ fetch, source: src, today: "2027-01-02" });
+    expect(asked.map((u) => u.slice(-6))).toEqual(["202701", "202612"]);
+    expect(proposals[0]).toMatchObject({ effective: "2026-12-24", value: 2.87 });
+  });
+  it("stops instead of guessing when the response is not the recorded shape", async () => {
+    expect(() => realYield.parse("<html>Access denied</html>", src, ctxXml)).toThrow(/not an Atom feed/);
+    const broken = xml.replace(/(2026-12-24T00:00:00<\/d:NEW_DATE>[\s\S]*?<d:TC_10YEAR[^>]*>)2\.87/, "$1N/A");
+    expect(broken).not.toBe(xml);
+    expect(() => realYield.parse(broken, src, ctxXml)).toThrow(/no readable TC_10YEAR for 2026-12-24/);
+    expect(() => realYield.parse(xml.replace(/<d:NEW_DATE[^>]*>2026-12-24T00:00:00<\/d:NEW_DATE>/, ""), src, ctxXml)).toThrow(/no readable NEW_DATE/);
+    const empty = xml.replace(/<entry>[\s\S]*<\/entry>\n/, "");
+    await expect(realYield.fetchLatest({ fetch: async () => ({ ok: true, status: 200, text: async () => empty }), source: src, today: "2027-01-02" })).rejects.toThrow(/no entries for this month or the month before/);
+    await expect(realYield.fetchLatest({ fetch: async () => ({ ok: false, status: 503 }), source: src, today: "2027-01-02" })).rejects.toThrow(/HTTP 503/);
   });
 });

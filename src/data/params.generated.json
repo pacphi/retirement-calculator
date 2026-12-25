@@ -2,7 +2,7 @@
  "dataVersion": "2026.3",
  "baseYear": 2026,
  "released": "2026-12-25",
- "contentHash": "2483d1ac873f",
+ "contentHash": "d237ebbfde12",
  "sources": {
   "247wallst.part-b-premium-growth": {
    "publisher": "24/7 Wall St",
@@ -869,6 +869,17 @@
    "url": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
    "tier": "A",
    "cadence": "quarterly",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "treasury.real-yield-curve": {
+   "publisher": "U.S. Department of the Treasury",
+   "name": "Daily Treasury Par Real Yield Curve Rates (interest rate XML feed)",
+   "kind": "api",
+   "url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+   "tier": "A",
+   "cadence": "daily",
    "status": "verified",
    "checked": "2026-12-25",
    "attribution": null
@@ -2318,13 +2329,13 @@
    "reviewBy": "2027-03-31",
    "lastVerified": "2026-12-25",
    "source": {
-    "id": "fred.dfii10",
-    "publisher": "Federal Reserve Bank of St. Louis (FRED); data from the Federal Reserve Board",
-    "title": "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Inflation-Indexed (DFII10)",
-    "url": "https://fred.stlouisfed.org/graph/?id=DFII10"
+    "id": "treasury.real-yield-curve",
+    "publisher": "U.S. Department of the Treasury",
+    "title": "Daily Treasury Par Real Yield Curve Rates, 10-year",
+    "url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics"
    },
    "rationale": null,
-   "notes": "Reference only; not yet used by the engine. It is what the market pays above inflation for ten years with no stock risk, so it is a reality check on the low-risk return preset. Typed from the FRED series page on 2026-12-25; there is no fetch job because the FRED API needs a key.",
+   "notes": "Reference only; not yet used by the engine. It is what the market pays above inflation for ten years with no stock risk, so it is a reality check on the low-risk return preset. Read from the US Treasury's own feed, which needs no key. The 2026-12-22 line was first typed from the FRED series page; Treasury's feed shows the same 2.86 for that day. The feed is daily, but one line is kept per refresh.",
    "bounds": {
     "min": -3,
     "max": 8
@@ -2334,6 +2345,10 @@
     [
      "2026-12-22",
      2.86
+    ],
+    [
+     "2026-12-24",
+     2.87
     ]
    ]
   },

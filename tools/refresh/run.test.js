@@ -103,9 +103,34 @@ describe("refresh runner", () => {
     expect(built.params["synthetic.rate"].lastVerified).toBe(TODAY);
   });
 
+  it("keeps a snapshot of the release it replaces and of the new one, and says how the change may merge", async () => {
+    const r = await run([{ paramId: "synthetic.rate", effective: "2027-01-01", value: 2.5, evidence: ev }]);
+    const before = JSON.parse(read("data/releases/2026.1.json"));
+    const after = JSON.parse(read("data/releases/2026.2.json"));
+    expect(before.params["synthetic.rate"].values).toEqual([["2026-12-01", 2]]);
+    expect(after.params["synthetic.rate"].values).toEqual([["2026-12-01", 2], ["2027-01-01", 2.5]]);
+    expect(after.dataVersion).toBe("2026.2");
+    // A newest value of a tier A series, inside its bounds: this one may merge by itself...
+    expect(r.plan).toMatchObject({ mode: "auto", label: "data:auto" });
+    // ...unless the owner has switched that off.
+    rmSync(root, { recursive: true, force: true });
+    setup();
+    const off = await run([{ paramId: "synthetic.rate", effective: "2027-01-01", value: 2.5, evidence: ev }], { autoMergeSwitch: "off" });
+    expect(off.plan.mode).toBe("review");
+  });
+
+  it("never overwrites a snapshot of the outgoing release that is already on file", async () => {
+    mkdirSync(join(root, "data", "releases"), { recursive: true });
+    writeFileSync(join(root, "data", "releases", "2026.1.json"), '{"kept":true}\n');
+    await run([{ paramId: "synthetic.rate", effective: "2027-01-01", value: 2.5, evidence: ev }]);
+    expect(read("data/releases/2026.1.json")).toBe('{"kept":true}\n');
+    expect(existsSync(join(root, "data", "releases", "2026.2.json"))).toBe(true);
+  });
+
   it("a tier B change is written for review but is never auto-mergeable", async () => {
     const r = await run([{ paramId: "synthetic.law", effective: "2027-01-01", value: 1030, evidence: ev }]);
     expect(r).toMatchObject({ changed: true, auto: false });
+    expect(r.plan).toMatchObject({ mode: "review", label: "data:review" });
     expect(r.report).toContain("**needs a person**");
   });
 
@@ -153,7 +178,8 @@ describe("refresh runner", () => {
 
   it("skips a keyed source when its secret is not set, and says which secret", async () => {
     rmSync(root, { recursive: true, force: true });
-    setup(source().replace("  type: none\n  env: null", "  type: api-key\n  env: SYNTHETIC_API_KEY"));
+    setup(source().replace("  type: none\n  env: null", "  type: api-key\n  env: SYNTHETIC_API_KEY")
+      .replace("limits: null", "signup:\n  url: https://example.org/synthetic/signup\n  priority: later\n  steps: null\n  unlocks: Synthetic.\n  read_from: Synthetic.\nlimits: null"));
     const r = await run([{ paramId: "synthetic.rate", effective: "2027-01-01", value: 2.5, evidence: ev }]);
     expect(r.jobs[0]).toMatchObject({ status: "skipped", message: "no key configured (set the SYNTHETIC_API_KEY secret)" });
     expect(r.changed).toBe(false);
