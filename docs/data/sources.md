@@ -6,7 +6,7 @@ This is the record of every outside page, file and service the project reads. It
 
 Data version **2026.4**, base year **2026**, released 2026-12-25.
 
-97 sources, 15 of them APIs.
+98 sources, 15 of them APIs.
 
 ## At a glance
 
@@ -69,6 +69,7 @@ Data version **2026.4**, base year **2026**, released 2026-12-25.
 | [FERS computation and eligibility](https://www.opm.gov/retirement-center/fers-information/computation/)<br>`opm.fers` | OPM | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [How the cost-of-living adjustment is determined](https://opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined)<br>`opm.fers-cola` | OPM | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [FERS eligibility](https://www.opm.gov/retirement-center/fers-information/eligibility/)<br>`opm.fers-eligibility` | OPM | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [STRS Ohio annual report and actuarial valuation, as filed with the state's pension oversight council](https://www.orsc.org/Assets/Reports/1691.pdf)<br>`orsc.strs-ohio-reports` | Ohio Retirement Study Council | file | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [PolicyEngine US (open-source tax and benefit model)](https://pypi.org/project/policyengine-us/)<br>`policyengine.us` | PolicyEngine | manual | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Minimum wage announcement for 2026](https://portugal.gov.pt/en/gc25/communication/news/government-increases-minimum-wage-to-920-euros-in-2026)<br>`portugal-gov.minimum-wage` | Government of Portugal | web-page | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Public Plans Database API](https://publicplansdata.org/public-plans-database/api/)<br>`ppd.public-plans-data` | Public Plans Data (Center for Retirement Research at Boston College and partners) | api | C | yearly | none (read by a person) | verified | 2026-12-25 |
@@ -193,6 +194,7 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | `opm.fers` | US government work; no licence needed. | — |
 | `opm.fers-cola` | US government work; no licence needed. | — |
 | `opm.fers-eligibility` | US government work; no licence needed. | — |
+| `orsc.strs-ohio-reports` | State oversight body's copy of a state agency publication. No terms were read. | — |
 | `policyengine.us` | A package index listing seen in search results gives the licence as AGPL-3.0. Confirm on the project page before bundling any of its code or data. | — |
 | `portugal-gov.minimum-wage` | Government publication; cited by link. | — |
 | `ppd.public-plans-data` | Terms of Use are at https://publicplansdata.org/terms-of-use. They were not read. | — |
@@ -1676,6 +1678,31 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
+### STRS Ohio annual report and actuarial valuation, as filed with the state's pension oversight council
+
+- Id: `orsc.strs-ohio-reports` (file `data/sources/orsc.strs-ohio-reports.yaml`)
+- Publisher: Ohio Retirement Study Council
+- Address: <https://www.orsc.org/Assets/Reports/1691.pdf>
+- Published: STRS Ohio's annual report is dated each December; the actuarial valuation follows the June 30 year end.
+- Status: **verified**, checked 2026-12-25. Read through a web fetch tool (a summary with short quotes, first 100,000 characters of the file, not the raw PDF): STRS Ohio's Annual Comprehensive Financial Report 2025, transmittal letter dated December 11, 2025. Note 2 states the unreduced-retirement schedule in force when it was written: 32 years from June 1, 2025 through May 1, 2030; 33 years from June 1, 2030 through May 1, 2032; 34 years on or after June 1, 2032. This is STRS Ohio's own document on a state site that has no human check. It predates the board's reported March 2026 extension, so it does NOT confirm the schedule the registry now holds beyond May 2030. The actuarial valuation as of June 30, 2025 (https://www.orsc.org/Assets/Reports/1698.pdf) was seen in search excerpts only and says the same.
+- Notes: Why this record exists: strsoh.org sits behind a human check, so its pages cannot be read by a program. The Ohio Retirement Study Council receives STRS Ohio's own reports and posts them. The law itself (Ohio Revised Code 3307.58, https://codes.ohio.gov/ohio-revised-code/section-3307.58) lists an older schedule and lets the board change it, so the statute is not the rule in force. The next annual report (expected December 2026 or early 2027) should state the schedule after the March 2026 board action.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: the newest STRS Ohio Annual Comprehensive Financial Report or actuarial valuation posted by the Ohio Retirement Study Council (https://www.orsc.org, Reports). Start from https://www.orsc.org/Assets/Reports/1691.pdf and look for a newer edition.
+Find: in the note on Defined Benefit Plan benefits, every sentence that gives the years of service credit needed to retire with unreduced benefits and with reduced benefits, with the dates each applies.
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence it came from, the document title and date, the page, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory, a news report or another site.
+4. Say which edition you read. If a newer edition exists, read that one and say so.
+5. Say which retirement dates each value applies to.
+Return a table: parameter id | value | effective date | quoted text | document and page.
+```
+
 ### PolicyEngine US (open-source tax and benefit model)
 
 - Id: `policyengine.us` (file `data/sources/policyengine.us.yaml`)
@@ -2108,7 +2135,7 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 - Publisher: STRS Ohio
 - Address: <https://www.strsoh.org/during-your-career/eligibility-requirements.html>
 - Published: Changes with board action
-- Status: **documented**. The live page sits behind a human check and could not be opened on 2026-12-25 by fetch or by browser. A stored copy that did open is an older edition ('on or after 6/1/2024: any age and 34 years'). The current schedule (32 years to May 1, 2035, then 33, then 34 from June 1, 2037) was seen only in search-engine excerpts of STRS Ohio's own pages. The age-65-with-5-years rule is the same in every copy seen, and a stored copy of the 2024-2025 plan summary (https://strsoh.org/_pdfs/20-101.pdf) gives the formula: all years of service x 2.2% of a five-year final average salary.
+- Status: **documented**. The live page sits behind a human check and could not be opened on 2026-12-25 by fetch or by browser. A stored copy that did open is an older edition ('on or after 6/1/2024: any age and 34 years'). The current schedule (32 years to May 1, 2035, then 33, then 34 from June 1, 2037) was seen only in search-engine excerpts of STRS Ohio's own pages. The age-65-with-5-years rule is the same in every copy seen, and a stored copy of the 2024-2025 plan summary (https://strsoh.org/_pdfs/20-101.pdf) gives the formula: all years of service x 2.2% of a five-year final average salary. A second try on 2026-12-25 met the same human check. STRS Ohio's 2025 annual report, read on the Ohio Retirement Study Council's site (source orsc.strs-ohio-reports), confirms 32 years for retirements from June 1, 2025 through May 1, 2030.
 - Feeds 4 parameters: `pension.ohio-strs.multiplier`, `pension.ohio-strs.unreduced_age`, `pension.ohio-strs.unreduced_long_service_years`, `pension.ohio-strs.unreduced_min_years`
 
 Review prompt:

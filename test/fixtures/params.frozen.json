@@ -2,7 +2,7 @@
  "dataVersion": "2026.4",
  "baseYear": 2026,
  "released": "2026-12-25",
- "contentHash": "d237ebbfde12",
+ "contentHash": "b2501fa9f802",
  "sources": {
   "247wallst.part-b-premium-growth": {
    "publisher": "24/7 Wall St",
@@ -627,6 +627,17 @@
    "url": "https://www.opm.gov/retirement-center/fers-information/eligibility/",
    "tier": "C",
    "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "orsc.strs-ohio-reports": {
+   "publisher": "Ohio Retirement Study Council",
+   "name": "STRS Ohio annual report and actuarial valuation, as filed with the state's pension oversight council",
+   "kind": "file",
+   "url": "https://www.orsc.org/Assets/Reports/1691.pdf",
+   "tier": "C",
+   "cadence": "yearly",
    "status": "verified",
    "checked": "2026-12-25",
    "attribution": null
@@ -5540,7 +5551,7 @@
     "url": "https://www.strsoh.org/newsroom/2026/32-year-unreduced-retirement-eligibility-extended-to-2035.html"
    },
    "rationale": null,
-   "notes": "NOT verified at the live page. The schedule here (32 years for retirements June 1, 2025 to May 1, 2035; 33 from June 1, 2035; 34 from June 1, 2037) was read on 2026-12-25 in search-engine excerpts of STRS Ohio's own pages: the newsroom item '32-Year Unreduced Retirement Eligibility Extended to 2035' (March 2026), the plan summary and the 'Benefit changes' page. The live site sits behind a human check that an automated reader may not pass, and the stored copies that could be opened were older editions that still say 34 years. The board has changed this rule four times since 2022 and says it wants 32 years to become permanent: re-read it every year. The app looks the rule up by calendar year, so it applies 33 years to all of 2035 and 34 to all of 2037, a few months early.",
+   "notes": "NOT verified at the live page. The schedule here (32 years for retirements June 1, 2025 to May 1, 2035; 33 from June 1, 2035; 34 from June 1, 2037) was read on 2026-12-25 in search-engine excerpts of STRS Ohio's own pages: the newsroom item '32-Year Unreduced Retirement Eligibility Extended to 2035' (March 2026), the plan summary and the 'Benefit changes' page. The live site sits behind a human check that an automated reader may not pass, and the stored copies that could be opened were older editions that still say 34 years. The board has changed this rule four times since 2022 and says it wants 32 years to become permanent: re-read it every year. The app looks the rule up by calendar year, so it applies 33 years to all of 2035 and 34 to all of 2037, a few months early. WHAT IS VERIFIED: STRS Ohio's own 2025 annual report (dated December 11, 2025, read on 2026-12-25 on the Ohio Retirement Study Council's site, source orsc.strs-ohio-reports) gives the schedule before that extension: 32 years from June 1, 2025 through May 1, 2030; 33 through May 1, 2032; 34 from June 1, 2032. The two schedules agree for every retirement through May 1, 2030. Only retirements from June 2030 on rest on the unverified extension. A newspaper report of the board's vote gives the same 2035 and 2037 dates as the search excerpts.",
    "bounds": null,
    "file": "params/pensions/ohio-strs.yaml",
    "values": [

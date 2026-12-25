@@ -13,7 +13,7 @@ From the release of 2026-12-25 (data version 2026.3) to the data of 2026-12-25 (
 - Numbers reclassified (tier, trust level or source): 26
 - Numbers checked against their source since then: 29
 - Numbers that passed their review-by date since then: 0
-- Sources added: 32; removed: 0; changed: 8
+- Sources added: 33; removed: 0; changed: 8
 
 ## Values that changed
 
@@ -249,6 +249,7 @@ From the release of 2026-12-25 (data version 2026.3) to the data of 2026-12-25 (
 - Added `oecd.price-level-indices`: Price level indices and monthly comparative price levels (verified; no fetch job)
 - Added `ons.regional-price-levels`: Relative regional consumer price levels (UK = 100) (documented; no fetch job)
 - Added `opm.fers-eligibility`: FERS eligibility (verified; no fetch job)
+- Added `orsc.strs-ohio-reports`: STRS Ohio annual report and actuarial valuation, as filed with the state's pension oversight council (verified; no fetch job)
 - Added `state.foreign-per-diem`: Foreign per diem rates by location (DSSR 925) (verified; no fetch job)
 - Added `state.post-allowance`: Post (cost-of-living) allowance and living quarters allowance by post (verified; no fetch job)
 - Added `treasury.real-yield-curve`: Daily Treasury Par Real Yield Curve Rates (interest rate XML feed) (verified; job fixture-tested)
