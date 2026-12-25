@@ -1,0 +1,63 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+# The "federation" block says how this source fits the cost-of-living design
+# (docs/design/cost-of-living-federation.md): what level it describes, whose costs it measures,
+# and whether it may be used as primary data, only as a cross-check, or not at all.
+
+id: who.global-health-expenditure
+publisher: World Health Organization
+name: Global Health Expenditure Database
+kind: web-page
+url: https://apps.who.int/nha/database
+docs: null
+endpoint: null
+auth: {type: none, env: null, renewal: null}
+limits: null
+terms: No licence is stated on the page read. It says the data has 'open access to the public'.
+attribution: null
+tier: B
+cadence: yearly
+release_timing: The page says the database is updated annually; the last update was December 2025 and added 2023.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: Read the database landing page through a fetch tool. It says the database 'provides comparable data
+  on health expenditure for 195 countries and territories since 2000'. No indicator was read; download and API
+  options were not found on that page.
+notes: Shows what households in each country pay for health out of pocket. That is spending by residents inside
+  the national system. A newly arrived American retiree usually buys private cover, so this is context for the
+  health line, not a price for it.
+federation:
+  level: country
+  coverage: 195 countries and territories
+  measures: Health spending and who pays it
+  for_whom: Residents covered by each country's own system
+  role: cross-check only
+  basket_use: Context for the health lines (hcPre, hcPost). Does not price private insurance for a foreign retiree.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Global Health Expenditure Database (World Health Organization)
+
+  Open: https://apps.who.int/nha/database
+
+  Find: out-of-pocket health spending per person in US dollars for each country the app covers, newest year, and
+  the terms of use
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+
+  Return a table: parameter id | value | effective date | quoted text | address.

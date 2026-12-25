@@ -6,7 +6,7 @@ These numbers are not facts. An **assumption** is a choice this project made. An
 
 Data version **2026.3**, base year **2026**, released 2026-12-25.
 
-23 assumptions, 75 estimates, 0 placeholders, out of 196 parameters.
+23 assumptions, 75 estimates, 0 placeholders, out of 238 parameters.
 
 ## Assumptions: choices this project made
 

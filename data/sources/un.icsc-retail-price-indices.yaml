@@ -1,0 +1,67 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+# The "federation" block says how this source fits the cost-of-living design
+# (docs/design/cost-of-living-federation.md): what level it describes, whose costs it measures,
+# and whether it may be used as primary data, only as a cross-check, or not at all.
+
+id: un.icsc-retail-price-indices
+publisher: United Nations International Civil Service Commission (ICSC)
+name: Retail price indices by duty station (New York = 100)
+kind: web-page
+url: https://icsc.un.org/Home/DataRPI
+docs: null
+endpoint: null
+auth: {type: none, env: null, renewal: null}
+limits: null
+terms: The site's terms, as read on the page, allow 'personal, non-commercial use, without any right to resell
+  or redistribute', and forbid compiling or creating derivative works. The index files sit behind a login.
+attribution: null
+tier: C
+cadence: ad-hoc
+release_timing: The page says the indices are 'calculated and published six times a year (February, April, June,
+  August, October and December)'.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: Read the data page through a fetch tool (stored copy dated 2026-10-25). The index files themselves
+  are marked restricted access and were not opened; no value was read.
+notes: "Not usable as data in the registry: the terms forbid redistribution and derivative works, and the files
+  need a login. The page itself warns that 'these indices may Not reflect the general price levels In the cities
+  indicated' because UN staff spend differently from local people. It matters to the design for one reason:
+  Eurostat says its extra-EU coefficients draw on these surveys, so they are an upstream of a source that IS
+  reusable."
+federation:
+  level: city
+  coverage: UN duty stations worldwide (about 200 per Eurostat's description)
+  measures: Cost of living of UN international staff relative to New York
+  for_whom: UN international staff
+  role: not usable
+  basket_use: None directly. A person may read a figure as a sanity check; it must not be stored or republished.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Retail price indices by duty station (New York = 100) (United Nations International Civil Service
+  Commission (ICSC))
+
+  Open: https://icsc.un.org/Home/DataRPI
+
+  Find: whether the retail price index files are still behind a login, and the exact wording of the terms of use
+  on redistribution
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+
+  Return a table: parameter id | value | effective date | quoted text | address.

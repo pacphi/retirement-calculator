@@ -1,0 +1,75 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+# The "federation" block says how this source fits the cost-of-living design
+# (docs/design/cost-of-living-federation.md): what level it describes, whose costs it measures,
+# and whether it may be used as primary data, only as a cross-check, or not at all.
+
+id: numbeo.data-api
+publisher: Numbeo
+name: Numbeo terms of use, Data API and academic licence
+kind: web-page
+url: https://www.numbeo.com/common/terms_of_use.jsp
+docs: https://www.numbeo.com/common/api.jsp
+endpoint: null
+auth: {type: none, env: null, renewal: null}
+limits: null
+terms: "Terms of use: 'Use of Numbeo data is free for personal use', with a link back when reused on blogs,
+  websites or social media. Academic and media reuse 'must give appropriate credit'. Scraping, crawling and
+  other automated collection are 'strictly prohibited' without prior written permission. Copying, distributing
+  or creating derivative works from the data is barred unless the terms, another licence or written permission
+  allow it. Paid plans grant 'a non-exclusive, non-transferable, worldwide, limited commercial license'."
+attribution: null
+tier: C
+cadence: ad-hoc
+release_timing: Crowd-sourced and updated continuously.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read three Numbeo pages through a fetch tool, from stored copies: the terms of use (copy dated
+  2026-12-25), the Data API page (2026-12-25) and the academic licence page (2026-09-27). The fetch tool quotes
+  only short passages, so the terms above are short quotes plus a faithful summary; read the full page before
+  relying on them. No Numbeo figure was read or stored."
+notes: "Answers to the owner's questions. (1) Is an account and API token needed? For the API, yes: it is a paid
+  product. The API page lists Basic at 260 USD a month (200,000 queries), Professional at 480 USD and Enterprise
+  at 1,250 USD, and says the API 'Includes commercial usage rights'. (2) Is there a free academic route? The
+  page titled 'Application for Free Academic API License' says 'Temporary unavailable.' (3) Can a job collect
+  the public pages instead? No: the terms prohibit automated collection without written permission. (4) May a
+  person read a city page and write the figure down with a credit link? The terms allow free personal use and
+  credited academic and media reuse, and separately bar derivative works without permission; whether an
+  open-source calculator's stored baskets count as permitted reuse is a question for Numbeo and a decision for
+  the owner. This is not legal advice. See also numbeo.cost-of-living for the licence prices."
+federation:
+  level: city
+  coverage: Thousands of cities worldwide (a public page seen in search results gave 12,864)
+  measures: Item prices and indices entered by site visitors
+  for_whom: Whoever submits prices; skews to expatriates and visitors in poorer countries
+  role: cross-check only, by hand, pending written permission
+  basket_use: A hand-read city cross-check recorded as evidence beside a basket, never as its source, until Numbeo
+    answers in writing.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Numbeo terms of use, Data API and academic licence (Numbeo)
+
+  Open: https://www.numbeo.com/common/terms_of_use.jsp (documentation: https://www.numbeo.com/common/api.jsp)
+
+  Find: the current wording of the terms on personal, academic and commercial use, automated collection and
+  derivative works; the API plans and prices; and whether the academic licence application has reopened
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+
+  Return a table: parameter id | value | effective date | quoted text | address.
