@@ -134,6 +134,7 @@ export function benefits(i) {
 const residenceCtx = (i, aA, aB, status, residence) => {
   const r = typeof residence === "number" ? { ssExemptShare: residence } : (residence || {});
   return {
+    _ctx: true,
     ssExemptShare: r.ssExemptShare ?? 0,
     status,
     ages: r.ages ?? (status === "single" ? [aA] : [aA, aB]),
@@ -164,11 +165,17 @@ const taxForYear = (i, aA, aB, wages, pens, rent, ss, grossWithdrawal, statusOve
     // Thread the deferred-withdrawal share into the residence base so income-type
     // rules (taxesTradWithdrawal, pensionExclusion) apply to the correct slice.
     const deferredWithdrawal = grossWithdrawal * tradFrac;
+    // The withdrawal solver calls this dozens of times a year with the same household, so it
+    // passes the residence context ready-made (residence._ctx) instead of rebuilding it.
+    const rc = residence && residence._ctx ? residence : residenceCtx(i, aA, aB, statusOverride || i.status, residence);
     const residenceTax = residenceTaxForYear(profile, {
       isRetirement: true,
       ss,
       ssTaxablePortion: fedResult.taxableSocialSecurity,
-      ...residenceCtx(i, aA, aB, statusOverride || i.status, residence),
+      ssExemptShare: rc.ssExemptShare,
+      status: rc.status,
+      ages: rc.ages,
+      pensionKind: rc.pensionKind,
       // Wages reach this path only for a model-computed state profile (working years in a
       // curated state stay on the flat wage-rate path below); curated profiles ignore them.
       wages,
@@ -201,6 +208,8 @@ const taxForYear = (i, aA, aB, wages, pens, rent, ss, grossWithdrawal, statusOve
 
 const solveWithdrawal = (i, aA, aB, wages, pens, rent, ss, need, bal, statusOverride, year, profile, flatStateRate = null, tradFracForDraw = null, residence = 0, gainsForDraw = null) => {
   const income = wages + pens + rent + ss;
+  // Build the residence context once; every step of the search below reuses it.
+  if (profile) residence = residenceCtx(i, aA, aB, statusOverride || i.status, residence);
   const taxNoWithdrawal = taxForYear(i, aA, aB, wages, pens, rent, ss, 0, statusOverride, year, profile, flatStateRate, tradFracForDraw, residence, gainsForDraw);
   if (income - taxNoWithdrawal >= need) return { withdrawal: 0, tax: taxNoWithdrawal };
   let lo = 0;
@@ -572,10 +581,18 @@ export function simulate(i, ssOpt) {
     // Wave 3 D1: the per-draw ordinary share is order-dependent — the deferred PORTION of
     // the draw (under the active withdrawal order) is the only ordinary income. Roth and
     // taxable principal are not ordinary. The solver computes its tax with this same split.
-    const tradFracForDraw = (D) => splitWithdrawal(D, buckets, order).ordinaryShare;
+    // The solver asks for both shares of the same draw on every step, so the split is worked
+    // out once per draw amount (the buckets do not change while the solver runs).
+    let splitD = null;
+    let splitOfD = null;
+    const splitFor = (D) => {
+      if (D !== splitD) { splitD = D; splitOfD = splitWithdrawal(D, buckets, order); }
+      return splitOfD;
+    };
+    const tradFracForDraw = (D) => splitFor(D).ordinaryShare;
     // The growth part of whatever comes out of the taxable account is a long-term capital gain.
     const gainRatio = gainRatioNow();
-    const gainsForDraw = (D) => splitWithdrawal(D, buckets, order).taxable * gainRatio;
+    const gainsForDraw = (D) => splitFor(D).taxable * gainRatio;
     let { withdrawal: wd, tax } = solveWithdrawal(i, aA, aB, wages, pensEff, rent, ssAyEff + ssByEff, need, bal, yearStatus, cal, yearProfile, flatStateRate, tradFracForDraw, residence, gainsForDraw);
     // The tax attributable to guaranteed income + the need-based draw, BEFORE any RMD
     // floor tops it up. A forced RMD's incremental tax (below) is paid out of the RMD's

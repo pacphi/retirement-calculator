@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   BASE_YEAR, DATA_VERSION, TRUST_HELP, TRUST_WORDS, assumptionsList, hasParam, isSoft, isStale, listParamIds, param,
-  paramEntry, paramMeta, provenance, realIndexFactor, requiredAttributions, sourceMeta, sourcesFor, staleParamIds, staleSummary,
+  paramEntry, paramIndexation, paramMeta, provenance, realIndexFactor, requiredAttributions, sourceMeta, sourcesFor, staleParamIds, staleSummary,
 } from "./registry.js";
 
 describe("parameter registry", () => {
@@ -39,6 +39,14 @@ describe("parameter registry", () => {
     expect(meta.source.publisher).toBe("IRS");
     expect(meta.source.url).toMatch(/^https:\/\/www\.irs\.gov\//);
     expect(meta.values).toBeUndefined();
+  });
+
+  it("hands back the same frozen provenance object each time (the tax loop calls this often)", () => {
+    const a = paramMeta("us.fed.std_deduction.single");
+    expect(paramMeta("us.fed.std_deduction.single")).toBe(a);
+    expect(Object.isFrozen(a)).toBe(true);
+    expect(paramIndexation("us.fed.ss_benefit_tax.thresholds.married")).toBe("none");
+    expect(paramIndexation("us.fed.std_deduction.single")).toBe("cpi");
   });
 
   it("every law, official or plan-rule value names a source; every softer value says why", () => {

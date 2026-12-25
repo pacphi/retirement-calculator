@@ -11,7 +11,7 @@ import {
   SENIOR_BONUS_PHASEOUT_RATE,
 } from "../retirementData.js";
 import { TAX_YEAR } from "../retirementData.js";
-import { paramMeta, realIndexFactor } from "../data/registry.js";
+import { paramIndexation, realIndexFactor } from "../data/registry.js";
 import { residenceTaxForYear } from "./residenceTax.js";
 
 // Registry ids behind each dollar figure. tax.js reads HOW each one moves with inflation from
@@ -26,6 +26,12 @@ const IDS = {
   gainsLines: { single: "us.fed.capital_gains.thresholds.single", married: "us.fed.capital_gains.thresholds.married" },
 };
 
+// Only a figure fixed in nominal dollars ("none") or tied to wages moves in today's dollars;
+// everything else is flat. The withdrawal solver asks for the same year's factor many times in
+// a row, so the last "none" answer is kept.
+let lastYear = null;
+let lastInflation = null;
+let lastNoneFactor = 1;
 /**
  * The engine works in today's dollars. A figure the law adjusts for inflation stays flat in
  * that view; a figure fixed in nominal dollars (the Social Security tax lines, the temporary
@@ -38,7 +44,17 @@ const IDS = {
  */
 export const realFactorFor = (id, real) => {
   if (!real || real.year == null || !real.inflation) return 1;
-  return realIndexFactor(paramMeta(id).indexation, real.year - TAX_YEAR, { inflation: real.inflation });
+  const indexation = paramIndexation(id);
+  if (indexation === "none") {
+    if (real.year !== lastYear || real.inflation !== lastInflation) {
+      lastYear = real.year;
+      lastInflation = real.inflation;
+      lastNoneFactor = realIndexFactor("none", real.year - TAX_YEAR, { inflation: real.inflation });
+    }
+    return lastNoneFactor;
+  }
+  if (indexation === "wage") return realIndexFactor("wage", real.year - TAX_YEAR, { inflation: real.inflation });
+  return 1;
 };
 
 export const fedTax = (taxableIncome, status, real = null) => {

@@ -57,12 +57,24 @@ export function paramEntry(id, year = BASE_YEAR) {
 /** The value in effect during `year` (default: the base year). */
 export const param = (id, year = BASE_YEAR) => paramEntry(id, year).value;
 
+// One frozen provenance object per id, built on first use. The engine asks for a parameter's
+// indexation inside its yearly tax loop, so this must not copy the record on every call.
+const metaCache = new Map();
+
 /** Provenance for a parameter: label, tier, confidence, source, review dates. */
 export function paramMeta(id) {
-  // eslint-disable-next-line no-unused-vars
-  const { values, ...meta } = record(id);
-  return { id, ...meta };
+  let meta = metaCache.get(id);
+  if (!meta) {
+    // eslint-disable-next-line no-unused-vars
+    const { values, ...rest } = record(id);
+    meta = Object.freeze({ id, ...rest });
+    metaCache.set(id, meta);
+  }
+  return meta;
 }
+
+/** How a parameter moves with inflation (none | cpi | wage | statute | n/a). Cheap to call. */
+export const paramIndexation = (id) => record(id).indexation;
 
 export const hasParam = (id) => Object.hasOwn(registry.params, id);
 export const listParamIds = () => Object.keys(registry.params);
