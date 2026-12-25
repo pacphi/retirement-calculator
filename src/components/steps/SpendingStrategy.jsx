@@ -1,19 +1,22 @@
 import { C } from "../theme.js";
 import { Field, NumberInput, Segmented, Section } from "../atoms/index.jsx";
-import { SOURCES, GUARDRAIL_DEFAULTS, TAX_YEAR } from "../../retirementData.js";
+import { SOURCES, GUARDRAIL_DEFAULTS, TAX_YEAR, SMILE_DEFAULTS } from "../../retirementData.js";
+import { TrustBadge } from "../provenance/index.jsx";
 
 /**
  * Step eight — Retirement spending strategy — smile curve shape selector + lifestyle steps
- * + opt-in Guyton-Klinger guardrails (Wave 3 Task 6).
+ * + opt-in simple guardrails (Wave 3 Task 6): one band and one step size, loosely after
+ * Guyton and Klinger. It is NOT the published Guyton-Klinger method, so the UI does not call it that.
  *
  * Exposes three modes via a Segmented control:
  *   "flat"   — constant real spending (default; smile multiplier = 1)
- *   "smile"  — Blanchett retirement spending smile (default parameters)
+ *   "smile"  — spending that eases with age (default parameters). A straight-line stand-in for
+ *              the research on the "retirement spending smile", not the published equation.
  *   "custom" — user-set earlyDecline rate and upturnAge
  *
  * Spending strategy (opt-in):
  *   "fixed"      — deterministic fixed need (default; no guardrail multiplier)
- *   "guardrails" — Guyton-Klinger bands; multiplier trims/raises discretionary only
+ *   "guardrails" — simple bands; multiplier trims/raises discretionary only
  *
  * Also renders the C2 lifestyle step-change rows (permanent real-dollar deltas).
  *
@@ -28,15 +31,15 @@ export function SpendingStrategy({ s, set, setProp, addLifestyleStep, removeLife
 
   return (
     <Section eyebrow="Step eight" title="Retirement spending">
-      {/* Task 6: Guyton-Klinger guardrail strategy toggle */}
-      <Field label="Spending strategy" hint="Guardrails trim or raise discretionary spending when the withdrawal rate breaches the target band">
+      {/* Task 6: simple guardrail strategy toggle */}
+      <Field label="Spending strategy" hint="Simple guardrails cut everyday spending a little when savings run low, and raise it when savings run ahead.">
         <Segmented
           aria-label="Spending strategy"
           value={strategy}
           onChange={(v) => set((prev) => ({ ...prev, spendingStrategy: v }))}
           options={[
             { value: "fixed",      label: "Fixed need" },
-            { value: "guardrails", label: "Guardrails" },
+            { value: "guardrails", label: "Simple guardrails" },
           ]}
         />
       </Field>
@@ -74,9 +77,9 @@ export function SpendingStrategy({ s, set, setProp, addLifestyleStep, removeLife
             </Field>
           </div>
           <p style={{ fontSize: 11.5, color: C.slate, lineHeight: 1.5, margin: "0 0 10px" }}>
-            Guardrails trade a higher starting spend for variability — each band is a percentile
-            of realized spending across 1,000 paths. Discretionary only; housing and healthcare
-            are never trimmed.{" "}
+            These are simple guardrails: one band and one step size.<TrustBadge id="model.guardrails" /> They are a
+            simpler rule than the published Guyton-Klinger method, which has more steps. Only everyday
+            spending moves; housing and health care are never trimmed. Background reading:{" "}
             <a href={SOURCES.kitcesGuardrails} target="_blank" rel="noreferrer" style={{ color: C.brassDeep }}>
               Kitces
             </a>
@@ -95,7 +98,7 @@ export function SpendingStrategy({ s, set, setProp, addLifestyleStep, removeLife
           onChange={setProp("spendingShape", "mode")}
           options={[
             { value: "flat",   label: "Flat" },
-            { value: "smile",  label: "Spending smile" },
+            { value: "smile",  label: "Eases with age" },
             { value: "custom", label: "Custom" },
           ]}
         />
@@ -103,10 +106,12 @@ export function SpendingStrategy({ s, set, setProp, addLifestyleStep, removeLife
 
       {shape.mode === "smile" && (
         <p style={{ fontSize: 11.5, color: C.slate, lineHeight: 1.5, margin: "0 0 10px" }}>
-          Real discretionary spending declines ~1%/yr through the active years, bottoms at a
-          75% floor, then drifts back up from age 85 as healthcare rises.{" "}
+          Spending that eases with age: everyday spending (not housing or health care) drops
+          about {+(SMILE_DEFAULTS.earlyDecline * 100).toFixed(1)}% a year, never below {Math.round(SMILE_DEFAULTS.floor * 100)}% of where it started,
+          then creeps back up from age {SMILE_DEFAULTS.upturnAge}.<TrustBadge id="model.spending.smile" /> This is a simple
+          stand-in for research on how retirees spend. It is not the published formula. Background reading:{" "}
           <a href={SOURCES.smileRR} target="_blank" rel="noreferrer" style={{ color: C.brassDeep }}>
-            Blanchett / Retirement Researcher
+            Retirement Researcher
           </a>
           .
         </p>
@@ -137,8 +142,9 @@ export function SpendingStrategy({ s, set, setProp, addLifestyleStep, removeLife
           </div>
           <p style={{ fontSize: 11.5, color: C.slate, lineHeight: 1.5, margin: "0 0 10px" }}>
             Real spending scales the non-housing base only; healthcare is added on top.{" "}
+            Background reading:{" "}
             <a href={SOURCES.smileRR} target="_blank" rel="noreferrer" style={{ color: C.brassDeep }}>
-              Blanchett / Retirement Researcher
+              Retirement Researcher
             </a>
             .
           </p>

@@ -2,6 +2,7 @@ import { C } from "../theme.js";
 import { Field, NumberInput, Segmented, Section } from "../atoms/index.jsx";
 import { GLIDEPATH_DEFAULTS, LOCATIONS, RETURN_MODEL_DEFAULTS, SOURCES } from "../../retirementData.js";
 import { usd0 } from "../format.js";
+import { TrustBadge, WhereFrom, longTermCareFactsText, ltcIsPlaceholder, placeProfileId, returnPresetId } from "../provenance/index.jsx";
 
 const locByName = (n) => LOCATIONS.find(l => l.name === n);
 
@@ -25,6 +26,13 @@ export function Advanced({ s, set }) {
             ]}
           />
         </Field>
+        {/* Provenance: the preset return is a choice this tool makes, not a forecast. */}
+        {returnPresetId(s.returnPreset) && (
+          <div style={{ margin:"-8px 0 14px", fontSize:11.5, color:C.mut, lineHeight:1.5 }}>
+            The preset return is a planning choice, not a promise.<TrustBadge id={returnPresetId(s.returnPreset)} />
+            <WhereFrom ids={returnPresetId(s.returnPreset)} label="Where this return comes from" style={{ marginTop:3 }} />
+          </div>
+        )}
         {s.returnPreset === "custom" && (
           <Field label="Custom real return (%/yr)">
             <NumberInput
@@ -41,6 +49,9 @@ export function Advanced({ s, set }) {
             step={1} min={0} max={30}
           />
         </Field>
+        <div style={{ margin:"-8px 0 14px", fontSize:11.5, color:C.mut, lineHeight:1.5 }}>
+          How much returns swing from year to year is a round figure we chose.<TrustBadge id="model.returns.volatility" />
+        </div>
         <Field label="Sequence stress">
           <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
             <input type="checkbox" aria-label="Bad first decade (sequence stress)"
@@ -94,12 +105,12 @@ export function Advanced({ s, set }) {
           <NumberInput value={s.stateRate==null ? "" : Math.round(s.stateRate*1000)/10} suffix="%"
             onChange={(v)=>set("stateRate")(v===""||v==null ? null : (Number(v)||0)/100)} />
         </Field>
-        <Field label="Long-term care" hint="~70% of retirees need it; one episode can run $50k–$200k/yr depending on location.">
+        <Field label="Long-term care" hint={`${longTermCareFactsText() ?? ""} This plan's estimate for a year of private nursing care in ${s.retireLoc} is ${usd0(locByName(s.retireLoc)?.ltcAnnual ?? 0)}.`.trim()}>
           <Segmented value={s.ltc.on} onChange={(v)=>set("ltc")({ ...s.ltc, on:v })}
             options={[{label:"Model it",value:true},{label:"Skip",value:false}]} />
           {!s.ltc.on && (
             <span role="note" style={{ display:"block", fontSize:11.5, color:C.clay, marginTop:6, lineHeight:1.45 }}>
-              Not modeled. ~70% of 65-year-olds need long-term care; a multi-year episode can deplete your savings years earlier than shown.
+              Not modeled. A few years of care can use up savings sooner than this plan shows.
             </span>
           )}
           {s.ltc.on && (() => {
@@ -107,7 +118,7 @@ export function Advanced({ s, set }) {
             return (
               <div style={{ marginTop:6 }}>
                 <div className="rc-inputs">
-                  <Field label="Cost / yr" hint={`Default for ${s.retireLoc}: ${usd0(locLtc)} (private nursing care). Edit to override.`}>
+                  <Field label="Cost / yr" hint={`Default for ${s.retireLoc}: ${usd0(locLtc)} (private nursing care, an estimate). Edit to override.`}>
                     <NumberInput value={s.ltc.annual ?? locLtc} onChange={(v)=>set("ltc")({ ...s.ltc, annual:Number(v)||0 })} prefix="$" suffix="/yr" />
                   </Field>
                   <Field label="Years"><NumberInput value={s.ltc.years} onChange={(v)=>set("ltc")({ ...s.ltc, years:Number(v)||0 })} /></Field>
@@ -117,6 +128,16 @@ export function Advanced({ s, set }) {
             );
           })()}
         </Field>
+        {ltcIsPlaceholder(s.retireLoc) && (
+          <p role="note" style={{ margin:"-8px 0 10px", fontSize:11.5, color:C.mut, lineHeight:1.5 }}>
+            The long-term care cost for {s.retireLoc} is a stand-in. No published figure was found for this place.<TrustBadge id={placeProfileId(s.retireLoc)} as="placeholder" />
+          </p>
+        )}
+        <WhereFrom
+          ids={["us.health.ltc.share_needing_care", "us.health.ltc.share_using_paid_care", "us.health.ltc.avg_lifetime_cost", placeProfileId(s.retireLoc)]}
+          label="Where the long-term care figures come from"
+          style={{ marginTop:-8 }}
+        />
       </Section>
   );
 }

@@ -2,6 +2,7 @@ import { C, tint } from "../theme.js";
 import { Field, NumberInput, Segmented, Section } from "../atoms/index.jsx";
 import { ownBenefitAtClaimMonthly, proratedFraEstimate } from "../../calculatorCore.js";
 import { usd0 } from "../format.js";
+import { WhereFrom } from "../provenance/index.jsx";
 
 const SSA_FRA_URL = "https://secure.ssa.gov/myssa/bec-plan-prep-ui/bec-home";
 
@@ -57,6 +58,7 @@ export function Timing({ s, set, sFull }) {
         <Field label="Social Security funding scenario" hint="The 2025 Trustees project the retirement fund runs short ~2033–34; after that, payroll taxes still cover ~77–81% of benefits unless Congress acts.">
           <Segmented value={s.ssMode} onChange={set("ssMode")} options={[{label:"Congress acts · 100%",value:"full"},{label:"Trustees · 81%",value:"trustees"},{label:"Custom",value:"custom"}]} />
         </Field>
+        <WhereFrom ids={["us.ss.trust_fund.payable_share", "us.ss.trust_fund.shortfall_year"]} label="Where the Social Security funding figures come from" style={{ margin:"-8px 0 12px" }} />
         {s.ssMode==="custom" && (
           <div className="rc-inputs">
             <Field label={`Benefits payable — ${s.ssHaircut}%`}>

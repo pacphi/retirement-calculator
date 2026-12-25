@@ -33,7 +33,7 @@ export function Headline({ steady, s, mc, onTrack, effHaircut, effCutYear }) {
         Social Security modeled at {s.ssMode==="full" ? "100% (assumes Congress acts)" : `${Math.round(effHaircut*100)}% from ${effCutYear}${s.ssMode==="trustees"?" (2025 Trustees projection)":""}`} · change it under Step two
       </div>
       <div style={{ marginTop:8, fontSize:11.5, color:"var(--header-mut)", lineHeight:1.5 }}>
-        This figure assumes a steady {(effReturn*100).toFixed(1)}% real return every year — a best-case-within-average, not a median outcome.{mc ? ` Monte Carlo median (P50): ${usd0(mc.sustainableIncome.p50)}/yr; 10th–90th pct ${usd0(mc.sustainableIncome.p10)}–${usd0(mc.sustainableIncome.p90)}/yr.` : ` Run Monte Carlo (below) for the realistic range.`}
+        This figure assumes the same {(effReturn*100).toFixed(1)}% return above inflation every single year. Real markets rise and fall, and a bad stretch early in retirement can leave less.{mc ? ` Monte Carlo median (P50): ${usd0(mc.sustainableIncome.p50)}/yr; 10th–90th pct ${usd0(mc.sustainableIncome.p10)}–${usd0(mc.sustainableIncome.p90)}/yr.` : ` Run Monte Carlo (below) for the realistic range.`}
       </div>
     </div>
   );

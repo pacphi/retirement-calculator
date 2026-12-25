@@ -4,10 +4,19 @@ import { lineItems, monthlyTotal } from "../../calculatorCore.js";
 import { usd0, usdK } from "../format.js";
 import { INTL_TAX, US_STATE_TAX } from "../../retirementData.js";
 import { residenceTaxForYear } from "../../finance/residenceTax.js";
+import { hasParam, param } from "../../data/registry.js";
+import { TrustBadge, WhereFrom, placeProfileId, placeResidenceTaxId } from "../provenance/index.jsx";
+
+// Income, as a multiple of the poverty line, above which marketplace plans get no premium
+// tax credit (from the registry, so the sentence below follows the law in force).
+const ACA_LIMIT_ID = "us.health.aca.credit_income_limit_fpl";
+const acaCliffSentence = () => (hasParam(ACA_LIMIT_ID)
+  ? ` Help with premiums before 65 stops once income passes ${param(ACA_LIMIT_ID)} times the poverty line. One dollar over that line can cost the whole credit.`
+  : "");
 
 const phaseNote = (l, f) => {
   const pre = `$${Math.round(l.hcPre*f).toLocaleString()}`, post = `$${Math.round(l.hcPost*f).toLocaleString()}`;
-  if (l.region === "US") return `Medicare at 65 drops healthcare from ~${pre}/mo (full-price ACA before 65) to ~${post}/mo. Keep taxable income modest in the gap years and ACA subsidies can cut the earlier figure sharply.`;
+  if (l.region === "US") return `Medicare at 65 drops healthcare from ~${pre}/mo (full-price ACA before 65) to ~${post}/mo.${acaCliffSentence()}`;
   if (l.name === "Bahamas") return `No Medicare coverage abroad and private cover is age-rated, so healthcare here rises from ~${pre}/mo to ~${post}/mo. Budget for medical evacuation too.`;
   return `As a resident you can usually access the public system, so healthcare stays moderate (~${pre}/mo before 65, ~${post}/mo after). Medicare won't cover care here.`;
 };
@@ -104,6 +113,11 @@ export function Places({
         <Segmented value={couple} onChange={onCoupleChange} options={[{label:"Couple",value:true},{label:"Single",value:false}]} />
         <Segmented value={stage} onChange={onStageChange} options={[{label:"Before 65",value:"pre"},{label:"65+ (Medicare)",value:"post"}]} />
       </div>
+      {!couple && hasParam("model.spending.single_cost_factor") && (
+        <p style={{ margin:"-4px 0 10px", fontSize:11.5, color:C.mut, lineHeight:1.5 }}>
+          One person is counted at {Math.round(param("model.spending.single_cost_factor") * 100)}% of a couple's cost, because rent and bills do not halve.<TrustBadge id="model.spending.single_cost_factor" />
+        </p>
+      )}
       <p style={{ margin:"0 0 14px", fontSize:12.5, color:C.slate, lineHeight:1.5 }}>Tap a place for the full monthly breakdown. The gold line is your after-tax income; switch the healthcare basis to see the pre-Medicare years.</p>
       {/* Part 5 — housing caption */}
       <p aria-label="Housing cost note" style={{ margin:"0 0 12px", fontSize:11.5, color:C.slate, lineHeight:1.5, background:"var(--surface-2)", borderRadius:8, padding:"8px 10px" }}>
@@ -168,7 +182,11 @@ export function Places({
               </button>
               {open && (
                 <div id={`loc-${l.name.replaceAll(" ","-")}`} className="rc-exp" style={{ padding:"4px 12px 14px" }}>
-                  <div style={{ fontSize:11.5, color:C.slate, lineHeight:1.45, marginBottom:10 }}>{l.note}</div>
+                  <div style={{ fontSize:11.5, color:C.slate, lineHeight:1.45, marginBottom:6 }}>{l.note}</div>
+                  <div style={{ fontSize:11.5, color:C.slate, lineHeight:1.45, marginBottom:10 }}>
+                    These costs are rough figures for this place, not quotes.<TrustBadge id={placeProfileId(l.name)} />
+                    <WhereFrom ids={[placeProfileId(l.name), placeResidenceTaxId(l.name)]} label="Where these cost figures come from" style={{ marginTop:3 }} />
+                  </div>
                   <table style={{ width:"100%", borderCollapse:"collapse", fontSize:12.5 }}>
                     <thead><tr style={{ color:C.mut, fontSize:11 }}>
                       <th style={{ textAlign:"left", fontWeight:600, padding:"3px 0" }}>Monthly ({couple?"couple":"single"}, {stage==="pre"?"<65":"65+"})</th>

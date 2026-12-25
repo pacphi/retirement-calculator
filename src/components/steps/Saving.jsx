@@ -2,6 +2,7 @@ import { C } from "../theme.js";
 import { Field, NumberInput, Segmented, Section } from "../atoms/index.jsx";
 import { vehicleLimit } from "../../finance/contributions.js";
 import { TAX_YEAR } from "../../retirementData.js";
+import { WhereFrom } from "../provenance/index.jsx";
 
 const VEHICLES = ["401k", "ira", "hsaSelf", "hsaFamily"];
 const OWNERS = ["A", "B"];
@@ -176,6 +177,11 @@ export function Saving({ s, set }) {
                 </div>
               );
             })}
+            <WhereFrom
+              ids={["us.ret.limits.401k", "us.ret.limits.ira", "us.ret.limits.hsa_self", "us.ret.limits.hsa_family", "us.ret.roth_ira_phaseout"]}
+              label="Where the contribution limits come from"
+              style={{ marginBottom: 10 }}
+            />
             <button
               onClick={addStream}
               aria-label="Add contribution stream"

@@ -17,6 +17,7 @@ import { buildReportSections } from "./src/nav/reportRegistry.jsx";
 import { useReportExport } from "./src/report/useReportExport.js";
 import { ReportDocument } from "./src/report/ReportDocument.jsx";
 import { TAX_YEAR } from "./src/retirementData.js";
+import { DataAsOf, StaleBanner } from "./src/components/provenance/index.jsx";
 
 /* ------------------------ Format + tiers ------------------------ */
 
@@ -289,6 +290,7 @@ export default function RetirementCalculator() {
       </header>
 
       <div style={{ maxWidth:1160, margin:"0 auto", padding:"24px 22px 60px", paddingTop:headerH + 24 }}>
+        <StaleBanner onShowSources={() => { nav.goToReport(); nav.goToSection("reference"); }} />
         {nav.mode === "wizard"
           ? <WizardShell steps={steps} nav={nav} />
           : <ReportShell sections={sections} nav={nav} pinnedVerdict={verdict} onPrint={print} />}
@@ -310,6 +312,8 @@ export default function RetirementCalculator() {
         <span>Nest &amp; Next · v{import.meta.env.VITE_APP_VERSION}</span>
         <span>·</span>
         <span>Chris Phillipson</span>
+        <span>·</span>
+        <DataAsOf tone="header" />
       </footer>
     </div>
   );

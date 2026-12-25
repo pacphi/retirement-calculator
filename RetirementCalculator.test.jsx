@@ -2,6 +2,7 @@ import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { fireEvent, render, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import RetirementCalculator, { mcSummaryLines } from "./RetirementCalculator.jsx";
+import { DATA_RELEASED, staleSummary } from "./src/data/registry.js";
 
 vi.mock("recharts", () => {
   const Chart = ({ children }) => <div>{children}</div>;
@@ -51,9 +52,12 @@ describe("RetirementCalculator UI", () => {
     render(<RetirementCalculator />);
     await openReport(user);
     await gotoSection(user, /reference/i);
-    expect(screen.getByRole("link", { name:/IRS 2026 tax rules/i })).toHaveAttribute("href", expect.stringContaining("irs.gov"));
-    expect(screen.getByRole("link", { name:/SSA benefit formula/i })).toHaveAttribute("href", expect.stringContaining("ssa.gov"));
-    expect(screen.getByRole("link", { name:/WA DRS pension/i })).toHaveAttribute("href", expect.stringContaining("drs.wa.gov"));
+    // The source list is read from the parameter registry and shows only what this plan uses.
+    const sources = screen.getByRole("list", { name: "Sources used by this plan" });
+    expect(within(sources).getByRole("link", { name:/IRS: Tax inflation adjustments/i })).toHaveAttribute("href", expect.stringContaining("irs.gov"));
+    expect(within(sources).getByRole("link", { name:/SSA: Benefit formula bend points/i })).toHaveAttribute("href", expect.stringContaining("ssa.gov"));
+    // The default plan has no pension switched on, so no pension source is attributed.
+    expect(within(sources).queryByRole("link", { name:/Washington DRS/i })).not.toBeInTheDocument();
   });
 
   it("makes place rows keyboard-operable buttons", async () => {
@@ -429,7 +433,8 @@ describe("deterministic headline caveat", () => {
     const user = userEvent.setup();
     render(<RetirementCalculator />);
     await openReport(user);
-    expect(screen.getByText(/best-case-within-average, not a median/i)).toBeInTheDocument();
+    expect(screen.getByText(/assumes the same 5\.0% return above inflation every single year/i)).toBeInTheDocument();
+    expect(screen.queryByText(/not a median outcome/i)).not.toBeInTheDocument();
     expect(screen.getByText(/Run Monte Carlo \(below\) for the realistic range/i)).toBeInTheDocument();
   });
 });
@@ -602,17 +607,17 @@ describe("B1 return preset and variability controls", () => {
     render(<RetirementCalculator />);
     // Default preset is Balanced (5.0%); the caption lives in the report headline.
     await openReport(user);
-    expect(screen.getByText(/assumes a steady 5\.0% real return every year/i)).toBeInTheDocument();
+    expect(screen.getByText(/assumes the same 5\.0% return above inflation every single year/i)).toBeInTheDocument();
     await editInputs(user);
     await gotoStep(user, /assumptions/i);
     await user.click(screen.getAllByText(/Growth ~6\.5%/i)[0].closest("button"));
     await openReport(user);
-    expect(screen.getByText(/assumes a steady 6\.5% real return every year/i)).toBeInTheDocument();
+    expect(screen.getByText(/assumes the same 6\.5% return above inflation every single year/i)).toBeInTheDocument();
     await editInputs(user);
     await gotoStep(user, /assumptions/i);
     await user.click(screen.getAllByText(/Conservative ~3\.5%/i)[0].closest("button"));
     await openReport(user);
-    expect(screen.getByText(/assumes a steady 3\.5% real return every year/i)).toBeInTheDocument();
+    expect(screen.getByText(/assumes the same 3\.5% return above inflation every single year/i)).toBeInTheDocument();
   });
 
   it("switching to Custom reveals the custom real return input", async () => {
@@ -675,7 +680,7 @@ describe("spending smile (C1)", () => {
     render(<RetirementCalculator />);
     await gotoStep(user, /spending/i);
     expect(screen.getAllByText(/Retirement spending/i)[0]).toBeInTheDocument();
-    expect(screen.getAllByText(/Spending smile/i)[0]).toBeInTheDocument();
+    expect(screen.getAllByText(/Eases with age/i)[0]).toBeInTheDocument();
   });
 });
 
@@ -1088,5 +1093,57 @@ describe("Real Estate step — dynamic property list", () => {
     await gotoSection(user, /taxes/i);
     expect(screen.getByText(/Filing obligations \(FBAR \/ FATCA\)/i)).toBeInTheDocument();
     expect(screen.queryByText(/Filing obligations \(FBAR \/ FATCA \/ Form 3520\)/i)).not.toBeInTheDocument();
+  // This test walks the wizard and the report twice. It runs in about 3 seconds alone but can
+  // pass the default 5-second limit on a busy two-core machine, so it gets a longer limit.
+  }, 20000);
+});
+
+describe("data provenance in the app", () => {
+  it("shows which data the numbers come from in the footer", () => {
+    render(<RetirementCalculator />);
+    const footer = screen.getByRole("contentinfo");
+    expect(within(footer).getByTestId("data-as-of")).toHaveTextContent(/Data version \d{4}\.\d+ · \d{4} rules · released /);
+  });
+
+  it("warns calmly when legal or official numbers are past review, and leads to the sources", async () => {
+    const user = userEvent.setup();
+    render(<RetirementCalculator />);
+    // Under test, "today" is the data release date, so this depends only on the frozen data.
+    const due = staleSummary(DATA_RELEASED).count;
+    if (due === 0) {
+      expect(screen.queryByRole("status")).not.toBeInTheDocument();
+      return;
+    }
+    expect(screen.getByRole("status")).toHaveTextContent(new RegExp(`^${due} number`));
+    await user.click(screen.getByRole("button", { name: "See where the numbers come from" }));
+    expect(screen.getByRole("list", { name: "Sources used by this plan" })).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Assumptions and estimates used by this plan" })).toBeInTheDocument();
+  });
+
+  it("lets a reader open where the federal tax rules come from, and says what tax is not counted", async () => {
+    const user = userEvent.setup();
+    render(<RetirementCalculator />);
+    await openReport(user);
+    expect(screen.getByText(/Not counted yet: tax on money taken from a regular \(taxable\) investment account/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Where the federal tax rules come from" }));
+    const panel = screen.getByRole("region", { name: "Where the federal tax rules come from" });
+    expect(within(panel).getAllByRole("link", { name: /IRS/ })[0]).toHaveAttribute("href", expect.stringContaining("irs.gov"));
+    expect(within(panel).getAllByText("Set by law.").length).toBeGreaterThan(0);
+  });
+
+  it("labels the return preset as this tool's assumption", async () => {
+    const user = userEvent.setup();
+    render(<RetirementCalculator />);
+    await gotoStep(user, /assumptions/i);
+    expect(screen.getAllByText("Our assumption").length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: "Where this return comes from" })).toBeInTheDocument();
+  });
+
+  it("describes long-term care with the published HHS figures, not the old 70% claim", async () => {
+    const user = userEvent.setup();
+    render(<RetirementCalculator />);
+    await gotoStep(user, /assumptions/i);
+    expect(screen.getByText(/About 56 in 100 people turning 65 will need serious help with daily living/)).toBeInTheDocument();
+    expect(screen.queryByText(/70% of/)).not.toBeInTheDocument();
   });
 });

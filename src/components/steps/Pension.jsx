@@ -3,6 +3,7 @@ import { survivorOptionFactor } from "../../calculatorCore.js";
 import { DEFAULT_PENSION_TYPE } from "../../retirementData.js";
 import { Field, NumberInput, Segmented, Section, AssumptionIcon } from "../atoms/index.jsx";
 import { usd0 } from "../format.js";
+import { WhereFrom, pensionParamIds } from "../provenance/index.jsx";
 
 // Shared by every pensionType's result summary below -- was hand-copied 9 times.
 const RESULT_BOX_STYLE = { fontSize:12, color:C.slate, background:"var(--surface-2)", borderRadius:8, padding:"9px 11px", lineHeight:1.5 };
@@ -49,6 +50,7 @@ export function Pension({ s, set, afcAuto, afcEff, steady }) {
             {label:"Other / generic",value:"generic"},
           ]} />
         </Field>
+        <WhereFrom ids={pensionParamIds(pensionType)} label="Where this pension's rules come from" style={{ margin:"-8px 0 12px" }} />
 
         {pensionType === "drs" && (<>
           <div className="rc-inputs">

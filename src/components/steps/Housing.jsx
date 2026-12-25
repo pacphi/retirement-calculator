@@ -1,7 +1,8 @@
 import { C } from "../theme.js";
 import { Field, NumberInput, Segmented, Section } from "../atoms/index.jsx";
 import { monthlyPI, payoffYear, remainingBalance } from "../../finance/housing.js";
-import { LOCATIONS, TAX_YEAR, US_STATE_TAX } from "../../retirementData.js";
+import { ESSENTIAL_SPENDING_FLOOR, LOCATIONS, TAX_YEAR, US_STATE_TAX } from "../../retirementData.js";
+import { TrustBadge } from "../provenance/index.jsx";
 
 /**
  * Step three — Your home today.
@@ -362,8 +363,8 @@ export function Housing({ s, set }) {
       )}
 
       <p style={{ fontSize: 11.5, color: C.mut, lineHeight: 1.5, margin: "0 0 4px" }}>
-        Housing cost is added <b>outside</b> the 35% spending floor — it is treated as a hard
-        obligation regardless of portfolio savings.
+        Housing cost is added <b>outside</b> the {Math.round(ESSENTIAL_SPENDING_FLOOR * 100)}% spending floor<TrustBadge id="model.spending.essential_floor" /> — it is treated as a hard
+        obligation regardless of portfolio savings. The floor is the least the plan will cut everyday spending to.
         {h.tenure === "mortgage" && " Mortgage P&I deflates in real terms; all other costs are real-flat."}
       </p>
     </Section>

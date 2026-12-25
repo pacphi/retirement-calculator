@@ -2,14 +2,16 @@ import { useId, useState } from "react";
 import { Info } from "lucide-react";
 import { C, FONTS, tint } from "../theme.js";
 import {
-  BASE_YEAR, DATA_RELEASED, DATA_VERSION, assumptionsList, hasParam, provenance, sourcesFor, staleSummary,
+  BASE_YEAR, DATA_RELEASED, DATA_VERSION, TRUST_HELP, TRUST_WORDS, assumptionsList, hasParam, provenance, sourcesFor, staleSummary,
 } from "../../data/registry.js";
 import { fmtDate, fmtValue } from "./format.js";
 import { currentDateISO } from "./today.js";
 import { planParamIds } from "./planParams.js";
 
-export { planParamIds, placeProfileId, placeResidenceTaxId, stateTaxId, pensionParamIds, returnPresetId } from "./planParams.js";
+export { planParamIds, placeProfileId, placeResidenceTaxId, stateTaxId, pensionParamIds, returnPresetId, ltcIsPlaceholder } from "./planParams.js";
 export { fmtDate } from "./format.js";
+export { buildPlannerNotes } from "./plannerNotes.js";
+export { TAXABLE_ACCOUNT_NOTE, LongTermCareFacts, longTermCareFactsText } from "./facts.jsx";
 export { currentDateISO } from "./today.js";
 
 /** One plain sentence: which data the numbers on screen come from. */
@@ -33,13 +35,18 @@ const BADGE_COLOR = { estimate: C.brassDeep, assumption: C.brassDeep, placeholde
 /**
  * A small label next to a number that is a judgment call: "Estimate", "Our assumption" or
  * "Placeholder". Renders nothing for a number set by law, an official figure or a plan rule.
- * @param {{ id: string, style?: object }} props id = a parameter id in the registry
+ * @param {{ id: string, as?: "estimate"|"assumption"|"placeholder", style?: object }} props
+ *   id = a parameter id in the registry
  */
-export function TrustBadge({ id, style }) {
+export function TrustBadge({ id, as, style }) {
   if (!id || !hasParam(id)) return null;
-  const p = provenance(id);
+  const base = provenance(id);
+  // `as` marks one figure inside a parameter as weaker than the parameter as a whole, for
+  // example a placeholder long-term-care cost inside an estimated cost basket.
+  const confidence = as ?? base.confidence;
+  const p = as ? { soft: true, trust: TRUST_WORDS[as] ?? as, trustHelp: TRUST_HELP[as] ?? "" } : base;
   if (!p.soft) return null;
-  const color = BADGE_COLOR[p.confidence] ?? C.brassDeep;
+  const color = BADGE_COLOR[confidence] ?? C.brassDeep;
   return (
     <span
       title={p.trustHelp}
@@ -168,7 +175,7 @@ export function StaleBanner({ today = currentDateISO(), onShowSources }) {
           onClick={onShowSources}
           style={{ flexShrink: 0, padding: "5px 11px", borderRadius: 8, cursor: "pointer", fontFamily: FONTS.body, fontSize: 12, fontWeight: 700, color: C.ink, background: C.panel, border: `1px solid ${C.line}` }}
         >
-          See sources and assumptions
+          See where the numbers come from
         </button>
       )}
     </div>

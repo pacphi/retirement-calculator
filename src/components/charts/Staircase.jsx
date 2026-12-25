@@ -2,7 +2,7 @@ import {
   ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   ReferenceDot, ReferenceLine,
 } from "recharts";
-import { LOCATIONS, TAX_YEAR } from "../../retirementData.js";
+import { ESSENTIAL_SPENDING_FLOOR, LOCATIONS, TAX_YEAR } from "../../retirementData.js";
 import { C, SRC } from "../theme.js";
 import { Select } from "../atoms/index.jsx";
 import { usd0, usdK } from "../format.js";
@@ -132,16 +132,16 @@ export function Staircase({
       </div>
       {spendingShape?.mode !== "flat" && (
         <p style={{ margin: "6px 6px 0", fontSize: 11, color: C.mut, lineHeight: 1.5 }}>
-          Need line follows a retirement spending smile (
-          <a href="https://retirementresearcher.com/retirement-spending-smile/" target="_blank" rel="noreferrer" style={{ color: C.brassDeep }}>Blanchett</a>
-          ) — real spending eases through the active years, then rises late.
+          The need line uses spending that eases with age: everyday spending drops slowly through the active years, then rises late. It is a simple stand-in for{" "}
+          <a href="https://retirementresearcher.com/retirement-spending-smile/" target="_blank" rel="noreferrer" style={{ color: C.brassDeep }}>research on how retirees spend</a>
+          , not the published formula.
         </p>
       )}
       {housingTenure && housingTenure !== "own" && (
         <p style={{ margin: "6px 6px 0", fontSize: 11, color: C.slate, lineHeight: 1.5 }}>
           <b>Housing band:</b>{" "}
           {housingTenure === "rent" && <>
-            Rent is included in the spending-need line as a real-flat obligation outside the 35% floor.
+            Rent is included in the spending-need line as a real-flat obligation outside the {Math.round(ESSENTIAL_SPENDING_FLOOR * 100)}% floor.
           </>}
           {isMortgage && mpiMo > 0 && <>
             Mortgage P&amp;I of <b style={{ color: C.ink }}>${Math.round(mpiMo).toLocaleString()}/mo</b> is

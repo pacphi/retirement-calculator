@@ -2,7 +2,7 @@
 
 ## What this is
 
-"Nest & Next" is a React retirement planning tool for a U.S. household. Tagline: "This is about your money, your home, and what comes next." It projects annual cash flow to age 95, including Social Security, a Washington DRS pension, portfolio withdrawals, healthcare before and after 65, inherited real estate, federal tax, and location-based cost of living.
+"Nest & Next" is a React retirement planning tool for a U.S. household. Tagline: "This is about your money, your home, and what comes next." It projects annual cash flow to age 95, including Social Security, a pension (eight public systems or one the user enters), portfolio withdrawals, healthcare before and after 65, inherited real estate, federal tax, and location-based cost of living.
 
 The app is still planning-grade, not advice-grade. Keep the in-app disclaimer and source links visible.
 
@@ -14,12 +14,21 @@ The app is still planning-grade, not advice-grade. Keep the in-app disclaimer an
 - `src/data/registry.js` - the resolver: `param(id, year)` returns the value in effect, `paramMeta(id)` its source, tier and review date.
 - `src/retirementData.js` - the names the app imports; every sourced value is read from the registry. UI defaults (travel, life events, housing) still live here.
 - `tools/registry/` - build, validation, generated docs (`docs/data/`), and the staleness report.
+- `src/components/provenance/` - what the user sees about the data: the "Data version" line (`DataAsOf`), the "where this number comes from" control (`WhereFrom`), the estimate / assumption / placeholder label (`TrustBadge`), the stale-data notice (`StaleBanner`), and the report's "Sources" and "Assumptions and estimates in this plan" lists (`SourcesAndAssumptions`, driven by `planParamIds(s)`). The only place the app reads the clock is `currentDateISO()` in `today.js` (it returns the data release date under test).
 - `src/calculatorCore.js` - pure calculation engine.
 - `src/investmentData.js` - curated, source-cited investment fund dataset (no runtime network calls); refresh process in `docs/investment-data-refresh.md`.
 - `src/investmentAdvisor.js` - pure fund-recommendation logic (phase derivation, allocation, per-account split).
 - `src/calculatorCore.test.js` - deterministic formula and simulation tests.
 - `RetirementCalculator.test.jsx` - user-facing UI checks with React Testing Library.
 - `docs/` - product, logic, source, and audit documentation.
+
+## Wording rules
+
+- Say what a number is: a rule set by law, an official figure, a plan rule, an estimate, or our assumption. Use `TrustBadge` / `WhereFrom` instead of typing a source or a figure into UI text.
+- Published facts quoted in UI text (long-term care odds, the marketplace income limit) live in the registry (`data/params/us/health-facts.yaml`) and are read with `param()`; do not type them into components.
+- Planner's notes are built from the user's answers (`buildPlannerNotes` in `src/components/provenance/plannerNotes.js`); a note appears only when its condition is true for the plan.
+- The model does not yet tax withdrawals from the taxable account. The one sentence that says so is `TAXABLE_ACCOUNT_NOTE` in `src/components/provenance/facts.jsx`; update it there when that changes.
+- Call the features what they are: "simple guardrails" (not Guyton-Klinger) and "spending that eases with age" (not the Blanchett equation).
 
 ## Calculation rules
 
@@ -33,7 +42,7 @@ The app is still planning-grade, not advice-grade. Keep the in-app disclaimer an
 - A DRS survivor election is never free: electing a survivor percentage applies the published TRS 2/3 joint-and-survivor factor (member−beneficiary age difference, `DRS_SURVIVOR_FACTORS`) to the benefit from day one; the survivor receives the elected share of the reduced benefit; the benefit pops back to single life if the beneficiary dies first; and a vested member's pre-retirement death pays the RCW 41.32.895 survivor annuity regardless of the election.
 - Keep rental income separate from guaranteed lifetime benefits.
 - Monthly views are an honest per-month rate (the year's annual figure ÷ 12); the engine has no intra-year timing, so genuinely one-time items (home sale, first RMD, age-65, survivor) are flagged as year milestones, not placed in a month. Derivation lives in `src/finance/breakdown.js` and is unit-tested; chart layout is not.
-- Investment recommendations derive phase from existing ages, not a separate input: `accumulation` while both spouses are below their stop-working age, `decumulation` once both are at/above it, `both` (shown side-by-side) during the retirement-transition year one spouse crosses before the other. Each risk tier × phase maps to a target equity/bond split (`ALLOCATION_SPLIT` in `src/investmentData.js`); some funds are phase-specific (e.g. growth/tech funds are accumulation-only), so the fund list itself changes between phases, not just the weights. Accredited-only funds (`accreditedOnly: true`) are filtered in exactly one place, `recommendFunds()` in `src/investmentAdvisor.js`, and never render unless the user checks the accreditation box on the Investments step.
+- Investment recommendations derive phase from existing ages, not a separate input: `accumulation` while both spouses are below their stop-working age, `decumulation` once both are at/above it, `both` (shown side-by-side) during the retirement-transition year one spouse crosses before the other. Each risk tier × phase maps to a target equity/bond split (`ALLOCATION_SPLIT` in `src/investmentData.js`); some funds are phase-specific (e.g. growth/tech funds are accumulation-only), so the fund list itself changes between phases, not just the weights. Accredited-only funds (`accreditedOnly: true`) are filtered in exactly one place, `recommendFunds()` in `src/investmentAdvisor.js`, and never render unless the user checks the accreditation box on the Investments step; the curated list has no such fund today, so that box stays hidden (`hasAccreditedOnlyFunds()`). Funds that track the same index share an `indexGroup` and are shown as one row with the others listed as alternatives; `coreWeight` sets each row's share of its asset class. The fund table shows what a fund holds and what it costs, never past returns.
 
 ## Test strategy
 

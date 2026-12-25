@@ -1,4 +1,4 @@
-import { hasParam, listParamIds, param } from "../../data/registry.js";
+import { hasParam, listParamIds, param, paramMeta } from "../../data/registry.js";
 
 // pensionType (plan state) -> the folder name used in parameter ids (pension.<system>.*).
 const PENSION_SYSTEM = {
@@ -19,6 +19,15 @@ export function placeSlug(name) {
 export const placeProfileId = (name) => {
   const slug = placeSlug(name);
   return slug ? `place.${slug}.profile` : null;
+};
+
+/**
+ * Is this place's long-term-care cost a stand-in? True when the place's record says no
+ * published figure was found (the record's `notes` call it a placeholder).
+ */
+export const ltcIsPlaceholder = (name) => {
+  const id = placeProfileId(name);
+  return Boolean(id) && /placeholder/i.test(paramMeta(id).notes ?? "");
 };
 
 /** Parameter id for a place's residence-tax estimate (only places outside the US have one). */

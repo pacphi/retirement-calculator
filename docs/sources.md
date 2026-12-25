@@ -483,18 +483,22 @@ The Austria rate update (`INTL_TAX.Austria.retireRate` 0.0 → 0.05) relies on t
 
 ## 21. Investment Recommendations — Curated Fund Data
 
-Sources behind the curated fund list and allocation guidance in `src/investmentData.js`,
-surfaced in the "Investments" wizard step and "Investment Recommendations" report section.
-See `docs/investment-data-refresh.md` for the maintainer refresh process.
+Sources behind the example fund list in `data/params/investments/funds.yaml` (parameter
+`invest.funds`), surfaced in the "Investments" wizard step and "Investment Recommendations"
+report section. See `docs/investment-data-refresh.md` for the maintainer refresh process.
 
-- **[InvestSnips — VOO performance analysis](https://investsnips.com/voo-performance/)** — 5-yr annualized return figure for VOO.
-- **[Forbes Advisor — Best index funds](https://www.forbes.com/advisor/investing/best-index-funds/)** — 10-yr annualized return figure for FXAIX.
-- **[AAII — Fund database](https://www.aaii.com/fund/ticker/SWPPX)** — 5-yr annualized return figure for SWPPX (grade B).
-- **[Vanguard — BND fund profile](https://investor.vanguard.com/investment-products/etfs/profile/bnd)** — Bond index fund data and account-opening page.
-- **[PortfoliosLab — VUG](https://portfolioslab.com/symbol/VUG)** — 10-yr annualized return figure for VUG.
-- **[The Motley Fool — Where will QQQ be in 10 years?](https://www.fool.com/investing/2026/06/05/where-will-qqq-be-in-10-years/)** — 10-yr annualized return figure for QQQ (21.9%).
-- **[Ares Capital Corporation — Investor Relations](https://www.arescapitalcorp.com/investor-relations)** — Long-run return figure and BDC structure for ARCC.
-- **[SEC EDGAR — BXPE 10-K filing](https://www.sec.gov/Archives/edgar/data/1930054/000119312526106084/d71061d10k1.pdf)** — BXPE structure, accreditation requirement, minimum investment, and fee terms.
+The app shows what each fund holds and what it costs. It no longer shows past returns, so
+the return-figure sources that used to be listed here were removed in the December 2026
+audit, along with ARCC (one company's stock, not a bond fund) and BXPE (open only to
+investors who are both accredited investors and qualified purchasers). The pages below
+are the ones each fund's holdings and cost were checked against on 2026-12-25.
+
+- **[Vanguard — VOO fund profile](https://investor.vanguard.com/investment-products/etfs/profile/VOO)** — index tracked (S&P 500) and expense ratio.
+- **[Morningstar — FXAIX](https://www.morningstar.com/funds/xnas/fxaix/quote)** — expense ratio (adjusted 0.015%; other pages round to 0.01% or 0.02%).
+- **[Schwab Asset Management — SWPPX](https://schwabassetmanagement.com/products/SWPPX)** — index tracked (S&P 500) and expense ratio.
+- **[Vanguard — BND product details](https://workplace.vanguard.com/investments/product-details/fund/0928)** — index tracked (Bloomberg U.S. Aggregate Float Adjusted) and expense ratio.
+- **[Vanguard — VUG fund profile](https://investor.vanguard.com/etf/profile/portfolio/vug)** — index tracked (CRSP US Large Cap Growth). This page showed a 0.04% expense ratio as of April 2025; 2026 pages from other publishers show 0.03%, which is the figure in the registry.
+- **[Invesco — QQQ](https://www.invesco.com/qqq-etf/en/home.html)** — index tracked (Nasdaq-100). The 0.18% expense ratio was read from third-party fund pages.
 
 ---
 

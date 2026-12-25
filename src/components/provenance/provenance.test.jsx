@@ -98,7 +98,7 @@ describe("StaleBanner", () => {
     const banner = screen.getByRole("status");
     expect(banner).toHaveTextContent(/\d+ numbers are due for a check\./);
     expect(banner).toHaveTextContent("Your results still use the last checked values.");
-    await user.click(screen.getByRole("button", { name: "See sources and assumptions" }));
+    await user.click(screen.getByRole("button", { name: "See where the numbers come from" }));
     expect(onShowSources).toHaveBeenCalledTimes(1);
   });
 });
@@ -150,5 +150,18 @@ describe("SourcesAndAssumptions", () => {
   it("says when legal or official numbers in the plan are past review", () => {
     render(<SourcesAndAssumptions s={makeDefaultPlan()} today="9999-01-01" />);
     expect(screen.getByText(/of the legal or official numbers in this plan are past their review date\./)).toBeInTheDocument();
+  });
+});
+
+describe("placeholder figures inside an estimate", () => {
+  it("knows which places have a stand-in long-term-care cost", async () => {
+    const { ltcIsPlaceholder } = await import("./index.jsx");
+    expect(ltcIsPlaceholder("Mexico")).toBe(true);
+    expect(ltcIsPlaceholder("US -- national average")).toBe(false);
+    expect(ltcIsPlaceholder("Nowhere")).toBe(false);
+  });
+  it("can label one figure as a placeholder", () => {
+    render(<TrustBadge id="place.mexico.profile" as="placeholder" />);
+    expect(screen.getByText("Placeholder")).toBeInTheDocument();
   });
 });

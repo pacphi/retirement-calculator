@@ -14,7 +14,7 @@
 
 Nest & Next is an **interactive retirement planning tool** that projects a U.S. household's cash flow from today to age 95 — then shows how that plan holds up across several places to live. No spreadsheets, no logins, no data leaving your browser.
 
-🔒 **Planning-grade, source-linked, and private.** Every formula traces back to a public source, and the math runs entirely in your browser.
+🔒 **Planning-grade, source-linked, and private.** Rules that come from a law, an official publication or a pension plan link to their source. Cost-of-living baskets, foreign tax rates, return presets and a number of other inputs are **estimates or assumptions**, and the app labels them as such. See [every number](docs/data/parameters.md), [every assumption and estimate](docs/data/assumptions.md) and [every source](docs/data/sources.md). The math runs entirely in your browser.
 
 ---
 
@@ -23,17 +23,17 @@ Nest & Next is an **interactive retirement planning tool** that projects a U.S. 
 Most retirement calculators give you one number and a leap of faith. Nest & Next shows you the **whole arc** — and the assumptions behind it.
 
 - 📅 **Year-by-year, not a single guess** — see income and spending for every year to age 95, so you can spot the lean years before they arrive.
-- 👫 **Built for two** — models Social Security for both partners, including spousal benefits, plus a Washington DRS pension.
+- 👫 **Built for two** — models Social Security for both partners, including spousal benefits, plus a pension from one of eight public systems (Washington DRS, federal FERS, CalSTRS, CalPERS, Texas TRS, NYSTRS, Ohio STRS, military) or one you enter yourself.
 - 🏠 **Your home is part of the plan** — inherited real estate you can sell, rent, or live in, with the trade-offs made explicit.
-- 🌍 **Where you live changes everything** — compare cost of living across 14 locations side by side.
+- 🌍 **Where you live changes everything** — compare cost of living across 27 places side by side. The cost figures are estimates, and each one says so.
 - 🧾 **Real tax math** — one 2026 federal tax engine drives both projections and headline income, with age-65 deductions applied only when they actually apply.
 - ⚠️ **Stress-tested** — built-in Social Security funding-cut scenarios so you can plan for the downside, not just the brochure.
 - 🎲 **Odds, not just averages** — Monte Carlo runs report your success probability and a p10/p50/p90 spread for both sustainable spending and depletion age.
-- 🪣 **Three buckets, taxed right** — taxable, pre-tax, and Roth accounts drawn down in a tax-smart order, with SECURE 2.0 required minimum distributions.
-- 🎚️ **Tunable strategy** — optional glidepath returns, Guyton-Klinger spending guardrails, and a Blanchett "spending smile" for retirements that aren't flat.
+- 🪣 **Three buckets** — taxable, pre-tax, and Roth accounts drawn down in the order you choose, with SECURE 2.0 required minimum distributions. Pre-tax withdrawals are taxed as income. Not counted yet: tax on money taken from the taxable account, and tax on its yearly growth, so tax may be higher than shown in the years you draw on that account.
+- 🎚️ **Tunable strategy** — optional glidepath returns, simple spending guardrails (one band and one step size, a simpler rule than the published Guyton-Klinger method), and spending that eases with age (a straight-line stand-in for the "retirement spending smile" research, not the published equation).
 - 📈 **Counts the years before, too** — pre-retirement accumulation with your contributions and employer match, not just the drawdown.
 - 🧭 **Guided, then printable** — a step-by-step wizard to build the plan, then a sectioned report you can read on screen or print / save to PDF.
-- 🔗 **Show your work** — in-app links to the SSA, IRS, CMS, and Washington DRS sources behind every assumption.
+- 🔗 **Show your work** — a "where this number comes from" control on the main figures, a label on every estimate and assumption, a list of the sources and assumptions your own plan uses, and a "data version" line on every screen and printed report.
 
 > ⚖️ This is a planning tool, **not** financial, tax, or legal advice.
 
@@ -48,6 +48,8 @@ Most retirement calculators give you one number and a leap of faith. Nest & Next
 | 🚀 [Try it online](https://pacphi.github.io/retirement-calculator) | Launch the live calculator in your browser |
 | 📖 [Use Cases & Logic](docs/use-cases.md) | Every capability explained, with the formulas behind it |
 | 🔍 [Sources & References](docs/sources.md) | The public sources behind each number, primary sources flagged |
+| 🔢 [Every number](docs/data/parameters.md) | Each value the calculator uses, its source, and when it was last checked |
+| 🧩 [Assumptions & estimates](docs/data/assumptions.md) | The numbers that are choices, not facts, and why each has its value |
 | 🆚 [vs. NerdWallet](docs/vs-nerdwallet.md) | How our logic compares to NerdWallet's calculator |
 | 🆚 [vs. Vanguard](docs/vs-vanguard.md) | How our logic compares to Vanguard's Retirement Income tool |
 
@@ -58,6 +60,8 @@ Most retirement calculators give you one number and a leap of faith. Nest & Next
 | 📋 [Product Requirements](docs/prd.md) | Scope, requirements (FR-\*), and product intent |
 | 🧮 [Use Cases & Logic](docs/use-cases.md) | Computational spec — inputs, processing, outputs, edge cases |
 | 📦 [Release Process](docs/release.md) | How to cut a versioned `vX.Y.Z` release |
+| 🗃️ [Data maintainer guide](data/README.md) | How the numbers are stored, how to change one safely, and the rules that keep them honest |
+| 🌐 [Sources & APIs](docs/data/sources.md) | Every outside page and service the project reads, with terms and review prompts |
 
 ---
 
@@ -79,7 +83,7 @@ The live site at [pacphi.github.io/retirement-calculator](https://pacphi.github.
 pnpm test
 ```
 
-Tests cover the high-risk logic: federal tax, senior deductions, Social Security spousal rules, Washington DRS early-retirement factors, Social Security cuts by year, and tax-aware depletion. Run the full quality gate (lint, types, links, markdown, tests) with `pnpm check`. Coverage (`pnpm test:coverage`) and mutation testing (`pnpm test:mutation`) are available too.
+Tests cover the high-risk logic: federal tax, senior deductions, Social Security spousal rules, Washington DRS early-retirement factors, Social Security cuts by year, and how long savings last after the taxes the model counts. `pnpm test` runs against a frozen copy of the data; `pnpm test:data` checks the live data. Run the full quality gate (lint, types, links, markdown, tests) with `pnpm check`. Coverage (`pnpm test:coverage`) and mutation testing (`pnpm test:mutation`) are available too.
 
 ## 🗂️ Project Layout
 
@@ -91,7 +95,11 @@ Tests cover the high-risk logic: federal tax, senior deductions, Social Security
 | `src/finance/` | Pure calculation engine — tax, Social Security, pension, buckets, RMDs, returns, guardrails, Monte Carlo |
 | `src/components/` | UI atoms, charts, result sections, and wizard steps |
 | `src/nav/`, `src/hooks/`, `src/report/` | Navigation, memoized derivations, and print/PDF export |
-| `src/retirementData.js` | Source-linked 2026 constants & assumptions |
+| `data/` | The parameter registry: every sourced number (`params/`) and every source (`sources/`). Start with `data/README.md` |
+| `src/data/registry.js` | Reads the registry: `param(id, year)` for a value, `provenance(id)` for where it came from |
+| `src/retirementData.js` | The names the app imports; each sourced value is read from the registry |
+| `src/components/provenance/` | "Data as of" line, source popovers, estimate and assumption labels, stale-data notice |
+| `tools/registry/` | Validates the data, builds it for the app, and generates `docs/data/` |
 | `*.test.js` / `*.test.jsx` | Co-located formula, simulation, UI, and accessibility tests |
 | `docs/` | Product, logic, sources, and release notes |
 

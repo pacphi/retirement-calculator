@@ -1,6 +1,7 @@
 import { Children, Fragment, isValidElement } from "react";
 import { C } from "../components/theme.js";
 import { TAX_YEAR } from "../retirementData.js";
+import { DataAsOf } from "../components/provenance/index.jsx";
 
 /**
  * ReportDocument — the print composition of the report. Renders the pinned verdict once at
@@ -25,6 +26,8 @@ export function ReportDocument({ verdict, sections }) {
           Nest &amp; Next — Retirement Report
         </h1>
         <p style={{ margin: 0, fontSize: 12.5, color: C.slate }}>This is about your money, your home, and what comes next.</p>
+        {/* Stamp every printed or saved copy with the data it was made from. */}
+        <p style={{ margin: "4px 0 0", fontSize: 11 }}><DataAsOf /></p>
       </header>
 
       <div className="report-block">{verdict}</div>
