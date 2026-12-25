@@ -1135,9 +1135,7 @@ describe("Real Estate step — dynamic property list", () => {
     await gotoSection(user, /taxes/i);
     expect(screen.getByText(/Filing obligations \(FBAR \/ FATCA\)/i)).toBeInTheDocument();
     expect(screen.queryByText(/Filing obligations \(FBAR \/ FATCA \/ Form 3520\)/i)).not.toBeInTheDocument();
-  // This test walks the wizard and the report twice. It runs in about 3 seconds alone but can
-  // pass the default 5-second limit on a busy two-core machine, so it gets a longer limit.
-  }, 20000);
+  });
 });
 
 describe("data provenance in the app", () => {
