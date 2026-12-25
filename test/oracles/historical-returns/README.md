@@ -35,6 +35,23 @@ stops at the first year Shiller has not finished.
    numbers, no negative balance, the order of good and bad years changes the outcome, and a
    stretch that is better in every year never ends with less.
 
+## A second generated file: mixes of shares and bonds
+
+`mix-real-returns.json` is written by `tools/oracles/shiller_mix_returns.mjs` from the same
+input file. For each stock share (0%, 40%, 60%, 80%, 100%) it gives the yearly real return and
+the yearly swing (standard deviation of log returns) of a mix of US shares and 10-year
+Treasury bonds, rebalanced each January, 1900 to 2025.
+
+- **What uses it:** the registry's yearly swing for each return preset
+  (`model.returns.volatility.conservative`, `.balanced`, `.growth`). A test keeps the registry
+  equal to this file, so the parameter cannot drift from the data.
+- **What does not use it:** the presets' returns. Those come from the published 6.6% and 1.6%
+  figures (see `data/params/econ/historical-returns.yaml`).
+- **Caveat:** Shiller's file has no bond price index. Bond returns here are approximated from
+  the 10-year yield (buy at par in January, sell a year later as a 9-year bond at the new
+  yield). The result, 1.4% a year above inflation, is close to the published 1.6% but it is an
+  estimate.
+
 ## What it is not
 
 It is **not** a referee for the "money lasts" odds or for the return presets. The series is
@@ -47,7 +64,9 @@ success rate or dollar figure from the replay is asserted or published.
 curl -o test/oracles/historical-returns/shiller-monthly.csv \
   https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv
 node tools/oracles/shiller_annual_returns.mjs
+node tools/oracles/shiller_mix_returns.mjs
 pnpm test:oracles
 ```
 
-Then update the download date, row count and SHA-256 above.
+Then update the download date, row count and SHA-256 above. If the yearly swing figures
+changed, update `model.returns.volatility.*` in the registry to match (a test will tell you).

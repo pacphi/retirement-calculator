@@ -52,3 +52,20 @@ pnpm test:oracles
 
 Refresh when the base year rolls (change `YEAR` in the generator) or when a tax rule
 changes. Commit the new `vectors.json` and update the version above.
+
+## Long-term capital gains (a second set of answers)
+
+- **Answers:** `capital-gains-vectors.json` (64 households, tax year 2026). Generated. Never
+  edit by hand.
+- **Generator:** `tools/oracles/policyengine_capital_gains.py`, same PolicyEngine version, run
+  on 2026-12-25.
+- **Grid:** 4 kinds of household (single at 60 and 67; married at 60 and 60, and at 67 and 67)
+  times 16 mixes of pension, IRA withdrawals, Social Security and long-term capital gains from
+  $10,000 to $150,000.
+- **Kept out on purpose:** every household is below the income where the 3.8% net investment
+  income tax starts, because the app does not model that tax. The generator stops if
+  PolicyEngine reports any of that tax, or any alternative minimum tax, for a case.
+- **Result:** adjusted gross income, taxable Social Security, taxable income, the tax on the
+  gains and income tax before credits all match within $1 for all 64 households.
+- **Parameters:** the generator stores PolicyEngine's own 2026 capital gains lines and rates;
+  a test checks they equal the registry (`us.fed.capital_gains.*`).

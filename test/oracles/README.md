@@ -34,6 +34,8 @@ also run as part of `pnpm test`.
 | Military retired pay                | Examples printed by the Army and Department of Defense   | published | Run: 3 examples match.                                                                   |
 | FERS pension                        | none found                                               | —         | None exists: OPM prints the rule in words with no worked dollar example.                 |
 | Returns and "money lasts" odds      | Shiller US stock market data, 1871 to 2025               | generated | Partly run: real history is replayed for sane behavior. The odds are not refereed.       |
+| Yearly swing of each return preset  | Shiller data: shares and 10-year Treasury yields         | generated | Run: the registry figures equal the measured swing of 40%, 60% and 80% stock mixes.     |
+| Capital gains tax                   | PolicyEngine US                                          | generated | Run: 64 households with long-term gains match within $1.                                 |
 | State and foreign tax               | PolicyEngine US state models (states only)               | —         | Not run.                                                                                 |
 
 `docs/data/formulas.md` shows the same status beside every calculation, with what each one
@@ -48,6 +50,8 @@ leaves out.
 | `rmd/`                | `published.json`                 | transcribed from the eCFR                      |
 | `pensions/`           | `published.json`                 | transcribed from each plan's own pages         |
 | `historical-returns/` | `annual-real-stock-returns.json` | `tools/oracles/shiller_annual_returns.mjs`     |
+| `historical-returns/` | `mix-real-returns.json`          | `tools/oracles/shiller_mix_returns.mjs`        |
+| `federal-tax/`        | `capital-gains-vectors.json`     | `tools/oracles/policyengine_capital_gains.py`  |
 
 ## Hand-derived cases
 
