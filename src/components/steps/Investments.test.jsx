@@ -5,7 +5,7 @@ import { makeDefaultPlan } from "../../defaultPlan.js";
 
 function setup(overrides = {}) {
   const s = { ...makeDefaultPlan(), ...overrides };
-  const set = vi.fn((key) => vi.fn());
+  const set = vi.fn(() => vi.fn());
   const addAccount = vi.fn();
   const removeAccount = vi.fn();
   const setAccount = vi.fn(() => vi.fn());
