@@ -51,6 +51,10 @@ Everything below exists to make that rule easy to keep.
 5. **The pull request merges by itself only when a tested rule allows it.**
    Everything else waits for a person. See "Automatic merging" below.
 
+Two more checks stop a whole job before any of its values is looked at: a reply
+that is not the shape the job was built for (see "What a job refuses" below),
+and a job that reads two different values for the same figure and date.
+
 If a fetch fails, or a value fails a check, **nothing changes**. The old value
 stays. It is reported in the run, and once its review date passes it appears in
 the weekly health report.
@@ -177,27 +181,103 @@ appears with `--since <git ref>` and, when history is available, with a version
 or date. When code and data changed together, today's calculator may not run on
 the older data; the report then says so and gives no table.
 
+### What a job refuses
+
+Each job is tested against a recorded reply and against copies of it with one
+thing changed (`tools/refresh/jobs/hardening.test.js`). In every case the job
+stops and its message says what it saw:
+
+| What comes back                                                    | What the job does                                                       |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| An HTTP error                                                      | Stops with the status and the start of the service's own message        |
+| HTTP 200 with a page of HTML, or nothing                           | Stops: "the body is not JSON" or "not an Atom feed", with how it starts |
+| An error or "try again later" message inside the body              | Stops with the service's own words                                      |
+| More than one page of rows                                         | Stops. A job reads one page; rows would be missing                      |
+| A figure that is missing, blank, text instead of a number, or zero | Stops. It is never treated as zero and never skipped                    |
+| A country, currency or series that was asked for and is not there  | Stops and names it                                                      |
+| A reply for another dataset, indicator or category than asked      | Stops and names both                                                    |
+| A day or cell written in a way the job does not recognise          | Stops. For the Treasury feed, every entry in the document must be read  |
+
+Requests give up after 30 seconds and carry the project's name; both are in
+`data/refresh-settings.yaml` under `network`. A failure message never carries a
+key: if a service repeats the key in its error text, it is replaced with
+`REDACTED` before the message reaches the report.
+
+A stopped job is listed as "failed" in the run report and in the pull request,
+with that message. The other jobs still run.
+
+### A second source
+
+A number can be made to depend on two sources agreeing.
+
+- In the **parameter**, `second_source: <source id>` says "do not write this
+  from a job unless a second source confirms it".
+- In the **source file** of the job, `cross_check` says what the second source
+  is and where (`what`, `url`, optionally `source`, `tolerance_pct` with a
+  `rationale`).
+- In the **job file**, `crossCheck({ fetch, env, source, today, proposals })`
+  reads the same figures from that second place and returns them in the same
+  form as proposals.
+
+The runner then refuses any value the two do not agree on, and any value of a
+parameter that names a second source when the job read none. The source file and
+the job file must declare it together; one without the other fails the job.
+
+**No real source uses this yet.** It is tested with made-up sources only. The
+yearly IRS, SSA and CMS figures, where a second source would matter most, are
+still read by a person (see "The release calendar").
+
 ## What is automated today, and what is not
 
 This table is the honest state on 25 December 2026. "Recorded response" means a
 real reply from the service, saved under `tools/refresh/fixtures/`, that the
 job's tests run against.
 
-| Source                               | Job                         | How far it is proven                                                     |
-| ------------------------------------ | --------------------------- | ------------------------------------------------------------------------ |
-| Treasury reporting rates of exchange | `treasury-fx.mjs`           | Tested against a recorded response. Not yet run live from GitHub.        |
-| Eurostat price level indices         | `eurostat-price-levels.mjs` | Tested against a recorded response. Not yet run live from GitHub.        |
-| Treasury daily real yield curve      | `treasury-real-yield.mjs`   | Tested against a recorded response. Not yet run live from GitHub.        |
-| FRED 10-year real yield              | none                        | Not used: the same figure now comes from Treasury, which needs no key.   |
-| BLS consumer prices                  | none                        | Needs a key. Sign-up steps and one request to record are on file.        |
-| HHS poverty guidelines               | none                        | The API refused the browser used (HTTP 403). No value entered.           |
-| BEA regional prices, HUD rents       | none                        | Need keys. Sign-up steps and one request to record each are on file.     |
-| CMS Marketplace                      | none                        | Needs a key that expires every 60 days. Optional; nothing depends on it. |
-| IRS, SSA and CMS yearly releases     | none                        | Published as web pages. Read by a person using the source's prompt.      |
-| Pension plans, treaties, place costs | none                        | Curated. Read by a person using the source's prompt.                     |
+| Source                               | Job                                   | How far it is proven                                                                                                                                      |
+| ------------------------------------ | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Treasury reporting rates of exchange | `treasury-fx.mjs`                     | Tested against a recorded response. Not yet run live from GitHub.                                                                                         |
+| Eurostat price level indices         | `eurostat-price-levels.mjs`           | Tested against a recorded response. Not yet run live from GitHub. Reads the current dataset (`prc_ppp_ind_1`) since 25 December 2026; see the note below. |
+| Eurostat pensioner coefficients      | `eurostat-pensioner-coefficients.mjs` | Tested against a recorded response. Not yet run live from GitHub.                                                                                         |
+| World Bank price levels              | `worldbank-price-levels.mjs`          | Tested against a recorded response. Not yet run live from GitHub.                                                                                         |
+| Treasury daily real yield curve      | `treasury-real-yield.mjs`             | Tested against a recorded response. Not yet run live from GitHub.                                                                                         |
+| FRED 10-year real yield              | none                                  | Not used: the same figure now comes from Treasury, which needs no key.                                                                                    |
+| BLS consumer prices                  | none                                  | Needs a key. Sign-up steps and one request to record are on file.                                                                                         |
+| HHS poverty guidelines               | none                                  | The API refused the browser used (HTTP 403). No value entered.                                                                                            |
+| BEA regional prices, HUD rents       | none                                  | Need keys. Sign-up steps and one request to record each are on file.                                                                                      |
+| CMS Marketplace                      | none                                  | Needs a key that expires every 60 days. Optional; nothing depends on it.                                                                                  |
+| IRS, SSA and CMS yearly releases     | none                                  | Published as web pages. Read by a person using the source's prompt.                                                                                       |
+| Pension plans, treaties, place costs | none                                  | Curated. Read by a person using the source's prompt.                                                                                                      |
 
 The full list, with terms and keys, is generated at
 [`docs/data/sources.md`](data/sources.md).
+
+**What the first live Eurostat run will propose.** The nine European price
+levels on file for 2023 and 2024 were read from Eurostat's earlier dataset
+(`prc_ppp_ind`), which stopped at 2024. The job now reads the current one
+(`prc_ppp_ind_1`), where Eurostat has restated those years on a newer spending
+classification and added 2025. So the first run will propose 18 revisions (the
+largest is 1.6 index points, the Netherlands in 2024) and nine new 2025 values.
+Revisions always wait for a person; the full before-and-after table is in
+`tools/refresh/jobs/jobs.test.js`. Nothing in the engine uses these numbers yet.
+
+**Saving raw replies on the first live run.** The recordings the tests use were
+captured through a browser, and three were re-typed from what it showed
+(`tools/refresh/fixtures/README.md` says which). From a machine that can reach
+the services, with no key needed:
+
+```bash
+for id in treasury.fiscal-data-fx treasury.real-yield-curve worldbank.price-level-index \
+          eurostat.price-level-indices eurostat.pensioner-correction-coefficients; do
+  pnpm data:refresh --source "$id" --record-fixture
+done
+```
+
+Each command sends the one request listed under `probes` in that source's file,
+which is the request the job itself makes (a test keeps them the same), and
+saves the reply as received beside the existing recordings. Compare each with
+the recording on file, replace the recording, run `pnpm test`, and only then set
+that source's `job_status` to `live-tested` after its job has also run from
+GitHub.
 
 None of the workflows has run yet. They are valid files and their rules are
 tested, but the first real run on GitHub is the first live test. Run each once
@@ -306,6 +386,24 @@ the base year can move:
 - The 2026 HSA limits on file were never compared with their source.
 - Referee test vectors (`test/oracles/`) are for tax year 2026.
 
+### How the yearly federal releases are noticed
+
+No job reads the IRS, SSA or CMS yearly pages; a person does, with each source's
+prompt. Two things make sure the release is noticed:
+
+1. **The calendar.** Every yearly number has `next_expected`. Once that date has
+   passed, the weekly health report lists it under "Publisher's next release was
+   due" until the new value is entered.
+2. **The page watch.** SSA edits its bend-point and wage-base pages in place, so
+   their `url` is watched. The IRS and CMS publish a new page each year, so
+   those sources carry a `watch_url`: the IRS page that lists each tax year's
+   two releases, and Medicare's costs page. When it changes, the health report
+   says so.
+
+A test (`tools/refresh/hardening.test.js`, "yearly federal releases are
+noticed") fails if a yearly number loses its date or a dated source loses its
+watch address.
+
 ## Rolling to a new year
 
 Do this once the IRS and SSA have both published (usually by late November).
@@ -358,26 +456,74 @@ Only write a job when you hold a **real response** from the service.
 4. Make the parser stop with an error on anything it does not recognise. Never
    default, never skip silently, never estimate.
 5. Test the parser against the recording, including that it reproduces the
-   values on file.
+   values on file. Use the helpers in `tools/refresh/jobs/shared.mjs` to read
+   the reply (`readJson`, `readBody`): they turn an HTTP error, an empty body or
+   a page of HTML into a clear message. Then add cases to `hardening.test.js`:
+   take the recording, change one thing, and show the job stops.
 6. In the source file set `job` and `job_status: fixture-tested`. Change it to
    `live-tested` only after the job has run against the real service from
    GitHub.
 
 ## When something goes wrong
 
-| What you see                                      | What it means                                                | What to do                                                                                                  |
-| ------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| A job is "failed" in the refresh report           | The service was down, or its reply changed shape             | Nothing changed. Re-run later. If it fails twice, call the service yourself and compare with the recording. |
-| A job is "skipped: no key configured"             | Its secret is missing or empty                               | Add or renew the secret (`pnpm data:secrets`).                                                              |
-| A `data:auto` pull request did not merge          | A repository setting is missing, or a rule requires a person | Read the workflow run and "Automatic merging" above. Merge by hand if the change is right.                  |
-| A value is "rejected: above bounds" or "moved N%" | The value is outside what the parameter allows               | Open the source. If the value is right, widen the bound in the YAML in its own pull request, then re-run.   |
-| A value is "revised"                              | The publisher changed a figure for a date already on file    | Compare with the source and merge if right.                                                                 |
-| "second source disagrees"                         | A cross-check was wired up and did not match                 | Do not merge. Find out which is wrong.                                                                      |
-| The health issue lists a number as overdue        | Its `review_by` date has passed                              | Re-read the source with its prompt. Update the value or just `last_verified` and `review_by`.               |
-| The health issue lists a page as changed          | The page's wording changed                                   | Re-read it. Often it is a banner or date. If the numbers moved, update them by hand.                        |
-| The link check reports a broken link              | A source page moved or was removed                           | Find the new address, update `url` in the source file, re-read the source.                                  |
+| What you see                                                      | What it means                                                            | What to do                                                                                                                                    |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| A job is "failed" in the refresh report                           | The service was down, or its reply changed shape                         | Nothing changed. Re-run later. If it fails twice, call the service yourself and compare with the recording.                                   |
+| A job is "skipped: no key configured"                             | Its secret is missing or empty                                           | Add or renew the secret (`pnpm data:secrets`).                                                                                                |
+| A `data:auto` pull request did not merge                          | A repository setting is missing, or a rule requires a person             | Read the workflow run and "Automatic merging" above. Merge by hand if the change is right.                                                    |
+| A value is "rejected: above bounds" or "moved N%"                 | The value is outside what the parameter allows                           | Open the source. If the value is right, widen the bound in the YAML in its own pull request, then re-run.                                     |
+| A value is "revised"                                              | The publisher changed a figure for a date already on file                | Compare with the source and merge if right.                                                                                                   |
+| "second source disagrees"                                         | A cross-check did not match, or a number that needs one had none         | Do not merge. Open both sources and find out which is wrong.                                                                                  |
+| "the job read two different values for the same figure"           | One reply held two values for one date (an amended row, for example)     | Nothing changed. Open the source, see which is current, and fix the job or its `job_config`.                                                  |
+| "response has N pages" or "the shape has changed"                 | The service answers differently from the recording                       | Nothing changed. Record a new reply (`--record-fixture` or by hand), compare, then update the job and its tests.                              |
+| The health issue lists a number as overdue                        | Its `review_by` date has passed                                          | Re-read the source with its prompt. Update the value or just `last_verified` and `review_by`.                                                 |
+| The health issue lists a page as changed                          | The page's wording changed                                               | Re-read it. Often it is a banner or date. If the numbers moved, update them by hand.                                                          |
+| The health issue lists a page as "could not be read by a program" | The site refuses automated readers or shows a "prove you are human" page | Open it in a browser. Do not try to get around the check. If it always refuses, set `watch: manual` with a `watch_reason` in the source file. |
+| The health issue lists a page as "not found"                      | HTTP 404 or 410: the page moved or was removed                           | Find the new address, update `url` in the source file, re-read the source.                                                                    |
+| The health issue lists a page as "unreachable"                    | No answer, a timeout or a server error                                   | Usually temporary. Act if it is listed two weeks running.                                                                                     |
+| The link check reports a broken link                              | A source page moved or was removed                                       | Find the new address, update `url` in the source file, re-read the source.                                                                    |
 
-Second-source checks are supported by the runner but none is wired up yet.
+## The page watch and the link check
+
+Both run weekly and neither changes a value.
+
+**The page watch** (`pnpm data:watch`, in the weekly health workflow) reads each
+web-page and file source and compares it with the week before. What its answers
+mean:
+
+| Answer                    | Meaning                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------ |
+| stored for the first time | No earlier record. On the first run this is every page; nothing is reported as changed.    |
+| unchanged                 | Same text as last time (same bytes, for a PDF or spreadsheet).                             |
+| changed                   | Different text. A person re-reads the source with its prompt.                              |
+| could not be read         | The site refused a program (HTTP 401, 403, 429) or showed a check page. Nothing is stored. |
+| not found                 | HTTP 404 or 410.                                                                           |
+| unreachable               | No answer in 30 seconds, a network failure, or a server error. Nothing is stored.          |
+| read by a person only     | The source file says `watch: manual`. The watch does not call it.                          |
+
+Three fields in a source file steer it:
+
+- `watch: manual` with `watch_reason`: for a site that refuses programs. Say
+  what happened and on which date. Today only `strs-ohio.eligibility` is marked;
+  the first real run will show which others need it.
+- `watch_url`: the address to watch when `url` is one year's release and never
+  changes. The IRS and Medicare yearly sources use it (see "The release
+  calendar").
+- Nothing: the page at `url` is watched.
+
+A page that is reported changed three checks in a row is flagged as probably
+changing on every visit. The numbers behind all this (which answers count as
+"refused", the wording that marks a check page, three in a row) are choices in
+`data/refresh-settings.yaml` under `watch`, each with its reason. **None has
+been tuned against a real run yet.** After the first two weekly runs, read the
+"changed" list, decide which were real, and adjust.
+
+**The link check** (`links-online.yml`) opens the pages a person would read:
+each source's `url`, `docs`, `watch_url` and sign-up page, and the page each
+value was read on. The list is built by `tools/refresh/links.mjs`. API endpoints
+and addresses with a key placeholder are left out on purpose: opened bare they
+answer with an error and would be reported as broken links. The jobs exercise
+the APIs. HTTP 401, 403 and 429 count as "there, but refuses programs".
 
 ## Licences and required wording
 
@@ -401,18 +547,19 @@ wording is entered once, in the source file.
 
 ## Commands
 
-| Command                                            | What it does                                                            |
-| -------------------------------------------------- | ----------------------------------------------------------------------- |
-| `pnpm data:refresh -- --dry-run`                   | Run every job, check, report. Write nothing.                            |
-| `pnpm data:refresh -- --source <id>`               | Run one job.                                                            |
-| `pnpm data:refresh --source <id> --record-fixture` | Save a real response for a keyed source (key removed). Changes no data. |
-| `pnpm data:delta`                                  | What changed since the previous release.                                |
-| `pnpm data:release`                                | Save a snapshot of the current data version.                            |
-| `pnpm data:secrets`                                | Load keys from `.env.data-keys` into GitHub secrets.                    |
-| `pnpm data:secrets -- --check`                     | Compare declared keys with the secrets on GitHub.                       |
-| `pnpm data:impact`                                 | Compare the last commit's data with your working copy.                  |
-| `pnpm data:impact -- --base origin/main`           | Compare with another branch.                                            |
-| `pnpm data:watch`                                  | Check source pages for changes.                                         |
-| `pnpm data:stale`                                  | List what needs a look.                                                 |
-| `pnpm data:build` / `pnpm data:docs`               | Rebuild the registry file and the generated pages.                      |
-| `pnpm test:data`                                   | Check the live data.                                                    |
+| Command                                            | What it does                                                                               |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `pnpm data:refresh -- --dry-run`                   | Run every job, check, report. Write nothing.                                               |
+| `pnpm data:refresh -- --source <id>`               | Run one job.                                                                               |
+| `pnpm data:refresh --source <id> --record-fixture` | Save a real response for a keyed source (key removed). Changes no data.                    |
+| `pnpm data:delta`                                  | What changed since the previous release.                                                   |
+| `pnpm data:release`                                | Save a snapshot of the current data version.                                               |
+| `pnpm data:secrets`                                | Load keys from `.env.data-keys` into GitHub secrets.                                       |
+| `pnpm data:secrets -- --check`                     | Compare declared keys with the secrets on GitHub.                                          |
+| `pnpm data:impact`                                 | Compare the last commit's data with your working copy.                                     |
+| `pnpm data:impact -- --base origin/main`           | Compare with another branch.                                                               |
+| `pnpm data:watch`                                  | Check source pages for changes.                                                            |
+| `pnpm data:links`                                  | List the pages the weekly link check opens (add `-- --map` to see which source uses each). |
+| `pnpm data:stale`                                  | List what needs a look.                                                                    |
+| `pnpm data:build` / `pnpm data:docs`               | Rebuild the registry file and the generated pages.                                         |
+| `pnpm test:data`                                   | Check the live data.                                                                       |
