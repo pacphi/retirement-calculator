@@ -313,7 +313,7 @@ Each capability area below lists functional requirements (FR‑*) and, where use
 
 - **FR‑SMILE‑01** — Provide a **Retirement spending** step with three shape options: **Flat** (default, existing behavior), **Smile** (Blanchett curve), and **Custom** (user-defined multiplier table).
 - **FR‑SMILE‑02** — In Smile mode, scale the non-housing base spending by an age-shaped multiplier: real spending declines through the "go-go" and "slow-go" phases, then upticks in the late-life "no-go" phase. Healthcare costs are added on top of the scaled base (not scaled themselves).
-- **FR‑SMILE‑03** — Source the Blanchett curve to peer-reviewed research (Blanchett 2014, *Journal of Financial Planning*). Surface a source caption in the UI near the control.
+- **FR‑SMILE‑03** — Source the Blanchett curve to peer-reviewed research (Blanchett 2014, *Journal of Financial Planning*). Surface a source caption in the UI near the control. *Status (December 2026 audit): the shipped shape is a straight-line stand-in, not the published equation, so the UI names it "spending that eases with age" and labels it an assumption.*
 - **FR‑SMILE‑04** — The Flat default leaves all existing plans numerically unchanged (backward-compatible).
 - **AC** — Selecting Smile with default inputs produces lower spending in ages 70–80 and a visible late-life upturn; the staircase chart spending-need line reflects the shape year-by-year.
 
@@ -556,7 +556,7 @@ Each capability area below lists functional requirements (FR‑*) and, where use
 
 ### 6.41 Opt-In Guyton-Klinger Guardrails (Wave 3 — E2)
 
-**Description.** Provide a dynamic spending strategy that adjusts withdrawals up or down when the portfolio drifts outside guardrail bands, and surface the realized spending distribution from Monte Carlo.
+**Description.** Provide a dynamic spending strategy that adjusts withdrawals up or down when the portfolio drifts outside guardrail bands, and surface the realized spending distribution from Monte Carlo. *Status (December 2026 audit): the shipped rule has one band and one step size, so the UI names it "simple guardrails" and does not claim the full published Guyton-Klinger method.*
 
 - **FR‑GUARD‑01** — Accept a `spendingStrategy` selector: `"swr"` (default, fixed SWR) or `"guardrails"` (Guyton-Klinger dynamic).
 - **FR‑GUARD‑02** — In guardrail mode, the withdrawal rate is capped and floored by ±20% bands around the initial withdrawal rate. When the current rate drifts above the upper band, spending is cut by 10%; when it falls below the lower band, spending is raised by 10%.

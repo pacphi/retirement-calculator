@@ -788,7 +788,7 @@ The surplus compounds inside the portfolio rather than being paid out. It repres
 
 ### 4.6 Long-Term Care
 
-Long-term care (LTC) is **off by default** and surfaced as a persistent disclaimer (≈70% of 65-year-olds need some LTC; an episode can run $50k–$200k/yr). When enabled, the model adds one LTC episode to spending need — keyed to the older spouse reaching `startAge` (default 80) for `years` (default 3) — which forces grossed-up portfolio withdrawals and shows the drawdown.
+Long-term care (LTC) is **off by default** and surfaced as a persistent disclaimer. The disclaimer quotes HHS ASPE (2022): about 56% of people turning 65 will need serious help with daily living at some point, about 45% will use paid care, and the need lasts about 3 years on average. These figures live in the registry (`data/params/us/health-facts.yaml`), not in UI text. When enabled, the model adds one LTC episode to spending need — keyed to the older spouse reaching `startAge` (default 80) for `years` (default 3) — which forces grossed-up portfolio withdrawals and shows the drawdown.
 
 The annual cost **defaults to the selected location** (the private-pay nursing-home figure on each `LOCATIONS` entry, `ltcAnnual`), overrideable per scenario:
 
@@ -830,7 +830,7 @@ This illustrates the interaction the tool is designed to expose: the pre‑65 cl
 | Qualitative state tax (except WA) | Avoids a 50‑state engine | High‑tax states (CA/NY) can materially change the resident outcome |
 | Live‑in saving applied to the generic need | Captures the housing economics | For full fidelity, set the healthcare basis to the live‑in country |
 | Monte Carlo uses lognormal paths | Standard model for equity-like returns; matches CFA research | Fat tails and autocorrelation are not captured; treat bands as planning ranges |
-| Blanchett smile uses a smooth polynomial | Calibrated to published research; sufficient for planning | Individual spending trajectories vary; healthcare spikes are modeled separately |
+| Spending that eases with age uses straight lines | A simple stand-in for the "retirement spending smile" research, not the published equation; sufficient for planning | Individual spending trajectories vary; healthcare spikes are modeled separately |
 | Lifestyle steps applied outside floor base | Keeps discretionary shifts separate from the core need | A very large negative step could produce a need below the 35% floor (clamped) |
 | Emergent events excluded from baseline | Allows clean baseline vs. shock comparison | Users must actively flag events as emergent; the model does not auto-classify |
 | Accumulation IRR uses a single portfolio | Reasonable for a combined household savings view | Commingled accounts obscure per-spouse contribution timing |
@@ -895,20 +895,23 @@ The debounced runner fires on any input change. Chart renders the p50 line as th
 
 ### UC-21 Retirement Spending Smile (C1)
 
-**Purpose.** Shape the non-housing spending base to follow the Blanchett curve — declining in real terms through the go-go and slow-go phases, then upticking in the late-life no-go phase — with healthcare added on top.
+> **Naming note (December 2026 audit).** The app calls this "spending that eases with age". The code is a straight-line decline to a floor and a straight-line late rise. It is a stand-in for Blanchett's research, not his published equation, and falls less by the mid-80s than that equation does.
+
+**Purpose.** Shape the non-housing spending base so it declines in real terms through the go-go and slow-go phases, then upticks in the late-life no-go phase — with healthcare added on top.
 
 **Implements.** FR‑SMILE‑01, FR‑SMILE‑02, FR‑SMILE‑03, FR‑SMILE‑04.
 
 **Inputs.** `spendingShape` (`"flat"` | `"smile"` | `"custom"`); `retireAge` (the age the smile anchors to); per-year ages; all existing `need` inputs.
 
-**Logic** (`src/finance/spendingShape.js`).
+**Logic** (`src/finance/spending/smile.js`; defaults in parameter `model.spending.smile`).
 
 ```js
 smileMultiplier(age, retireAge, shape):
   if shape === "flat"   -> 1.0
-  if shape === "smile"  -> polynomial calibrated to Blanchett (2014)
-                           // ~1.0 at retireAge, declining to ~0.85 at retireAge+15,
-                           // rising to ~0.95 at retireAge+30
+  if shape === "smile"  -> straight lines, not a fitted curve:
+                           // 1.0 at retireAge, falling earlyDecline (1%) a year,
+                           // never below floor (0.75); from upturnAge (85) rising
+                           // lateUpturn (1%) a year, never above 1.0
   if shape === "custom" -> user-supplied multiplier table (linear interpolation)
 
 need_y = smileMultiplier(age_y, retireAge, shape) * _floorBase + hcBump_y + extraSpend_y
@@ -1665,6 +1668,8 @@ blendedMean(i):
 ---
 
 ### UC-44 Opt-In Guyton-Klinger Guardrails (E2)
+
+> **Naming note (December 2026 audit).** The app calls this "simple guardrails". It has one band test and one step size, measured against the user's withdrawal-rate setting. The published Guyton-Klinger method has more rules and uses the starting withdrawal rate, so the app does not use that name.
 
 **Purpose.** Provide a dynamic spending strategy that adjusts withdrawals when the current withdrawal rate drifts outside ±20% bands, and surface the realized-spending distribution from Monte Carlo paths.
 
