@@ -32,11 +32,16 @@ simplifications:
   - Upkeep is a flat share of the home's value (1% a year by default, written in the code).
   - Selling a home keeps a flat share of the price for costs and assumes no capital-gains tax.
   - Home values do not grow faster or slower than prices.
-tests: [src/finance/housing.test.js]
+tests: [src/finance/housing.test.js, test/oracles/loans.test.js]
 referee:
-  name: null
-  status: none-exists
-  note: Standard loan arithmetic. Checked by reading the code in the audit, not against an outside calculator.
+  name: CFPB sample Loan Estimate, form H-24(B)
+  status: partly-run
+  vectors: test/oracles/loans/published.json
+  test: test/oracles/loans.test.js
+  note: "The loan arithmetic only: a $162,000 loan for 30 years at 3.875% pays $761.78 a month on the form and in the
+    app, and $15,773 of principal is paid off after five years in both. Rent, property tax, insurance, upkeep and
+    the sale of a home are the user's entries or this project's choices; nothing outside referees them."
 last_verified: 2026-12-25
-verified_how: Read line by line and run directly in the December 2026 audit.
+verified_how: Read line by line and run directly in the December 2026 audit. On 2026-12-25 the payment and
+  remaining-balance formulas were also compared with the CFPB's sample Loan Estimate.
 known_issues: []

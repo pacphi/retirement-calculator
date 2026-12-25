@@ -1,0 +1,21 @@
+{
+ "kind": "published",
+ "about": "A completed sample mortgage disclosure printed by the Consumer Financial Protection Bureau, transcribed so the app's loan payment and remaining-balance formulas can be compared with it. Not generated: change a value only by re-reading the form.",
+ "readOn": "2026-12-25",
+ "readHow": "Web fetch of the form on the date above (the fetch tool returns a summary with quotes from a stored copy, not the raw file). The same figures appear in the Bureau's Closing Disclosure sample and home loan toolkit, seen in search results the same day.",
+ "source": "CFPB, H-24(B) Mortgage Loan Transaction Loan Estimate - Fixed Rate Loan Sample (form dated February 7, 2014)",
+ "url": "https://files.consumerfinance.gov/f/201403_cfpb_loan-estimate_fixed-rate-loan-sample-H24B.pdf",
+ "example": {
+  "quote": "a sale price of $180,000 and has a loan amount of $162,000, a 30-year loan term, a fixed interest rate of 3.875 percent",
+  "loanAmount": 162000,
+  "ratePct": 3.875,
+  "termYears": 30,
+  "monthlyPrincipalAndInterest": 761.78,
+  "in5Years": {
+   "quote": "$15,773 Principal you will have paid off.",
+   "principalPaidOff": 15773,
+   "printedIn": "whole dollars"
+  }
+ },
+ "notUsed": "The form's 'In 5 Years' total paid ($56,582) includes mortgage insurance and loan costs, which the app does not model, so it is not compared."
+}
