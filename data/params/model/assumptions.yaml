@@ -1,7 +1,6 @@
 # Modeling choices. These are assumptions, not facts: each one says why it was chosen.
 # Field reference: data/README.md. Edit here, then run: pnpm data:build
 
-
 model.returns.real.conservative:
   label: Yearly return above inflation, Conservative preset
   unit: rate
@@ -248,3 +247,19 @@ model.inheritance.foreign:
       sellNet: 0.9
       rentYield: 0.02
       ownRate: 0.012
+
+model.ss.job_covered_by_default:
+  label: Starting answer to 'Does this job pay into Social Security?' for jobs not flagged otherwise
+  unit: yes or no
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Most US jobs pay into Social Security. Plans known not to (CalSTRS, Texas TRS, STRS Ohio) are flagged one by one in
+    data/params/pensions. Coverage under CalPERS and some other public plans varies by employer and was not checked, so the user is
+    asked.
+  values:
+    2026-01-01: true

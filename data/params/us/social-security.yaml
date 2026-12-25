@@ -1,7 +1,6 @@
 # Social Security benefit formula and trust-fund outlook.
 # Field reference: data/README.md. Edit here, then run: pnpm data:build
 
-
 us.ss.pia.bend_points:
   label: Benefit formula bend points (monthly earnings)
   unit: USD pair
@@ -72,39 +71,85 @@ us.ss.full_retirement_age:
     1983-01-01: 67
 
 us.ss.trust_fund.payable_share:
-  label: Share of scheduled benefits payable after the trust funds run short
+  label: Share of scheduled benefits payable after the combined trust funds run short
   unit: share
   tier: B
   confidence: official
   indexation: n/a
   cadence: yearly
-  next_expected: 2026-06-30
-  review_by: 2026-07-31
-  last_verified: null
+  next_expected: 2027-06-30
+  review_by: 2027-07-31
+  last_verified: 2026-12-25
   source:
     id: ssa.trustees-report
-    title: 2025 Trustees report press release
+    title: Summary of the 2026 annual reports
   bounds:
     min: 0.5
     max: 1
+  notes: Combined retirement and disability funds. By law the two funds cannot be combined; the Trustees show the combined figure as a
+    summary. The 2025 value came from the 2025 press release.
   values:
     2025-06-18: 0.81
+    2026-06-09: 0.83
 
 us.ss.trust_fund.shortfall_year:
-  label: First year benefits are projected to be cut
+  label: First year benefits are projected to be cut (combined trust funds)
   unit: year
   tier: B
   confidence: official
   indexation: n/a
   cadence: yearly
-  next_expected: 2026-06-30
-  review_by: 2026-07-31
-  last_verified: null
+  next_expected: 2027-06-30
+  review_by: 2027-07-31
+  last_verified: 2026-12-25
   source:
     id: ssa.trustees-report
-    title: 2025 Trustees report press release
+    title: Summary of the 2026 annual reports
   bounds:
     min: 2026
     max: 2060
+  notes: The 2026 report projects the combined reserves run out in the third quarter of 2034. The model applies the cut to all of 2034.
   values:
     2025-06-18: 2034
+    2026-06-09: 2034
+
+us.ss.trust_fund.oasi_payable_share:
+  label: Share of scheduled benefits payable after the retirement (OASI) fund alone runs short
+  unit: share
+  tier: B
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-06-30
+  review_by: 2027-07-31
+  last_verified: 2026-12-25
+  source:
+    id: ssa.trustees-report
+    title: Summary of the 2026 annual reports
+  bounds:
+    min: 0.5
+    max: 1
+  notes: The retirement fund on its own, which is what current law provides for.
+  values:
+    2026-06-09: 0.78
+
+us.ss.trust_fund.oasi_shortfall_year:
+  label: First full year of reduced benefits if the retirement (OASI) fund runs short
+  unit: year
+  tier: B
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-06-30
+  review_by: 2027-07-31
+  last_verified: 2026-12-25
+  source:
+    id: ssa.trustees-report
+    title: Summary of the 2026 annual reports
+  bounds:
+    min: 2026
+    max: 2060
+  notes: The 2026 report projects the retirement fund's reserves run out in the fourth quarter of 2032 (Q4 2032). The model starts the
+    cut in 2033, the first full year.
+  values:
+    2026-06-09: 2033

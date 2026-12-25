@@ -466,7 +466,7 @@ effCutYear = ssMode == "full" ? 9999 : (ssCutYear || 2034)
 
 The simulation (UC‑10) multiplies each spouse's benefit by `effHaircut` for all years `cal ≥ effCutYear`. The steady state (UC‑12) applies `effHaircut` directly, since the long run is past the cut year.
 
-**Logic — risk comparison.** Four simulations and steady states are computed: **Full (100%)**, **Trustees (81% from cut year)**, **Custom/Chosen**, and **None (0%)**. The risk panel tabulates, for 100% / 81% / 0%: household Social Security, after‑tax income, and the age savings last; and computes a takeaway:
+**Logic — risk comparison.** Four simulations and steady states are computed: **Full (100%)**, **Trustees (the registry's payable share from the cut year; 83% from 2034 in the 2026 report)**, **Custom/Chosen**, and **None (0%)**. The risk panel tabulates, for 100% / Trustees' share / 0%: household Social Security, after‑tax income, and the age savings last; and computes a takeaway:
 
 ```js
 ssShareOfIncome = sFull.ssHouse / sFull.gross
@@ -811,7 +811,7 @@ Using the shipped defaults (both spouses 45; incomes $90k and $75k; savings $300
 2. **Pre‑65 bump** (U.S. national basis): per‑person premium = ($2,450 − $1,000)/2 = $725/mo; with both under 65 → +$17,400/yr. So the **need before 65 ≈ $66,900**, before the live‑in saving.
 3. **Klagenfurt live‑in** saving ≈ $19,800 − ($324,000 × 1.2%) ≈ **+$15,900/yr**, applied from receipt; it pulls the pre‑65 need down to ≈ **$50,988** and the post‑65 need to ≈ **$33,588**.
 4. **Texas rental** ≈ $790,000 × 3.5% ≈ **$27,650/yr** of income from receipt, covering most of the need so portfolio draws stay small.
-5. **Social Security** at 81% from 2034 trims household benefits ~19% versus full funding; the risk panel shows the plan stays on track and that even a 0% scenario leaves savings lasting beyond 95 — because the pension, rental, and savings carry the load.
+5. **Social Security** at the Trustees' share (83% from 2034 in the 2026 report) trims household benefits about 17% versus full funding; the risk panel shows the plan stays on track and that even a 0% scenario leaves savings lasting beyond 95 — because the pension, rental, and savings carry the load.
 
 This illustrates the interaction the tool is designed to expose: the pre‑65 cliff raises the early draw, the inheritance choices reshape both income and need, and the Social Security scenario stress‑tests the whole structure.
 

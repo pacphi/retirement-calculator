@@ -39,3 +39,32 @@ describe("Pension step — shared CompensationField/PensionResultBox regression 
     expect(screen.queryByText(/Reset to assumed \(spouse's income\)/)).not.toBeInTheDocument();
   });
 });
+
+describe("Pension step — what the pension buys after it starts (audit issue 3 / claim 5)", () => {
+  const note = () => screen.getByRole("note", { name: /cost-of-living adjustment/i });
+
+  it("says a Texas TRS pension never rises and shows what it buys after 20 years", () => {
+    setup({ pensionType: "txtrs", pensionAge: 62, ageB: 50, inflation: 0.025 });
+    expect(note()).toHaveTextContent(/No automatic increase/);
+    expect(note()).toHaveTextContent(/after 20 years it buys about 61%/);
+    expect(note()).toHaveTextContent(/The plan uses the shrinking amount/);
+  });
+
+  it("says a military pension keeps pace with prices", () => {
+    setup({ pensionType: "military", pensionAge: 45, ageB: 40, inflation: 0.025 });
+    expect(note()).toHaveTextContent(/Rises with prices every year/);
+    expect(note()).toHaveTextContent(/still buys as much after 20 years/);
+  });
+
+  it("uses the yearly increase typed into the generic pension box", () => {
+    setup({ pensionType: "generic", genericPensionMonthly: 2000, genericCola: 0, pensionAge: 62, ageB: 50, inflation: 0.025 });
+    expect(screen.getByLabelText(/Yearly increase \(COLA\)/)).toBeInTheDocument();
+    expect(note()).toHaveTextContent(/buys about 61%/);
+  });
+
+  it("describes NYSTRS early retirement by the 6.5% rule, not the old anchors", () => {
+    setup({ pensionType: "nystrs" });
+    expect(screen.getByText(/6\.5% for each year early/)).toBeInTheDocument();
+    expect(screen.queryByText(/73%/)).not.toBeInTheDocument();
+  });
+});

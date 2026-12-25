@@ -1,9 +1,20 @@
 {
- "dataVersion": "2026.1",
+ "dataVersion": "2026.2",
  "baseYear": 2026,
  "released": "2026-12-25",
- "contentHash": "6fc0a5ef99b9",
+ "contentHash": "e52bdc35fcdf",
  "sources": {
+  "aarp.state-social-security-tax": {
+   "publisher": "AARP",
+   "name": "Which states tax Social Security benefits",
+   "kind": "web-page",
+   "url": "https://www.aarp.org/social-security/faq/which-states-do-not-tax-benefits/",
+   "tier": "C",
+   "cadence": "yearly",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
   "army.retired-pay": {
    "publisher": "US Army",
    "name": "Retired pay benefit fact sheet",
@@ -48,6 +59,17 @@
    "checked": null,
    "attribution": null
   },
+  "calpers.cola": {
+   "publisher": "CalPERS",
+   "name": "Cost-of-living adjustment (COLA)",
+   "kind": "web-page",
+   "url": "https://calpers.ca.gov/retirees/cost-of-living/cola",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
   "calstrs.age-factor": {
    "publisher": "CalSTRS",
    "name": "The Age Factor",
@@ -57,6 +79,28 @@
    "cadence": "on-law-change",
    "status": "documented",
    "checked": null,
+   "attribution": null
+  },
+  "calstrs.inflation-protection": {
+   "publisher": "CalSTRS",
+   "name": "Inflation protection",
+   "kind": "web-page",
+   "url": "https://calstrs.com/inflation-protection",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "calstrs.social-security": {
+   "publisher": "CalSTRS",
+   "name": "Social Security: what you need to know",
+   "kind": "web-page",
+   "url": "https://www.calstrs.com/social-security-what-you-need-to-know",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "carescout.cost-of-care": {
@@ -112,6 +156,17 @@
    "cadence": "yearly",
    "status": "documented",
    "checked": null,
+   "attribution": null
+  },
+  "dod.retired-pay-cola": {
+   "publisher": "US Department of Defense",
+   "name": "Military retired pay and COLA",
+   "kind": "web-page",
+   "url": "https://militarypay.defense.gov/Pay/Retirement/calc",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "eurostat.price-level-indices": {
@@ -246,6 +301,17 @@
    "checked": null,
    "attribution": null
   },
+  "ms-dor.general-information": {
+   "publisher": "Mississippi Department of Revenue",
+   "name": "Individual income tax: general information",
+   "kind": "web-page",
+   "url": "https://www.dor.ms.gov/general-information",
+   "tier": "C",
+   "cadence": "yearly",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
   "nber.taxsim": {
    "publisher": "National Bureau of Economic Research",
    "name": "Internet TAXSIM",
@@ -268,6 +334,17 @@
    "checked": "2026-12-25",
    "attribution": null
   },
+  "nystrs.cola": {
+   "publisher": "NYSTRS",
+   "name": "Cost-of-living adjustment",
+   "kind": "web-page",
+   "url": "https://nystrs.org/Retirees/Cost-of-Living-Adjustment",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
   "nystrs.tier6": {
    "publisher": "NYSTRS",
    "name": "Tier 6 overview",
@@ -277,6 +354,17 @@
    "cadence": "on-law-change",
    "status": "documented",
    "checked": null,
+   "attribution": null
+  },
+  "nystrs.tier6-early-retirement": {
+   "publisher": "NYSTRS",
+   "name": "Tier 6 early-retirement reduction and the 2026 law change",
+   "kind": "web-page",
+   "url": "https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "opm.fers": {
@@ -290,6 +378,17 @@
    "checked": null,
    "attribution": null
   },
+  "opm.fers-cola": {
+   "publisher": "OPM",
+   "name": "How the cost-of-living adjustment is determined",
+   "kind": "web-page",
+   "url": "https://opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
   "policyengine.us": {
    "publisher": "PolicyEngine",
    "name": "PolicyEngine US (open-source tax and benefit model)",
@@ -299,6 +398,17 @@
    "cadence": "ad-hoc",
    "status": "documented",
    "checked": null,
+   "attribution": null
+  },
+  "portugal-gov.minimum-wage": {
+   "publisher": "Government of Portugal",
+   "name": "Minimum wage announcement for 2026",
+   "kind": "web-page",
+   "url": "https://portugal.gov.pt/en/gc25/communication/news/government-increases-minimum-wage-to-920-euros-in-2026",
+   "tier": "C",
+   "cadence": "yearly",
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "ppd.public-plans-data": {
@@ -413,13 +523,13 @@
   },
   "ssa.trustees-report": {
    "publisher": "SSA",
-   "name": "Social Security Trustees report",
+   "name": "Social Security Trustees report (summary of the annual reports)",
    "kind": "web-page",
-   "url": "https://www.ssa.gov/news/en/press/releases/2025-06-18.html",
+   "url": "https://www.ssa.gov/oact/TRSUM/",
    "tier": "B",
    "cadence": "yearly",
-   "status": "documented",
-   "checked": null,
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "ssa.wage-base": {
@@ -433,6 +543,17 @@
    "checked": null,
    "attribution": null
   },
+  "strs-ohio.cola": {
+   "publisher": "STRS Ohio",
+   "name": "Why there is no repeating COLA (newsroom update, 2024)",
+   "kind": "web-page",
+   "url": "https://strsoh.org/newsroom/2024/strs-ohio-update-from-acting-executive-director-lynn-hoover-4.html",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
   "strs-ohio.eligibility": {
    "publisher": "STRS Ohio",
    "name": "Eligibility requirements",
@@ -442,6 +563,17 @@
    "cadence": "on-law-change",
    "status": "documented",
    "checked": null,
+   "attribution": null
+  },
+  "strs-ohio.social-security": {
+   "publisher": "STRS Ohio",
+   "name": "Social Security and your pension",
+   "kind": "web-page",
+   "url": "https://strsoh.org/resources/newsroom/2024/social-security-and-your-pension.html",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "taxfoundation.property-tax": {
@@ -488,6 +620,17 @@
    "checked": null,
    "attribution": null
   },
+  "tx-trs.benefit-enhancements": {
+   "publisher": "Texas TRS",
+   "name": "Benefit enhancements FAQs",
+   "kind": "web-page",
+   "url": "https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
   "tx-trs.eligibility": {
    "publisher": "Texas TRS",
    "name": "Retirement eligibility requirements",
@@ -499,6 +642,17 @@
    "checked": null,
    "attribution": null
   },
+  "tx-trs.social-security": {
+   "publisher": "Texas TRS",
+   "name": "New hire information (Social Security participation)",
+   "kind": "web-page",
+   "url": "https://www.trs.texas.gov/learning-resources/life-and-job-changes/job-changes/new-hire",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
   "wa-drs.admin-factors": {
    "publisher": "Washington DRS",
    "name": "Administrative factors (early-retirement and survivor option tables)",
@@ -508,6 +662,17 @@
    "cadence": "yearly",
    "status": "documented",
    "checked": "2026-07-09",
+   "attribution": null
+  },
+  "wa-drs.cola": {
+   "publisher": "Washington DRS",
+   "name": "Cost-of-living adjustments (COLA)",
+   "kind": "web-page",
+   "url": "https://www.drs.wa.gov/life/retired/cola/",
+   "tier": "C",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   }
  },
@@ -1531,6 +1696,28 @@
     ]
    ]
   },
+  "model.ss.job_covered_by_default": {
+   "label": "Starting answer to 'Does this job pay into Social Security?' for jobs not flagged otherwise",
+   "unit": "yes or no",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": null,
+   "source": null,
+   "rationale": "Most US jobs pay into Social Security. Plans known not to (CalSTRS, Texas TRS, STRS Ohio) are flagged one by one in data/params/pensions. Coverage under CalPERS and some other public plans varies by employer and was not checked, so the user is asked.",
+   "notes": null,
+   "bounds": null,
+   "file": "params/model/assumptions.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     true
+    ]
+   ]
+  },
   "model.stress.early_drop": {
    "label": "Market drop applied in the first retirement years of the stress test",
    "unit": "rate",
@@ -1638,6 +1825,38 @@
       "65": 0.023,
       "66": 0.024,
       "67": 0.025
+     }
+    ]
+   ]
+  },
+  "pension.calpers.cola": {
+   "label": "CalPERS: yearly cost-of-living adjustment after retirement",
+   "unit": "rule",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "cadence": "on-law-change",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "calpers.cola",
+    "publisher": "CalPERS",
+    "title": "Cost-of-living adjustment (COLA)",
+    "url": "https://calpers.ca.gov/retirees/cost-of-living/cola"
+   },
+   "rationale": null,
+   "notes": "2% is what most state and all school agencies contract for. A public agency may contract for 3%, 4% or 5%; that is not modeled, so change cap if your employer's contract differs. CalPERS compares cumulative inflation with the cumulative contract rate; with one inflation rate for every year that equals the smaller of the two each year. Not modeled: the purchasing power protection allowance. firstYear is the number of whole years after the pension starts when the first adjustment shows up; the model steps once a year, so timing inside a year is approximate.",
+   "bounds": null,
+   "file": "params/pensions/calpers.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "type": "compound",
+      "cap": 0.02,
+      "firstYear": 2,
+      "summary": "Rises with prices, up to 2% a year for most members, starting the second year after you retire."
      }
     ]
    ]
@@ -1777,6 +1996,101 @@
     ]
    ]
   },
+  "pension.calstrs.cola": {
+   "label": "CalSTRS: yearly cost-of-living adjustment after retirement",
+   "unit": "rule",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "cadence": "on-law-change",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "calstrs.inflation-protection",
+    "publisher": "CalSTRS",
+    "title": "Inflation protection",
+    "url": "https://calstrs.com/inflation-protection"
+   },
+   "rationale": null,
+   "notes": "The 85% purchasing-power payments are not guaranteed; CalSTRS pays them only while funds are available. Set purchasingPowerFloor to null to model the pension without them. The model measures purchasing power with the plan's inflation input, not the California price index CalSTRS uses. firstYear is the number of whole years after the pension starts when the first adjustment shows up; the model steps once a year, so timing inside a year is approximate.",
+   "bounds": null,
+   "file": "params/pensions/calstrs.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "type": "simple",
+      "fixedRate": 0.02,
+      "purchasingPowerFloor": 0.85,
+      "firstYear": 1,
+      "summary": "Adds 2% of your starting benefit each year (not compounded). Extra payments keep it from buying less than 85% of what it first bought, as long as CalSTRS has the funds."
+     }
+    ]
+   ]
+  },
+  "pension.calstrs.social_security_covered": {
+   "label": "CalSTRS: does this job pay into Social Security?",
+   "unit": "yes or no",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "cadence": "on-law-change",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "calstrs.social-security",
+    "publisher": "CalSTRS",
+    "title": "Social Security: what you need to know",
+    "url": "https://www.calstrs.com/social-security-what-you-need-to-know"
+   },
+   "rationale": null,
+   "notes": "Used as the starting answer to the question in the app; the user can change it. Earnings from other jobs that did pay in still count, which is why an SSA statement figure is asked for.",
+   "bounds": null,
+   "file": "params/pensions/calstrs.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     false
+    ]
+   ]
+  },
+  "pension.fers.cola": {
+   "label": "FERS: yearly cost-of-living adjustment after retirement",
+   "unit": "rule",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "cadence": "on-law-change",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "opm.fers-cola",
+    "publisher": "OPM",
+    "title": "How the cost-of-living adjustment is determined",
+    "url": "https://opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined"
+   },
+   "rationale": null,
+   "notes": "Not modeled: COLAs paid before 62 on disability, survivor and special-provision retirements.",
+   "bounds": null,
+   "file": "params/pensions/fers.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "type": "fers",
+      "startAge": 62,
+      "fullUpTo": 0.02,
+      "flatUpTo": 0.03,
+      "flatRate": 0.02,
+      "reduction": 0.01,
+      "summary": "No increase before 62. After that: the full rise in prices up to 2%, 2% when prices rise 2% to 3%, and one point less than prices above 3%."
+     }
+    ]
+   ]
+  },
   "pension.fers.enhanced_multiplier": {
    "label": "FERS: Pension earned per year at 62 or older with 20 or more years",
    "unit": "rate",
@@ -1858,6 +2172,56 @@
     ]
    ]
   },
+  "pension.generic.cola": {
+   "label": "Other pension: yearly cost-of-living adjustment after retirement",
+   "unit": "rule",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": null,
+   "source": null,
+   "rationale": "The rule of an unlisted pension is unknown, so the user enters the yearly increase and the model applies it, compounding. If nothing is entered the pension is assumed to keep pace with prices, as the app did before this rule existed.",
+   "notes": null,
+   "bounds": null,
+   "file": "params/pensions/generic.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "type": "user",
+      "summary": "Uses the yearly increase you enter. Enter 0 if your plan has none."
+     }
+    ]
+   ]
+  },
+  "pension.generic.cola_default": {
+   "label": "Other pension: yearly increase pre-filled in the box",
+   "unit": "percent a year",
+   "tier": "D",
+   "confidence": "assumption",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": null,
+   "source": null,
+   "rationale": "Pre-filled at 0 because a pension with no automatic increase is the safer thing to assume until the user says otherwise. The December 2026 audit cites one survey that found automatic increases in 4% of private plans. Public plans often do have one, so the box asks the user to check.",
+   "notes": null,
+   "bounds": {
+    "min": 0,
+    "max": 10
+   },
+   "file": "params/pensions/generic.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     0
+    ]
+   ]
+  },
   "pension.military.brs_multiplier": {
    "label": "Military: Blended Retirement System share per year",
    "unit": "rate",
@@ -1882,6 +2246,36 @@
     [
      "2026-01-01",
      0.02
+    ]
+   ]
+  },
+  "pension.military.cola": {
+   "label": "Military (High-3 and Blended Retirement System): yearly cost-of-living adjustment after retirement",
+   "unit": "rule",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "cadence": "on-law-change",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "dod.retired-pay-cola",
+    "publisher": "US Department of Defense",
+    "title": "Military retired pay and COLA",
+    "url": "https://militarypay.defense.gov/Pay/Retirement/calc"
+   },
+   "rationale": null,
+   "notes": "Not modeled: the reduced COLA for members who took the Career Status Bonus (REDUX), and the smaller first-year adjustment.",
+   "bounds": null,
+   "file": "params/pensions/military.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "type": "full",
+      "summary": "Rises with prices every year."
+     }
     ]
    ]
   },
@@ -1966,34 +2360,74 @@
     ]
    ]
   },
-  "pension.nystrs.early_retirement_anchors": {
-   "label": "NYSTRS Tier 6: Share of pension paid at early retirement ages",
-   "unit": "factor by age",
+  "pension.nystrs.cola": {
+   "label": "NYSTRS: yearly cost-of-living adjustment after retirement",
+   "unit": "rule",
    "tier": "C",
    "confidence": "plan-rule",
    "indexation": "n/a",
    "cadence": "on-law-change",
    "nextExpected": null,
-   "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
    "source": {
-    "id": "nystrs.tier6",
+    "id": "nystrs.cola",
     "publisher": "NYSTRS",
-    "title": "Tier 6 overview",
-    "url": "https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf"
+    "title": "Cost-of-living adjustment",
+    "url": "https://nystrs.org/Retirees/Cost-of-Living-Adjustment"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "Simplified: the percentage is not rounded up to the nearest tenth; each year's increase is a fixed dollar amount added to the benefit; the $18,000 is treated as dollars of the year the pension starts. Disability and survivor eligibility are not modeled.",
    "bounds": null,
    "file": "params/pensions/nystrs.yaml",
    "values": [
     [
      "2026-01-01",
      {
-      "55": 0.73,
-      "61": 0.94,
-      "63": 1
+      "type": "simple",
+      "share": 0.5,
+      "floor": 0.01,
+      "cap": 0.03,
+      "baseLimit": 18000,
+      "eligibility": [
+       {
+        "minAge": 62,
+        "minYearsRetired": 5
+       },
+       {
+        "minAge": 55,
+        "minYearsRetired": 10
+       }
+      ],
+      "summary": "Half of the rise in prices (at least 1%, at most 3%), on the first $18,000 of your pension only, once you are 62 and retired five years."
      }
+    ]
+   ]
+  },
+  "pension.nystrs.early_reduction_per_year": {
+   "label": "NYSTRS Tier 6: Pension reduction for each year retired before the unreduced age",
+   "unit": "rate",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "cadence": "on-law-change",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "nystrs.tier6-early-retirement",
+    "publisher": "NYSTRS",
+    "title": "Tier 6 early-retirement reduction and the 2026 law change",
+    "url": "https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/"
+   },
+   "rationale": null,
+   "notes": "Replaces two age points (73% at 55, 94% at 61) that did not match the published rule: 6.5% a year before 63 gives 48% at 55 and 87% at 61. The model prorates by month. For a member with 30 or more years who retires before 58, the model still measures the reduction from age 63; that case was not confirmed at the source.",
+   "bounds": null,
+   "file": "params/pensions/nystrs.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     0.065
     ]
    ]
   },
@@ -2164,6 +2598,36 @@
     ]
    ]
   },
+  "pension.ohio-strs.cola": {
+   "label": "STRS Ohio: yearly cost-of-living adjustment after retirement",
+   "unit": "rule",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "cadence": "on-law-change",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "strs-ohio.cola",
+    "publisher": "STRS Ohio",
+    "title": "Why there is no repeating COLA (newsroom update, 2024)",
+    "url": "https://strsoh.org/newsroom/2024/strs-ohio-update-from-acting-executive-director-lynn-hoover-4.html"
+   },
+   "rationale": null,
+   "notes": "The board may grant an increase in any year, so treating the pension as never rising is the cautious reading. Increases the board grants are not modeled.",
+   "bounds": null,
+   "file": "params/pensions/ohio-strs.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "type": "none",
+      "summary": "No automatic increase. The board decides year by year; it granted 3% for fiscal 2023 and 1% for fiscal 2024."
+     }
+    ]
+   ]
+  },
   "pension.ohio-strs.multiplier": {
    "label": "STRS Ohio: Pension earned per year of service",
    "unit": "rate",
@@ -2188,6 +2652,33 @@
     [
      "2026-01-01",
      0.022
+    ]
+   ]
+  },
+  "pension.ohio-strs.social_security_covered": {
+   "label": "STRS Ohio: does this job pay into Social Security?",
+   "unit": "yes or no",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "cadence": "on-law-change",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "strs-ohio.social-security",
+    "publisher": "STRS Ohio",
+    "title": "Social Security and your pension",
+    "url": "https://strsoh.org/resources/newsroom/2024/social-security-and-your-pension.html"
+   },
+   "rationale": null,
+   "notes": "Used as the starting answer to the question in the app; the user can change it.",
+   "bounds": null,
+   "file": "params/pensions/ohio-strs.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     false
     ]
    ]
   },
@@ -2269,6 +2760,36 @@
     [
      "2026-01-01",
      5
+    ]
+   ]
+  },
+  "pension.tx-trs.cola": {
+   "label": "Texas TRS: yearly cost-of-living adjustment after retirement",
+   "unit": "rule",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "cadence": "on-law-change",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "tx-trs.benefit-enhancements",
+    "publisher": "Texas TRS",
+    "title": "Benefit enhancements FAQs",
+    "url": "https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx"
+   },
+   "rationale": null,
+   "notes": "One-time increases passed by the legislature are not modeled.",
+   "bounds": null,
+   "file": "params/pensions/tx-trs.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "type": "none",
+      "summary": "No automatic increase. A raise needs a new state law."
+     }
     ]
    ]
   },
@@ -2512,6 +3033,65 @@
     [
      "2026-01-01",
      80
+    ]
+   ]
+  },
+  "pension.tx-trs.social_security_covered": {
+   "label": "Texas TRS: does this job pay into Social Security?",
+   "unit": "yes or no",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "cadence": "on-law-change",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "tx-trs.social-security",
+    "publisher": "Texas TRS",
+    "title": "New hire information (Social Security participation)",
+    "url": "https://www.trs.texas.gov/learning-resources/life-and-job-changes/job-changes/new-hire"
+   },
+   "rationale": null,
+   "notes": "Mixed: most districts do not pay in (TRS says about 96% of public-school employees do not), but some do. The app starts at 'no' and asks the user to confirm with their district.",
+   "bounds": null,
+   "file": "params/pensions/tx-trs.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     false
+    ]
+   ]
+  },
+  "pension.wa-drs.cola": {
+   "label": "Washington DRS (Plans 2 and 3): yearly cost-of-living adjustment after retirement",
+   "unit": "rule",
+   "tier": "C",
+   "confidence": "plan-rule",
+   "indexation": "n/a",
+   "cadence": "on-law-change",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "wa-drs.cola",
+    "publisher": "Washington DRS",
+    "title": "Cost-of-living adjustments (COLA)",
+    "url": "https://www.drs.wa.gov/life/retired/cola/"
+   },
+   "rationale": null,
+   "notes": "Inflation above 3% in a year is banked and can be paid in a later, lower-inflation year. The model uses one inflation rate for every year, so the bank never comes into play: at 3% or less the pension keeps pace with prices, above 3% it loses the difference each year. The model uses the plan's national inflation input, not Seattle-area prices. Plan 1 has different rules and is not modeled. firstYear is the number of whole years after the pension starts when the first adjustment shows up; the model steps once a year, so timing inside a year is approximate.",
+   "bounds": null,
+   "file": "params/pensions/wa-drs.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     {
+      "type": "compound",
+      "cap": 0.03,
+      "firstYear": 1,
+      "summary": "Rises with Seattle-area prices each July, up to 3% a year, once you have been retired a full year."
+     }
     ]
    ]
   },
@@ -4161,7 +4741,7 @@
    "lastVerified": null,
    "source": null,
    "rationale": "Planning-grade basket for a couple. Sources are listed in docs/sources.md (sections 11 to 13, 17 and 23); basket vintage not recorded.",
-   "notes": null,
+   "notes": "Visa figure corrected December 2026: the earlier EUR10,440 was the 2025 amount. Source for the minimum wage: https://portugal.gov.pt/en/gc25/communication/news/government-increases-minimum-wage-to-920-euros-in-2026. The cost basket itself was not re-checked.",
    "bounds": null,
    "file": "params/places/portugal.yaml",
    "values": [
@@ -4185,7 +4765,7 @@
       },
       "vat": "23%",
       "incomeTax": "Worldwide; old NHR break closed in 2024",
-      "note": "Figures are Porto/Algarve-style; central Lisbon runs higher. D7 visa needs about EUR10,440/yr."
+      "note": "Figures are Porto/Algarve-style; central Lisbon runs higher. D7 visa needs about EUR11,040/yr (12 times the 2026 minimum wage of EUR920 a month)."
      }
     ]
    ]
@@ -5907,24 +6487,84 @@
     ]
    ]
   },
-  "us.ss.trust_fund.payable_share": {
-   "label": "Share of scheduled benefits payable after the trust funds run short",
+  "us.ss.trust_fund.oasi_payable_share": {
+   "label": "Share of scheduled benefits payable after the retirement (OASI) fund alone runs short",
    "unit": "share",
    "tier": "B",
    "confidence": "official",
    "indexation": "n/a",
    "cadence": "yearly",
-   "nextExpected": "2026-06-30",
-   "reviewBy": "2026-07-31",
-   "lastVerified": null,
+   "nextExpected": "2027-06-30",
+   "reviewBy": "2027-07-31",
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "ssa.trustees-report",
     "publisher": "SSA",
-    "title": "2025 Trustees report press release",
-    "url": "https://www.ssa.gov/news/en/press/releases/2025-06-18.html"
+    "title": "Summary of the 2026 annual reports",
+    "url": "https://www.ssa.gov/oact/TRSUM/"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "The retirement fund on its own, which is what current law provides for.",
+   "bounds": {
+    "min": 0.5,
+    "max": 1
+   },
+   "file": "params/us/social-security.yaml",
+   "values": [
+    [
+     "2026-06-09",
+     0.78
+    ]
+   ]
+  },
+  "us.ss.trust_fund.oasi_shortfall_year": {
+   "label": "First full year of reduced benefits if the retirement (OASI) fund runs short",
+   "unit": "year",
+   "tier": "B",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": "2027-06-30",
+   "reviewBy": "2027-07-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "ssa.trustees-report",
+    "publisher": "SSA",
+    "title": "Summary of the 2026 annual reports",
+    "url": "https://www.ssa.gov/oact/TRSUM/"
+   },
+   "rationale": null,
+   "notes": "The 2026 report projects the retirement fund's reserves run out in the fourth quarter of 2032 (Q4 2032). The model starts the cut in 2033, the first full year.",
+   "bounds": {
+    "min": 2026,
+    "max": 2060
+   },
+   "file": "params/us/social-security.yaml",
+   "values": [
+    [
+     "2026-06-09",
+     2033
+    ]
+   ]
+  },
+  "us.ss.trust_fund.payable_share": {
+   "label": "Share of scheduled benefits payable after the combined trust funds run short",
+   "unit": "share",
+   "tier": "B",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": "2027-06-30",
+   "reviewBy": "2027-07-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "ssa.trustees-report",
+    "publisher": "SSA",
+    "title": "Summary of the 2026 annual reports",
+    "url": "https://www.ssa.gov/oact/TRSUM/"
+   },
+   "rationale": null,
+   "notes": "Combined retirement and disability funds. By law the two funds cannot be combined; the Trustees show the combined figure as a summary. The 2025 value came from the 2025 press release.",
    "bounds": {
     "min": 0.5,
     "max": 1
@@ -5934,27 +6574,31 @@
     [
      "2025-06-18",
      0.81
+    ],
+    [
+     "2026-06-09",
+     0.83
     ]
    ]
   },
   "us.ss.trust_fund.shortfall_year": {
-   "label": "First year benefits are projected to be cut",
+   "label": "First year benefits are projected to be cut (combined trust funds)",
    "unit": "year",
    "tier": "B",
    "confidence": "official",
    "indexation": "n/a",
    "cadence": "yearly",
-   "nextExpected": "2026-06-30",
-   "reviewBy": "2026-07-31",
-   "lastVerified": null,
+   "nextExpected": "2027-06-30",
+   "reviewBy": "2027-07-31",
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "ssa.trustees-report",
     "publisher": "SSA",
-    "title": "2025 Trustees report press release",
-    "url": "https://www.ssa.gov/news/en/press/releases/2025-06-18.html"
+    "title": "Summary of the 2026 annual reports",
+    "url": "https://www.ssa.gov/oact/TRSUM/"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "The 2026 report projects the combined reserves run out in the third quarter of 2034. The model applies the cut to all of 2034.",
    "bounds": {
     "min": 2026,
     "max": 2060
@@ -5963,6 +6607,10 @@
    "values": [
     [
      "2025-06-18",
+     2034
+    ],
+    [
+     "2026-06-09",
      2034
     ]
    ]
@@ -6050,7 +6698,7 @@
     "url": "https://taxfoundation.org/data/all/state/property-taxes-by-state-county/"
    },
    "rationale": "One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries listed in docs/sources.md section 18.",
-   "notes": null,
+   "notes": "Corrected December 2026: Coloradans 65 or older can deduct all of their federally taxed Social Security (ssExemptFromAge: 65), read at AARP's state list, a secondary source. Before that this profile taxed everyone's benefits. Not modeled: the partial deduction for people under 65, and the pension figure and tax rate, which were not re-checked.",
    "bounds": null,
    "file": "params/us/state-tax.yaml",
    "values": [
@@ -6063,7 +6711,8 @@
       "pensionExclusion": 24000,
       "taxesTradWithdrawal": true,
       "retireRate": 0.044,
-      "propertyTaxRate": 0.0049
+      "propertyTaxRate": 0.0049,
+      "ssExemptFromAge": 65
      }
     ]
    ]
@@ -6233,12 +6882,12 @@
     "url": "https://taxfoundation.org/data/all/state/property-taxes-by-state-county/"
    },
    "rationale": "One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries listed in docs/sources.md section 18.",
-   "notes": null,
+   "notes": "The income tax rate fell from 4.4% (2025) to 4% for 2026, read at the Mississippi Department of Revenue (https://www.dor.ms.gov/general-information) in the December 2026 audit. The other fields were not re-checked.",
    "bounds": null,
    "file": "params/us/state-tax.yaml",
    "values": [
     [
-     "2026-01-01",
+     "2025-01-01",
      {
       "name": "Mississippi",
       "wageRate": 0.044,
@@ -6246,6 +6895,18 @@
       "pensionExclusion": "full",
       "taxesTradWithdrawal": false,
       "retireRate": 0.044,
+      "propertyTaxRate": 0.0079
+     }
+    ],
+    [
+     "2026-01-01",
+     {
+      "name": "Mississippi",
+      "wageRate": 0.04,
+      "taxesSS": false,
+      "pensionExclusion": "full",
+      "taxesTradWithdrawal": false,
+      "retireRate": 0.04,
       "propertyTaxRate": 0.0079
      }
     ]

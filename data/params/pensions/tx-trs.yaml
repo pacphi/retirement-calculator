@@ -1,7 +1,6 @@
 # Teacher Retirement System of Texas (current tier).
 # Field reference: data/README.md. Edit here, then run: pnpm data:build
 
-
 pension.tx-trs.multiplier:
   label: "Texas TRS: Pension earned per year of service"
   unit: rate
@@ -145,3 +144,38 @@ pension.tx-trs.long_service_floor_age:
     title: Retirement eligibility requirements
   values:
     2026-01-01: 50
+
+pension.tx-trs.cola:
+  label: "Texas TRS: yearly cost-of-living adjustment after retirement"
+  unit: rule
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: tx-trs.benefit-enhancements
+  notes: One-time increases passed by the legislature are not modeled.
+  values:
+    2026-01-01:
+      type: none
+      summary: No automatic increase. A raise needs a new state law.
+
+pension.tx-trs.social_security_covered:
+  label: "Texas TRS: does this job pay into Social Security?"
+  unit: yes or no
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: tx-trs.social-security
+  notes: "Mixed: most districts do not pay in (TRS says about 96% of public-school employees do not), but some do. The app starts at
+    'no' and asks the user to confirm with their district."
+  values:
+    2026-01-01: false

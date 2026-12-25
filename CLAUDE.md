@@ -35,7 +35,13 @@ The app is still planning-grade, not advice-grade. Keep the in-app disclaimer an
 - Use one federal tax engine for both annual depletion and headline income.
 - Treat spending needs as after-tax spending.
 - Spending need defaults to income × targetPct (+ pre-65 healthcare bump). An opt-in "location" basis instead derives it from the selected location's cost-of-living basket × lifestyle %, with healthcare applied by age and a single/survivor scale (`SINGLE_COST_FACTOR`). One location applies for the whole horizon — relocation is not modeled.
-- Apply age-65 deductions only to filers who are actually 65+ in the modeled year.
+- Apply age-65 deductions only to filers who are actually 65+ in the modeled year. The temporary $6,000 senior deduction phases out per eligible person (each person's $6,000 loses 6% of income over the start), not once on the couple's total.
+- The engine works in today's dollars. A dollar figure the law does not index (registry `indexation: none`: the Social Security tax lines, the senior deduction and its phase-out start) shrinks by inflation each simulated year. `tax.js` reads the indexation from the registry (`realFactorFor`); never hard-code which figures erode. Callers that pass no year or no inflation get today's lines.
+- A pension is flat in today's dollars only if its plan pays a full cost-of-living adjustment. Each plan's rule is a registry record (`pension.<system>.cola`, exposed as `PENSION_COLA`) applied by `pensionRealFactor()` from the first payment. The generic pension uses the yearly increase the user enters. Never treat a pension as inflation-proof without a sourced rule.
+- A spousal Social Security benefit starts at the later of the spouse's own claim and the higher earner's claim.
+- The income-based Social Security estimate is $0 for a job that does not pay into Social Security (`ssJobCovered`; CalSTRS, Texas TRS and STRS Ohio start at "no"). A statement figure is always used as entered.
+- Social Security funding scenarios read the Trustees figures from the registry: `trustees` (combined funds) and `oasi` (retirement fund alone). Do not type a payable share or a year into UI text.
+- Rental income is part of the state or foreign residence tax base. A tax profile may exempt Social Security from a given age (`ssExemptFromAge`).
 - Prefer SSA statement inputs for Social Security. The income-based PIA estimate is only a fallback.
 - Spousal Social Security benefits cap at 50% of the worker PIA at FRA and do not receive delayed retirement credits.
 - Use current WA DRS early-retirement factors and service-year eligibility guards.

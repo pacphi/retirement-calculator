@@ -4,9 +4,9 @@
 
 These numbers are not facts. An **assumption** is a choice this project made. An **estimate** is derived or approximated. A **placeholder** stands in where no source was found. Each one says why it has the value it has. The app labels them so a user can tell a rule from a judgment call.
 
-Data version **2026.1**, base year **2026**, released 2026-12-25.
+Data version **2026.2**, base year **2026**, released 2026-12-25.
 
-15 assumptions, 67 estimates, 0 placeholders, out of 164 parameters.
+18 assumptions, 67 estimates, 0 placeholders, out of 180 parameters.
 
 ## Assumptions: choices this project made
 
@@ -26,7 +26,10 @@ Data version **2026.1**, base year **2026**, released 2026-12-25.
 | Smallest share of non-housing spending the plan will cut to<br>`model.spending.essential_floor` | `0.35` | A safety floor so savings from living in an owned home cannot push spending toward zero. No citation. | none | 2027-12-31 |
 | Cost of a one-person household as a share of a couple's<br>`model.spending.single_cost_factor` | `0.64` | Shared fixed costs do not halve. No citation; standard equivalence scales give 0.67 to 0.71. | none | 2027-12-31 |
 | Spending that eases with age: yearly decline, floor, and late-life upturn<br>`model.spending.smile` | `{"earlyDecline":0.01,"upturnAge":85,"lateUpturn":0.01,"floor":0.75}` | Simplified from research on how retirees' spending changes with age. | [Kitces](https://www.kitces.com/blog/estimating-changes-in-retirement-expenditures-and-the-retirement-spending-smile/) | 2027-12-31 |
+| Starting answer to 'Does this job pay into Social Security?' for jobs not flagged otherwise<br>`model.ss.job_covered_by_default` | `true` | Most US jobs pay into Social Security. Plans known not to (CalSTRS, Texas TRS, STRS Ohio) are flagged one by one in data/params/pensions. Coverage under CalPERS and some other public plans varies by employer and was not checked, so the user is asked. | none | 2027-12-31 |
 | Market drop applied in the first retirement years of the stress test<br>`model.stress.early_drop` | `-0.1` | Illustrates a bad start. Not a forecast. | none | 2027-12-31 |
+| Other pension: yearly cost-of-living adjustment after retirement<br>`pension.generic.cola` | `{"type":"user","summary":"Uses the yearly increase you enter. Enter 0 if your plan has none."}` | The rule of an unlisted pension is unknown, so the user enters the yearly increase and the model applies it, compounding. If nothing is entered the pension is assumed to keep pace with prices, as the app did before this rule existed. | none | 2027-12-31 |
+| Other pension: yearly increase pre-filled in the box<br>`pension.generic.cola_default` | `0` | Pre-filled at 0 because a pension with no automatic increase is the safer thing to assume until the user says otherwise. The December 2026 audit cites one survey that found automatic increases in 4% of private plans. Public plans often do have one, so the box asks the user to check. | none | 2027-12-31 |
 
 ## Estimates
 
@@ -84,7 +87,7 @@ Data version **2026.1**, base year **2026**, released 2026-12-25.
 | Vietnam: tax a US citizen pays as a resident, net of treaty and foreign tax credit<br>`place.vietnam.residence_tax` | table of 9 | One effective added rate stands in for the residence country's tax after treaty relief and the US foreign tax credit. It is an estimate, not a treaty article. | [US Treasury](https://home.treasury.gov/policy-issues/tax-policy/international-tax) | 2027-06-30 |
 | Places, in display order<br>`places.index` | list of 27 | Curated list of retirement destinations. | none | 2027-06-30 |
 | California: income and property tax profile<br>`us.state.ca.tax_profile` | table of 7 | One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries listed in docs/sources.md section 18. | [Tax Foundation](https://taxfoundation.org/data/all/state/property-taxes-by-state-county/) | 2027-01-31 |
-| Colorado: income and property tax profile<br>`us.state.co.tax_profile` | table of 7 | One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries listed in docs/sources.md section 18. | [Tax Foundation](https://taxfoundation.org/data/all/state/property-taxes-by-state-county/) | 2027-01-31 |
+| Colorado: income and property tax profile<br>`us.state.co.tax_profile` | table of 8 | One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries listed in docs/sources.md section 18. | [Tax Foundation](https://taxfoundation.org/data/all/state/property-taxes-by-state-county/) | 2027-01-31 |
 | Florida: income and property tax profile<br>`us.state.fl.tax_profile` | table of 7 | One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries listed in docs/sources.md section 18. | [Tax Foundation](https://taxfoundation.org/data/all/state/property-taxes-by-state-county/) | 2027-01-31 |
 | Illinois: income and property tax profile<br>`us.state.il.tax_profile` | table of 7 | One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries listed in docs/sources.md section 18. | [Tax Foundation](https://taxfoundation.org/data/all/state/property-taxes-by-state-county/) | 2027-01-31 |
 | States with a tax profile, in display order<br>`us.state.index` | list of 15 | One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries listed in docs/sources.md section 18. | [Tax Foundation](https://taxfoundation.org/data/all/state/property-taxes-by-state-county/) | 2027-01-31 |

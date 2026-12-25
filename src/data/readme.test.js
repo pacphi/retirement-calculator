@@ -15,7 +15,9 @@ describe("README claims", () => {
   });
 
   it("names every pension system in the registry", () => {
+    // "generic" holds the settings for a pension the user types in by hand; it is not a named system.
     const systems = new Set(listParamIds().filter((id) => id.startsWith("pension.")).map((id) => id.split(".")[1]));
+    systems.delete("generic");
     expect(systems.size).toBe(8);
     for (const name of ["Washington DRS", "FERS", "CalSTRS", "CalPERS", "Texas TRS", "NYSTRS", "Ohio STRS", "military"]) {
       expect(readme, name).toContain(name);

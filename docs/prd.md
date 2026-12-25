@@ -224,11 +224,11 @@ Each capability area below lists functional requirements (FR‑*) and, where use
 
 **Description.** Let the user model partial or zero Social Security funding and see the cascade.
 
-- **FR‑RISK‑01** — Provide a funding‑scenario control with three modes: **Congress acts (100%)**, **Trustees' projection (81%)**, and **Custom**.
+- **FR‑RISK‑01** — Provide a funding‑scenario control with four modes: **Congress acts (100%)**, **Trustees' projection** (the combined trust funds; 83% from 2034 in the 2026 report), **Retirement fund alone** (78% from 2033), and **Custom**. The shares and years are read from the parameter registry (`data/params/us/social-security.yaml`), never typed into code or UI text.
 - **FR‑RISK‑02** — In Custom mode, accept a "benefits payable" percentage (0–100%) and a "reduction starts" year.
 - **FR‑RISK‑03** — Apply the chosen haircut to Social Security benefits for all years on/after the start year, in both the steady‑state synthesis and the year‑by‑year simulation.
-- **FR‑RISK‑04** — Present a risk panel comparing **100% / 81% / 0%** scenarios on: household Social Security, total after‑tax income, and the age savings last.
-- **FR‑RISK‑05** — Compute and display a plain‑language takeaway: Social Security's share of income, the dollar impact of the 81% case, and whether the plan stays on track under each scenario.
+- **FR‑RISK‑04** — Present a risk panel comparing **100% / Trustees' share / 0%** scenarios on: household Social Security, total after‑tax income, and the age savings last.
+- **FR‑RISK‑05** — Compute and display a plain‑language takeaway: Social Security's share of income, the dollar impact of the Trustees' case, and whether the plan stays on track under each scenario.
 - **FR‑RISK‑06** — Indicate the active scenario near the headline result.
 
 ### 6.9 Inherited Real Estate Module
@@ -575,7 +575,7 @@ All constants are 2026 values. The companion Sources document links each to its 
 | --- | --- |
 | Federal tax | 2026 marginal brackets (Single and MFJ); standard deduction $16,100 / $32,200; age‑65 additional standard deduction; senior bonus deduction $6,000 (per eligible filer, 2025–2028) with MAGI phase‑out |
 | Social Security | PIA bend points $1,286 and $7,749; taxable wage cap $184,500; Full Retirement Age 67; early/delayed factors; benefit‑taxation provisional‑income thresholds ($25k/$34k single, $32k/$44k MFJ) |
-| SS solvency | Combined trust funds projected depletion ~2034 with ~81% of scheduled benefits payable (OASI alone ~2033, ~77%), declining over time, absent Congressional action |
+| SS solvency | 2026 Trustees report: combined trust funds run short in 2034 with 83% of scheduled benefits payable; the retirement (OASI) fund alone runs short in late 2032 with 78% payable, absent Congressional action. Values live in the registry and carry the report date. |
 | WA DRS pension | Plan 2 = 2%/yr, Plan 3 = 1%/yr; AFC = highest 60 consecutive months; full benefit at 65; early‑retirement factor table for 20–29 years; 5%/yr for 30+ years |
 | Withdrawal rate | 3.9% (Morningstar 2026 base), 4% (classic), 5.7% (flexible guardrails) |
 | Healthcare | Medicare 2026 Part B $202.90/mo each; couple Medicare‑era ≈ $900–1,150/mo; pre‑65 ACA couple ≈ $2,000–2,600/mo (benchmark Silver ~$1,400/person at 62–64); Medicare does not cover care abroad |

@@ -1,6 +1,7 @@
 import { C } from "../theme.js";
 import { Field, NumberInput, Select, Segmented, Section } from "../atoms/index.jsx";
-import { LOCATIONS, US_STATE_TAX } from "../../retirementData.js";
+import { LOCATIONS, RMD_PENALTY, RMD_START_AGE, TAX_YEAR, US_STATE_TAX } from "../../retirementData.js";
+import { rmdStartAge } from "../../calculatorCore.js";
 import { usd0 } from "../format.js";
 
 /**
@@ -130,7 +131,7 @@ export function Household({ s, set, deferredMode, onDeferredModeChange, incomeHH
       </div>
       <Field
         label={`Pre-tax 401(k)/IRA share of savings — ${Math.round(s.tradFrac*100)}%`}
-        hint="Portion of combined savings in pre-tax 401(k)/IRA/403(b). RMDs apply to this starting at age 75; the rest is treated as Roth/after-tax. The plan takes each RMD on schedule, so no penalty applies — a missed RMD is taxed at 25% (10% if fixed within 2 years).">
+        hint={`Portion of combined savings in pre-tax 401(k)/IRA/403(b). Required withdrawals (RMDs) from this money start at age ${rmdStartAge(TAX_YEAR - Math.max(Number(s.ageA) || 0, Number(s.ageB) || 0))} in this plan (${RMD_START_AGE.bornBefore1960} if born before 1960, ${RMD_START_AGE.born1960OrLater} if born in 1960 or later; the plan goes by the older spouse). The rest is treated as Roth/after-tax. The plan takes each RMD on schedule, so no penalty applies — a missed RMD is taxed at ${Math.round(RMD_PENALTY.rate*100)}% (${Math.round(RMD_PENALTY.correctedRate*100)}% if fixed within 2 years).`}>
         {deferredMode==="pct"
           ? <input type="range" min={0} max={100} step={10} value={s.tradFrac*100} onChange={(e)=>set("tradFrac")(Number(e.target.value)/100)} style={{ width:"100%", accentColor:C.brass }} />
           : <NumberInput value={Math.round(s.tradFrac*(Number(s.savings)||0))} prefix="$" min={0}

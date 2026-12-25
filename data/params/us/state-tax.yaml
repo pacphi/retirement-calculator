@@ -1,7 +1,6 @@
 # Planning-grade US state tax profiles. Rates are EFFECTIVE approximations, not statutory brackets.
 # Field reference: data/README.md. Edit here, then run: pnpm data:build
 
-
 us.state.index:
   label: States with a tax profile, in display order
   unit: list
@@ -260,14 +259,24 @@ us.state.ms.tax_profile:
     title: Property taxes by state and county
   rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
     listed in docs/sources.md section 18.
+  notes: The income tax rate fell from 4.4% (2025) to 4% for 2026, read at the Mississippi Department of Revenue
+    (https://www.dor.ms.gov/general-information) in the December 2026 audit. The other fields were not re-checked.
   values:
-    2026-01-01:
+    2025-01-01:
       name: Mississippi
       wageRate: 0.044
       taxesSS: false
       pensionExclusion: full
       taxesTradWithdrawal: false
       retireRate: 0.044
+      propertyTaxRate: 0.0079
+    2026-01-01:
+      name: Mississippi
+      wageRate: 0.04
+      taxesSS: false
+      pensionExclusion: full
+      taxesTradWithdrawal: false
+      retireRate: 0.04
       propertyTaxRate: 0.0079
 
 us.state.co.tax_profile:
@@ -285,6 +294,9 @@ us.state.co.tax_profile:
     title: Property taxes by state and county
   rationale: One effective rate per state stands in for the full bracket schedule. Retirement-income rules follow the state summaries
     listed in docs/sources.md section 18.
+  notes: "Corrected December 2026: Coloradans 65 or older can deduct all of their federally taxed Social Security (ssExemptFromAge:
+    65), read at AARP's state list, a secondary source. Before that this profile taxed everyone's benefits. Not modeled: the partial
+    deduction for people under 65, and the pension figure and tax rate, which were not re-checked."
   values:
     2026-01-01:
       name: Colorado
@@ -294,6 +306,7 @@ us.state.co.tax_profile:
       taxesTradWithdrawal: true
       retireRate: 0.044
       propertyTaxRate: 0.0049
+      ssExemptFromAge: 65
 
 us.state.ca.tax_profile:
   label: "California: income and property tax profile"

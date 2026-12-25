@@ -42,6 +42,8 @@ import {
   uniformLifetimeFactor,
   ownBenefitAtClaimMonthly,
   pensionERF,
+  pensionColaRule,
+  pensionRealFactor,
   resolveAfc,
   survivorOptionFactor,
   runMonteCarlo,
@@ -458,7 +460,9 @@ describe("DRS joint-survivor option pricing", () => {
     const { steady } = calculatePlan(makeDefaultPlan());
     // golden pin re-baselined for pension-location-data phase 2: DEFAULT_PLAN.pensionOn
     // flipped true→false (see defaultPlan.js and docs/research/pension-systems-data.md §1).
-    expect(Math.round(steady.net)).toBe(89021);
+    // Re-baselined for the December 2026 audit fixes; see src/defaultPlan.test.js for the
+    // two causes (fixed-dollar Social Security tax lines; 2026 Trustees report).
+    expect(Math.round(steady.net)).toBe(89381);
   });
 });
 
@@ -828,13 +832,12 @@ describe("numeric guards (mutation hardening)", () => {
     expect(nystrsPensionFactor(25)).toBeCloseTo(0.35 + 5 * 0.02, 6);
   });
 
-  it("nystrsEarlyRetirementFactor is 1 at/after 63, interpolates the sourced anchors below it", () => {
+  it("nystrsEarlyRetirementFactor is 1 at/after 63 and falls 6.5% for each year before it", () => {
     expect(nystrsEarlyRetirementFactor(63, 10)).toBe(1);
     expect(nystrsEarlyRetirementFactor(65, 10)).toBe(1);
-    expect(nystrsEarlyRetirementFactor(55, 10)).toBeCloseTo(0.73, 6);
-    expect(nystrsEarlyRetirementFactor(61, 10)).toBeCloseTo(0.94, 6);
-    // midpoint between the 61->0.94 and 63->1.0 anchors
-    expect(nystrsEarlyRetirementFactor(62, 10)).toBeCloseTo(0.97, 6);
+    expect(nystrsEarlyRetirementFactor(55, 10)).toBeCloseTo(0.48, 6);
+    expect(nystrsEarlyRetirementFactor(61, 10)).toBeCloseTo(0.87, 6);
+    expect(nystrsEarlyRetirementFactor(62, 10)).toBeCloseTo(0.935, 6);
     expect(nystrsEarlyRetirementFactor(58, 30)).toBe(1); // 30+ years unreduced at 58
   });
 
@@ -927,7 +930,11 @@ describe("numeric guards (mutation hardening)", () => {
     // confirm the pension is still flowing post-death, not silently zeroed by the DRS-only
     // survivor step-down logic (survPensionPct defaults to 0, which would zero it if applied).
     const afterDeath = sim.rows.find((r) => r.aB > 70);
-    expect(afterDeath.pens).toBeCloseTo(0.011 * 20 * 100000, 0);
+    // The benefit starts at 1.1% x 20 x $100,000. After 62 the FERS COLA pays 2% when prices
+    // rise 2.5% (the fixture's inflation), so by then it buys a little less than at the start.
+    const cola = pensionRealFactor(pensionColaRule("fers"), { yearsPaid: afterDeath.aB - 62, ageAtStart: 62, inflation: i.inflation });
+    expect(cola).toBeLessThan(1);
+    expect(afterDeath.pens).toBeCloseTo(0.011 * 20 * 100000 * cola, 0);
   });
 
   it("simulate computes a CalSTRS pension via the CalSTRS age-factor formula", () => {

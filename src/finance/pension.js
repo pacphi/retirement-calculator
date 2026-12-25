@@ -7,11 +7,13 @@ import {
   TX_TRS_MIN_EARLY_AGE, TX_TRS_MIN_YEARS, TX_TRS_LONG_SERVICE_YEARS,
   TX_TRS_LONG_SERVICE_REDUCTION_PER_YEAR, TX_TRS_LONG_SERVICE_FLOOR_AGE,
   NYSTRS_TIER6, NYSTRS_MIN_AGE, NYSTRS_MIN_YEARS, NYSTRS_UNREDUCED_AGE,
-  NYSTRS_LONG_SERVICE_UNREDUCED_AGE, NYSTRS_LONG_SERVICE_YEARS, NYSTRS_EARLY_RETIREMENT_ANCHORS,
+  NYSTRS_LONG_SERVICE_UNREDUCED_AGE, NYSTRS_LONG_SERVICE_YEARS, NYSTRS_EARLY_REDUCTION_PER_YEAR,
   OHIO_STRS_MULTIPLIER, OHIO_STRS_UNREDUCED_AGE, OHIO_STRS_UNREDUCED_MIN_YEARS,
   OHIO_STRS_UNREDUCED_LONG_SERVICE_YEARS,
   MILITARY_MIN_YEARS, MILITARY_HIGH3_BASE, MILITARY_HIGH3_PER_YEAR, MILITARY_BRS_MULTIPLIER,
+  PENSION_COLA,
 } from "../pensionData.js";
+import { DEFAULT_PENSION_TYPE } from "../retirementData.js";
 
 export const pensionERF = (ageRaw, years, plan = 2) => {
   const age = Math.floor(ageRaw); // DRS uses integer calendar ages; floor guard + lookup consistently
@@ -68,13 +70,9 @@ export const resolveAfc = (i) =>
   afcIsAuto(i) ? Number(i.incomeB) || 0 : Number(i.afc) || 0;
 
 // Generic defined-benefit fallback (docs/research/pension-systems-data.md §1) — for any employer
-// pension not specifically modeled. Modeled flat in real terms across the horizon, the same
-// convention this engine already uses for every other guaranteed-income source (DRS pension,
-// Social Security): the whole simulation runs in today's dollars, so a COLA assumption at or
-// above the plan's inflation rate is equivalent to "flat real" and needs no special handling. A
-// COLA meaningfully below inflation would erode in real terms over time — modeling that drift is
-// a future enhancement, not attempted here; `genericCola` is captured for user intent/UI display
-// but the engine currently treats the benefit as flat real regardless of its value.
+// pension not specifically modeled. The benefit is entered in today's dollars; what happens to
+// its buying power afterwards follows the yearly increase the user enters (`genericCola`, in
+// percent), applied by pensionRealFactor below. An increase equal to inflation keeps it flat.
 export const genericPensionAnnual = (monthlyBenefit) => (Number(monthlyBenefit) || 0) * 12;
 
 // FERS (Federal Employees Retirement System) accrual. Source: docs/research/pension-systems-data.md §2.
@@ -217,33 +215,16 @@ export const nystrsPensionFactor = (years) => {
   return NYSTRS_TIER6.over20Base + (y - 20) * NYSTRS_TIER6.over20PerYear;
 };
 
-// Linear interpolation between the sourced anchor points (see the NYSTRS_EARLY_RETIREMENT_ANCHORS
-// comment in retirementData.js) -- not a fabricated table, but an explicit approximation of the
-// published age-by-age reduction schedule pending a full transcription from the Tier 6 PDF.
+// Early retirement: the pension is reduced 6.5% for each year before the unreduced age (63),
+// prorated by month. Unreduced at 63, or at 58 with 30+ years of service.
+// 55 -> 48%, 61 -> 87%. A 30-year member who retires before 58 is still measured from 63 here;
+// that case was not confirmed at the source (see data/params/pensions/nystrs.yaml).
 export const nystrsEarlyRetirementFactor = (ageRaw, years) => {
-  const age = Math.floor(Number(ageRaw) || 0);
+  const age = Number(ageRaw) || 0;
   if (age >= NYSTRS_UNREDUCED_AGE) return 1;
   if ((Number(years) || 0) >= NYSTRS_LONG_SERVICE_YEARS && age >= NYSTRS_LONG_SERVICE_UNREDUCED_AGE) return 1;
-  const anchors = Object.keys(NYSTRS_EARLY_RETIREMENT_ANCHORS).map(Number).sort((a, b) => a - b);
-  const minAnchor = anchors[0];
-  const maxAnchor = anchors[anchors.length - 1];
-  if (age <= minAnchor) return NYSTRS_EARLY_RETIREMENT_ANCHORS[minAnchor];
-  for (let i = 0; i < anchors.length - 1; i++) {
-    const lo = anchors[i], hi = anchors[i + 1];
-    if (age >= lo && age <= hi) {
-      const loVal = NYSTRS_EARLY_RETIREMENT_ANCHORS[lo], hiVal = NYSTRS_EARLY_RETIREMENT_ANCHORS[hi];
-      return loVal + (hiVal - loVal) * (age - lo) / (hi - lo);
-    }
-  }
-  // Currently unreachable (the highest sourced anchor equals NYSTRS_UNREDUCED_AGE), but guards
-  // against a future data refresh moving one constant without the other: interpolate toward the
-  // unreduced factor (1.0) at NYSTRS_UNREDUCED_AGE instead of silently returning a full
-  // unreduced pension for an age that hasn't actually reached the unreduced threshold.
-  if (age > maxAnchor && age < NYSTRS_UNREDUCED_AGE) {
-    const maxVal = NYSTRS_EARLY_RETIREMENT_ANCHORS[maxAnchor];
-    return maxVal + (1 - maxVal) * (age - maxAnchor) / (NYSTRS_UNREDUCED_AGE - maxAnchor);
-  }
-  return 1;
+  const monthsEarly = Math.round((NYSTRS_UNREDUCED_AGE - age) * 12);
+  return Math.max(0, 1 - NYSTRS_EARLY_REDUCTION_PER_YEAR * (monthsEarly / 12));
 };
 
 export const nystrsEligible = (age, years) => (Number(age) || 0) >= NYSTRS_MIN_AGE && (Number(years) || 0) >= NYSTRS_MIN_YEARS;
@@ -292,3 +273,97 @@ export const militaryEligibilityNote = (years) =>
   militaryEligible(years)
     ? ""
     : `Military retired pay requires ${MILITARY_MIN_YEARS}+ years of service under either Legacy High-3 or the Blended Retirement System -- there is no partial pension below that cliff (a BRS member still keeps their vested TSP balance).`;
+
+// --- Cost-of-living adjustments: what a pension buys after it starts ---------------------------
+//
+// The engine works in today's dollars. A pension that rises exactly with prices stays flat in
+// that view; one that rises by less shrinks. Each plan's rule lives in the registry
+// (PENSION_COLA in pensionData.js). With one inflation rate for every year, each rule reduces
+// to a simple formula.
+
+const clampRate = (x, floor, cap) => Math.min(cap ?? Infinity, Math.max(floor ?? -Infinity, x));
+
+/** The COLA rule for a pensionType (absent or unknown type -> the WA DRS default). */
+export const pensionColaRule = (pensionType) => PENSION_COLA[pensionType || DEFAULT_PENSION_TYPE] ?? PENSION_COLA[DEFAULT_PENSION_TYPE];
+
+/**
+ * The yearly adjustment, as a decimal, that a rule pays when prices rise by `inflation`.
+ * For "compound" and "simple" rules: a fixed rate if the rule has one, else a share of
+ * inflation, held between the rule's floor and cap. For "fers": the three tiers.
+ */
+export function colaYearlyRate(rule, inflation) {
+  const pi = Math.max(0, Number(inflation) || 0);
+  if (!rule) return pi;
+  switch (rule.type) {
+    case "none": return 0;
+    case "fers":
+      if (pi <= rule.fullUpTo) return pi;
+      if (pi <= rule.flatUpTo) return rule.flatRate;
+      return pi - rule.reduction;
+    case "compound":
+    case "simple":
+      return clampRate(rule.fixedRate ?? pi * (rule.share ?? 1), rule.floor, rule.cap);
+    default: return pi; // "full"
+  }
+}
+
+/**
+ * What a pension buys, as a multiple of what it bought in its first year, `yearsPaid` whole
+ * years after it starts.
+ *
+ * @param {object} rule a PENSION_COLA entry
+ * @param {object} ctx
+ * @param {number} ctx.yearsPaid        whole years since the first payment (0 in the first year)
+ * @param {number} ctx.ageAtStart       the pension-holder's age in the first year of payments
+ * @param {number} ctx.inflation        the plan's inflation rate (0 or missing -> no change in prices)
+ * @param {number|null} [ctx.userCola]  "user" rules: the yearly increase the user typed, in percent;
+ *                                      null/blank keeps pace with prices (the pre-COLA behavior)
+ * @param {number} [ctx.startBenefit]   yearly benefit in today's dollars (needed for a baseLimit)
+ * @param {number} [ctx.yearsUntilStart] years from the base year to the first payment (baseLimit)
+ * @returns {number} 1 = same buying power as in the first year
+ */
+export function pensionRealFactor(rule, { yearsPaid, ageAtStart, inflation, userCola = null, startBenefit = 0, yearsUntilStart = 0 } = {}) {
+  const t = Math.max(0, Math.floor(Number(yearsPaid) || 0));
+  if (!rule || rule.type === "full" || t === 0) return 1;
+  const pi = Math.max(0, Number(inflation) || 0);
+  const prices = Math.pow(1 + pi, t); // how much prices have risen since the first payment
+  switch (rule.type) {
+    case "none":
+      return 1 / prices;
+    case "user": {
+      if (userCola == null || userCola === "") return 1;
+      const g = (Number(userCola) || 0) / 100;
+      return Math.pow(1 + g, t) / prices;
+    }
+    case "fers": {
+      // No COLA before `startAge`; the first one shows up the year after reaching it.
+      const n = Math.max(0, Math.min(t, (Number(ageAtStart) || 0) + t - rule.startAge));
+      return Math.pow(1 + colaYearlyRate(rule, pi), n) / prices;
+    }
+    case "compound": {
+      const n = Math.max(0, t - (rule.firstYear ?? 1) + 1);
+      return Math.pow(1 + colaYearlyRate(rule, pi), n) / prices;
+    }
+    case "simple": {
+      const first = rule.firstYear ?? 1;
+      const age0 = Number(ageAtStart) || 0;
+      let n = 0;
+      for (let k = first; k <= t; k++) {
+        const ok = !rule.eligibility
+          || rule.eligibility.some((e) => age0 + k >= (e.minAge ?? 0) && k >= (e.minYearsRetired ?? 0));
+        if (ok) n++;
+      }
+      // A `baseLimit` is a fixed dollar amount of the starting benefit, in the dollars of the
+      // year the pension starts. Only that part of the benefit earns the adjustment.
+      let baseShare = 1;
+      if (rule.baseLimit != null && startBenefit > 0) {
+        const startBenefitThen = startBenefit * Math.pow(1 + pi, Math.max(0, Number(yearsUntilStart) || 0));
+        baseShare = Math.min(1, rule.baseLimit / startBenefitThen);
+      }
+      const real = (1 + colaYearlyRate(rule, pi) * n * baseShare) / prices;
+      return rule.purchasingPowerFloor != null ? Math.max(real, rule.purchasingPowerFloor) : real;
+    }
+    default:
+      return 1;
+  }
+}

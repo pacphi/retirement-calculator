@@ -84,6 +84,9 @@ Where a fact has an authoritative origin (an IRS newsroom release, an SSA press 
 
 ## 5. Social Security — Trust-Fund Solvency (2025 Trustees)
 
+> **Current figures come from the 2026 report**, read on 25 December 2026: combined funds 83% payable from 2034; retirement (OASI) fund alone 78% payable, reserves running out in the fourth quarter of 2032. The values, their dates and the source record are in the parameter registry: see [docs/data/sources.md](data/sources.md) (`ssa.trustees-report`) and [docs/data/parameters.md](data/parameters.md). The 2025 links below are kept as history.
+
+- **[SSA — Summary of the 2026 annual reports](https://www.ssa.gov/oact/TRSUM/)** **(primary)** — OASI reserves last until the fourth quarter of 2032 (78% payable after); combined funds until the third quarter of 2034 (83% payable after).
 - **[SSA — 2025 Trustees Report press release (June 18, 2025)](https://www.ssa.gov/news/en/press/releases/2025-06-18.html)** **(primary)** — combined funds depleted 2034 with 81% payable; OASI alone 2033 with 77% payable.
 - **[SSA — 2025 OASDI Trustees Report](https://www.ssa.gov/oact/TR/2025/)** **(primary)** — the full report.
 - **[Congressional Research Service — Selected findings of the 2025 report (IF13045)](https://www.congress.gov/crs-product/IF13045)** **(primary)** — depletion date and payable‑percentage trajectory (81% in 2034 → ~72% by 2099).
@@ -503,6 +506,8 @@ are the ones each fund's holdings and cost were checked against on 2026-12-25.
 ---
 
 ## 22. Non-WA Pension Systems (FERS, CalSTRS, CalPERS, Texas TRS, NYSTRS, Ohio STRS, Military)
+
+> **December 2026 corrections.** Each plan's cost-of-living rule, the NYSTRS Tier 6 early-retirement rule (6.5% a year before 63) and the "does this job pay into Social Security" flags were read at the plans' own sites and now live in the parameter registry, with one source record each: see [docs/data/sources.md](data/sources.md) and `data/params/pensions/`.
 
 Sources behind the `pensionType` formulas in `src/finance/pension.js` and their constants in
 `src/retirementData.js` (FERS_*, CALSTRS_*, CALPERS_*, TX_TRS_*, NYSTRS_*, OHIO_STRS_*,

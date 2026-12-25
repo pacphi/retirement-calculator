@@ -1,7 +1,6 @@
 # CalPERS: two representative formulas, not the whole system.
 # Field reference: data/README.md. Edit here, then run: pnpm data:build
 
-
 pension.calpers.age_factor_classic_2at55:
   label: "CalPERS: Benefit factor, Local Miscellaneous 2% at 55"
   unit: rate by age
@@ -67,3 +66,27 @@ pension.calpers.age_factor_pepra_2at62:
         "66": 0.024,
         "67": 0.025
       }
+
+pension.calpers.cola:
+  label: "CalPERS: yearly cost-of-living adjustment after retirement"
+  unit: rule
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: calpers.cola
+  notes: "2% is what most state and all school agencies contract for. A public agency may contract for 3%, 4% or 5%; that is not
+    modeled, so change cap if your employer's contract differs. CalPERS compares cumulative inflation with the cumulative contract
+    rate; with one inflation rate for every year that equals the smaller of the two each year. Not modeled: the purchasing power
+    protection allowance. firstYear is the number of whole years after the pension starts when the first adjustment shows up; the
+    model steps once a year, so timing inside a year is approximate."
+  values:
+    2026-01-01:
+      type: compound
+      cap: 0.02
+      firstYear: 2
+      summary: Rises with prices, up to 2% a year for most members, starting the second year after you retire.

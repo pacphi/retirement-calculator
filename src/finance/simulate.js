@@ -3,8 +3,8 @@ import { composeNeed, spendingComponents, yearReturn } from "./seams.js";
 import { nextSpendingMultiplier } from "./guardrails.js";
 import { housingCostForYear, resolveDwelling } from "./housing.js";
 import { calculateFederalTaxYear } from "./tax.js";
-import { residenceTaxForYear } from "./residenceTax.js";
-import { ownBenefitAtClaimMonthly, piaFromIncome, spousalBenefitAtClaimMonthly } from "./socialSecurity.js";
+import { residenceTaxForYear, ssExemptShareFor } from "./residenceTax.js";
+import { ownBenefitAtClaimMonthly, piaEstimate, spousalBenefitAtClaimMonthly } from "./socialSecurity.js";
 import {
   drsEligibilityNote, pensionERF, resolveAfc, survivorOptionFactor,
   genericPensionAnnual, fersEligibilityNote, fersPensionAnnual,
@@ -14,6 +14,7 @@ import {
   nystrsPensionAnnual, nystrsEligibilityNote,
   ohioStrsPensionAnnual, ohioStrsEligibilityNote,
   militaryPensionAnnual, militaryEligibilityNote,
+  pensionColaRule, pensionRealFactor,
 } from "./pension.js";
 import { ltcSpendForYear, oneTimeSpendForYear, travelSpendForYear } from "./events.js";
 import { requiredMinimum, rmdStartAge } from "./rmd.js";
@@ -22,12 +23,22 @@ import { contributionPlan, realRaiseFactor } from "./contributions.js";
 import { seedBuckets, splitWithdrawal, DEFAULT_WITHDRAWAL_ORDER } from "./buckets.js";
 
 export function benefits(i) {
-  const piaA = i.ssModeA === "statement" ? (Number(i.ssFraA) || 0) / 12 : piaFromIncome(i.incomeA);
-  const piaB = i.ssModeB === "statement" ? (Number(i.ssFraB) || 0) / 12 : piaFromIncome(i.incomeB);
+  // The income-based estimate is 0 for a job that does not pay into Social Security
+  // (see ssJobCovered); a statement figure is always used as entered.
+  const piaA = i.ssModeA === "statement" ? (Number(i.ssFraA) || 0) / 12 : piaEstimate(i, "A");
+  const piaB = i.ssModeB === "statement" ? (Number(i.ssFraB) || 0) / 12 : piaEstimate(i, "B");
   const ownA = ownBenefitAtClaimMonthly(piaA, i.claimA) * 12;
   const ownB = ownBenefitAtClaimMonthly(piaB, i.claimB) * 12;
-  const spousalA = piaB > piaA ? spousalBenefitAtClaimMonthly(piaB, i.claimA) * 12 : 0;
-  const spousalB = piaA > piaB ? spousalBenefitAtClaimMonthly(piaA, i.claimB) * 12 : 0;
+  // A spousal benefit is payable only once the higher earner (the "worker") has filed. So it
+  // starts at the LATER of the spouse's own claim and the worker's claim, and its early-claim
+  // reduction is set by the spouse's age on that later date. Until then the spouse receives
+  // only their own benefit. (Simplified: the engine pays the larger of own and spousal, not
+  // SSA's own-benefit-plus-excess computation.)
+  const ageGap = (Number(i.ageA) || 0) - (Number(i.ageB) || 0); // A's age minus B's age
+  const spousalStartAgeA = Math.max(i.claimA, i.claimB + ageGap); // A's age when B has filed
+  const spousalStartAgeB = Math.max(i.claimB, i.claimA - ageGap); // B's age when A has filed
+  const spousalA = piaB > piaA ? spousalBenefitAtClaimMonthly(piaB, spousalStartAgeA) * 12 : 0;
+  const spousalB = piaA > piaB ? spousalBenefitAtClaimMonthly(piaA, spousalStartAgeB) * 12 : 0;
   const ssA = Math.max(ownA, spousalA);
   const ssB = Math.max(ownB, spousalB);
   // pensionType selects the formula behind i.pensionOn: "drs" (Washington State DRS, the
@@ -95,7 +106,7 @@ export function benefits(i) {
       }
     }
   }
-  return { piaA, piaB, ssA, ssB, pension, erf, pensionNote };
+  return { piaA, piaB, ssA, ssB, ownA, ownB, spousalStartAgeA, spousalStartAgeB, pension, erf, pensionNote };
 }
 
 // profile: a typed US_STATE_TAX or INTL_TAX entry, or null for the flat fallback.
@@ -108,7 +119,9 @@ export function benefits(i) {
 // callers pass a function of the gross draw (deferred portion / total under the active
 // withdrawal order). Working-year/flat callers (wd=0) pass a constant i.tradFrac so their
 // behavior is unchanged. Defaults to i.tradFrac when not supplied.
-const taxForYear = (i, aA, aB, wages, pens, rent, ss, grossWithdrawal, statusOverride, year, profile, flatStateRate = null, tradFracForDraw = null) => {
+// ssExemptShare: share of the year's Social Security paid to people old enough to be exempt
+// from the residence's tax on benefits (0 unless the profile has an age rule).
+const taxForYear = (i, aA, aB, wages, pens, rent, ss, grossWithdrawal, statusOverride, year, profile, flatStateRate = null, tradFracForDraw = null, ssExemptShare = 0) => {
   const tradFrac = tradFracForDraw ? tradFracForDraw(grossWithdrawal) : (Number(i.tradFrac) || 0);
   if (profile) {
     // Typed retirement path: federal (stateRate:0) + residence layer composed separately.
@@ -123,6 +136,7 @@ const taxForYear = (i, aA, aB, wages, pens, rent, ss, grossWithdrawal, statusOve
       grossWithdrawal,
       tradFrac,
       year,
+      inflation: i.inflation,
       stateRate: 0,
     });
     // Thread the deferred-withdrawal share into the residence base so income-type
@@ -132,8 +146,11 @@ const taxForYear = (i, aA, aB, wages, pens, rent, ss, grossWithdrawal, statusOve
       isRetirement: true,
       ss,
       ssTaxablePortion: fedResult.taxableSocialSecurity,
+      ssExemptShare,
       pension: pens,
       deferredWithdrawal,
+      // Rental income is ordinary income to the state or country of residence too.
+      otherOrdinary: rent,
     });
     return fedResult.federalTax + residenceTax;
   }
@@ -149,26 +166,27 @@ const taxForYear = (i, aA, aB, wages, pens, rent, ss, grossWithdrawal, statusOve
     grossWithdrawal,
     tradFrac,
     year,
+    inflation: i.inflation,
     stateRate: flatStateRate ?? i.taxRate,
   }).tax;
 };
 
-const solveWithdrawal = (i, aA, aB, wages, pens, rent, ss, need, bal, statusOverride, year, profile, flatStateRate = null, tradFracForDraw = null) => {
+const solveWithdrawal = (i, aA, aB, wages, pens, rent, ss, need, bal, statusOverride, year, profile, flatStateRate = null, tradFracForDraw = null, ssExemptShare = 0) => {
   const income = wages + pens + rent + ss;
-  const taxNoWithdrawal = taxForYear(i, aA, aB, wages, pens, rent, ss, 0, statusOverride, year, profile, flatStateRate, tradFracForDraw);
+  const taxNoWithdrawal = taxForYear(i, aA, aB, wages, pens, rent, ss, 0, statusOverride, year, profile, flatStateRate, tradFracForDraw, ssExemptShare);
   if (income - taxNoWithdrawal >= need) return { withdrawal: 0, tax: taxNoWithdrawal };
   let lo = 0;
   let hi = Math.max(0, bal);
   const covers = (withdrawal) =>
-    income + withdrawal - taxForYear(i, aA, aB, wages, pens, rent, ss, withdrawal, statusOverride, year, profile, flatStateRate, tradFracForDraw) >= need;
-  const taxAtHi = taxForYear(i, aA, aB, wages, pens, rent, ss, hi, statusOverride, year, profile, flatStateRate, tradFracForDraw);
+    income + withdrawal - taxForYear(i, aA, aB, wages, pens, rent, ss, withdrawal, statusOverride, year, profile, flatStateRate, tradFracForDraw, ssExemptShare) >= need;
+  const taxAtHi = taxForYear(i, aA, aB, wages, pens, rent, ss, hi, statusOverride, year, profile, flatStateRate, tradFracForDraw, ssExemptShare);
   if (income + hi - taxAtHi < need) return { withdrawal: hi, tax: taxAtHi };
   for (let n = 0; n < 32; n++) {
     const mid = (lo + hi) / 2;
     if (covers(mid)) hi = mid;
     else lo = mid;
   }
-  return { withdrawal: hi, tax: taxForYear(i, aA, aB, wages, pens, rent, ss, hi, statusOverride, year, profile, flatStateRate, tradFracForDraw) };
+  return { withdrawal: hi, tax: taxForYear(i, aA, aB, wages, pens, rent, ss, hi, statusOverride, year, profile, flatStateRate, tradFracForDraw, ssExemptShare) };
 };
 
 export function spendingNeed(i, ageA, ageB, liveSav = 0, isSurvivor = false, survivorAge = null, ctx = {}) {
@@ -185,7 +203,9 @@ function spendingNeedWithMult(i, ageA, ageB, isSurvivor, survAge, baseCtx, spend
 export function simulate(i, ssOpt) {
   const haircut = ssOpt.haircut == null ? 1 : ssOpt.haircut;
   const cutYear = ssOpt.cutYear == null ? 9999 : ssOpt.cutYear;
-  const { ssA: ssAfull, ssB: ssBfull, pension: pensFull } = benefits(i);
+  const {
+    ssA: ssAfull, ssB: ssBfull, ownA: ssAown, ownB: ssBown, spousalStartAgeA, spousalStartAgeB, pension: pensFull,
+  } = benefits(i);
   const horizon = Number(i.horizonAge) || 95;
   const end = Math.max(0, Math.max(horizon - i.ageA, horizon - i.ageB));
   // Wave 3 D1: three real sub-balances {taxable, deferred, roth}, drawn in a tax-smart
@@ -260,6 +280,7 @@ export function simulate(i, ssOpt) {
       const erfAtStart = erfEarly > 0 ? erfEarly : 1;
       const mult = i.plan === 3 ? 0.01 : 0.02;
       preRetSurv = {
+        startAgeB,
         startCal: TAX_YEAR + (startAgeB - i.ageB),
         annual: mult * i.pYears * (resolveAfc(i) / 12) * erfAtStart * 12 * survivorOptionFactor(100, i.ageB - i.ageA),
       };
@@ -270,6 +291,15 @@ export function simulate(i, ssOpt) {
     : end;
 
   const retireAgeA = Math.max(i.stopA, i.stopB + (i.ageA - i.ageB));
+
+  // What the pension buys after it starts. Each plan's cost-of-living rule comes from the
+  // registry; a pension that rises by less than prices shrinks in today's dollars each year.
+  // The clock starts at the first payment, or today for a pension already being paid.
+  const colaRule = pensionColaRule(i.pensionType);
+  const pensionStartAgeB = Math.max(Number(i.pensionAge) || 0, i.ageB);
+  const pensionColaFactor = (rule, yearsPaid, ageAtStart, yearsUntilStart, startBenefit) => pensionRealFactor(rule, {
+    yearsPaid, ageAtStart, inflation: i.inflation, userCola: i.genericCola, startBenefit, yearsUntilStart,
+  });
 
   for (let y = 0; y <= endEff; y++) {
     const aA = i.ageA + y;
@@ -282,12 +312,19 @@ export function simulate(i, ssOpt) {
     const wages = salA + salB;
     // Pop-up: beneficiary (A) died first while the member (B) lives — restore single life.
     const jsPopUp = lifeOn && cal >= dYearA && cal < dYearB;
+    const pensColaFac = i.pensionOn && aB >= i.pensionAge
+      ? pensionColaFactor(colaRule, aB - pensionStartAgeB, pensionStartAgeB, pensionStartAgeB - i.ageB, pensFull)
+      : 1;
     const pens = preRetSurv && cal >= dYearB
-      ? (cal >= preRetSurv.startCal ? preRetSurv.annual : 0)
-      : (i.pensionOn && aB >= i.pensionAge ? pensFull * (jsPopUp ? 1 : jsFactor) : 0);
+      ? (cal >= preRetSurv.startCal
+        ? preRetSurv.annual * pensionColaFactor(colaRule, cal - preRetSurv.startCal, preRetSurv.startAgeB, preRetSurv.startCal - TAX_YEAR, preRetSurv.annual)
+        : 0)
+      : (i.pensionOn && aB >= i.pensionAge ? pensFull * (jsPopUp ? 1 : jsFactor) * pensColaFac : 0);
     const ssFac = cal >= cutYear ? haircut : 1;
-    const ssAy = aA >= i.claimA ? ssAfull * ssFac : 0;
-    const ssBy = aB >= i.claimB ? ssBfull * ssFac : 0;
+    // Own benefit from the person's own claim age; the spousal amount (if larger) only once
+    // the other spouse has filed too.
+    const ssAy = aA >= i.claimA ? (aA >= spousalStartAgeA ? ssAfull : ssAown) * ssFac : 0;
+    const ssBy = aB >= i.claimB ? (aB >= spousalStartAgeB ? ssBfull : ssBown) * ssFac : 0;
     const isSurvivor = lifeOn
       ? cal >= firstDeathCal
       : !!(i.survivor && i.survivor.on && cal >= Number(i.survivor.year));
@@ -447,7 +484,14 @@ export function simulate(i, ssOpt) {
     // with a typed profile use stateRate:0 + residenceTaxForYear (yearProfile path above).
     // Retirement years with null profile (manual override / no INTL entry) keep i.taxRate.
     const flatStateRate = jur.isRetirement ? null : (jur.profile?.wageRate ?? 0);
-    const taxBeforeWithdrawal = taxForYear(i, aA, aB, wages, pensEff, rent, ssAyEff + ssByEff, 0, yearStatus, cal, yearProfile, flatStateRate);
+    // Who receives this year's Social Security, for places that exempt benefits by age.
+    // In a survivor year the one remaining check goes to the survivor (the younger spouse's
+    // age is used when the legacy survivor model does not say who that is).
+    const ssPeople = isSurvivor
+      ? [{ age: survAge ?? Math.min(aA, aB), amount: ssAyEff + ssByEff }]
+      : [{ age: aA, amount: ssAyEff }, { age: aB, amount: ssByEff }];
+    const ssExemptShare = ssExemptShareFor(yearProfile, ssPeople);
+    const taxBeforeWithdrawal = taxForYear(i, aA, aB, wages, pensEff, rent, ssAyEff + ssByEff, 0, yearStatus, cal, yearProfile, flatStateRate, null, ssExemptShare);
     const afterTaxBeforeWithdrawal = wages + pensEff + rent + ssAyEff + ssByEff - taxBeforeWithdrawal;
     const contrib = Math.min(plannedContrib, Math.max(0, afterTaxBeforeWithdrawal - need));
     // Scale byBucket proportionally when the affordability cap reduces contrib below the
@@ -475,7 +519,7 @@ export function simulate(i, ssOpt) {
     // the draw (under the active withdrawal order) is the only ordinary income. Roth and
     // taxable principal are not ordinary. The solver computes its tax with this same split.
     const tradFracForDraw = (D) => splitWithdrawal(D, buckets, order).ordinaryShare;
-    let { withdrawal: wd, tax } = solveWithdrawal(i, aA, aB, wages, pensEff, rent, ssAyEff + ssByEff, need, bal, yearStatus, cal, yearProfile, flatStateRate, tradFracForDraw);
+    let { withdrawal: wd, tax } = solveWithdrawal(i, aA, aB, wages, pensEff, rent, ssAyEff + ssByEff, need, bal, yearStatus, cal, yearProfile, flatStateRate, tradFracForDraw, ssExemptShare);
     // The tax attributable to guaranteed income + the need-based draw, BEFORE any RMD
     // floor tops it up. A forced RMD's incremental tax (below) is paid out of the RMD's
     // own proceeds — not out of guaranteed income — so this is the true cash-flow tax
@@ -521,14 +565,17 @@ export function simulate(i, ssOpt) {
             grossWithdrawal: rmdGrossWithdrawal,
             tradFrac: 1,
             year: cal,
+            inflation: i.inflation,
             stateRate: 0,
           });
           const rmdResidenceTax = residenceTaxForYear(yearProfile, {
             isRetirement: true,
             ss: ssAyEff + ssByEff,
             ssTaxablePortion: rmdFedResult.taxableSocialSecurity,
+            ssExemptShare,
             pension: pensEff,
             deferredWithdrawal: rmdGrossWithdrawal, // tradFrac:1 → full draw is deferred
+            otherOrdinary: rent,
           });
           tax = rmdFedResult.federalTax + rmdResidenceTax;
         } else {
@@ -545,6 +592,7 @@ export function simulate(i, ssOpt) {
             grossWithdrawal: rmdGrossWithdrawal,
             tradFrac: 1,
             year: cal,
+            inflation: i.inflation,
             stateRate: rmdStateRate,
           }).tax;
         }
@@ -622,6 +670,10 @@ export function simulate(i, ssOpt) {
       housingPlace,
       // Task 6: expose the carried multiplier on the row for MC realized-spending capture.
       spendMult,
+      // What the pension buys this year relative to its first year (1 = kept pace with prices).
+      pensionCola: pensColaFac,
+      // Share of this year's Social Security exempt from the residence's tax by age.
+      ssExemptShare,
     });
     // Task 6: record this year's gross withdrawal and the balance it was drawn against,
     // for next year's guardrail withdrawal-rate (wr = prevWd / prevBal). `bal` here is the
@@ -690,13 +742,15 @@ export function steadyState(i, sim) {
   ).ordinaryShare;
   // Compose federal-only details + the typed residence layer into a tax-details-shaped
   // object whose .tax is federalTax + residence tax (mirrors taxForYear in the rows).
-  const composeTyped = (fedResult, deferredWithdrawal) => {
+  const composeTyped = (fedResult, deferredWithdrawal, rental = 0) => {
     const residenceTax = residenceTaxForYear(retireProf, {
       isRetirement: true,
       ss: ssHouse,
       ssTaxablePortion: fedResult.taxableSocialSecurity,
+      ssExemptShare: row.ssExemptShare ?? 0,
       pension,
       deferredWithdrawal,
+      otherOrdinary: rental,
     });
     return { ...fedResult, stateTax: residenceTax, tax: fedResult.federalTax + residenceTax };
   };
@@ -704,30 +758,35 @@ export function steadyState(i, sim) {
     ? composeTyped(
         calculateFederalTaxYear({
           status: yearStatus, ageA, ageB, pension, rental: rentInc, socialSecurity: ssHouse,
-          grossWithdrawal: wd, tradFrac: wdTradFrac, year: row.cal, stateRate: 0,
+          grossWithdrawal: wd, tradFrac: wdTradFrac, year: row.cal, inflation: i.inflation, stateRate: 0,
         }),
         wd * wdTradFrac,
+        rentInc,
       )
     : calculateFederalTaxYear({
         status: yearStatus, ageA, ageB, pension, rental: rentInc, socialSecurity: ssHouse,
-        grossWithdrawal: wd, tradFrac: wdTradFrac, year: row.cal, stateRate: i.taxRate,
+        grossWithdrawal: wd, tradFrac: wdTradFrac, year: row.cal, inflation: i.inflation, stateRate: i.taxRate,
       });
   const guaranteedTaxDetails = retireProf
     ? composeTyped(
         calculateFederalTaxYear({
           status: yearStatus, ageA, ageB, pension, rental: 0, socialSecurity: ssHouse,
-          grossWithdrawal: 0, tradFrac: i.tradFrac, year: row.cal, stateRate: 0,
+          grossWithdrawal: 0, tradFrac: i.tradFrac, year: row.cal, inflation: i.inflation, stateRate: 0,
         }),
         0, // no withdrawal in the guaranteed-only base
       )
     : calculateFederalTaxYear({
         status: yearStatus, ageA, ageB, pension, rental: 0, socialSecurity: ssHouse,
-        grossWithdrawal: 0, tradFrac: i.tradFrac, year: row.cal, stateRate: i.taxRate,
+        grossWithdrawal: 0, tradFrac: i.tradFrac, year: row.cal, inflation: i.inflation, stateRate: i.taxRate,
       });
   const targetNeed = row.need; // sourced from the simulated row so events/healthcare flow through
   const net = gross - taxDetails.tax;
   return {
-    FV, wd, ssA, ssB, pension, erf: i.pensionOn ? b.erf : null, pensionNote: b.pensionNote,
+    FV, wd, ssA, ssB, pension,
+    // The pension in its first year, before any loss of buying power (pension is the amount
+    // in the steady-state year, which a plan without a full COLA has already eroded).
+    pensionAtStart: row.pensionCola > 0 ? pension / row.pensionCola : pension,
+    erf: i.pensionOn ? b.erf : null, pensionNote: b.pensionNote,
     ssHouse, guaranteed, recurring, rentInc, liveSav: 0, gross,
     net,
     sustainableCapacity: net,

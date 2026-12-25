@@ -1,4 +1,5 @@
 import { DEFAULT_TRAVEL, DEFAULT_LIFE_EVENTS, DEFAULT_LIFE, RETURN_MODEL_DEFAULTS, GUARDRAIL_DEFAULTS, SS_PAYABLE_SHARE, SS_SHORTFALL_YEAR, TAX_YEAR } from "./retirementData.js";
+import { GENERIC_COLA_DEFAULT } from "./pensionData.js";
 
 // The single source of truth for the app's default scenario. Imported by
 // RetirementCalculator.jsx (initial useState) and pinned by a golden regression
@@ -19,7 +20,10 @@ export const DEFAULT_PLAN = {
   // Legacy High-3 vs. BRS.
   pensionOn:false, pensionType:"drs", system:"TRS", plan:3, pYears:22, afc:170000,
   calstrsTier:"2at60", calpersTier:"classic2at55", militaryPlan:"highThree",
-  genericPensionMonthly:0, genericCola:2,
+  genericPensionMonthly:0, genericCola:GENERIC_COLA_DEFAULT,
+  // "Does this job pay into Social Security?" per person. null = not answered: the engine
+  // starts from the pension plan's flag in the registry (see ssJobCovered).
+  ssCoveredA:null, ssCoveredB:null,
   realReturn:0.05, swr:0.04, tradFrac:0.9, inflation:0.025,
   ssMode:"trustees", ssHaircut:Math.round(SS_PAYABLE_SHARE * 100), ssCutYear:SS_SHORTFALL_YEAR,
   retireLoc:"Austria", spendBasis:"income", lifestyle:100,

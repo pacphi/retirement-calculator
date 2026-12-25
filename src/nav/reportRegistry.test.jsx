@@ -27,12 +27,17 @@ describe("ReferenceSection sources (read from the parameter registry)", () => {
 
   it("shows the Washington DRS source when that pension is selected", () => {
     renderReference({ pensionOn: true, pensionType: "drs" });
-    expect(within(sources()).getByRole("link", { name: /Washington DRS/ })).toHaveAttribute("href", expect.stringContaining("drs.wa.gov"));
+    // A plan can cite more than one page per system (the formula and the COLA rule).
+    const drs = within(sources()).getAllByRole("link", { name: /Washington DRS/ });
+    expect(drs.length).toBeGreaterThan(0);
+    for (const link of drs) expect(link).toHaveAttribute("href", expect.stringContaining("drs.wa.gov"));
   });
 
   it("shows the plan's own pension source for another system, and not Washington's", () => {
     renderReference({ pensionOn: true, pensionType: "fers" });
-    expect(within(sources()).getByRole("link", { name: /OPM/ })).toHaveAttribute("href", expect.stringContaining("opm.gov"));
+    const opm = within(sources()).getAllByRole("link", { name: /OPM/ });
+    expect(opm.length).toBeGreaterThan(0);
+    for (const link of opm) expect(link).toHaveAttribute("href", expect.stringContaining("opm.gov"));
     expect(within(sources()).queryByRole("link", { name: /Washington DRS/ })).not.toBeInTheDocument();
   });
 
