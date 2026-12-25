@@ -6,6 +6,10 @@
 
 **Version:** 2.0 · **Reference year:** 2026 · **Companion docs:** PRD; Logic & Use‑Case Specification
 
+> **Which source list to trust (checked 2026-12-25).** This page is the older, hand-written list. The list the app's numbers are tied to is generated from the source records: [docs/data/sources.md](data/sources.md), with each number's source in [docs/data/parameters.md](data/parameters.md). Where the two disagree, the generated pages win.
+>
+> This page still matters for one reason: of its 187 links (182 different addresses), 27 also have a source record and 155 do not. Most of those 155 sit behind the place cost baskets, inheritance rules and cross-border tax notes, whose registry records point back here ("Sources are listed in docs/sources.md"). Until those have source records of their own, this page is their only home, so it has not been cut down. Do not add a new source here: add a file under `data/sources/` (see `data/README.md`).
+
 ---
 
 ## Table of Contents

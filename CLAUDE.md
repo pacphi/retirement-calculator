@@ -14,6 +14,8 @@ The app is still planning-grade, not advice-grade. Keep the in-app disclaimer an
 - `src/data/registry.js` - the resolver: `param(id, year)` returns the value in effect, `paramMeta(id)` its source, tier and review date.
 - `src/retirementData.js` - the names the app imports; every sourced value is read from the registry. UI defaults (travel, life events, housing) still live here.
 - `tools/registry/` - build, validation, generated docs (`docs/data/`), and the staleness report.
+- `tools/refresh/` - the data refresh: fetch jobs that only propose values (`jobs/`), the runner that checks and writes them (`run.mjs`, rules in `lib.mjs`), the change report (`delta.mjs`), the effect on sample households (`impact.mjs`), the page watch (`watch.mjs`), and the key loader (`secrets.mjs`). Runbook: `docs/data-operations.md`.
+- `data/formulas/` - one record per calculation (statement, code exports, parameters, simplifications, referee); checked by the registry build and published as `docs/data/formulas.md`.
 - `tools/oracles/` - scripts that ask outside calculators for answers. `policyengine_state.py` computes the state income tax tables (settings in `state_tax_grid.yaml`); `state_tax_to_registry.mjs` (`pnpm data:state-tax`) turns its saved answers into the generated state files. The other scripts produce referee test vectors under `test/oracles/`.
 - `src/components/provenance/` - what the user sees about the data: the "Data version" line (`DataAsOf`), the "where this number comes from" control (`WhereFrom`), the estimate / assumption / placeholder label (`TrustBadge`), the stale-data notice (`StaleBanner`), and the report's "Sources" and "Assumptions and estimates in this plan" lists (`SourcesAndAssumptions`, driven by `planParamIds(s)`). The only place the app reads the clock is `today.js`: `currentDateISO()` for the stale-data check and `currentTimestampISO()` for the time a profile was saved (both return a fixed value built from the data release date under test).
 - `src/profiles/` - saved profiles. `builtin.js` holds the two built-in households: the **Example household** the app opens on (its pay and savings are published medians read from the registry, `data/params/model/example-household.yaml`; its other figures are plain choices recorded there as our assumption) and the **sample** couple retiring abroad. `profileFile.js` is the pure part (the profile file format, the check every loaded plan goes through, the data-version notice); `storage.js` is the device store (browser `localStorage` under one key, guarded so the app still runs when storage is refused); `useProfiles.js` and `ProfileControl.jsx` are the header control and its in-page dialogs. Nothing is sent anywhere.
@@ -23,6 +25,7 @@ The app is still planning-grade, not advice-grade. Keep the in-app disclaimer an
 - `src/investmentAdvisor.js` - pure fund-recommendation logic (phase derivation, allocation, per-account split).
 - `src/calculatorCore.test.js` - deterministic formula and simulation tests.
 - `RetirementCalculator.test.jsx` - user-facing UI checks with React Testing Library.
+- `test/` - test setup (`setup.js`), the frozen data fixture, live-data checks (`test/data/`), referee test cases (`test/oracles/`), and the speed guard (`test/work/`).
 - `docs/` - product, logic, source, and audit documentation.
 
 ## Wording rules
@@ -76,6 +79,8 @@ The test suite follows the current Vitest and Testing Library guidance:
 - UI behavior is tested through accessible labels, links, and buttons, not component internals.
 - Tests should remain deterministic: no dates, randomness, storage, live network calls, or dependency on chart layout.
 - Profiles are the one feature that stores anything, so storage is passed in: `RetirementCalculator` takes `profileStorage`, `now` and `download` props, and under test the default store is a fresh in-memory one (`defaultProfileStorage()`), never the real `localStorage`. Profile tests pass `createMemoryStorage()` and a fixed `now`.
+- Speed is guarded by counting work, never by a clock: `test/work/workBudget.test.js` counts registry lookups and federal tax calculations per simulated year against `test/work/budget.js`, and requires that the engine makes no provenance lookup (`paramMeta`, `provenance`). Do not add a wall-clock limit to a test. `pnpm bench` prints timings for a person. See `docs/performance.md`.
+- `test/setup.js` empties every `<style>` before unmounting (`test/emptyStyles.js`): jsdom keeps the rules of unmounted pages and role queries slow down as they pile up. Keep that order, and do not give a slow test a longer time limit; find what it is waiting for.
 - `RetirementCalculator.test.jsx` renders the app on the built-in sample (`initialProfileId="sample-abroad"`) because that household exercises the most features; `src/profiles/profiles.ui.test.jsx` covers the Example household the app really opens on and everything about saving, switching, exporting and importing.
 
 Run:
@@ -83,6 +88,7 @@ Run:
 ```bash
 pnpm test        # logic, against frozen data
 pnpm test:data   # live data: schema, bounds, engine invariants
+pnpm bench       # engine timings on this machine (prints only)
 ```
 
 ## Maintenance

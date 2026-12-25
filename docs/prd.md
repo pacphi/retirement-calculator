@@ -115,7 +115,7 @@ The product is intentionally **planning‑grade, not advice‑grade**: it is tra
 - **NG1** — Not a tax return, filing tool, or a substitute for a CPA, attorney, or financial advisor.
 - **NG2** — ~~Not a Monte‑Carlo / sequence‑of‑returns simulator~~ — Monte Carlo with p10–p90 bands is now built (B1); sequence-of-returns stress is also built (B2). A single deterministic steady-state path remains the default entry point.
 - **NG3** — Not a cloud service: it models one household at a time. Saved profiles (§6.42) stay in the browser on the user's device, or in a file the user exports; nothing is synced or sent.
-- **NG4** — Not a state‑income‑tax engine. State income tax is read from tables computed with the open‑source PolicyEngine US model for standard households (46 states and DC filled as of data version 2026.3; see `test/oracles/state-tax/README.md` for the states not filled and why). Every state figure is an estimate; international rates remain planning‑grade, treaty‑aware flat rates.
+- **NG4** — Not a state‑income‑tax engine. State income tax is read from tables computed with the open‑source PolicyEngine US model for standard households (46 profiles filled as of data version 2026.3: 45 states and the District of Columbia; Illinois and Pennsylvania keep a hand-set flat rate; Alabama, Kansas and New Hampshire are not offered; see `test/oracles/state-tax/README.md` for the states not filled and why). Every state figure is an estimate; international rates remain planning‑grade, treaty‑aware flat rates.
 - **NG5** — Not an estate‑planning or probate tool; it covers the tax economics of inherited real estate, not the legal mechanics of transfer.
 
 ---
