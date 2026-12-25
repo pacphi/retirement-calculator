@@ -1,8 +1,13 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach } from "vitest";
+import { emptyStyleElements } from "./emptyStyles.js";
 
-afterEach(() => cleanup());
+// Order matters: empty the page's <style> elements first, then unmount (see emptyStyles.js).
+afterEach(() => {
+  emptyStyleElements();
+  cleanup();
+});
 
 globalThis.ResizeObserver = class ResizeObserver {
   observe() {}

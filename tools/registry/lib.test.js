@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateMeta, validateRecord, validateSource, valueFor } from "./lib.mjs";
+import { EVIDENCE_METHODS, validateMeta, validateRecord, validateSource, valueFor, verifiedCell } from "./lib.mjs";
 import { staleness } from "./stale.mjs";
 
 const sources = { "irs.x": { publisher: "IRS", name: "X", url: "https://www.irs.gov/x" } };
@@ -43,6 +43,42 @@ describe("validateRecord", () => {
     expect(out).toMatch(/confidence must be/);
     expect(out).toMatch(/review_by must be/);
     expect(out).toMatch(/not a YYYY-MM-DD date/);
+  });
+});
+
+describe("evidence: what was looked at when a value was verified (optional)", () => {
+  const withEvidence = (ev, lastVerified = "2026-12-25") => ({ ...good(), last_verified: lastVerified, evidence: ev });
+  const complete = { url: "https://www.irs.gov/x", captured: "2026-12-25", method: "raw-page", quote: "the standard deduction rises to $16,100" };
+
+  it("is not required: a record without it is valid", () => {
+    expect(validateRecord("us.x", good(), sources)).toEqual([]);
+  });
+  it("accepts a complete block, with or without a quote, for each way of reading", () => {
+    expect(validateRecord("us.x", withEvidence(complete), sources)).toEqual([]);
+    for (const method of EVIDENCE_METHODS) {
+      expect(validateRecord("us.x", withEvidence({ url: complete.url, captured: complete.captured, method }), sources), method).toEqual([]);
+    }
+  });
+  it("needs an https address, a capture date and a known way of reading", () => {
+    const errs = validateRecord("us.x", withEvidence({ url: "irs.gov/x", captured: "last week", method: "memory" }), sources).join("\n");
+    expect(errs).toMatch(/evidence\.url must be an https URL/);
+    expect(errs).toMatch(/evidence\.captured must be a YYYY-MM-DD date/);
+    expect(errs).toMatch(/evidence\.method must be one of raw-page, api-response, screenshot, summary-tool/);
+  });
+  it("rejects unknown fields, an empty quote and a quote long enough to be a copy of the page", () => {
+    expect(validateRecord("us.x", withEvidence({ ...complete, screenshot_path: "x.png" }), sources).join()).toMatch(/evidence\.screenshot_path is not a known field/);
+    expect(validateRecord("us.x", withEvidence({ ...complete, quote: "  " }), sources).join()).toMatch(/evidence\.quote must be text, or left out/);
+    expect(validateRecord("us.x", withEvidence({ ...complete, quote: "x".repeat(301) }), sources).join()).toMatch(/at most 300 characters/);
+  });
+  it("cannot stand in for a verification date, or be newer than it", () => {
+    expect(validateRecord("us.x", withEvidence(complete, null), sources).join()).toMatch(/evidence without last_verified/);
+    expect(validateRecord("us.x", withEvidence({ ...complete, captured: "2026-12-26" }), sources).join()).toMatch(/evidence\.captured is later than last_verified/);
+  });
+  it("the parameters page says how a value was read only when the record says so", () => {
+    expect(verifiedCell({ lastVerified: null })).toBe("not verified");
+    expect(verifiedCell({ lastVerified: "2026-12-25" })).toBe("2026-12-25");
+    expect(verifiedCell({ lastVerified: "2026-12-25", evidence: { method: "summary-tool" } })).toBe("2026-12-25<br>read through a summary tool");
+    expect(verifiedCell({ lastVerified: "2026-12-25", evidence: { method: "raw-page" } })).toBe("2026-12-25<br>read at the page");
   });
 });
 

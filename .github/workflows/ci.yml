@@ -60,6 +60,19 @@ jobs:
       - name: Test live data
         run: pnpm test:data
 
+      # Timings for a person to read, in the run's summary. This step sets no limit and cannot
+      # fail the build on a slow runner; the check that can fail is the work budget inside
+      # `pnpm test` (test/work/workBudget.test.js). See docs/performance.md.
+      - name: Engine timings (report only)
+        continue-on-error: true
+        run: |
+          {
+            echo '### Engine timings'
+            echo '```text'
+            node tools/bench/bench.mjs
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Build
         run: pnpm build
 

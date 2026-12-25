@@ -1,5 +1,9 @@
 import { BEND, DEFAULT_PENSION_TYPE, PIA_FACTORS, SS_CAP, SS_FULL_RETIREMENT_AGE, SS_JOB_COVERED_BY_DEFAULT } from "../retirementData.js";
 import { PENSION_SS_COVERED } from "../pensionData.js";
+import {
+  SS_DELAYED_CREDIT_MAX_MONTHS, SS_DELAYED_CREDIT_PCT_PER_MONTH, SS_EARLIEST_CLAIM_AGE, SS_EARLY_FIRST_MONTHS, SS_EARLY_PCT_PER_MONTH_BEYOND,
+  SS_SPOUSE_EARLY_PCT_PER_MONTH, SS_SPOUSE_SHARE, SS_WORKER_EARLY_PCT_PER_MONTH,
+} from "./ruleConstants.js";
 
 const FRA = SS_FULL_RETIREMENT_AGE;
 
@@ -17,31 +21,31 @@ export const proratedFraEstimate = (income, coveredYears) =>
   piaFromIncome(income) * 12 * (Math.min(Math.max(0, Number(coveredYears) || 0), 35) / 35);
 
 export const ownBenefitAtClaimMonthly = (pia, claimAgeRaw) => {
-  const claimAge = Math.max(62, claimAgeRaw); // SSA minimum claim age
+  const claimAge = Math.max(SS_EARLIEST_CLAIM_AGE, claimAgeRaw); // SSA minimum claim age
   if (claimAge < FRA) {
     const months = (FRA - claimAge) * 12;
-    const reduction = months <= 36
-      ? months * (5 / 9) / 100
-      : (36 * (5 / 9) + (months - 36) * (5 / 12)) / 100;
+    const reduction = months <= SS_EARLY_FIRST_MONTHS
+      ? months * SS_WORKER_EARLY_PCT_PER_MONTH / 100
+      : (SS_EARLY_FIRST_MONTHS * SS_WORKER_EARLY_PCT_PER_MONTH + (months - SS_EARLY_FIRST_MONTHS) * SS_EARLY_PCT_PER_MONTH_BEYOND) / 100;
     return pia * (1 - reduction);
   }
   if (claimAge > FRA) {
     // Delayed retirement credits accrue at 8%/yr (2/3% per month) but stop at age 70,
     // so the credit is capped at 36 months past FRA.
-    const months = Math.min((claimAge - FRA) * 12, 36);
-    return pia * (1 + months * (2 / 3) / 100);
+    const months = Math.min((claimAge - FRA) * 12, SS_DELAYED_CREDIT_MAX_MONTHS);
+    return pia * (1 + months * SS_DELAYED_CREDIT_PCT_PER_MONTH / 100);
   }
   return pia;
 };
 
 export const spousalBenefitAtClaimMonthly = (workerPia, claimAgeRaw) => {
-  const claimAge = Math.max(62, claimAgeRaw); // SSA minimum claim age
-  const fullSpousal = 0.5 * workerPia;
+  const claimAge = Math.max(SS_EARLIEST_CLAIM_AGE, claimAgeRaw); // SSA minimum claim age
+  const fullSpousal = SS_SPOUSE_SHARE * workerPia;
   if (claimAge >= FRA) return fullSpousal;
   const months = (FRA - claimAge) * 12;
-  const reduction = months <= 36
-    ? months * (25 / 36) / 100
-    : (36 * (25 / 36) + (months - 36) * (5 / 12)) / 100;
+  const reduction = months <= SS_EARLY_FIRST_MONTHS
+    ? months * SS_SPOUSE_EARLY_PCT_PER_MONTH / 100
+    : (SS_EARLY_FIRST_MONTHS * SS_SPOUSE_EARLY_PCT_PER_MONTH + (months - SS_EARLY_FIRST_MONTHS) * SS_EARLY_PCT_PER_MONTH_BEYOND) / 100;
   return fullSpousal * (1 - reduction);
 };
 

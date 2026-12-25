@@ -5,6 +5,7 @@ import {
 import { seedBuckets, derivedTradFrac } from "./buckets.js";
 import { resolveAnnualFee, resolveReturn, resolveVolatility } from "./returns.js";
 import { simulate, steadyState } from "./simulate.js";
+import { DEFAULT_UPKEEP_SHARE } from "./ruleConstants.js";
 
 export const lineItems = (l, stage) => [
   ["Rent -- 2-3BR, quiet area", l.m.rent],
@@ -168,7 +169,7 @@ export function buildPlanInputs(s) {
         mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: TAX_YEAR },
         homeValue: 0,
         insuranceAnnual: 0,
-        maintenancePct: 0.01,
+        maintenancePct: DEFAULT_UPKEEP_SHARE,
       };
       // Seed default rent from the retire location's basket when tenure is "rent"
       // and no explicit rent has been entered (Wave 2, Task 4).
