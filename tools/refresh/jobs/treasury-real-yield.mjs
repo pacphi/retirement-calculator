@@ -10,6 +10,8 @@
 //
 // A job only reads and proposes. It never writes a file.
 
+import { excerpt, readBody } from "./shared.mjs";
+
 export const source = "treasury.real-yield-curve";
 
 const ym = (date) => date.slice(0, 7).replace("-", "");
@@ -28,7 +30,7 @@ export function requestUrl(src, yyyymm) {
 
 /** Every day in one feed document: [{ date, fields: { TC_10YEAR: 2.87, ... }, text }]. */
 export function readEntries(xml) {
-  if (typeof xml !== "string" || !/<feed[\s>]/.test(xml)) throw new Error("response is not an Atom feed");
+  if (typeof xml !== "string" || !/<feed[\s>]/.test(xml)) throw new Error(`response is not an Atom feed (it starts: ${excerpt(xml, 120) || "nothing, the body is empty"})`);
   const entries = [];
   for (const m of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
     const props = /<m:properties>([\s\S]*?)<\/m:properties>/.exec(m[1]);
@@ -39,6 +41,10 @@ export function readEntries(xml) {
     if (!date) throw new Error(`an entry has no readable NEW_DATE: ${props[1].replace(/\s+/g, " ").slice(0, 200)}`);
     entries.push({ date, fields, text: props[1].replace(/\s+/g, " ").trim() });
   }
+  // Every day in the document must have been read. If the feed starts writing its entries
+  // another way, some would be skipped silently and "the newest day" would be the wrong day.
+  const opened = (xml.match(/<entry[\s>/]/g) ?? []).length;
+  if (opened !== entries.length) throw new Error(`the feed has ${opened} entries but ${entries.length} could be read; the shape of the feed has changed`);
   return entries;
 }
 
@@ -68,8 +74,7 @@ export async function fetchLatest({ fetch, source: src, today }) {
   for (const month of [ym(today), previousMonth(today)]) {
     const url = requestUrl(src, month);
     const res = await fetch(url, { headers: { accept: "application/xml" } });
-    if (!res.ok) throw new Error(`HTTP ${res.status} from ${src.endpoint}`);
-    const proposals = parse(await res.text(), src, { url, retrieved: today });
+    const proposals = parse(await readBody(res, src.endpoint), src, { url, retrieved: today });
     if (proposals.length) return proposals;
   }
   throw new Error("the feed returned no entries for this month or the month before");

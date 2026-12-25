@@ -56,6 +56,13 @@ job_config:
     - {iso3: COL, param: econ.wb.price_level.co}
     - {iso3: NZL, param: econ.wb.price_level.nz}
     - {iso3: JPN, param: econ.wb.price_level.jp}
+# The request to send once to save a raw reply (pnpm data:refresh --source worldbank.price-level-index --record-fixture).
+# It is the request the job itself makes for 2026-12-25; a test keeps the two the same.
+probes:
+  - name: job-request
+    method: GET
+    url: "https://api.worldbank.org/v2/country/BGR;ROU;GRC;PRT;ESP;ITA;FRA;AUT;NLD;USA;BHS;MEX;PAN;CRI;THA;VNM;MYS;PHL;AUS;URY;ZAF;COL;NZL;JPN/indicator/PA.NUS.PRVT.PLI?format=json&date=2021:2026&per_page=144"
+    read_from: "Built by the job (tools/refresh/jobs/worldbank-price-levels.mjs) from this file's endpoint and job_config; the parameters are described on the docs page above."
 status: verified
 checked: 2026-12-25
 checked_how: "Read the API documentation pages (through a fetch tool, from stored copies), the indicator page

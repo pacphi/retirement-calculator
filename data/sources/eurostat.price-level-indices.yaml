@@ -6,11 +6,11 @@
 
 id: eurostat.price-level-indices
 publisher: Eurostat
-name: Price level indices (dataset prc_ppp_ind)
+name: Price level indices (dataset prc_ppp_ind_1)
 kind: api
 url: https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data
 docs: https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api
-endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind
+endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1
 auth:
   type: none
   env: null
@@ -24,8 +24,14 @@ release_timing: Updates are incorporated in June and December.
 job: tools/refresh/jobs/eurostat-price-levels.mjs
 job_status: fixture-tested
 job_config:
-  na_item: PLI_EU27_2020
-  ppp_cat: A01
+  # Each line pins one dimension of the dataset to one code. Names and codes are Eurostat's own,
+  # read from a real response on 2026-12-25:
+  #   indic_ppp  PLI_EU27_2020  "Price level indices (EU27_2020=100)"
+  #   ppp_cat18  A01            "Actual individual consumption"
+  # The earlier dataset (prc_ppp_ind) called these dimensions na_item and ppp_cat.
+  filters:
+    indic_ppp: PLI_EU27_2020
+    ppp_cat18: A01
   since_year: 2023
   geos:
     - {geo: BG, param: econ.eu.price_level.bg}
@@ -37,24 +43,38 @@ job_config:
     - {geo: FR, param: econ.eu.price_level.fr}
     - {geo: AT, param: econ.eu.price_level.at}
     - {geo: NL, param: econ.eu.price_level.nl}
+# The request to send once to save a raw reply (pnpm data:refresh --source eurostat.price-level-indices --record-fixture).
+# It is the request the job itself makes for 2026-12-25; a test keeps the two the same.
+probes:
+  - name: job-request
+    method: GET
+    url: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1?format=JSON&indic_ppp=PLI_EU27_2020&ppp_cat18=A01&geo=BG&geo=RO&geo=EL&geo=PT&geo=ES&geo=IT&geo=FR&geo=AT&geo=NL&sinceTimePeriod=2023"
+    read_from: "Built by the job (tools/refresh/jobs/eurostat-price-levels.mjs) from this file's endpoint and job_config; the parameters are described on the docs page above."
 status: verified
 checked: 2026-12-25
-checked_how: Read the data page and the Statistics API guide, then called the API twice through a browser. The
-  second response (nine countries, 2023 and 2024) is saved as
-  tools/refresh/fixtures/eurostat-price-levels.response.json and every value was compared with the registry.
-  The job's parser is tested against that recording; the job has not yet run against the live service.
-notes: na_item PLI_EU27_2020 is the price level index with the EU average at 100; ppp_cat A01 is actual
-  individual consumption (labels taken from the response). Eurostat's page calls prc_ppp_ind the earlier
-  dataset and names a newer one, prc_ppp_ind_1; the response said this dataset was last updated 2025-07-10
-  with 2024 as the latest year. Before relying on this job, check whether the newer dataset should replace it.
+checked_how: Read the data page and the Statistics API guide, then called the API through a browser on
+  2026-12-25. The reply for the nine countries (2023, 2024 and 2025) from the current dataset, prc_ppp_ind_1,
+  is saved as tools/refresh/fixtures/eurostat-price-levels.response.json; a second reading through a fetch
+  tool returned Bulgaria only and agreed on its three values. The reply from the earlier dataset, prc_ppp_ind,
+  recorded the same day, is kept beside it. The job's parser is tested against both recordings; the job has
+  not yet run against the live service.
+notes: "The job reads prc_ppp_ind_1. Eurostat's page calls prc_ppp_ind the earlier dataset (household spending
+  on the COICOP 1999 classification) and says the new one, on COICOP 2018, started in December 2025. On
+  2026-12-25 the earlier dataset said it was last updated 2025-07-10 and ended in 2024; the new one said
+  2026-12-17 and ran to 2025. THE VALUES ON FILE for 2023 and 2024 (econ.eu.price_level.*) were read from the
+  earlier dataset and are not the new dataset's figures: the two differ by up to 1.6 index points (largest for
+  the Netherlands and Portugal; the full table is in tools/refresh/jobs/jobs.test.js). They were left as they are: the
+  first live run will propose the new dataset's 2023 and 2024 figures as revisions and 2025 as a new value,
+  and a revision always waits for a person. The request an earlier dataset rejects is recorded too
+  (tools/refresh/fixtures/eurostat-error.response.json)."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 
-  Source: Price level indices (dataset prc_ppp_ind) (Eurostat)
+  Source: Price level indices (dataset prc_ppp_ind_1) (Eurostat)
 
   Open: https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data (documentation:
   https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api;
-  endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind)
+  endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1)
 
   Find: the price level index (EU27_2020 = 100, actual individual consumption) for each country under
   job_config.geos, for the newest year

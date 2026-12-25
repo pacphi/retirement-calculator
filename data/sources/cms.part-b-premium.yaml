@@ -9,6 +9,11 @@ publisher: Centers for Medicare & Medicaid Services
 name: Medicare Parts A and B premiums and deductibles (yearly fact sheet)
 kind: web-page
 url: https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles
+# The page watch reads this address, not `url`: `url` is one year's fact sheet and never changes.
+# Medicare's own costs page is edited in place each year (on 2026-12-25 a search excerpt of it showed the
+# 2026 deductible with the 2027 figure beside it). It was not opened directly; if it does not change when the
+# next premium is announced, replace it. The reading itself stays manual.
+watch_url: https://www.medicare.gov/basics/costs/medicare-costs
 docs: null
 endpoint: null
 auth:

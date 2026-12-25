@@ -9,6 +9,10 @@ publisher: IRS
 name: Retirement plan contribution limits (yearly news release)
 kind: web-page
 url: https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500
+# The page watch reads this address, not `url`: `url` is one year's release and never changes. This IRS page
+# lists both yearly releases for each tax year (seen 2026-12-25 with the two 2027 releases at the top), so it
+# changes when next year's are out. The reading itself stays manual.
+watch_url: https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year
 docs: null
 endpoint: null
 auth:

@@ -6,6 +6,8 @@
 //
 // A job only reads and proposes. It never writes a file.
 
+import { excerpt, readJson } from "./shared.mjs";
+
 export const source = "treasury.fiscal-data-fx";
 
 const FIELDS = "record_date,country,currency,country_currency_desc,exchange_rate,effective_date";
@@ -22,7 +24,16 @@ export function requestUrl(src, today) {
 
 /** Turn one API response into proposals. Throws when the response is not the expected shape. */
 export function parse(body, src, { url, retrieved }) {
-  if (!body || !Array.isArray(body.data)) throw new Error("response has no data array");
+  // The documentation says an error is {"error": "<name>", "message": "<what to fix>"}.
+  if (body && typeof body.error === "string") {
+    throw new Error(`the API answered with an error: ${excerpt(body.error)}${body.message ? ` (${excerpt(body.message)})` : ""}`);
+  }
+  if (!body || !Array.isArray(body.data)) throw new Error(`response has no data array (it starts: ${excerpt(JSON.stringify(body), 120)})`);
+  // One page only. The request asks for the newest 200 rows; if the service says there are
+  // more pages, rows are missing from this answer and the job must not pretend otherwise.
+  const pages = body.meta?.["total-pages"];
+  if (!Number.isInteger(pages)) throw new Error("response has no meta.total-pages; the shape of the answer has changed");
+  if (pages > 1) throw new Error(`response has ${pages} pages; this job reads one page only (shorten lookback_days in job_config)`);
   const wanted = new Map((src.job_config?.series ?? []).map((s) => [s.match, s.param]));
   const proposals = [];
   for (const row of body.data) {
@@ -30,8 +41,9 @@ export function parse(body, src, { url, retrieved }) {
     if (!paramId) continue;
     const value = Number(row.exchange_rate);
     const effective = row.effective_date ?? row.record_date;
-    // A row we cannot read is an error, never a guess.
-    if (!Number.isFinite(value) || !/^\d{4}-\d{2}-\d{2}$/.test(effective ?? "")) {
+    // A row we cannot read is an error, never a guess. The service writes a missing figure as
+    // the text "null" and every figure as text; Number("null") is not a number, so it stops here.
+    if (typeof row.exchange_rate !== "string" || row.exchange_rate.trim() === "" || !Number.isFinite(value) || value <= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(effective ?? "")) {
       throw new Error(`unreadable row for ${row.country_currency_desc}: ${JSON.stringify(row)}`);
     }
     proposals.push({ paramId, effective, value, evidence: { url, retrieved, excerpt: JSON.stringify(row) } });
@@ -45,6 +57,5 @@ export function parse(body, src, { url, retrieved }) {
 export async function fetchLatest({ fetch, source: src, today }) {
   const url = requestUrl(src, today);
   const res = await fetch(url, { headers: { accept: "application/json" } });
-  if (!res.ok) throw new Error(`HTTP ${res.status} from ${src.endpoint}`);
-  return parse(await res.json(), src, { url, retrieved: today });
+  return parse(await readJson(res, src.endpoint), src, { url, retrieved: today });
 }

@@ -29,6 +29,13 @@ job_config:
   series:
     - {match: Euro Zone-Euro, param: econ.fx.eur_per_usd}
     - {match: Mexico-Peso, param: econ.fx.mxn_per_usd}
+# The request to send once to save a raw reply (pnpm data:refresh --source treasury.fiscal-data-fx --record-fixture).
+# It is the request the job itself makes for 2026-12-25; a test keeps the two the same.
+probes:
+  - name: job-request
+    method: GET
+    url: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?fields=record_date,country,currency,country_currency_desc,exchange_rate,effective_date&filter=country_currency_desc:in:(Euro%20Zone-Euro,Mexico-Peso),record_date:gte:2025-11-20&sort=-record_date&page[size]=200"
+    read_from: "Built by the job (tools/refresh/jobs/treasury-fx.mjs) from this file's endpoint and job_config; the parameters are described on the docs page above."
 status: verified
 checked: 2026-12-25
 checked_how: Read the dataset page and the API documentation, then called the API once through a browser. The

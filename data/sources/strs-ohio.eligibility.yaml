@@ -22,6 +22,11 @@ tier: C
 cadence: on-law-change
 release_timing: Changes with board action
 job: null
+# The page watch does not call this page: the site shows a "verify you are human" check to programs.
+watch: manual
+watch_reason: On 2026-12-25 the page showed a "verify you are human" check to a fetch tool and to a browser, twice.
+  Do not try to get around it. A person opens the page in their own browser when the parameters that cite it
+  come up for review (see their review_by dates).
 status: documented
 checked: null
 checked_how: "The live page sits behind a human check and could not be opened on 2026-12-25 by fetch or by

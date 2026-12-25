@@ -13,7 +13,7 @@ From the release of 2026-12-25 (data version 2026.4) to the data of 2026-12-25 (
 - Numbers reclassified (tier, trust level or source): 1
 - Numbers checked against their source since then: 2
 - Numbers that passed their review-by date since then: 0
-- Sources added: 0; removed: 0; changed: 2
+- Sources added: 0; removed: 0; changed: 3
 
 ## Values that changed
 
@@ -61,5 +61,6 @@ From the release of 2026-12-25 (data version 2026.4) to the data of 2026-12-25 (
 | --- | --- | --- | --- |
 | `cms.part-b-premium` | status | `documented` | `verified` |
 | `cms.part-b-premium` | checked | — | `2026-12-25` |
+| `eurostat.price-level-indices` | endpoint | `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind` | `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_i...` |
 | `ssa.wage-base` | status | `documented` | `verified` |
 | `ssa.wage-base` | checked | — | `2026-12-25` |
