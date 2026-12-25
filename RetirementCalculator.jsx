@@ -16,6 +16,7 @@ import { buildSteps } from "./src/nav/stepRegistry.jsx";
 import { buildReportSections } from "./src/nav/reportRegistry.jsx";
 import { useReportExport } from "./src/report/useReportExport.js";
 import { ReportDocument } from "./src/report/ReportDocument.jsx";
+import { TAX_YEAR } from "./src/retirementData.js";
 
 /* ------------------------ Format + tiers ------------------------ */
 
@@ -67,7 +68,7 @@ export default function RetirementCalculator() {
     if (!playing) return;
     // The simulation runs to the horizon for the younger spouse (the life-expectancy
     // model may end sooner; render clamps to the real last row regardless).
-    const stopCal = 2026 + Math.max(0, (Number(s.horizonAge) || 95) - Math.min(s.ageA, s.ageB));
+    const stopCal = TAX_YEAR + Math.max(0, (Number(s.horizonAge) || 95) - Math.min(s.ageA, s.ageB));
     const id = setInterval(() => {
       setSelYear((y) => {
         const cur = y == null ? stopCal : y;
@@ -132,7 +133,7 @@ export default function RetirementCalculator() {
   const onTrack = steady.net >= steady.targetNeed;
   const horizon = Number(s.horizonAge) || 95;
   const yearsToRet = Math.max(0, steady.startAgeA - s.ageA);
-  const retYear = 2026 + yearsToRet;
+  const retYear = TAX_YEAR + yearsToRet;
   const inflFactor = Math.pow(1 + s.inflation, yearsToRet);
 
   const sellDots = simSS.rows.filter(r => r.sellLump > 0).map(r => ({ age:r.aA, bal:r.bal }));
@@ -256,7 +257,7 @@ export default function RetirementCalculator() {
           <NestLogo size={headerCollapsed ? 34 : 46} />
           <div style={{ flex:1, minWidth:0 }}>
             {!headerCollapsed &&
-              <div style={{ fontSize:11, letterSpacing:2.5, textTransform:"uppercase", color:"var(--header-accent)", fontWeight:700 }}>Retirement planner · 2026 figures</div>}
+              <div style={{ fontSize:11, letterSpacing:2.5, textTransform:"uppercase", color:"var(--header-accent)", fontWeight:700 }}>Retirement planner · {TAX_YEAR} figures</div>}
             <h1 style={{ fontFamily:FONTS.serif, fontWeight:500, fontSize: headerCollapsed ? 21 : 32, lineHeight:1.1, margin: headerCollapsed ? 0 : "7px 0 9px", letterSpacing:-.5 }}>Nest &amp; Next</h1>
             {!headerCollapsed && <>
               <p style={{ margin:"0 0 8px", maxWidth:"62ch", fontFamily:FONTS.serif, fontStyle:"italic", fontWeight:400, fontSize:18, lineHeight:1.4, color:"var(--header-ink)" }}>

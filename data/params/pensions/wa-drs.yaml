@@ -1,0 +1,271 @@
+# Washington DRS (TRS Plans 2 and 3) early-retirement and survivor factors.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+pension.wa-drs.erf_under_30:
+  label: "Washington DRS: Early-retirement factor by age, under 30 years of service"
+  unit: factor by age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: null
+  source:
+    id: wa-drs.admin-factors
+    title: Administrative factors
+  values:
+    2026-01-01:
+      {
+        "55": 0.4092,
+        "56": 0.445,
+        "57": 0.4844,
+        "58": 0.528,
+        "59": 0.576,
+        "60": 0.6292,
+        "61": 0.6882,
+        "62": 0.7538,
+        "63": 0.8269,
+        "64": 0.9085,
+        "65": 1
+      }
+
+pension.wa-drs.erf_30_plus:
+  label: "Washington DRS: Early-retirement factor by age, 30 or more years of service"
+  unit: factor by age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: null
+  source:
+    id: wa-drs.admin-factors
+    title: Administrative factors
+  values:
+    2026-01-01:
+      {
+        "55": 0.5,
+        "56": 0.55,
+        "57": 0.6,
+        "58": 0.65,
+        "59": 0.7,
+        "60": 0.75,
+        "61": 0.8,
+        "62": 0.85,
+        "63": 0.9,
+        "64": 0.95,
+        "65": 1
+      }
+
+pension.wa-drs.survivor_factors:
+  label: "Washington DRS: Joint-and-survivor option factors by age difference"
+  unit: factor tables
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: 2026-07-09
+  source:
+    id: wa-drs.admin-factors
+    title: Administrative factors
+  values:
+    2026-01-01:
+      minDiff: -20
+      maxDiff: 40
+      j100:
+        [
+          0.972,
+          0.97,
+          0.967,
+          0.965,
+          0.962,
+          0.96,
+          0.957,
+          0.953,
+          0.95,
+          0.947,
+          0.943,
+          0.939,
+          0.935,
+          0.93,
+          0.925,
+          0.92,
+          0.915,
+          0.91,
+          0.902,
+          0.891,
+          0.877,
+          0.86,
+          0.848,
+          0.841,
+          0.828,
+          0.82,
+          0.813,
+          0.806,
+          0.799,
+          0.792,
+          0.785,
+          0.778,
+          0.771,
+          0.764,
+          0.758,
+          0.752,
+          0.746,
+          0.74,
+          0.734,
+          0.729,
+          0.723,
+          0.718,
+          0.713,
+          0.708,
+          0.704,
+          0.699,
+          0.695,
+          0.691,
+          0.687,
+          0.684,
+          0.68,
+          0.677,
+          0.674,
+          0.671,
+          0.668,
+          0.665,
+          0.662,
+          0.66,
+          0.657,
+          0.655,
+          0.653
+        ]
+      j66:
+        [
+          0.981,
+          0.98,
+          0.978,
+          0.976,
+          0.975,
+          0.973,
+          0.971,
+          0.968,
+          0.966,
+          0.964,
+          0.961,
+          0.958,
+          0.955,
+          0.952,
+          0.949,
+          0.945,
+          0.942,
+          0.938,
+          0.932,
+          0.925,
+          0.915,
+          0.902,
+          0.893,
+          0.888,
+          0.878,
+          0.873,
+          0.867,
+          0.862,
+          0.856,
+          0.851,
+          0.845,
+          0.84,
+          0.835,
+          0.83,
+          0.825,
+          0.82,
+          0.815,
+          0.81,
+          0.805,
+          0.801,
+          0.797,
+          0.793,
+          0.789,
+          0.785,
+          0.781,
+          0.777,
+          0.774,
+          0.771,
+          0.767,
+          0.764,
+          0.761,
+          0.759,
+          0.756,
+          0.753,
+          0.751,
+          0.748,
+          0.746,
+          0.744,
+          0.742,
+          0.74,
+          0.738
+        ]
+      j50:
+        [
+          0.986,
+          0.985,
+          0.983,
+          0.982,
+          0.981,
+          0.979,
+          0.978,
+          0.976,
+          0.974,
+          0.973,
+          0.971,
+          0.968,
+          0.966,
+          0.964,
+          0.961,
+          0.959,
+          0.956,
+          0.953,
+          0.948,
+          0.942,
+          0.935,
+          0.925,
+          0.918,
+          0.913,
+          0.906,
+          0.901,
+          0.897,
+          0.893,
+          0.888,
+          0.884,
+          0.879,
+          0.875,
+          0.871,
+          0.866,
+          0.862,
+          0.858,
+          0.854,
+          0.85,
+          0.847,
+          0.843,
+          0.839,
+          0.836,
+          0.833,
+          0.829,
+          0.826,
+          0.823,
+          0.82,
+          0.817,
+          0.815,
+          0.812,
+          0.81,
+          0.807,
+          0.805,
+          0.803,
+          0.801,
+          0.799,
+          0.797,
+          0.795,
+          0.793,
+          0.791,
+          0.79
+        ]

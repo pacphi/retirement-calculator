@@ -1,0 +1,293 @@
+// Parameter registry tooling: load the YAML sources under data/params, validate
+// them, and build the single JSON file the app imports. No network access here.
+//
+// A parameter file is a YAML map of `id -> record`. See data/README.md for the
+// field reference. The build output is deterministic (sorted ids, stable JSON)
+// so `--check` can prove the committed file matches its sources.
+
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { createHash } from "node:crypto";
+import YAML from "yaml";
+
+export const TIERS = ["A", "B", "C", "D"];
+export const TIER_LABELS = {
+  A: "Automatic (official data series)",
+  B: "Fetch and review (yearly official release)",
+  C: "Curated (rules read from handbooks, statutes and treaties)",
+  D: "Assumption (a modeling choice, not a fact)",
+};
+export const CONFIDENCE = ["law", "official", "plan-rule", "estimate", "assumption", "placeholder"];
+export const INDEXATION = ["none", "cpi", "wage", "statute", "n/a"];
+export const CADENCE = ["daily", "monthly", "quarterly", "twice-yearly", "yearly", "on-law-change", "ad-hoc"];
+export const SOURCE_KINDS = ["api", "web-page", "file", "manual"];
+// verified:   a person or agent read the source and compared it with the registry on `checked`.
+// documented: the link and facts are recorded but were not re-read on a known date.
+// For a source with a fetch job, `job_status` says how far the job itself has been proven.
+export const SOURCE_STATUS = ["verified", "documented"];
+export const JOB_STATUS = ["live-tested", "fixture-tested", "untested"];
+export const AUTH_TYPES = ["none", "api-key", "token"];
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const ID_RE = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/;
+
+const walk = (dir) =>
+  readdirSync(dir)
+    .sort()
+    .flatMap((name) => {
+      const p = join(dir, name);
+      if (statSync(p).isDirectory()) return walk(p);
+      return /\.ya?ml$/.test(name) ? [p] : [];
+    });
+
+/** Read data/meta.yaml: { data_version, base_year, released }. */
+export function loadMeta(dataDir) {
+  const meta = YAML.parse(readFileSync(join(dataDir, "meta.yaml"), "utf8"));
+  return meta;
+}
+
+/** Read every parameter file. Returns { params: {id: record}, files: {id: relPath} }. */
+export function loadParams(dataDir) {
+  const root = join(dataDir, "params");
+  const params = {};
+  const files = {};
+  const errors = [];
+  for (const file of walk(root)) {
+    const rel = relative(dataDir, file);
+    const doc = YAML.parse(readFileSync(file, "utf8"));
+    if (doc == null) continue;
+    if (typeof doc !== "object" || Array.isArray(doc)) {
+      errors.push(`${rel}: top level must be a map of parameter ids`);
+      continue;
+    }
+    for (const [id, rec] of Object.entries(doc)) {
+      if (params[id]) errors.push(`${rel}: duplicate id "${id}" (also in ${files[id]})`);
+      params[id] = rec;
+      files[id] = rel;
+    }
+  }
+  return { params, files, errors };
+}
+
+/** Read every source record under data/sources. Returns { sources: {id: record}, errors }. */
+export function loadSources(dataDir) {
+  const root = join(dataDir, "sources");
+  const sources = {};
+  const errors = [];
+  for (const file of walk(root)) {
+    const rel = relative(dataDir, file);
+    const rec = YAML.parse(readFileSync(file, "utf8"));
+    if (!rec || typeof rec !== "object" || !rec.id) {
+      errors.push(`${rel}: a source file must be a map with an id`);
+      continue;
+    }
+    if (sources[rec.id]) errors.push(`${rel}: duplicate source id "${rec.id}"`);
+    if (rel !== join("sources", `${rec.id}.yaml`)) errors.push(`${rel}: file name must match the id (${rec.id}.yaml)`);
+    sources[rec.id] = { ...rec, file: rel };
+  }
+  return { sources, errors };
+}
+
+/** Validate one source record. Returns a list of error strings. */
+export function validateSource(id, rec) {
+  const e = [];
+  const err = (m) => e.push(`source ${id}: ${m}`);
+  for (const k of ["publisher", "name", "terms", "release_timing", "checked_how", "prompt"]) {
+    if (!rec[k] || typeof rec[k] !== "string") err(`${k} is required`);
+  }
+  if (!SOURCE_KINDS.includes(rec.kind)) err(`kind must be one of ${SOURCE_KINDS.join(", ")}`);
+  if (!/^https:\/\//.test(rec.url || "")) err("url must be an https URL");
+  for (const k of ["docs", "endpoint"]) {
+    if (rec[k] != null && !/^https:\/\//.test(rec[k])) err(`${k} must be an https URL or null`);
+  }
+  if (rec.kind === "api" && !rec.endpoint) err("an api source needs an endpoint");
+  if (rec.kind === "api" && !rec.docs) err("an api source needs a docs link");
+  if (!TIERS.includes(rec.tier)) err(`tier must be one of ${TIERS.join(", ")}`);
+  if (!CADENCE.includes(rec.cadence)) err(`cadence must be one of ${CADENCE.join(", ")}`);
+  if (!SOURCE_STATUS.includes(rec.status)) err(`status must be one of ${SOURCE_STATUS.join(", ")}`);
+  if (rec.status === "verified" && !isDate(rec.checked)) err("a verified source needs a checked date");
+  if (rec.checked != null && !isDate(rec.checked)) err("checked must be a date or null");
+  if (!rec.auth || !AUTH_TYPES.includes(rec.auth.type)) err(`auth.type must be one of ${AUTH_TYPES.join(", ")}`);
+  else if (rec.auth.type !== "none" && !/^[A-Z][A-Z0-9_]*$/.test(rec.auth.env || "")) {
+    err("auth.env must name the secret that holds the key (for example BLS_API_KEY)");
+  }
+  if (rec.job != null) {
+    if (typeof rec.job !== "string") err("job must be a path or null");
+    if (!JOB_STATUS.includes(rec.job_status)) err(`a source with a job needs job_status: ${JOB_STATUS.join(" | ")}`);
+  }
+  return e;
+}
+
+const isDate = (s) => typeof s === "string" && DATE_RE.test(s) && !Number.isNaN(Date.parse(s));
+
+/**
+ * Validate one record. Returns a list of error strings (empty when valid).
+ * Rules worth knowing:
+ *  - law / official / plan-rule values MUST carry a source with a URL.
+ *  - assumptions and estimates MUST carry a rationale (the audit's first finding:
+ *    an uncited number has to say that it is a choice).
+ *  - numeric values are checked against `bounds` when present.
+ */
+export function validateRecord(id, rec, sources = null) {
+  const e = [];
+  const err = (m) => e.push(`${id}: ${m}`);
+  if (!ID_RE.test(id)) err("id must be lower-case words joined by . _ or -");
+  if (!rec || typeof rec !== "object") return [`${id}: record must be a map`];
+  if (!rec.label || typeof rec.label !== "string") err("label is required");
+  if (!rec.unit || typeof rec.unit !== "string") err("unit is required");
+  if (!TIERS.includes(rec.tier)) err(`tier must be one of ${TIERS.join(", ")}`);
+  if (!CONFIDENCE.includes(rec.confidence)) err(`confidence must be one of ${CONFIDENCE.join(", ")}`);
+  if (!INDEXATION.includes(rec.indexation)) err(`indexation must be one of ${INDEXATION.join(", ")}`);
+  if (!CADENCE.includes(rec.cadence)) err(`cadence must be one of ${CADENCE.join(", ")}`);
+  if (!isDate(rec.review_by)) err("review_by must be a YYYY-MM-DD date");
+  if (rec.next_expected != null && !isDate(rec.next_expected)) err("next_expected must be a date or null");
+  if (rec.last_verified != null && !isDate(rec.last_verified)) err("last_verified must be a date or null");
+
+  const needsSource = ["law", "official", "plan-rule"].includes(rec.confidence);
+  if (rec.source != null) {
+    if (typeof rec.source !== "object") err("source must be a map");
+    else {
+      if (!rec.source.id) err("source.id is required (the id of a file under data/sources)");
+      else if (sources && !sources[rec.source.id]) err(`source.id "${rec.source.id}" has no file under data/sources`);
+      if (rec.source.url != null && !/^https:\/\//.test(rec.source.url)) err("source.url must be an https URL");
+    }
+  } else if (needsSource) {
+    err(`confidence "${rec.confidence}" requires a source`);
+  }
+  if (!needsSource && !rec.rationale && rec.source == null) {
+    err(`confidence "${rec.confidence}" with no source requires a rationale`);
+  }
+  if (rec.tier === "D" && !rec.rationale) err("tier D (assumption) requires a rationale");
+
+  if (!rec.values || typeof rec.values !== "object" || Array.isArray(rec.values)) {
+    err("values must be a map of YYYY-MM-DD -> value");
+  } else {
+    const dates = Object.keys(rec.values);
+    if (dates.length === 0) err("values must have at least one dated entry");
+    for (const d of dates) if (!isDate(d)) err(`values key "${d}" is not a YYYY-MM-DD date`);
+    const sorted = [...dates].sort();
+    if (dates.join() !== sorted.join()) err("values must be listed oldest first");
+    for (const [d, v] of Object.entries(rec.values)) {
+      if (v === undefined || v === null) err(`values[${d}] is empty`);
+      if (rec.bounds && typeof v === "number") {
+        const { min, max } = rec.bounds;
+        if (min != null && v < min) err(`values[${d}] = ${v} is below bounds.min ${min}`);
+        if (max != null && v > max) err(`values[${d}] = ${v} is above bounds.max ${max}`);
+      }
+    }
+  }
+  if (rec.bounds != null) {
+    const b = rec.bounds;
+    for (const k of Object.keys(b)) {
+      if (!["min", "max", "max_change_pct"].includes(k)) err(`bounds.${k} is not a known bound`);
+      else if (typeof b[k] !== "number") err(`bounds.${k} must be a number`);
+    }
+  }
+  return e;
+}
+
+export function validateAll(params, sources = null) {
+  return Object.entries(params).flatMap(([id, rec]) => validateRecord(id, rec, sources));
+}
+
+export function validateMeta(meta) {
+  const e = [];
+  if (!meta || typeof meta !== "object") return ["meta.yaml: must be a map"];
+  if (!/^\d{4}\.\d+$/.test(String(meta.data_version))) e.push('meta.yaml: data_version must look like "2026.1"');
+  if (!Number.isInteger(meta.base_year)) e.push("meta.yaml: base_year must be a year");
+  if (!isDate(meta.released)) e.push("meta.yaml: released must be a YYYY-MM-DD date");
+  return e;
+}
+
+const sortKeys = (v) => {
+  if (Array.isArray(v)) return v.map(sortKeys);
+  if (v && typeof v === "object") {
+    // Value payloads keep author order (bracket rows, age tables); only the record
+    // envelope is normalized, and that happens in toBuiltRecord below.
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sortKeys(x)]));
+  }
+  return v;
+};
+
+const toBuiltRecord = (rec, file, sources) => ({
+  label: rec.label,
+  unit: rec.unit,
+  tier: rec.tier,
+  confidence: rec.confidence,
+  indexation: rec.indexation,
+  cadence: rec.cadence,
+  nextExpected: rec.next_expected ?? null,
+  reviewBy: rec.review_by,
+  lastVerified: rec.last_verified ?? null,
+  // The page to cite: a parameter may point at a more specific page than its source record.
+  source: rec.source
+    ? {
+        id: rec.source.id,
+        publisher: sources[rec.source.id].publisher,
+        title: rec.source.title ?? sources[rec.source.id].name,
+        url: rec.source.url ?? sources[rec.source.id].url,
+      }
+    : null,
+  rationale: rec.rationale ?? null,
+  notes: rec.notes ?? null,
+  bounds: rec.bounds ?? null,
+  file,
+  // [[date, value], ...] oldest first, so the resolver can scan from the end.
+  values: Object.entries(rec.values).map(([d, v]) => [d, sortKeys(v)]),
+});
+
+/** Build the object the app imports. Throws when validation fails. */
+export function buildRegistry(dataDir) {
+  const meta = loadMeta(dataDir);
+  const { params, files, errors: loadErrors } = loadParams(dataDir);
+  const { sources, errors: sourceLoadErrors } = loadSources(dataDir);
+  const errors = [
+    ...loadErrors,
+    ...sourceLoadErrors,
+    ...validateMeta(meta),
+    ...Object.entries(sources).flatMap(([id, rec]) => validateSource(id, rec)),
+    ...validateAll(params, sources),
+  ];
+  if (errors.length) {
+    const e = new Error(`Parameter registry is invalid:\n  ${errors.join("\n  ")}`);
+    e.errors = errors;
+    throw e;
+  }
+  const ids = Object.keys(params).sort();
+  const built = Object.fromEntries(ids.map((id) => [id, toBuiltRecord(params[id], files[id], sources)]));
+  // The app needs to say where a number came from and how far to trust it; it does not need
+  // the review prompts or key handling, so those stay out of the bundle.
+  const builtSources = Object.fromEntries(
+    Object.keys(sources)
+      .sort()
+      .map((id) => {
+        const s = sources[id];
+        return [id, {
+          publisher: s.publisher, name: s.name, kind: s.kind, url: s.url, tier: s.tier, cadence: s.cadence,
+          status: s.status, checked: s.checked ?? null, attribution: s.attribution ?? null,
+        }];
+      }),
+  );
+  const contentHash = createHash("sha256").update(JSON.stringify([built, builtSources])).digest("hex").slice(0, 12);
+  return {
+    dataVersion: String(meta.data_version),
+    baseYear: meta.base_year,
+    released: meta.released,
+    contentHash,
+    sources: builtSources,
+    params: built,
+  };
+}
+
+export const serialize = (registry) => `${JSON.stringify(registry, null, 1)}\n`;
+
+/** The value in effect during `year`: the last entry dated on or before 31 Dec of that year. */
+export function valueFor(record, year) {
+  const cutoff = `${year}-12-31`;
+  let hit = null;
+  for (const [d, v] of record.values) {
+    if (d <= cutoff) hit = [d, v];
+    else break;
+  }
+  return hit ?? record.values[0];
+}

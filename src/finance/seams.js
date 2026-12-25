@@ -34,7 +34,7 @@
  * @module seams
  */
 
-import { SINGLE_COST_FACTOR, STRESS_EARLY_DROP } from "../retirementData.js";
+import { SINGLE_COST_FACTOR, STRESS_EARLY_DROP, ESSENTIAL_SPENDING_FLOOR } from "../retirementData.js";
 import { smileMultiplier } from "./spending/smile.js";
 import { lifestyleStepDelta } from "./spending/lifestyle.js";
 import { housingCostForYear } from "./housing.js";
@@ -166,7 +166,7 @@ export function composeNeed(parts, liveSav = 0) {
   // The 0.35 safety floor and live-in savings credit apply to NON-HOUSING
   // essentials only.  Housing (rent / mortgage P&I / property tax / insurance /
   // maintenance) is a hard obligation added in full OUTSIDE the floor.
-  const nonHousing = Math.max(0.35 * floorBase, nonHousingTotal - liveSav);
+  const nonHousing = Math.max(ESSENTIAL_SPENDING_FLOOR * floorBase, nonHousingTotal - liveSav);
   return nonHousing + (Number(housing) || 0);
 }
 

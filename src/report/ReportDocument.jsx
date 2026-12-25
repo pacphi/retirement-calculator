@@ -1,5 +1,6 @@
 import { Children, Fragment, isValidElement } from "react";
 import { C } from "../components/theme.js";
+import { TAX_YEAR } from "../retirementData.js";
 
 /**
  * ReportDocument — the print composition of the report. Renders the pinned verdict once at
@@ -18,7 +19,7 @@ export function ReportDocument({ verdict, sections }) {
     <div className="report-root" style={{ width: "100%", background: "#fff", padding: "0 4px" }}>
       <header style={{ marginBottom: 14 }}>
         <div style={{ fontSize: 11, letterSpacing: 2.5, textTransform: "uppercase", color: C.brassDeep, fontWeight: 700 }}>
-          Retirement planner · 2026 figures
+          Retirement planner · {TAX_YEAR} figures
         </div>
         <h1 style={{ fontFamily: "'Newsreader', serif", fontWeight: 400, fontSize: 30, lineHeight: 1.1, margin: "6px 0 2px", color: C.ink }}>
           Nest &amp; Next — Retirement Report

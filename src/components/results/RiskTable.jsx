@@ -1,5 +1,6 @@
 import { C } from "../theme.js";
 import { usd0 } from "../format.js";
+import { SS_PAYABLE_SHARE, SS_SHORTFALL_YEAR } from "../../retirementData.js";
 
 /**
  * RiskTable — Social Security risk assessment panel.
@@ -9,7 +10,7 @@ import { usd0 } from "../format.js";
 export function RiskTable({ sFull, sTrust, sNone, simFull, simTrust, simNone, s, effHaircut, horizon }) {
   const rows = [
     { key:"full", lab:"Congress acts — 100%", st:sFull, on:s.ssMode==="full" },
-    { key:"trustees", lab:`Trustees' 81% from ${Number(s.ssCutYear)||2034}`, st:sTrust, on:s.ssMode==="trustees" },
+    { key:"trustees", lab:`Trustees' ${Math.round(SS_PAYABLE_SHARE*100)}% from ${Number(s.ssCutYear)||SS_SHORTFALL_YEAR}`, st:sTrust, on:s.ssMode==="trustees" },
     { key:"none", lab:"SS eliminated — 0% (stress test)", st:sNone, on:effHaircut===0 },
   ];
   const depFor = (k) => k==="full"?simFull.depAge : k==="trustees"?simTrust.depAge : simNone.depAge;

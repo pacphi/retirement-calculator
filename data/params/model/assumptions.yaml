@@ -1,0 +1,250 @@
+# Modeling choices. These are assumptions, not facts: each one says why it was chosen.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+model.returns.real.conservative:
+  label: Yearly return above inflation, Conservative preset
+  unit: rate
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Brackets the long-run record of a mixed stock and bond portfolio.
+  source:
+    id: cfa.60-40
+    title: Performance of the 60/40 portfolio
+  bounds:
+    min: 0
+    max: 0.1
+  values:
+    2026-01-01: 0.035
+
+model.returns.real.balanced:
+  label: Yearly return above inflation, Balanced preset
+  unit: rate
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Brackets the long-run record of a mixed stock and bond portfolio.
+  source:
+    id: cfa.60-40
+    title: Performance of the 60/40 portfolio
+  bounds:
+    min: 0
+    max: 0.1
+  values:
+    2026-01-01: 0.05
+
+model.returns.real.growth:
+  label: Yearly return above inflation, Growth preset
+  unit: rate
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Brackets the long-run record of a mixed stock and bond portfolio.
+  source:
+    id: cfa.60-40
+    title: Performance of the 60/40 portfolio
+  bounds:
+    min: 0
+    max: 0.1
+  values:
+    2026-01-01: 0.065
+
+model.returns.volatility:
+  label: Yearly swing in returns used by the what-if simulation
+  unit: rate
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: A round figure for a balanced portfolio. No citation.
+  bounds:
+    min: 0.02
+    max: 0.3
+  values:
+    2026-01-01: 0.12
+
+model.returns.glidepath:
+  label: "Glide path: stock share now and at retirement, and the return of each part"
+  unit: settings
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Anchored to the same long-run record as the return presets.
+  source:
+    id: cfa.60-40
+    title: Performance of the 60/40 portfolio
+  values:
+    2026-01-01: {equityPctNow: 80, equityPctAtRetire: 40, equityReal: 0.065, bondReal: 0.02}
+
+model.stress.early_drop:
+  label: Market drop applied in the first retirement years of the stress test
+  unit: rate
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Illustrates a bad start. Not a forecast.
+  bounds:
+    min: -0.5
+    max: 0
+  values:
+    2026-01-01: -0.1
+
+model.spending.smile:
+  label: "Spending that eases with age: yearly decline, floor, and late-life upturn"
+  unit: settings
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Simplified from research on how retirees' spending changes with age.
+  source:
+    id: kitces.spending-smile
+    title: The retirement spending smile
+  values:
+    2026-01-01: {earlyDecline: 0.01, upturnAge: 85, lateUpturn: 0.01, floor: 0.75}
+
+model.spending.single_cost_factor:
+  label: Cost of a one-person household as a share of a couple's
+  unit: share
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Shared fixed costs do not halve. No citation; standard equivalence scales give 0.67 to 0.71.
+  bounds:
+    min: 0.5
+    max: 1
+  values:
+    2026-01-01: 0.64
+
+model.spending.essential_floor:
+  label: Smallest share of non-housing spending the plan will cut to
+  unit: share
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: A safety floor so savings from living in an owned home cannot push spending toward zero. No citation.
+  bounds:
+    min: 0
+    max: 1
+  values:
+    2026-01-01: 0.35
+
+model.guardrails:
+  label: "Simple spending guardrails: band width and step size"
+  unit: percent settings
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: One band and one step size, loosely after Guyton and Klinger.
+  source:
+    id: kitces.guardrails
+    title: Guyton-Klinger guardrails
+  values:
+    2026-01-01: {upperPct: 20, lowerPct: 20, cutPct: 10, raisePct: 10}
+
+model.housing.home_sell_net:
+  label: Share of a home's price kept after selling costs
+  unit: share
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: About 7% for agent, transfer and closing costs. No citation.
+  bounds:
+    min: 0.7
+    max: 1
+  values:
+    2026-01-01: 0.93
+
+model.housing.home_rent_yield:
+  label: Net yearly rent from a kept home as a share of its value
+  unit: rate
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Net of vacancy and management. No citation.
+  bounds:
+    min: 0
+    max: 0.1
+  values:
+    2026-01-01: 0.035
+
+model.inheritance.us:
+  label: "Inherited US home: sale proceeds kept, net rent, and yearly carrying cost"
+  unit: shares of value
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Planning-grade round figures. No citation.
+  values:
+    2026-01-01:
+      sellNet: 0.93
+      rentYield: 0.035
+      ownRate: 0.027
+
+model.inheritance.foreign:
+  label: "Inherited foreign home: sale proceeds kept, net rent, and yearly carrying cost"
+  unit: shares of value
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Planning-grade round figures. Local transfer and gains taxes can be much higher; no citation.
+  values:
+    2026-01-01:
+      sellNet: 0.9
+      rentYield: 0.02
+      ownRate: 0.012

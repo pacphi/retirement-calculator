@@ -1,0 +1,61 @@
+# Bahamas: monthly cost basket, health and care costs, and residence tax.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+place.bahamas.profile:
+  label: "Bahamas: cost of living, health and long-term care"
+  unit: USD per month (basket), USD per year (care)
+  tier: C
+  confidence: estimate
+  indexation: cpi
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-01-31
+  rationale: Planning-grade basket for a couple. Sources are listed in docs/sources.md (sections 11 to 13, 17 and 23); basket vintage
+    not recorded.
+  values:
+    2026-01-01:
+      name: Bahamas
+      region: Caribbean
+      ltcAnnual: 60000
+      addlTaxRate: 0
+      hcPre: 950
+      hcPost: 1150
+      m: {rent: 2900, groceries: 950, utilities: 420, transport: 500, dining: 500, entertainment: 300, misc: 480}
+      vat: 10% VAT + duties
+      incomeTax: None -- US federal still applies
+      note: Zero income/CG/estate tax, but imports make it premium.
+
+place.bahamas.residence_tax:
+  label: "Bahamas: tax a US citizen pays as a resident, net of treaty and foreign tax credit"
+  unit: profile
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-06-30
+  source:
+    id: treasury.tax-treaties
+    title: International tax and treaties
+  rationale: One effective added rate stands in for the residence country's tax after treaty relief and the US foreign tax credit. It
+    is an estimate, not a treaty article.
+  values:
+    2026-01-01:
+      name: Bahamas
+      isInternational: true
+      wageRate: 0
+      taxesSS: false
+      pensionExclusion: full
+      taxesTradWithdrawal: true
+      retireRate: 0
+      propertyTaxRate: 0
+      exposureNotes:
+        worldwide: As a US citizen you remain liable for US federal tax on worldwide income; the Bahamas has no income tax so US federal is
+          the only income tax layer.
+        govtPension: Your pension is a government-service pension — taxable only by the US; the Bahamas imposes no residence income tax on it.
+        residenceTaxed: The Bahamas imposes no income tax on IRA/401(k) distributions as a resident; US federal tax applies as normal
+          (effective added rate modeled 0).
+        filing: Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually.

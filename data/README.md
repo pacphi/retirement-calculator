@@ -1,0 +1,186 @@
+# The data behind the calculator
+
+Every sourced number the calculator uses lives in this folder. Code never holds a tax
+bracket, a benefit rule or a cost figure; it asks the registry for it.
+
+This page is the maintainer's guide: how the files are laid out, what each field means, and
+how to change a number safely.
+
+## The five-minute version
+
+1. Find the number in `data/params/`. File names say what is inside
+   (`us/federal-income-tax.yaml`, `pensions/nystrs.yaml`, `places/portugal.yaml`).
+2. Add a new dated line under `values:`. Do not edit an old line unless it was wrong.
+3. Update `last_verified` to today and move `review_by` forward.
+4. Run `pnpm data:build`, then `pnpm test:data`.
+5. Open a pull request. The diff is the review.
+
+Nothing reaches the app without a change to a file in this folder and a rebuild.
+
+## Layout
+
+```text
+data/
+  meta.yaml              data version and the base year
+  params/                the numbers, grouped by topic (one YAML map per file)
+  sources/               one file per source: where it is, its terms, and its review prompt
+  README.md              this guide
+```
+
+Generated from these files (do not edit by hand):
+
+| File                             | Made by           | What it is                               |
+| -------------------------------- | ----------------- | ---------------------------------------- |
+| `src/data/params.generated.json` | `pnpm data:build` | The single file the app imports          |
+| `docs/data/parameters.md`        | `pnpm data:docs`  | Every number, its source and review date |
+| `docs/data/sources.md`           | `pnpm data:docs`  | Every source and API, with terms         |
+| `docs/data/assumptions.md`       | `pnpm data:docs`  | Every assumption and estimate, with why  |
+
+## A parameter, field by field
+
+```yaml
+us.fed.ss_benefit_tax.thresholds.married:     # the id code uses to ask for this number
+  label: Income lines where Social Security starts being taxed (married)
+  unit: USD pair                               # what the value is measured in
+  tier: B                                      # how it refreshes (see "Tiers")
+  confidence: law                              # how far to trust it (see "Confidence")
+  indexation: none                             # how it moves with inflation (see "Indexation")
+  cadence: on-law-change                       # how often the source changes
+  next_expected: null                          # date the next release is due, if known
+  review_by: 2027-12-31                        # a person must look again by this date
+  last_verified: 2026-12-25                    # last time someone compared it with the source
+  source:
+    id: ssa.benefit-taxation                   # a file in data/sources/
+    title: Income taxes on Social Security benefits
+  notes: Fixed dollars since 1984 and 1994. Never indexed.
+  values:
+    1994-01-01: [32000, 44000]                 # effective date: value
+```
+
+| Field           | Required | Meaning                                                                                                       |
+| --------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
+| id (the key)    | yes      | Lower-case words joined by dots. Never rename one without changing the code that reads it.                    |
+| `label`         | yes      | Plain words. This text is shown to users.                                                                     |
+| `unit`          | yes      | `USD`, `rate`, `share`, `age`, `year`, or a short description for tables.                                     |
+| `tier`          | yes      | `A`, `B`, `C` or `D`. Decides who must approve a change.                                                      |
+| `confidence`    | yes      | `law`, `official`, `plan-rule`, `estimate`, `assumption` or `placeholder`.                                    |
+| `indexation`    | yes      | `none`, `cpi`, `wage`, `statute` or `n/a`.                                                                    |
+| `cadence`       | yes      | `daily`, `monthly`, `quarterly`, `twice-yearly`, `yearly`, `on-law-change` or `ad-hoc`.                       |
+| `review_by`     | yes      | After this date the number is reported as stale.                                                              |
+| `values`        | yes      | A map of `YYYY-MM-DD: value`, oldest first. The app uses the last entry dated on or before the year it needs. |
+| `source`        | see note | `id` of a file in `data/sources/`. Optional `title` and `url` point at a more specific page.                  |
+| `rationale`     | see note | One or two sentences on why this value was chosen.                                                            |
+| `last_verified` | no       | Leave `null` if nobody has compared the value with its source. Do not guess a date.                           |
+| `next_expected` | no       | When the publisher is due to release the next value.                                                          |
+| `notes`         | no       | Anything a maintainer should know, such as what is not modeled.                                               |
+| `bounds`        | no       | `min`, `max`, `max_change_pct`. A value outside them fails the build or blocks an automatic refresh.          |
+
+Note on `source` and `rationale`: a value marked `law`, `official` or `plan-rule` must have a
+`source`. A value marked `estimate`, `assumption` or `placeholder` must have a `rationale`, and a
+tier D value must have one even when it also cites a source. The build refuses anything else. This
+is how the project keeps facts and choices apart.
+
+### Tiers: who approves a change
+
+| Tier | What it holds                                     | How it changes                                          | Who approves             |
+| ---- | ------------------------------------------------- | ------------------------------------------------------- | ------------------------ |
+| A    | Number series from stable public APIs             | A scheduled job fetches, checks bounds, opens a request | Nobody, if inside bounds |
+| B    | Values a government publishes once a year         | A job or a person reads the release                     | A person                 |
+| C    | Rules read from handbooks, statutes, treaties     | A person or research assistant, using the source prompt | A person, source open    |
+| D    | Assumptions: choices this project made, not facts | Reviewed yearly against the written rationale           | The maintainer           |
+
+### Confidence: how far to trust a number
+
+| Value         | Use it when                                                                    |
+| ------------- | ------------------------------------------------------------------------------ |
+| `law`         | A statute or regulation sets the number.                                       |
+| `official`    | A government body projects or measures it (for example the Trustees report).   |
+| `plan-rule`   | A pension plan's own published rule.                                           |
+| `estimate`    | Derived or approximated. Say how in `rationale`.                               |
+| `assumption`  | A modeling choice. Say why in `rationale`.                                     |
+| `placeholder` | A stand-in because no source was found. The app labels it. Replace when found. |
+
+### Indexation: how a number moves with inflation
+
+The calculator works in today's dollars. A number that rises with prices stays flat in that
+view; a number fixed in law shrinks.
+
+| Value     | Meaning                                                    | In today's dollars     |
+| --------- | ---------------------------------------------------------- | ---------------------- |
+| `cpi`     | Adjusted for inflation each year (tax brackets)            | Flat                   |
+| `wage`    | Adjusted for wage growth (Social Security bend points)     | Rises slowly           |
+| `none`    | Fixed dollars in law (Social Security tax lines)           | Shrinks by inflation   |
+| `statute` | Changes only on dates written in law                       | Follows the dated list |
+| `n/a`     | Not a dollar amount, or a table that does not scale        | Flat                   |
+
+## A source, field by field
+
+Each file in `data/sources/` describes one place numbers come from: a web page, a file or an
+API. This is the record of every outside service the project touches.
+
+| Field            | Meaning                                                                                         |
+| ---------------- | ----------------------------------------------------------------------------------------------- |
+| `id`             | Must match the file name. Parameters point at it.                                               |
+| `publisher`      | Who publishes it. Shown to users.                                                               |
+| `name`           | What it is called.                                                                              |
+| `kind`           | `api`, `web-page`, `file` or `manual`.                                                          |
+| `url`            | The page a person would open.                                                                   |
+| `docs`           | The API's documentation page (required for an API).                                             |
+| `endpoint`       | The API address the job calls (required for an API).                                            |
+| `auth`           | `type`: `none`, `api-key` or `token`. `env`: the name of the secret. `renewal`: how often.      |
+| `limits`         | Rate limits, in the publisher's words.                                                          |
+| `terms`          | Licence or terms of use.                                                                        |
+| `attribution`    | Exact wording the publisher requires, if any. The app prints it.                                |
+| `tier`           | Default tier of the numbers it feeds.                                                           |
+| `cadence`        | How often it changes.                                                                           |
+| `release_timing` | When in the year it is published.                                                               |
+| `job`            | Path of the fetch job under `tools/refresh/`, or `null` when a person does the reading.         |
+| `job_status`     | `live-tested`, `fixture-tested` or `untested`. Required when `job` is set.                      |
+| `status`         | `verified` (read and compared on the `checked` date) or `documented` (link recorded, not read). |
+| `checked`        | Date of the last check. Required when `status` is `verified`.                                   |
+| `checked_how`    | One sentence saying what was actually checked. Be exact about what was not.                     |
+| `prompt`         | The instruction to give a research assistant, human or AI, when this source is reviewed.        |
+
+Keys are never stored here. `auth.env` only names the secret; the value lives in the
+repository's GitHub Actions secrets and never reaches the browser.
+
+### Tuning a prompt
+
+A prompt has three parts: what to open, what to find, and the rules. Change the "Find" line
+when the source starts publishing something new. Keep the rules. They are what stops an
+assistant from filling a gap with a plausible number:
+
+- copy values exactly;
+- quote the text each value came from;
+- write `NOT FOUND` when a value is missing;
+- stop and report when the page has moved.
+
+## Rules that keep the data honest
+
+1. **Never enter a number you did not read at the source.** If you cannot verify it, leave
+   `last_verified: null` and say so in `notes`.
+2. **A missing value stays missing.** A failed fetch never changes data. The old value stays
+   and is reported as stale.
+3. **Label every choice.** If a number is a judgment call, it is tier D with a rationale.
+4. **Add, do not overwrite.** A new year gets a new dated line. Old lines are history.
+5. **Say what is not modeled.** Use `notes`.
+
+## Rolling to a new year
+
+`data/meta.yaml` holds `base_year`, the tax year the model treats as "today". To roll it:
+
+1. Add the new year's dated values for every yearly parameter (`pnpm data:stale` lists them).
+2. Change `base_year` and bump `data_version`.
+3. Run `pnpm data:build`. Run `pnpm test:data`.
+4. Run `pnpm data:freeze` and update the golden test expectations in the same pull request.
+
+## Commands
+
+| Command            | What it does                                                             |
+| ------------------ | ------------------------------------------------------------------------ |
+| `pnpm data:build`  | Validate everything and rebuild `src/data/params.generated.json`.        |
+| `pnpm data:check`  | Fail if the built file does not match the YAML (used in CI).             |
+| `pnpm data:docs`   | Regenerate the pages under `docs/data/`.                                 |
+| `pnpm data:stale`  | List numbers past their review date or never verified.                   |
+| `pnpm data:freeze` | Copy today's data to the frozen test fixture. Do this on purpose only.   |
+| `pnpm test:data`   | Check the live data: schema, bounds, and that the engine still runs.     |

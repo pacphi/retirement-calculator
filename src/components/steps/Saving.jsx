@@ -1,6 +1,7 @@
 import { C } from "../theme.js";
 import { Field, NumberInput, Segmented, Section } from "../atoms/index.jsx";
 import { vehicleLimit } from "../../finance/contributions.js";
+import { TAX_YEAR } from "../../retirementData.js";
 
 const VEHICLES = ["401k", "ira", "hsaSelf", "hsaFamily"];
 const OWNERS = ["A", "B"];
@@ -10,7 +11,7 @@ const OWNERS = ["A", "B"];
  *
  * Simple mode: a single annual contribution number (today's control, now labeled
  * "Annual contribution") split by the bucket-split percentages.
- * Detailed mode: a per-vehicle stream table with 2026 IRS limits, an employer-match
+ * Detailed mode: a per-vehicle stream table with the base-year IRS limits, an employer-match
  * row, and a real-raise slider.
  *
  * Accessible labels: "Contribution mode", "Annual contribution", "Real raise",
@@ -165,7 +166,7 @@ export function Saving({ s, set }) {
                   {lim !== Infinity && (
                     <div style={{ marginTop: 4 }}>
                       <div style={{ fontSize: 11.5, color: C.mut, marginBottom: 3 }}>
-                        2026 limit: ${lim.toLocaleString()} {pct != null && `(${pct}% used)`}
+                        {TAX_YEAR} limit: ${lim.toLocaleString()} {pct != null && `(${pct}% used)`}
                       </div>
                       <div style={{ height: 4, borderRadius: 2, background: C.line, overflow: "hidden" }}>
                         <div style={{ height: "100%", width: `${Math.min(100, pct ?? 0)}%`, background: (pct ?? 0) >= 100 ? C.clay : C.viridian, transition: "width .2s" }} />

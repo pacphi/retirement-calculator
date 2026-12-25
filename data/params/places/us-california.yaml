@@ -1,0 +1,28 @@
+# US -- California: monthly cost basket, health and care costs, and residence tax.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+place.us-california.profile:
+  label: "US -- California: cost of living, health and long-term care"
+  unit: USD per month (basket), USD per year (care)
+  tier: C
+  confidence: estimate
+  indexation: cpi
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-01-31
+  rationale: Planning-grade basket for a couple. Sources are listed in docs/sources.md (sections 11 to 13, 17 and 23); basket vintage
+    not recorded.
+  values:
+    2026-01-01:
+      name: US -- California
+      region: US
+      ltcAnnual: 182000
+      addlTaxRate: 0.065
+      hcPre: 2600
+      hcPost: 1100
+      m: {rent: 2750, groceries: 820, utilities: 380, transport: 600, dining: 550, entertainment: 380, misc: 550}
+      vat: about 8-10% sales tax
+      incomeTax: Up to about 13.3% state tax
+      note: High cost and a heavy state tax on pension & withdrawals.

@@ -1,4 +1,10 @@
-export const TAX_YEAR = 2026;
+// Sourced numbers live in the parameter registry (data/params/**/*.yaml, compiled by
+// `pnpm data:build`). This module keeps the names the rest of the app imports and reads
+// each value from the registry, so a data refresh never edits code.
+import { BASE_YEAR, hasParam, param } from "./data/registry.js";
+
+// The tax year the model treats as "today". Set by data/meta.yaml (base_year).
+export const TAX_YEAR = BASE_YEAR;
 
 // The pensionType fallback shared by every call site that reads i.pensionType/s.pensionType --
 // keeps the "absent pensionType behaves like legacy WA DRS" default in exactly one place.
@@ -33,14 +39,17 @@ export const DEFAULT_LIFE_EVENTS = [
   { id: "upkeep", label: "Home upkeep (owners only)", on: false, year: TAX_YEAR, amount: 6000, everyYears: 1, type: "purchase" },
 ];
 
-export const STRESS_EARLY_DROP = -0.10;
+export const STRESS_EARLY_DROP = param("model.stress.early_drop");
 
 // Single-person cost scaling: a one-person household runs at ~64% of a couple's cost-of-living
 // (shared fixed costs don't halve). Used by the Places affordability view and, when the
 // location spending basis is on, by the simulation in survivor/single years.
-export const SINGLE_COST_FACTOR = 0.64;
+export const SINGLE_COST_FACTOR = param("model.spending.single_cost_factor");
 
-export const MC_DEFAULTS = { paths: 1000, seed: 12345, volatility: 0.12 };
+// Smallest share of non-housing spending the plan will cut to (see finance/seams.js).
+export const ESSENTIAL_SPENDING_FLOOR = param("model.spending.essential_floor");
+
+export const MC_DEFAULTS = { paths: 1000, seed: 12345, volatility: param("model.returns.volatility") };
 
 // --- Wave 1 constants ---------------------------------------------------------
 
@@ -49,9 +58,9 @@ export const MC_DEFAULTS = { paths: 1000, seed: 12345, volatility: 0.12 };
 // horizons, with meaningful dispersion (Japan ~3% real; US higher). The presets
 // bracket that empirical range. Sources: SOURCES.cfa6040, SOURCES.carson6040.
 export const RETURN_PRESETS = {
-  conservative: { label: "Conservative", realReturn: 0.035 },
-  balanced: { label: "Balanced", realReturn: 0.05 },
-  growth: { label: "Growth", realReturn: 0.065 },
+  conservative: { label: "Conservative", realReturn: param("model.returns.real.conservative") },
+  balanced: { label: "Balanced", realReturn: param("model.returns.real.balanced") },
+  growth: { label: "Growth", realReturn: param("model.returns.real.growth") },
 };
 export const DEFAULT_RETURN_PRESET = "balanced";
 export const DEFAULT_VOLATILITY = MC_DEFAULTS.volatility; // 0.12
@@ -61,20 +70,22 @@ export const DEFAULT_VOLATILITY = MC_DEFAULTS.volatility; // 0.12
 // then drifts back up late as healthcare rises. Defaults: ~1%/yr early real
 // decline, a 0.75 floor (≈ the 25% trough), late-life upturn from age 85.
 // Sources: SOURCES.smileRR, SOURCES.smileKitces, SOURCES.blanchett2026.
-export const SMILE_DEFAULTS = { earlyDecline: 0.01, upturnAge: 85, lateUpturn: 0.01, floor: 0.75 };
+export const SMILE_DEFAULTS = param("model.spending.smile");
 
 // 2026 retirement-contribution limits. Source: IRS Notice 2025-67 (SOURCES.irsContrib2026).
 // Catch-up: standard 50+; "super" catch-up applies only in the year a worker is 60–63
 // (SECURE 2.0). High earners (>$150k prior-year FICA wages) must make 401(k) catch-ups as
 // Roth — flagged in the UI, not auto-enforced (planning-grade). Roth IRA MAGI phase-out per IRS.
-export const CONTRIB_LIMITS_2026 = {
-  "401k":      { base: 24500, catchUp50: 8000,  superCatchUp60to63: 11250 },
-  ira:         { base: 7500,  catchUp50: 1100,  superCatchUp60to63: 0 },
-  hsaSelf:     { base: 4400,  catchUp55: 1000 },
-  hsaFamily:   { base: 8750,  catchUp55: 1000 },
-  rothIraPhaseOut: { single: [153000, 168000], married: [242000, 252000] },
-  highEarnerRothCatchUpWageFloor: 150000,
+export const CONTRIB_LIMITS = {
+  "401k": param("us.ret.limits.401k"),
+  ira: param("us.ret.limits.ira"),
+  hsaSelf: param("us.ret.limits.hsa_self"),
+  hsaFamily: param("us.ret.limits.hsa_family"),
+  rothIraPhaseOut: param("us.ret.roth_ira_phaseout"),
+  highEarnerRothCatchUpWageFloor: param("us.ret.high_earner_roth_catchup_wage_floor"),
 };
+// Older name, kept so existing imports keep working. The values follow the base year.
+export const CONTRIB_LIMITS_2026 = CONTRIB_LIMITS;
 
 // Return model defaults (Wave 3 Task 5).
 // "blended" is the opt-in default — resolveYearReturn returns i.realReturn unchanged,
@@ -83,17 +94,12 @@ export const CONTRIB_LIMITS_2026 = {
 // retirement, using Growth (~6.5% real) and Conservative (~2% real bond) endpoints.
 // Sources: SOURCES.cfa6040, SOURCES.carson6040.
 export const RETURN_MODEL_DEFAULTS = { mode: "blended" };
-export const GLIDEPATH_DEFAULTS = {
-  equityPctNow: 80,
-  equityPctAtRetire: 40,
-  equityReal: 0.065,
-  bondReal: 0.02,
-};
+export const GLIDEPATH_DEFAULTS = param("model.returns.glidepath");
 
 // Guyton-Klinger guardrail defaults (Wave 3 Task 6, opt-in).
 // Upper/lower bands are ±20% of the base SWR; adjustments are ±10%.
 // Sources: SOURCES.kitcesGuardrails, SOURCES.morningstarGuardrails.
-export const GUARDRAIL_DEFAULTS = { upperPct: 20, lowerPct: 20, cutPct: 10, raisePct: 10 };
+export const GUARDRAIL_DEFAULTS = param("model.guardrails");
 
 export const SOURCES = {
   irs2026: "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
@@ -130,73 +136,43 @@ export const SOURCES = {
    comments for the same detail previously here, plus docs/sources.md section 9 and
    docs/archive/audits/drs-verification.md.) */
 export const FED = {
-  single: [[0, .10], [12400, .12], [50400, .22], [105700, .24], [201775, .32], [256225, .35], [640600, .37]],
-  married: [[0, .10], [24800, .12], [100800, .22], [211400, .24], [403550, .32], [512450, .35], [768700, .37]],
+  single: param("us.fed.income_tax.brackets.single"),
+  married: param("us.fed.income_tax.brackets.married"),
 };
 
-export const STD = { single: 16100, married: 32200 };
-export const SENIOR_ADDON_SINGLE = 2050;
-export const SENIOR_ADDON_MARRIED_PER_PERSON = 1650;
-export const SENIOR_BONUS = 6000;
-export const SENIOR_BONUS_PHASEOUT = { single: 75000, married: 150000 };
-export const SENIOR_BONUS_SUNSET = 2028; // OBBBA $6k senior bonus is a 2025–2028 provision
+export const STD = { single: param("us.fed.std_deduction.single"), married: param("us.fed.std_deduction.married") };
+export const SENIOR_ADDON_SINGLE = param("us.fed.std_deduction.senior_addon.single");
+export const SENIOR_ADDON_MARRIED_PER_PERSON = param("us.fed.std_deduction.senior_addon.married_per_person");
+export const SENIOR_BONUS = param("us.fed.senior_bonus.amount");
+export const SENIOR_BONUS_PHASEOUT = {
+  single: param("us.fed.senior_bonus.phaseout_start.single"),
+  married: param("us.fed.senior_bonus.phaseout_start.married"),
+};
+export const SENIOR_BONUS_PHASEOUT_RATE = param("us.fed.senior_bonus.phaseout_rate");
+export const SENIOR_BONUS_SUNSET = param("us.fed.senior_bonus.last_year"); // a 2025–2028 provision
 
-export const BEND = [1286, 7749];
-export const SS_CAP = 184500;
-export const PROV = { single: [25000, 34000], married: [32000, 44000] };
+export const BEND = param("us.ss.pia.bend_points");
+export const PIA_FACTORS = param("us.ss.pia.factors");
+export const SS_CAP = param("us.ss.wage_base");
+export const SS_FULL_RETIREMENT_AGE = param("us.ss.full_retirement_age");
+// Trust-fund outlook: the share of scheduled benefits payable once the funds run short,
+// and the first year that cut applies.
+export const SS_PAYABLE_SHARE = param("us.ss.trust_fund.payable_share");
+export const SS_SHORTFALL_YEAR = param("us.ss.trust_fund.shortfall_year");
+export const PROV = {
+  single: param("us.fed.ss_benefit_tax.thresholds.single"),
+  married: param("us.fed.ss_benefit_tax.thresholds.married"),
+};
 
 // Pension-formula constants (DRS ERF/survivor factors, FERS, CalSTRS, CalPERS, Texas TRS,
 // NYSTRS, Ohio STRS, military) live in src/pensionData.js — see that file for the full
 // per-system source citations. src/finance/pension.js imports them from there directly.
 
-export const LOCATIONS = [
-  { name:"Bulgaria / Romania", region:"Europe", ltcAnnual:14000, addlTaxRate:0, hcPre:280, hcPost:220, m:{rent:550,groceries:400,utilities:160,transport:100,dining:200,entertainment:120,misc:170}, vat:"20%", incomeTax:"Flat 10% -- among the EU's lowest", note:"Lowest-cost EU. More cultural adjustment, fewer English services." },
-  { name:"Greece", region:"Europe", ltcAnnual:22000, addlTaxRate:0, hcPre:380, hcPost:300, m:{rent:780,groceries:500,utilities:200,transport:120,dining:300,entertainment:170,misc:250}, vat:"24%", incomeTax:"7% flat on foreign income for 15 yrs", note:"Treaty + 7% regime make pensions cheap to receive here." },
-  { name:"Portugal", region:"Europe", ltcAnnual:20000, addlTaxRate:0.03, hcPre:400, hcPost:300, m:{rent:1150,groceries:450,utilities:190,transport:100,dining:250,entertainment:150,misc:230}, vat:"23%", incomeTax:"Worldwide; old NHR break closed in 2024", note:"Figures are Porto/Algarve-style; central Lisbon runs higher. D7 visa needs about EUR10,440/yr." },
-  { name:"Spain", region:"Europe", ltcAnnual:33000, addlTaxRate:0.04, hcPre:420, hcPost:320, m:{rent:1200,groceries:480,utilities:190,transport:110,dining:300,entertainment:180,misc:270}, vat:"21%", incomeTax:"Worldwide, about 19-47% progressive", note:"Non-Lucrative Visa needs about EUR28,800/yr passive income." },
-  { name:"Italy", region:"Europe", ltcAnnual:39000, addlTaxRate:0, hcPre:420, hcPost:320, m:{rent:1250,groceries:500,utilities:220,transport:120,dining:320,entertainment:190,misc:290}, vat:"22%", incomeTax:"7% flat option in some southern towns", note:"Best value in the south and smaller cities." },
-  { name:"France", region:"Europe", ltcAnnual:32000, addlTaxRate:0, hcPre:480, hcPost:380, m:{rent:1600,groceries:580,utilities:250,transport:130,dining:400,entertainment:250,misc:340}, vat:"20%", incomeTax:"Worldwide; treaty often exempts US pensions", note:"Top-rated healthcare; Paris far pricier than the regions." },
-  { name:"Austria", region:"Europe", ltcAnnual:46000, addlTaxRate:0.05, hcPre:520, hcPost:420, m:{rent:1650,groceries:560,utilities:350,transport:110,dining:360,entertainment:220,misc:320}, vat:"20%", incomeTax:"Worldwide, up to 55%", note:"Vienna/Klagenfurt: superb services; worldwide taxation. Your inherited home lives here." },
-  { name:"Netherlands", region:"Europe", ltcAnnual:54000, addlTaxRate:0.08, hcPre:480, hcPost:420, m:{rent:2000,groceries:580,utilities:260,transport:130,dining:380,entertainment:240,misc:350}, vat:"21%", incomeTax:"Worldwide (box system)", note:"High quality of life, tight housing, no non-EU retirement visa." },
-  { name:"US -- low-cost (WV/OK/MS)", region:"US", ltcAnnual:105000, addlTaxRate:0.02, hcPre:2200, hcPost:900, m:{rent:1150,groceries:650,utilities:320,transport:450,dining:350,entertainment:250,misc:400}, vat:"about 6-8% sales tax", incomeTax:"State 0-5%; several exempt pensions", note:"Cheapest US housing. The pre-65 ACA years are the pinch point." },
-  { name:"US -- Texas / Florida", region:"US", ltcAnnual:112000, addlTaxRate:0, hcPre:2400, hcPost:950, m:{rent:1500,groceries:700,utilities:350,transport:500,dining:400,entertainment:300,misc:450}, vat:"about 7-8% sales tax", incomeTax:"No state income tax", note:"No state tax on her pension or withdrawals. Your inherited Texas home is here." },
-  { name:"US -- national average", region:"US", ltcAnnual:129000, addlTaxRate:0.03, hcPre:2450, hcPost:1000, m:{rent:1700,groceries:750,utilities:360,transport:550,dining:450,entertainment:330,misc:480}, vat:"about 7% sales tax", incomeTax:"State varies; 9 states have none", note:"Baseline comfortable US couple budget." },
-  { name:"Bahamas", region:"Caribbean", ltcAnnual:60000, addlTaxRate:0, hcPre:950, hcPost:1150, m:{rent:2900,groceries:950,utilities:420,transport:500,dining:500,entertainment:300,misc:480}, vat:"10% VAT + duties", incomeTax:"None -- US federal still applies", note:"Zero income/CG/estate tax, but imports make it premium." },
-  { name:"US -- California", region:"US", ltcAnnual:182000, addlTaxRate:0.065, hcPre:2600, hcPost:1100, m:{rent:2750,groceries:820,utilities:380,transport:600,dining:550,entertainment:380,misc:550}, vat:"about 8-10% sales tax", incomeTax:"Up to about 13.3% state tax", note:"High cost and a heavy state tax on pension & withdrawals." },
-  { name:"US -- Hawaii / NYC", region:"US", ltcAnnual:197000, addlTaxRate:0.08, hcPre:2300, hcPost:1100, m:{rent:3800,groceries:1150,utilities:500,transport:650,dining:750,entertainment:500,misc:700}, vat:"about 4-9% sales tax", incomeTax:"Up to about 11% (HI) / 14% (NYC)", note:"Premium cost of living; the stretch goal." },
-  // Tier 1 locations (Wave 5, autopilot pension-location-data phase 4). Source:
-  // docs/research/location-cost-of-living-data.md §1-3. dataAsOf stamps the cost-basket
-  // vintage per the widening-appeal proposal's §4 versioning recommendation -- ltcAnnual for
-  // all three is a low-confidence PLACEHOLDER (phase 1's research did not source an LTC figure
-  // for Latin America, unlike the Europe/US entries above), scaled down from the closest-tier
-  // European entries as a planning-grade estimate pending a dedicated LTC-cost refresh.
-  { name:"Mexico", region:"Latin America", dataAsOf:2026, ltcAnnual:18000, addlTaxRate:0.03, hcPre:400, hcPost:100, m:{rent:900,groceries:450,utilities:120,transport:120,dining:280,entertainment:160,misc:220}, vat:"16% IVA", incomeTax:"Worldwide for tax residents; treaty leaves IRA/401(k) enforcement ambiguous", note:"Figures are Lake Chapala/Ajijic-style, the largest US retiree colony; Mexico City runs pricier. Residente Temporal visa needs roughly $1,500-4,400/mo (wide consulate variance) or about $74,000 in savings." },
-  { name:"Panama", region:"Latin America", dataAsOf:2026, ltcAnnual:16000, addlTaxRate:0, hcPre:150, hcPost:120, m:{rent:1100,groceries:450,utilities:130,transport:140,dining:300,entertainment:180,misc:250}, vat:"7% ITBMS (10% alcohol/hotels, 15% tobacco)", incomeTax:"Territorial -- foreign-source income 100% exempt", note:"Figures are Panama City-style; Boquete's mountain towns run cheaper. Pensionado visa needs a guaranteed $1,000/mo pension ($1,250 couple), reduced to $750/mo with $100k+ in Panama real estate." },
-  { name:"Costa Rica", region:"Latin America", dataAsOf:2026, ltcAnnual:15000, addlTaxRate:0, hcPre:200, hcPost:90, m:{rent:900,groceries:420,utilities:130,transport:130,dining:280,entertainment:160,misc:230}, vat:"13% IVA (reduced 1-4% for health/education/basics)", incomeTax:"Territorial -- foreign-source income fully exempt", note:"Figures are San Jose/Central Valley-style; Tamarindo beach towns run pricier on housing. Pensionado visa needs a guaranteed $1,000/mo pension (one stream covers a couple) -- the threshold is under active discussion for a raise." },
-  // Tier 2 locations (Wave 5, autopilot pension-location-data phase 5). Source:
-  // docs/research/location-cost-of-living-data.md §4-9. Thailand/Vietnam's addlTaxRate carries
-  // the same "planning-grade estimate, verify with a cross-border specialist" caveat the
-  // Austria/Netherlands entries above already use, per the phase-5 convention -- remittance-basis
-  // rules (Thailand's Por.161/2566, Vietnam's no-treaty worldwide taxation) are genuinely
-  // fact-specific to how/when money is moved, not a single clean rate. Australia carries an
-  // explicit product-honesty flag in its note: no general retirement visa is open to new
-  // applicants (docs/research/location-cost-of-living-data.md's cross-cutting flag #1).
-  { name:"Thailand", region:"Southeast Asia", dataAsOf:2026, ltcAnnual:15000, addlTaxRate:0.03, hcPre:350, hcPost:300, m:{rent:650,groceries:320,utilities:120,transport:80,dining:280,entertainment:130,misc:200}, vat:"7%", incomeTax:"Remittance-basis worldwide since 2024 (Por.161/2566); US Social Security is treaty-exempt, other remitted pension income is assessable -- planning-grade estimate, verify with a cross-border tax specialist", note:"Figures are Chiang Mai-style; Bangkok runs pricier. Non-Immigrant O-A visa (50+) needs a ~$24,000 Thai bank deposit or ~$1,950/mo income, plus mandatory health insurance." },
-  { name:"Vietnam", region:"Southeast Asia", dataAsOf:2026, ltcAnnual:9000, addlTaxRate:0.065, hcPre:350, hcPost:300, m:{rent:650,groceries:300,utilities:100,transport:40,dining:260,entertainment:120,misc:190}, vat:"8% (temporarily reduced, extended through 2026)", incomeTax:"Worldwide, progressive 5-35%; NO US-Vietnam tax treaty, so relief relies solely on the US Foreign Tax Credit -- planning-grade estimate, verify with a cross-border tax specialist (the highest tax uncertainty of the Southeast Asia locations here)", note:"Figures are Da Nang/Hoi An-style (Numbeo self-flags this basket as possibly stale/understated); Ho Chi Minh City runs pricier. No dedicated retirement visa exists -- retirees use the Investor (DT) visa (~$125,000 min investment), 90-day e-visas with border runs, or family sponsorship." },
-  { name:"Malaysia", region:"Southeast Asia", dataAsOf:2026, ltcAnnual:15000, addlTaxRate:0.005, hcPre:350, hcPost:300, m:{rent:600,groceries:340,utilities:90,transport:50,dining:280,entertainment:150,misc:210}, vat:"No VAT -- SST 5-10% sales / 6-8% service", incomeTax:"Foreign-sourced income remitted by individuals is exempt through end-2036 under current policy -- effectively territorial for this window", note:"Figures are Penang-style; Kuala Lumpur runs pricier. MM2H Silver visa needs a ~$150,000 fixed deposit plus RM600,000 in property (Gold/Platinum tiers scale higher); figures are secondary-sourced, not portal-verified." },
-  { name:"Philippines", region:"Southeast Asia", dataAsOf:2026, ltcAnnual:10000, addlTaxRate:0, hcPre:300, hcPost:280, m:{rent:750,groceries:360,utilities:150,transport:50,dining:320,entertainment:170,misc:230}, vat:"12%", incomeTax:"Territorial -- foreign pensions, US Social Security, and IRA withdrawals are not taxed", note:"Figures are Manila-style; Cebu runs similar and is a popular alternative. SRRV Classic visa (50+) needs a $15,000 time deposit plus proof of at least $800/mo pension income." },
-  { name:"Australia", region:"Oceania", dataAsOf:2026, ltcAnnual:50000, addlTaxRate:0.10, hcPre:420, hcPost:380, m:{rent:2900,groceries:650,utilities:215,transport:250,dining:280,entertainment:150,misc:250}, vat:"10% GST", incomeTax:"Worldwide; top marginal ~45% + 2% Medicare levy (US Social Security is a treaty exception, generally not taxed)", note:"PRODUCT-HONESTY FLAG: Australia has no general retirement visa open to new applicants -- the Investor Retirement visa (405) is closed and subclass 410 only covers narrow legacy cases. Realistic pathways for a US retiree are family-based only (a 15-33 year wait) or a partner/skilled route. Treat this as a cost-of-living reference, not a retirable-to destination, absent a family or skilled-immigration pathway. Figures are Sydney-style; Brisbane runs cheaper. The US is not on Australia's Reciprocal Health Care Agreement, so a retiree needs private cover at any age." },
-  { name:"Uruguay", region:"Latin America", dataAsOf:2026, ltcAnnual:20000, addlTaxRate:0.05, hcPre:400, hcPost:400, m:{rent:900,groceries:500,utilities:200,transport:100,dining:200,entertainment:120,misc:180}, vat:"22% IVA (10% reduced on basics)", incomeTax:"New tax residents (from Jan 1, 2026) may elect a ~10-year exemption on foreign-source income (\"Tax Holiday 2.0\") or a flat 7% on foreign passive income indefinitely; foreign employment income is untaxed", note:"Figures are Montevideo-style (Numbeo's own commenters flag rents as understated; nudged above the raw figure). ltcAnnual is a low-confidence PLACEHOLDER -- no authoritative published nursing-home figure was found for Uruguay. Independent Means retiree visa needs about $2,500/mo couple income, notary-certified, leading directly to permanent residency." },
-  // Tier 3/4 locations (Wave 5, autopilot pension-location-data phase 6 -- completes the
-  // proposal's location roadmap). Source: docs/research/location-cost-of-living-data.md §10-13.
-  // New Zealand and Japan both carry explicit product-honesty flags in their notes: New Zealand's
-  // "retiree visa" is a high-barrier investor product with no path to permanent residency, and
-  // Japan has NO dedicated retirement visa at all -- the strongest such flag in the research brief.
-  { name:"South Africa", region:"Africa", dataAsOf:2026, ltcAnnual:13500, addlTaxRate:0.06, hcPre:350, hcPost:300, m:{rent:950,groceries:450,utilities:118,transport:90,dining:250,entertainment:150,misc:200}, vat:"15%", incomeTax:"Worldwide, no territorial exemption; no US-SA totalization agreement; SA removed its foreign-pension exemption in 2025 -- planning-grade estimate, verify with a cross-border tax specialist", note:"Figures are Cape Town-style. Retired Person's Visa needs a guaranteed ~$2,250/mo pension/annuity income -- a 2026 Cabinet-approved White Paper proposes raising this threshold, which has been static for 15 years and is at risk of change." },
-  { name:"Colombia", region:"Latin America", dataAsOf:2026, ltcAnnual:12000, addlTaxRate:0.01, hcPre:250, hcPost:200, m:{rent:800,groceries:400,utilities:104,transport:120,dining:250,entertainment:130,misc:180}, vat:"19% IVA", incomeTax:"Worldwide, but Law 2381 of 2024 exempts foreign pensions up to about $14,000/mo -- Social Security and government/corporate pensions are effectively exempt for most retirees; IRA/401(k) withdrawals are less certain and may be taxed as ordinary income", note:"Figures are Medellin-style (COP moved ~15% in 2 months during this research -- treat as exchange-rate sensitive); Bogota runs cheaper on rent. Pensionado (M-11) visa needs a lifetime pension of about $1,380-1,410/mo; figures are secondary-sourced, not portal-verified (the official Cancilleria page blocks automated access)." },
-  { name:"New Zealand", region:"Oceania", dataAsOf:2026, ltcAnnual:45000, addlTaxRate:0.08, hcPre:325, hcPost:325, m:{rent:1600,groceries:620,utilities:178,transport:200,dining:230,entertainment:150,misc:220}, vat:"15% GST", incomeTax:"Worldwide after a 4-year transitional exemption for new migrants; foreign pension income is then generally taxable under the US-NZ treaty (top resident rate ~39%)", note:"PRODUCT-HONESTY FLAG: the Temporary Retirement Visitor Visa is a high-barrier investor product (NZ$750,000 to invest + NZ$500,000 maintenance funds + NZ$60,000 annual income), not an easy retiree pathway, and has NO direct path to permanent residency. Treat this as a cost-of-living reference for well-funded retirees only, not a realistic passive-income destination. Figures are Auckland-style." },
-  { name:"Japan", region:"East Asia", dataAsOf:2026, ltcAnnual:25000, addlTaxRate:0.08, hcPre:300, hcPost:250, m:{rent:1300,groceries:600,utilities:155,transport:150,dining:300,entertainment:200,misc:250}, vat:"10%", incomeTax:"Worldwide for residents; Japan does NOT recognize US tax-deferred IRA/401(k) status, so distributions are taxed as ordinary income -- non-permanent residents (first 5 of the last 10 years) are taxed only on Japan-source income plus foreign income actually remitted into Japan, a real early-years planning lever", note:"PRODUCT-HONESTY FLAG (the strongest in this dataset): Japan has NO dedicated retirement visa, and immigration authorities have consistently declined to create one. The closest option (Long Stay, Designated Activities No. 40) caps out at 12 months total and does not lead to permanent residency. Treat Japan as a max-1-year stay or a cost-of-living reference, not a realistic long-term retirement destination. Figures are Tokyo-style; Osaka runs markedly cheaper." },
-];
+// Places: cost basket, health and care costs, tax notes. One file per place under
+// data/params/places/. Each profile is a curated estimate with its own review-by date; four
+// long-term-care figures are flagged there as low-confidence placeholders.
+const PLACE_SLUGS = param("places.index");
+export const LOCATIONS = PLACE_SLUGS.map((slug) => param(`place.${slug}.profile`));
 
 /**
  * Inherited-property economics, derived from the property's LOCATION. Generalizes the former
@@ -219,7 +195,7 @@ export function inheritanceRulesForPlace(placeName) {
   if (isUS) {
     return {
       place: placeName, region: loc?.region ?? "US", foreign: false,
-      sellNet: 0.93, rentYield: 0.035, ownRate: 0.027, rentMo,
+      ...param("model.inheritance.us"), rentMo,
       notes: {
         sell: "US tax law generally steps the basis up to date-of-death value, so a near-term sale often has little capital-gains tax. This estimate keeps about 7% aside for selling costs.",
         rent: "US rental income is taxable, and property tax plus upkeep can be high. The model uses a net rental yield of about 3.5% of the home's value.",
@@ -229,7 +205,7 @@ export function inheritanceRulesForPlace(placeName) {
   }
   return {
     place: placeName, region: loc?.region ?? "Europe", foreign: true,
-    sellNet: 0.90, rentYield: 0.020, ownRate: 0.012, rentMo,
+    ...param("model.inheritance.foreign"), rentMo,
     notes: {
       sell: "Inheriting and later selling foreign real estate can create local transfer and real-estate gains taxes (e.g. Austria's ImmoESt ~30% on nominal gain, plus transfer and registration fees). This simplified estimate keeps only 10% aside and may understate the cost — a cross-border tax professional should verify the basis and treaty result.",
       rent: "Foreign rental income can be taxed locally and reported in the US, usually with foreign-tax-credit mechanics. The model uses a conservative 2% net yield.",
@@ -244,14 +220,10 @@ export function inheritanceRulesForPlace(placeName) {
    annual minimum is the prior-year-end pre-tax balance divided by the IRS Uniform
    Lifetime Table divisor below (post-2021 schedule). Roth 401(k)/IRA balances are exempt
    from lifetime RMDs. Source: SOURCES.irsRmd (IRS RMD FAQs / Pub. 590-B). */
-export const RMD_PENALTY = { rate: 0.25, correctedRate: 0.10 };
+export const RMD_PENALTY = param("us.ret.rmd.penalty");
+export const RMD_START_AGE = param("us.ret.rmd.start_age");
 
-export const UNIFORM_LIFETIME = {
-  72:27.4, 73:26.5, 74:25.5, 75:24.6, 76:23.7, 77:22.9, 78:22.0, 79:21.1, 80:20.2,
-  81:19.4, 82:18.5, 83:17.7, 84:16.8, 85:16.0, 86:15.2, 87:14.4, 88:13.7, 89:12.9,
-  90:12.2, 91:11.5, 92:10.8, 93:10.1, 94:9.5, 95:8.9, 96:8.4, 97:7.8, 98:7.3, 99:6.8,
-  100:6.4,
-};
+export const UNIFORM_LIFETIME = param("us.ret.rmd.uniform_lifetime");
 
 // Tier badge colors come from the validated UI palette (see src/components/theme.js).
 // Kept as literal hex (not var()) because badge chips tint them via hex+alpha concat.
@@ -271,23 +243,9 @@ export const TIERS = [
 // (working years); `retireRate` applies to the retirement taxable base after the
 // per-type rules (taxesSS, pensionExclusion, taxesTradWithdrawal); Roth is always exempt.
 // Sources: SOURCES.kiplingerStateTax, SOURCES.taxFoundationProperty, SOURCES.incomeLabStates.
-export const US_STATE_TAX = {
-  WA: { name: "Washington",   wageRate: 0,     taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: false, retireRate: 0,     propertyTaxRate: 0.0087 },
-  TX: { name: "Texas",        wageRate: 0,     taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: false, retireRate: 0,     propertyTaxRate: 0.0163 },
-  FL: { name: "Florida",      wageRate: 0,     taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: false, retireRate: 0,     propertyTaxRate: 0.0082 },
-  NV: { name: "Nevada",       wageRate: 0,     taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: false, retireRate: 0,     propertyTaxRate: 0.0048 },
-  WY: { name: "Wyoming",      wageRate: 0,     taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: false, retireRate: 0,     propertyTaxRate: 0.0056 },
-  SD: { name: "South Dakota", wageRate: 0,     taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: false, retireRate: 0,     propertyTaxRate: 0.0108 },
-  TN: { name: "Tennessee",    wageRate: 0,     taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: false, retireRate: 0,     propertyTaxRate: 0.0066 },
-  IL: { name: "Illinois",     wageRate: 0.0495, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: false, retireRate: 0.0495, propertyTaxRate: 0.0208 },
-  PA: { name: "Pennsylvania", wageRate: 0.0307, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: false, retireRate: 0.0307, propertyTaxRate: 0.0149 },
-  MS: { name: "Mississippi",  wageRate: 0.044,  taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: false, retireRate: 0.044,  propertyTaxRate: 0.0079 },
-  CO: { name: "Colorado",     wageRate: 0.044,  taxesSS: true,  pensionExclusion: 24000,  taxesTradWithdrawal: true,  retireRate: 0.044,  propertyTaxRate: 0.0049 },
-  CA: { name: "California",   wageRate: 0.08,   taxesSS: false, pensionExclusion: 0,      taxesTradWithdrawal: true,  retireRate: 0.08,   propertyTaxRate: 0.0068 },
-  NY: { name: "New York",     wageRate: 0.065,  taxesSS: false, pensionExclusion: 20000,  taxesTradWithdrawal: true,  retireRate: 0.065,  propertyTaxRate: 0.0172 },
-  NJ: { name: "New Jersey",   wageRate: 0.06,   taxesSS: false, pensionExclusion: 100000, taxesTradWithdrawal: true,  retireRate: 0.06,   propertyTaxRate: 0.0223 },
-  MN: { name: "Minnesota",    wageRate: 0.068,  taxesSS: true,  pensionExclusion: 0,      taxesTradWithdrawal: true,  retireRate: 0.068,  propertyTaxRate: 0.0102 },
-};
+export const US_STATE_TAX = Object.fromEntries(
+  param("us.state.index").map((code) => [code, param(`us.state.${code.toLowerCase()}.tax_profile`)]),
+);
 
 // Treaty-aware international residence-tax profiles, keyed by LOCATIONS name. SAME typed
 // shape as US_STATE_TAX so residenceTax.js doesn't fork. Planning-grade EFFECTIVE
@@ -303,115 +261,23 @@ export const US_STATE_TAX = {
 // exposureNotes drive the DualTaxExposure panel. Sources: SOURCES.usModelTreaty,
 // SOURCES.irsFtc, SOURCES.irsForm3520, SOURCES.fbar.
 
-// Shared prefix for every INTL_TAX entry's exposureNotes.govtPension -- was previously
-// hand-copied ~20 times, hardcoded to name "The Washington DRS pension" specifically even
-// though the govtPension card now covers any government-service pensionType (see the comment
-// above). `clause` is the location-specific trailing sentence (treaty exception, territorial
-// exemption, or caveat), already ending in a period.
-const govtPensionNote = (clause) => `Your pension is a government-service pension — ${clause}`;
-
-export const INTL_TAX = {
-  // Austria: addlTaxRate 0.05 in LOCATIONS; net-of-treaty effective rate modeled 0.05 (Wave 3 T7).
-  "Austria": { name: "Austria", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0.05, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you stay liable for US federal tax on worldwide income; the US–Austria treaty + Foreign Tax Credit prevent double taxation.", govtPension: govtPensionNote("taxable only by the US under the treaty, not by Austria."), residenceTaxed: "Austria can tax IRA/401(k) distributions as a resident; effective added rate modeled ~5% net of treaty/FTC here — verify with a cross-border specialist.", filing: "Inheriting foreign real estate over $100k triggers IRS Form 3520 (report-only); foreign accounts may trigger FBAR/FATCA." } },
-  // Bulgaria / Romania: addlTaxRate 0 in LOCATIONS → retireRate 0.
-  "Bulgaria / Romania": { name: "Bulgaria / Romania", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; a US–Bulgaria or US–Romania treaty + Foreign Tax Credit generally prevents double taxation.", govtPension: govtPensionNote("taxable only by the US under treaty, not by the residence country."), residenceTaxed: "Bulgaria/Romania may tax IRA/401(k) distributions as a resident; the US FTC typically offsets the US tax on the same dollars (effective added rate modeled 0 — verify).", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Greece: addlTaxRate 0 in LOCATIONS → retireRate 0.
-  "Greece": { name: "Greece", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; the US–Greece treaty + Foreign Tax Credit generally prevent double taxation.", govtPension: govtPensionNote("taxable only by the US under the treaty, not by Greece."), residenceTaxed: "Greece may tax IRA/401(k) distributions as a resident; the US FTC typically offsets the US tax on the same dollars (effective added rate modeled 0 — verify with Greece's 7% flat-rate regime eligibility).", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Portugal: addlTaxRate 0.03 in LOCATIONS → retireRate 0.03.
-  "Portugal": { name: "Portugal", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0.03, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; a US–Portugal tax treaty + Foreign Tax Credit generally prevent double taxation.", govtPension: govtPensionNote("taxable only by the US under the treaty, not by Portugal."), residenceTaxed: "Portugal can tax IRA/401(k) distributions as a resident; an effective incremental rate of ~3% is modeled after treaty/FTC offsets (verify — the old NHR regime closed in 2024).", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Spain: addlTaxRate 0.04 in LOCATIONS → retireRate 0.04.
-  "Spain": { name: "Spain", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0.04, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; the US–Spain treaty + Foreign Tax Credit generally prevent double taxation.", govtPension: govtPensionNote("taxable only by the US under the treaty, not by Spain."), residenceTaxed: "Spain can tax IRA/401(k) distributions as a resident; an effective incremental rate of ~4% is modeled after treaty/FTC offsets (verify with your cross-border tax advisor).", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Italy: addlTaxRate 0 in LOCATIONS → retireRate 0.
-  "Italy": { name: "Italy", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; the US–Italy treaty + Foreign Tax Credit generally prevent double taxation.", govtPension: govtPensionNote("taxable only by the US under the treaty, not by Italy."), residenceTaxed: "Italy can tax IRA/401(k) distributions as a resident; the US FTC typically offsets the US tax on the same dollars (effective added rate modeled 0 — verify; some southern towns offer a 7% flat-rate option).", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // France: addlTaxRate 0 in LOCATIONS → retireRate 0.
-  "France": { name: "France", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; the US–France treaty + Foreign Tax Credit generally prevent double taxation.", govtPension: govtPensionNote("taxable only by the US under the treaty, not by France."), residenceTaxed: "France can tax IRA/401(k) distributions as a resident; the US FTC typically offsets the US tax on the same dollars (effective added rate modeled 0 — verify with a cross-border advisor).", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Netherlands: addlTaxRate 0.08 in LOCATIONS → retireRate 0.08.
-  "Netherlands": { name: "Netherlands", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0.08, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; the US–Netherlands treaty + Foreign Tax Credit generally prevent double taxation.", govtPension: govtPensionNote("taxable only by the US under the treaty, not by the Netherlands."), residenceTaxed: "The Netherlands can tax IRA/401(k) distributions as a resident under the box system; an effective incremental rate of ~8% is modeled after treaty/FTC offsets (verify with a cross-border advisor).", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Bahamas: addlTaxRate 0 in LOCATIONS → retireRate 0 (no income tax).
-  "Bahamas": { name: "Bahamas", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; the Bahamas has no income tax so US federal is the only income tax layer.", govtPension: govtPensionNote("taxable only by the US; the Bahamas imposes no residence income tax on it."), residenceTaxed: "The Bahamas imposes no income tax on IRA/401(k) distributions as a resident; US federal tax applies as normal (effective added rate modeled 0).", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Mexico: addlTaxRate 0.03 in LOCATIONS (research brief §1 flags treaty enforcement on
-  // IRA/401(k) distributions as genuinely ambiguous — 0.02-0.05 suggested range, modeled at 0.03).
-  "Mexico": { name: "Mexico", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0.03, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; the US–Mexico treaty + Foreign Tax Credit generally prevent double taxation.", govtPension: govtPensionNote("taxable only by the US under the treaty, not by Mexico."), residenceTaxed: "Mexico can tax IRA/401(k) distributions if you're a Mexican tax resident (not just a residency-visa holder) under Treaty Art. 18; an effective incremental rate of ~3% is modeled after treaty/FTC offsets, but enforcement is genuinely ambiguous — verify with a cross-border advisor.", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Panama: addlTaxRate 0 in LOCATIONS → retireRate 0 (pure territorial system — foreign-source
-  // income, including IRA/401(k) distributions, is 100% exempt for residents and Pensionado holders).
-  "Panama": { name: "Panama", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; Panama's territorial system means there is no Panamanian tax on that same income to credit against.", govtPension: govtPensionNote("taxable only by the US; Panama's territorial system exempts all foreign-source income, including this pension."), residenceTaxed: "Panama's territorial tax system exempts IRA/401(k) distributions entirely, for residents and Pensionado visa holders alike (effective added rate modeled 0).", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Costa Rica: addlTaxRate 0 in LOCATIONS → retireRate 0 (territorial system — foreign-source
-  // income fully exempt regardless of amount or residency status).
-  "Costa Rica": { name: "Costa Rica", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; Costa Rica's territorial system means there is no Costa Rican tax on that same income to credit against.", govtPension: govtPensionNote("taxable only by the US; Costa Rica's territorial system exempts all foreign-source income, including this pension."), residenceTaxed: "Costa Rica's territorial tax system exempts IRA/401(k) distributions entirely, regardless of residency status (effective added rate modeled 0).", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Thailand: addlTaxRate 0.03 in LOCATIONS. Remittance-basis worldwide taxation since 2024
-  // (Por.161/2566) -- genuinely fact-specific to when/how money is moved, flagged as planning-grade.
-  "Thailand": { name: "Thailand", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0.03, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; the US–Thailand tax treaty + Foreign Tax Credit generally prevent double taxation.", govtPension: govtPensionNote("taxable only by the US under the treaty, not by Thailand."), residenceTaxed: "Thailand taxes foreign-sourced income (including IRA/401(k) distributions) only when remitted, by a Thai tax resident (183+ days/year); an effective incremental rate of ~3% is modeled after treaty/FTC offsets, but the remittance-basis rule is genuinely fact-specific to timing -- verify with a cross-border tax specialist.", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Vietnam: addlTaxRate 0.065 in LOCATIONS. NO US-Vietnam tax treaty exists -- unlike every
-  // other entry here, this government-service pension has no treaty-based protection; relief
-  // relies solely on the US Foreign Tax Credit, which is why this is the highest tax-uncertainty
-  // location in this set (docs/research/location-cost-of-living-data.md §5).
-  "Vietnam": { name: "Vietnam", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0.065, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; with NO US–Vietnam tax treaty, relief relies solely on the US Foreign Tax Credit rather than treaty provisions.", govtPension: "Your pension is normally treaty-protected as government-service income, but Vietnam has no tax treaty with the US -- if you become a Vietnamese tax resident (183+ days or a registered permanent address), this protection doesn't exist here the way it does elsewhere in this app; this is modeled as a planning-grade estimate, not a guarantee.", residenceTaxed: "Vietnam taxes residents on worldwide income (progressive 5-35%); an effective incremental rate of ~6.5% is modeled for IRA/401(k) distributions after FTC offsets, but this is the least certain estimate in this set -- verify with a cross-border tax specialist.", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Malaysia: addlTaxRate 0.005 in LOCATIONS. Foreign-sourced income remitted by individuals is
-  // exempt through end-2036 under current policy -- effectively territorial for this window,
-  // regardless of treaty status.
-  "Malaysia": { name: "Malaysia", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0.005, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; Malaysia's individual foreign-source-income exemption means there is little Malaysian tax to credit against through at least end-2036.", govtPension: govtPensionNote("taxable only by the US; Malaysia's foreign-source-income exemption (through end-2036 under current policy) also exempts this pension from residence tax."), residenceTaxed: "Malaysia's individual FSI exemption covers remitted IRA/401(k) distributions through at least end-2036 (effective added rate modeled near 0) -- this is a policy window, not a permanent territorial rule, so it should be re-verified periodically.", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Philippines: addlTaxRate 0 in LOCATIONS → retireRate 0 (territorial -- foreign pensions,
-  // US Social Security, and IRA withdrawals are not subject to Philippine income tax).
-  "Philippines": { name: "Philippines", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; the Philippines' territorial system means there is no Philippine tax on that same income to credit against.", govtPension: govtPensionNote("taxable only by the US; the Philippines' territorial system exempts all foreign-source income, including this pension."), residenceTaxed: "The Philippines' territorial tax system exempts IRA/401(k) distributions entirely for resident aliens (effective added rate modeled 0).", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Australia: addlTaxRate 0.10 in LOCATIONS -- worldwide taxation, no general exemption for
-  // foreign pensions (only US Social Security is a treaty exception). PRODUCT-HONESTY FLAG:
-  // see the LOCATIONS entry's note -- Australia has no general retirement visa open to new
-  // applicants, so this entry is a cost-of-living reference more than a realistic destination.
-  "Australia": { name: "Australia", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0.10, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; the US–Australia treaty + Foreign Tax Credit generally prevent double taxation, though Australia's own tax is meaningfully higher than most locations here (top marginal ~45% + 2% Medicare levy).", govtPension: govtPensionNote("modeled here as taxable only by the US under the treaty, though Australia's treatment of foreign government pensions specifically is less clearly documented than its Social Security exception -- verify with a cross-border advisor."), residenceTaxed: "Australia taxes residents on worldwide income with no general foreign-pension exemption; an effective incremental rate of ~10% is modeled after treaty/FTC offsets -- this is the highest residence-tax entry in this set outside a full US state.", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Uruguay: addlTaxRate 0.05 in LOCATIONS, a midpoint between the Tax Holiday 2.0 exemption
-  // (~0% for new tax residents' first ~10 years) and the flat 7% long-run rate on foreign
-  // passive income -- which regime applies depends on an election a future retiree hasn't made.
-  "Uruguay": { name: "Uruguay", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0.05, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; Uruguay's new-resident tax regimes (a ~10-year exemption or a flat 7% on foreign passive income) plus the US Foreign Tax Credit generally limit double taxation.", govtPension: govtPensionNote("modeled here as taxable only by the US; Uruguay's foreign-employment-income exemption and its new-resident tax regimes both point toward light or no residence tax on it."), residenceTaxed: "Uruguay lets new tax residents (from Jan 1, 2026) elect a ~10-year exemption on foreign-source income or a flat 7% on foreign passive income indefinitely; an effective incremental rate of ~5% is modeled as a midpoint pending that election -- verify with a cross-border advisor.", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // South Africa: addlTaxRate 0.06 in LOCATIONS -- worldwide taxation, no territorial exemption;
-  // SA removed its old foreign-pension exemption in 2025.
-  "South Africa": { name: "South Africa", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0.06, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; the US-South Africa treaty + Foreign Tax Credit generally prevent double taxation, though there is no US-SA totalization agreement for Social Security specifically.", govtPension: govtPensionNote("modeled here as taxable only by the US under the treaty, not by South Africa."), residenceTaxed: "South Africa taxes residents on worldwide income with no territorial exemption, and removed its old foreign-pension exemption in 2025; an effective incremental rate of ~6% is modeled after treaty/FTC offsets -- verify with a cross-border tax specialist.", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Colombia: addlTaxRate 0.01 in LOCATIONS -- Law 2381 of 2024 exempts foreign pensions up to
-  // about $14,000/mo, so Social Security and most pensions are effectively exempt; only IRA/
-  // 401(k) withdrawals carry meaningful residual uncertainty.
-  "Colombia": { name: "Colombia", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0.01, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; Colombia has no US tax treaty, so relief relies on the US Foreign Tax Credit rather than treaty provisions.", govtPension: govtPensionNote("modeled here as taxable only by the US; Colombia's Law 2381 (2024) separately exempts foreign pensions up to about $14,000/mo, which would cover this pension either way."), residenceTaxed: "Colombia's Law 2381 exemption covers most foreign pension income, but IRA/401(k) withdrawals are less certain and may be taxed as ordinary income; an effective incremental rate of ~1% is modeled, near-zero for pension-heavy income (verify with a cross-border advisor).", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // New Zealand: addlTaxRate 0.08 in LOCATIONS -- worldwide taxation after a 4-year transitional
-  // exemption for new migrants. See the LOCATIONS entry's PRODUCT-HONESTY FLAG: the retiree
-  // "visa" is a high-barrier investor product with no path to permanent residency.
-  "New Zealand": { name: "New Zealand", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0.08, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; the US-NZ treaty + Foreign Tax Credit generally prevent double taxation, though NZ's own tax on foreign pension income is meaningfully higher than most locations here after the 4-year transitional exemption ends.", govtPension: govtPensionNote("modeled here as taxable only by the US under the treaty, though it becomes NZ-taxable like other foreign pension income once the 4-year new-migrant exemption ends."), residenceTaxed: "New Zealand taxes foreign pension income at the top resident rate (~39%) after a 4-year transitional exemption for new migrants; an effective incremental rate of ~8% is modeled after treaty/FTC offsets.", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-  // Japan: addlTaxRate 0.08 in LOCATIONS. CRITICAL: Japan does NOT recognize US tax-deferred
-  // IRA/401(k) status -- unlike every other entry here, deferred-account distributions are
-  // taxed as ordinary Japanese income, not given the treaty deference this app models elsewhere.
-  // See the LOCATIONS entry's PRODUCT-HONESTY FLAG: Japan has no dedicated retirement visa at all.
-  "Japan": { name: "Japan", isInternational: true, wageRate: 0, taxesSS: false, pensionExclusion: "full", taxesTradWithdrawal: true, retireRate: 0.08, propertyTaxRate: 0,
-    exposureNotes: { worldwide: "As a US citizen you remain liable for US federal tax on worldwide income; the US-Japan treaty + Foreign Tax Credit generally prevent double taxation, though Japan's own tax on retirement income is meaningfully higher than most locations here.", govtPension: govtPensionNote("modeled here as taxable only by the US under the treaty; Japan's treaty Article 17 primarily assigns pension taxation to the country of residence, but the US saving clause preserves US taxation for its citizens."), residenceTaxed: "Japan does NOT recognize US tax-deferred status for IRA/401(k) accounts -- distributions are taxed as ordinary Japanese income, a materially different treatment than every other location in this app. An effective incremental rate of ~8% is modeled after treaty/FTC offsets, but this is a genuinely higher-friction location -- verify with a cross-border tax specialist. Non-permanent residents (first 5 of the last 10 years) are taxed only on Japan-source and remitted foreign income, a real early-years planning lever.", filing: "Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually." } },
-};
+// Keyed by LOCATIONS name; a place has an entry only when it is outside the US.
+export const INTL_TAX = Object.fromEntries(
+  PLACE_SLUGS
+    .filter((slug) => hasParam(`place.${slug}.residence_tax`))
+    .map((slug) => [param(`place.${slug}.profile`).name, param(`place.${slug}.residence_tax`)]),
+);
 
 // Net sale proceeds factor for a primary residence sold at relocation: ~7% selling
 // costs (agent commission, transfer, closing) are kept aside, planning-grade. The
 // primary-residence capital-gains exclusion (~$500k MFJ) is assumed to cover the gain,
 // so no cap-gains tax is modeled here — captioned in-app. Mirrors PROP.tx.sellNet.
-export const HOME_SELL_NET = 0.93;
+export const HOME_SELL_NET = param("model.housing.home_sell_net");
 
 // Net annual rental yield for a work home KEPT as a rental after relocation (planning-grade,
 // % of home value, net of vacancy/management). Mirrors PROP.tx.rentYield (~3.5%). The kept
 // home's mortgage P&I continues as a cost; this is the offsetting gross rental income.
-export const HOME_RENT_YIELD = 0.035;
+export const HOME_RENT_YIELD = param("model.housing.home_rent_yield");
 
 // Primary-residence housing. Mortgage P&I is the engine's ONE nominal flow (deflated
 // each year, zeroed after payoff). Rent / property tax / insurance / maintenance are

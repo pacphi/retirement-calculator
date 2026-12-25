@@ -1,0 +1,69 @@
+# CalPERS: two representative formulas, not the whole system.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+pension.calpers.age_factor_classic_2at55:
+  label: "CalPERS: Benefit factor, Local Miscellaneous 2% at 55"
+  unit: rate by age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: null
+  source:
+    id: calpers.benefit-factors
+    title: Benefit factor charts
+  values:
+    2026-01-01:
+      {
+        "50": 0.01426,
+        "51": 0.01522,
+        "52": 0.01628,
+        "53": 0.01742,
+        "54": 0.01866,
+        "55": 0.02,
+        "56": 0.02052,
+        "57": 0.02104,
+        "58": 0.02156,
+        "59": 0.0221,
+        "60": 0.02262,
+        "61": 0.02314,
+        "62": 0.02366,
+        "63": 0.02418
+      }
+
+pension.calpers.age_factor_pepra_2at62:
+  label: "CalPERS: Benefit factor, State Miscellaneous 2% at 62"
+  unit: rate by age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: null
+  source:
+    id: calpers.benefit-factors
+    title: Benefit factor charts
+  values:
+    2026-01-01:
+      {
+        "52": 0.01,
+        "53": 0.011,
+        "54": 0.012,
+        "55": 0.013,
+        "56": 0.014,
+        "57": 0.015,
+        "58": 0.016,
+        "59": 0.017,
+        "60": 0.018,
+        "61": 0.019,
+        "62": 0.02,
+        "63": 0.021,
+        "64": 0.022,
+        "65": 0.023,
+        "66": 0.024,
+        "67": 0.025
+      }

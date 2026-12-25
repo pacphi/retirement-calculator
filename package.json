@@ -22,8 +22,15 @@
     "lint:md": "markdownlint-cli2",
     "lint:md:fix": "markdownlint-cli2 --fix",
     "fix": "pnpm lint:fix && pnpm format:md && pnpm lint:md:fix",
-    "check": "pnpm lint && pnpm typecheck && pnpm lint:md && pnpm links && pnpm test",
+    "check": "pnpm lint && pnpm typecheck && pnpm lint:md && pnpm links && pnpm data:check && pnpm data:docs:check && pnpm test && pnpm test:data",
+    "data:build": "node tools/registry/build.mjs",
+    "data:check": "node tools/registry/build.mjs --check",
+    "data:freeze": "node tools/registry/build.mjs --freeze",
+    "data:docs": "node tools/registry/docs.mjs",
+    "data:docs:check": "node tools/registry/docs.mjs --check",
+    "data:stale": "node tools/registry/stale.mjs",
     "test": "vitest run",
+    "test:data": "vitest run --config vitest.data.config.js",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run"
@@ -54,6 +61,7 @@
     "prettier": "^3.10.1",
     "typescript": "^6.0.3",
     "vite": "^8.3.8",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "yaml": "^2.9.1"
   }
 }

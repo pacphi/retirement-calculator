@@ -1,6 +1,6 @@
 import { C } from "../theme.js";
 import { Field, NumberInput, Segmented, Section } from "../atoms/index.jsx";
-import { SOURCES, GUARDRAIL_DEFAULTS } from "../../retirementData.js";
+import { SOURCES, GUARDRAIL_DEFAULTS, TAX_YEAR } from "../../retirementData.js";
 
 /**
  * Step eight — Retirement spending strategy — smile curve shape selector + lifestyle steps
@@ -161,7 +161,7 @@ export function SpendingStrategy({ s, set, setProp, addLifestyleStep, removeLife
                 aria-label="lifestyle change year"
                 onChange={setLifestyleStep(idx, "fromYear")}
                 step={1}
-                min={2026}
+                min={TAX_YEAR}
               />
             </div>
             <div>

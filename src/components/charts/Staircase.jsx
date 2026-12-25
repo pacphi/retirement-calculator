@@ -96,7 +96,7 @@ export function Staircase({
       </div>
       <ChartFrame printWidth={printWidth} height={252}>
         <ComposedChart data={compRows} margin={{ top: 6, right: 12, left: 4, bottom: 0 }} style={{ cursor: "pointer" }}
-          onClick={(e) => { const a = e && e.activeLabel; if (a != null) { onYbyOpen(true); onSelectYear(2026 + (Number(a) - ageA)); } }}>
+          onClick={(e) => { const a = e && e.activeLabel; if (a != null) { onYbyOpen(true); onSelectYear(TAX_YEAR + (Number(a) - ageA)); } }}>
           <CartesianGrid stroke={C.line} strokeDasharray="3 3" vertical={false} />
           <XAxis dataKey="age" tick={{ fontSize: 11, fill: C.slate }} tickLine={false} axisLine={{ stroke: C.line }} />
           <YAxis tickFormatter={usdK} tick={{ fontSize: 11, fill: C.slate }} tickLine={false} axisLine={false} width={42} />

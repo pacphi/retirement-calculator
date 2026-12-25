@@ -1,6 +1,6 @@
 import { C } from "../theme.js";
 import { Field, NumberInput, Section } from "../atoms/index.jsx";
-import { US_STATE_TAX } from "../../retirementData.js";
+import { US_STATE_TAX, TAX_YEAR } from "../../retirementData.js";
 
 /**
  * Step six — Where you'll retire & local taxes.
@@ -55,7 +55,7 @@ export function RetirementPlace({ s, set }) {
           aria-label="Relocation year"
           value={s.relocationYear ?? 2046}
           onChange={set("relocationYear")}
-          min={2026}
+          min={TAX_YEAR}
           max={2070}
           step={1}
         />

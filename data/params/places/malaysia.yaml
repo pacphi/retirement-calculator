@@ -1,0 +1,65 @@
+# Malaysia: monthly cost basket, health and care costs, and residence tax.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+place.malaysia.profile:
+  label: "Malaysia: cost of living, health and long-term care"
+  unit: USD per month (basket), USD per year (care)
+  tier: C
+  confidence: estimate
+  indexation: cpi
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-06-30
+  rationale: Planning-grade basket for a couple. Sources are listed in docs/sources.md (sections 11 to 13, 17 and 23); basket vintage 2026.
+  values:
+    2026-01-01:
+      name: Malaysia
+      region: Southeast Asia
+      dataAsOf: 2026
+      ltcAnnual: 15000
+      addlTaxRate: 0.005
+      hcPre: 350
+      hcPost: 300
+      m: {rent: 600, groceries: 340, utilities: 90, transport: 50, dining: 280, entertainment: 150, misc: 210}
+      vat: No VAT -- SST 5-10% sales / 6-8% service
+      incomeTax: Foreign-sourced income remitted by individuals is exempt through end-2036 under current policy -- effectively territorial
+        for this window
+      note: Figures are Penang-style; Kuala Lumpur runs pricier. MM2H Silver visa needs a ~$150,000 fixed deposit plus RM600,000 in
+        property (Gold/Platinum tiers scale higher); figures are secondary-sourced, not portal-verified.
+
+place.malaysia.residence_tax:
+  label: "Malaysia: tax a US citizen pays as a resident, net of treaty and foreign tax credit"
+  unit: profile
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-06-30
+  source:
+    id: treasury.tax-treaties
+    title: International tax and treaties
+  rationale: One effective added rate stands in for the residence country's tax after treaty relief and the US foreign tax credit. It
+    is an estimate, not a treaty article.
+  values:
+    2026-01-01:
+      name: Malaysia
+      isInternational: true
+      wageRate: 0
+      taxesSS: false
+      pensionExclusion: full
+      taxesTradWithdrawal: true
+      retireRate: 0.005
+      propertyTaxRate: 0
+      exposureNotes:
+        worldwide: As a US citizen you remain liable for US federal tax on worldwide income; Malaysia's individual foreign-source-income
+          exemption means there is little Malaysian tax to credit against through at least end-2036.
+        govtPension: Your pension is a government-service pension — taxable only by the US; Malaysia's foreign-source-income exemption
+          (through end-2036 under current policy) also exempts this pension from residence tax.
+        residenceTaxed: Malaysia's individual FSI exemption covers remitted IRA/401(k) distributions through at least end-2036 (effective
+          added rate modeled near 0) -- this is a policy window, not a permanent territorial rule, so it should be re-verified
+          periodically.
+        filing: Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually.

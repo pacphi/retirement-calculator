@@ -1,7 +1,7 @@
-import { UNIFORM_LIFETIME } from "../retirementData.js";
+import { RMD_START_AGE, UNIFORM_LIFETIME } from "../retirementData.js";
 
 // SECURE 2.0 first-RMD age: 73 for those born 1951-1959, 75 for 1960 and later.
-export const rmdStartAge = (birthYear) => (birthYear >= 1960 ? 75 : 73);
+export const rmdStartAge = (birthYear) => (birthYear >= 1960 ? RMD_START_AGE.born1960OrLater : RMD_START_AGE.bornBefore1960);
 
 // IRS Uniform Lifetime Table divisor. The published table starts at age 72; clamp
 // younger ages to the first row and ages past the last row to its (smallest) divisor.

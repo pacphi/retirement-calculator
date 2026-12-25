@@ -1,0 +1,48 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source and compared it with the registry on the
+# "checked" date. "documented" means the link is recorded but was not re-read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by tools/refresh and by maintainers, and nothing else depends on its wording.
+
+id: ssa.trustees-report
+publisher: SSA
+name: Social Security Trustees report
+kind: web-page
+url: https://www.ssa.gov/news/en/press/releases/2025-06-18.html
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: US government work; no licence needed.
+attribution: null
+tier: B
+cadence: yearly
+release_timing: Usually spring or early summer
+job: null
+status: documented
+checked: null
+checked_how: This link is the 2025 press release the app has used. The registry still holds the 2025 figures.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Social Security Trustees report (SSA), https://www.ssa.gov/news/en/press/releases/2025-06-18.html
+
+  Find: the year the combined trust funds are projected to run short, the share of scheduled benefits payable
+  at that point, and the same two facts for the retirement (OASI) fund alone
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence or table row it came from, the page address, and today's date.
+
+  3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+
+  5. Say which year each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | page address.

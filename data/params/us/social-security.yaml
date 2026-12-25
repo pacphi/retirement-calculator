@@ -1,0 +1,110 @@
+# Social Security benefit formula and trust-fund outlook.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+us.ss.pia.bend_points:
+  label: Benefit formula bend points (monthly earnings)
+  unit: USD pair
+  tier: B
+  confidence: law
+  cadence: yearly
+  next_expected: 2026-10-15
+  review_by: 2026-12-31
+  indexation: wage
+  last_verified: 2026-12-25
+  source:
+    id: ssa.bend-points
+    title: Benefit formula bend points
+  values:
+    2026-01-01: [1286, 7749]
+
+us.ss.pia.factors:
+  label: Benefit formula percentages for each earnings band
+  unit: rates
+  tier: B
+  confidence: law
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: ssa.pia-formula
+    title: Primary insurance amount
+  values:
+    1979-01-01: [0.9, 0.32, 0.15]
+
+us.ss.wage_base:
+  label: Highest yearly earnings that count toward Social Security
+  unit: USD
+  tier: B
+  confidence: law
+  cadence: yearly
+  next_expected: 2026-10-15
+  review_by: 2026-12-31
+  indexation: wage
+  last_verified: null
+  bounds:
+    min: 100000
+    max: 400000
+    max_change_pct: 10
+  source:
+    id: ssa.wage-base
+    title: Contribution and benefit base
+  values:
+    2026-01-01: 184500
+
+us.ss.full_retirement_age:
+  label: Full retirement age for people born in 1960 or later
+  unit: age
+  tier: B
+  confidence: law
+  indexation: statute
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  source:
+    id: ssa.retirement-age
+    title: Retirement benefits
+  notes: People born before 1960 have a lower full retirement age. The app has no birth-year input, so it uses 67 for everyone.
+  values:
+    1983-01-01: 67
+
+us.ss.trust_fund.payable_share:
+  label: Share of scheduled benefits payable after the trust funds run short
+  unit: share
+  tier: B
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2026-06-30
+  review_by: 2026-07-31
+  last_verified: null
+  source:
+    id: ssa.trustees-report
+    title: 2025 Trustees report press release
+  bounds:
+    min: 0.5
+    max: 1
+  values:
+    2025-06-18: 0.81
+
+us.ss.trust_fund.shortfall_year:
+  label: First year benefits are projected to be cut
+  unit: year
+  tier: B
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2026-06-30
+  review_by: 2026-07-31
+  last_verified: null
+  source:
+    id: ssa.trustees-report
+    title: 2025 Trustees report press release
+  bounds:
+    min: 2026
+    max: 2060
+  values:
+    2025-06-18: 2034

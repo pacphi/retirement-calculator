@@ -1,0 +1,28 @@
+# US -- national average: monthly cost basket, health and care costs, and residence tax.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+place.us-national-average.profile:
+  label: "US -- national average: cost of living, health and long-term care"
+  unit: USD per month (basket), USD per year (care)
+  tier: C
+  confidence: estimate
+  indexation: cpi
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-01-31
+  rationale: Planning-grade basket for a couple. Sources are listed in docs/sources.md (sections 11 to 13, 17 and 23); basket vintage
+    not recorded.
+  values:
+    2026-01-01:
+      name: US -- national average
+      region: US
+      ltcAnnual: 129000
+      addlTaxRate: 0.03
+      hcPre: 2450
+      hcPost: 1000
+      m: {rent: 1700, groceries: 750, utilities: 360, transport: 550, dining: 450, entertainment: 330, misc: 480}
+      vat: about 7% sales tax
+      incomeTax: State varies; 9 states have none
+      note: Baseline comfortable US couple budget.

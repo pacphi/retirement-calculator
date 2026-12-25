@@ -7,6 +7,7 @@ import {
   SENIOR_BONUS_PHASEOUT,
   SENIOR_BONUS_SUNSET,
   STD,
+  SENIOR_BONUS_PHASEOUT_RATE,
 } from "../retirementData.js";
 import { residenceTaxForYear } from "./residenceTax.js";
 
@@ -46,7 +47,7 @@ export const standardDeduction = ({ status, ageA, ageB, agi, year }) => {
   const bonusActive = year == null || year <= SENIOR_BONUS_SUNSET;
   let seniorBonus = bonusActive ? eligible * SENIOR_BONUS : 0;
   const phaseStart = SENIOR_BONUS_PHASEOUT[status];
-  if (seniorBonus > 0 && agi > phaseStart) seniorBonus = Math.max(0, seniorBonus - (agi - phaseStart) * 0.06);
+  if (seniorBonus > 0 && agi > phaseStart) seniorBonus = Math.max(0, seniorBonus - (agi - phaseStart) * SENIOR_BONUS_PHASEOUT_RATE);
   return STD[status] + seniorAddon + seniorBonus;
 };
 

@@ -1,0 +1,68 @@
+# Vietnam: monthly cost basket, health and care costs, and residence tax.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+place.vietnam.profile:
+  label: "Vietnam: cost of living, health and long-term care"
+  unit: USD per month (basket), USD per year (care)
+  tier: C
+  confidence: estimate
+  indexation: cpi
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-06-30
+  rationale: Planning-grade basket for a couple. Sources are listed in docs/sources.md (sections 11 to 13, 17 and 23); basket vintage 2026.
+  values:
+    2026-01-01:
+      name: Vietnam
+      region: Southeast Asia
+      dataAsOf: 2026
+      ltcAnnual: 9000
+      addlTaxRate: 0.065
+      hcPre: 350
+      hcPost: 300
+      m: {rent: 650, groceries: 300, utilities: 100, transport: 40, dining: 260, entertainment: 120, misc: 190}
+      vat: 8% (temporarily reduced, extended through 2026)
+      incomeTax: Worldwide, progressive 5-35%; NO US-Vietnam tax treaty, so relief relies solely on the US Foreign Tax Credit --
+        planning-grade estimate, verify with a cross-border tax specialist (the highest tax uncertainty of the Southeast Asia
+        locations here)
+      note: Figures are Da Nang/Hoi An-style (Numbeo self-flags this basket as possibly stale/understated); Ho Chi Minh City runs pricier.
+        No dedicated retirement visa exists -- retirees use the Investor (DT) visa (~$125,000 min investment), 90-day e-visas with
+        border runs, or family sponsorship.
+
+place.vietnam.residence_tax:
+  label: "Vietnam: tax a US citizen pays as a resident, net of treaty and foreign tax credit"
+  unit: profile
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-06-30
+  source:
+    id: treasury.tax-treaties
+    title: International tax and treaties
+  rationale: One effective added rate stands in for the residence country's tax after treaty relief and the US foreign tax credit. It
+    is an estimate, not a treaty article.
+  values:
+    2026-01-01:
+      name: Vietnam
+      isInternational: true
+      wageRate: 0
+      taxesSS: false
+      pensionExclusion: full
+      taxesTradWithdrawal: true
+      retireRate: 0.065
+      propertyTaxRate: 0
+      exposureNotes:
+        worldwide: As a US citizen you remain liable for US federal tax on worldwide income; with NO US–Vietnam tax treaty, relief relies
+          solely on the US Foreign Tax Credit rather than treaty provisions.
+        govtPension: Your pension is normally treaty-protected as government-service income, but Vietnam has no tax treaty with the US -- if
+          you become a Vietnamese tax resident (183+ days or a registered permanent address), this protection doesn't exist here the
+          way it does elsewhere in this app; this is modeled as a planning-grade estimate, not a guarantee.
+        residenceTaxed: Vietnam taxes residents on worldwide income (progressive 5-35%); an effective incremental rate of ~6.5% is modeled
+          for IRA/401(k) distributions after FTC offsets, but this is the least certain estimate in this set -- verify with a
+          cross-border tax specialist.
+        filing: Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually.

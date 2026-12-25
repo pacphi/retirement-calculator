@@ -1,0 +1,147 @@
+# Teacher Retirement System of Texas (current tier).
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+pension.tx-trs.multiplier:
+  label: "Texas TRS: Pension earned per year of service"
+  unit: rate
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: null
+  source:
+    id: tx-trs.eligibility
+    title: Retirement eligibility requirements
+  values:
+    2026-01-01: 0.023
+
+pension.tx-trs.normal_age:
+  label: "Texas TRS: Normal retirement age for the Rule of 80 path"
+  unit: age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: null
+  source:
+    id: tx-trs.eligibility
+    title: Retirement eligibility requirements
+  values:
+    2026-01-01: 62
+
+pension.tx-trs.rule_of_80:
+  label: "Texas TRS: Age plus service needed for an unreduced pension"
+  unit: years
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: null
+  source:
+    id: tx-trs.eligibility
+    title: Retirement eligibility requirements
+  values:
+    2026-01-01: 80
+
+pension.tx-trs.early_reduction_per_year:
+  label: "Texas TRS: Reduction per year before normal age"
+  unit: rate
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: null
+  source:
+    id: tx-trs.eligibility
+    title: Retirement eligibility requirements
+  values:
+    2026-01-01: 0.05
+
+pension.tx-trs.min_early_age:
+  label: "Texas TRS: Earliest age for a reduced pension"
+  unit: age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: null
+  source:
+    id: tx-trs.eligibility
+    title: Retirement eligibility requirements
+  values:
+    2026-01-01: 55
+
+pension.tx-trs.min_years:
+  label: "Texas TRS: Years of service needed to vest"
+  unit: years
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: null
+  source:
+    id: tx-trs.eligibility
+    title: Retirement eligibility requirements
+  values:
+    2026-01-01: 5
+
+pension.tx-trs.long_service_years:
+  label: "Texas TRS: Service that allows retirement at any age"
+  unit: years
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: null
+  source:
+    id: tx-trs.eligibility
+    title: Retirement eligibility requirements
+  values:
+    2026-01-01: 30
+
+pension.tx-trs.long_service_reduction_per_year:
+  label: "Texas TRS: Reduction per year below the long-service floor age"
+  unit: rate
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: null
+  source:
+    id: tx-trs.eligibility
+    title: Retirement eligibility requirements
+  values:
+    2026-01-01: 0.02
+
+pension.tx-trs.long_service_floor_age:
+  label: "Texas TRS: Age below which the long-service reduction applies"
+  unit: age
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-06-30
+  last_verified: null
+  source:
+    id: tx-trs.eligibility
+    title: Retirement eligibility requirements
+  values:
+    2026-01-01: 50

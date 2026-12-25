@@ -1,0 +1,67 @@
+# Colombia: monthly cost basket, health and care costs, and residence tax.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+place.colombia.profile:
+  label: "Colombia: cost of living, health and long-term care"
+  unit: USD per month (basket), USD per year (care)
+  tier: C
+  confidence: estimate
+  indexation: cpi
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-06-30
+  rationale: Planning-grade basket for a couple. Sources are listed in docs/sources.md (sections 11 to 13, 17 and 23); basket vintage 2026.
+  values:
+    2026-01-01:
+      name: Colombia
+      region: Latin America
+      dataAsOf: 2026
+      ltcAnnual: 12000
+      addlTaxRate: 0.01
+      hcPre: 250
+      hcPost: 200
+      m: {rent: 800, groceries: 400, utilities: 104, transport: 120, dining: 250, entertainment: 130, misc: 180}
+      vat: 19% IVA
+      incomeTax: Worldwide, but Law 2381 of 2024 exempts foreign pensions up to about $14,000/mo -- Social Security and
+        government/corporate pensions are effectively exempt for most retirees; IRA/401(k) withdrawals are less certain and may be
+        taxed as ordinary income
+      note: Figures are Medellin-style (COP moved ~15% in 2 months during this research -- treat as exchange-rate sensitive); Bogota runs
+        cheaper on rent. Pensionado (M-11) visa needs a lifetime pension of about $1,380-1,410/mo; figures are secondary-sourced,
+        not portal-verified (the official Cancilleria page blocks automated access).
+
+place.colombia.residence_tax:
+  label: "Colombia: tax a US citizen pays as a resident, net of treaty and foreign tax credit"
+  unit: profile
+  tier: C
+  confidence: estimate
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  last_verified: null
+  review_by: 2027-06-30
+  source:
+    id: treasury.tax-treaties
+    title: International tax and treaties
+  rationale: One effective added rate stands in for the residence country's tax after treaty relief and the US foreign tax credit. It
+    is an estimate, not a treaty article.
+  values:
+    2026-01-01:
+      name: Colombia
+      isInternational: true
+      wageRate: 0
+      taxesSS: false
+      pensionExclusion: full
+      taxesTradWithdrawal: true
+      retireRate: 0.01
+      propertyTaxRate: 0
+      exposureNotes:
+        worldwide: As a US citizen you remain liable for US federal tax on worldwide income; Colombia has no US tax treaty, so relief relies
+          on the US Foreign Tax Credit rather than treaty provisions.
+        govtPension: Your pension is a government-service pension — modeled here as taxable only by the US; Colombia's Law 2381 (2024)
+          separately exempts foreign pensions up to about $14,000/mo, which would cover this pension either way.
+        residenceTaxed: Colombia's Law 2381 exemption covers most foreign pension income, but IRA/401(k) withdrawals are less certain and
+          may be taxed as ordinary income; an effective incremental rate of ~1% is modeled, near-zero for pension-heavy income
+          (verify with a cross-border advisor).
+        filing: Foreign accounts and assets over reporting thresholds may trigger FBAR and FATCA obligations annually.

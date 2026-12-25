@@ -10,7 +10,10 @@ The app is still planning-grade, not advice-grade. Keep the in-app disclaimer an
 
 - `RetirementCalculator.jsx` - React UI and chart/table rendering.
 - `src/components/theme.js` - the only source of UI color. Light and dark palettes live as CSS variables (`THEME_CSS`); every exported color is a `var(--…)` reference, so never concatenate hex alpha onto them — use the `tint()` helper instead. The header toggle stamps `data-theme` on `<html>`; the default follows `prefers-color-scheme`, and print always forces light. Categorical series colors are entity-fixed (salary blue, pension aqua, Social Security yellow/green, portfolio withdrawal violet, rental orange) and validated for colorblind separation in both modes.
-- `src/retirementData.js` - source-linked 2026 constants and planning assumptions.
+- `data/` - the parameter registry: every sourced number (`data/params/**/*.yaml`) and every source or API it comes from (`data/sources/*.yaml`, each with its review prompt). `data/README.md` is the maintainer guide. Built to `src/data/params.generated.json` by `pnpm data:build`; never edit the built file.
+- `src/data/registry.js` - the resolver: `param(id, year)` returns the value in effect, `paramMeta(id)` its source, tier and review date.
+- `src/retirementData.js` - the names the app imports; every sourced value is read from the registry. UI defaults (travel, life events, housing) still live here.
+- `tools/registry/` - build, validation, generated docs (`docs/data/`), and the staleness report.
 - `src/calculatorCore.js` - pure calculation engine.
 - `src/investmentData.js` - curated, source-cited investment fund dataset (no runtime network calls); refresh process in `docs/investment-data-refresh.md`.
 - `src/investmentAdvisor.js` - pure fund-recommendation logic (phase derivation, allocation, per-account split).
@@ -43,9 +46,16 @@ The test suite follows the current Vitest and Testing Library guidance:
 Run:
 
 ```bash
-pnpm test
+pnpm test        # logic, against frozen data
+pnpm test:data   # live data: schema, bounds, engine invariants
 ```
 
 ## Maintenance
 
-When changing formulas, update the matching tests and docs. When updating annual constants, cite the source in `src/retirementData.js` and `docs/sources.md`.
+When changing formulas, update the matching tests and docs.
+
+When updating a number, edit its YAML under `data/params/` (add a new dated line; do not overwrite history), then run `pnpm data:build` and `pnpm data:docs`. Follow the rules in `data/README.md`:
+
+- Never enter a number that was not read at its source. If it cannot be verified, leave `last_verified: null`.
+- A value presented as law, an official figure or a plan rule must name a source. A choice or an estimate must carry a `rationale`. The build enforces both.
+- Logic tests run against the frozen fixture `test/fixtures/params.frozen.json`; `pnpm test:data` checks the live data. Re-freeze (`pnpm data:freeze`) only in the same change that re-baselines golden tests.

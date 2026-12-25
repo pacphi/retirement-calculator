@@ -1,6 +1,6 @@
-import { CONTRIB_LIMITS_2026 } from "../retirementData.js";
+import { CONTRIB_LIMITS, TAX_YEAR } from "../retirementData.js";
 
-const L = CONTRIB_LIMITS_2026;
+const L = CONTRIB_LIMITS;
 
 // Resolve the annual limit for a vehicle at a given age (catch-up tiers auto-apply).
 // SECURE 2.0: the 60–63 super catch-up replaces (not stacks on) the standard 50+ catch-up.
@@ -61,7 +61,7 @@ export function contributionPlan(i, ctx) {
     if (amount <= 0) continue;
     const limit = vehicleLimit(s.vehicle, ownerAge(s.owner, ctx));
     const capped = Math.min(amount, limit);
-    if (capped < amount) flags.push(`${s.vehicle} (${s.owner}) over 2026 limit — clamped to $${limit.toLocaleString()}`);
+    if (capped < amount) flags.push(`${s.vehicle} (${s.owner}) over ${TAX_YEAR} limit — clamped to $${limit.toLocaleString()}`);
     // HSA contributions are pre-tax; route to deferred (planning-grade simplification —
     // no dedicated HSA bucket in the 3-bucket model; HSA is treated as tax-deferred).
     const bucket = s.roth ? "roth" : (s.vehicle === "ira" || s.vehicle === "401k" || s.vehicle === "hsaSelf" || s.vehicle === "hsaFamily" ? "deferred" : "taxable");

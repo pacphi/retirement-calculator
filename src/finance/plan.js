@@ -1,4 +1,4 @@
-import { LOCATIONS, inheritanceRulesForPlace, RETURN_MODEL_DEFAULTS, TAX_YEAR, TIERS, US_STATE_TAX } from "../retirementData.js";
+import { LOCATIONS, inheritanceRulesForPlace, RETURN_MODEL_DEFAULTS, TAX_YEAR, TIERS, US_STATE_TAX, SS_PAYABLE_SHARE, SS_SHORTFALL_YEAR } from "../retirementData.js";
 import { seedBuckets, derivedTradFrac } from "./buckets.js";
 import { resolveReturn } from "./returns.js";
 import { simulate, steadyState } from "./simulate.js";
@@ -28,9 +28,9 @@ export function resolveSocialSecurityScenario(s) {
   const effHaircut = s.ssMode === "full"
     ? 1
     : s.ssMode === "trustees"
-      ? 0.81
+      ? SS_PAYABLE_SHARE
       : Math.max(0, Math.min(1, (Number(s.ssHaircut) || 0) / 100));
-  const effCutYear = s.ssMode === "full" ? 9999 : (Number(s.ssCutYear) || 2034);
+  const effCutYear = s.ssMode === "full" ? 9999 : (Number(s.ssCutYear) || SS_SHORTFALL_YEAR);
   return { effHaircut, effCutYear };
 }
 
@@ -148,10 +148,10 @@ export function calculatePlan(s) {
   const inp = buildPlanInputs(s);
   const { incomeHH, inher, retLocObj } = inp;
   const { effHaircut, effCutYear } = resolveSocialSecurityScenario(s);
-  const trustCut = Number(s.ssCutYear) || 2034;
+  const trustCut = Number(s.ssCutYear) || SS_SHORTFALL_YEAR;
   const simChosen = simulate(inp, { haircut: effHaircut, cutYear: effCutYear });
   const simFull = simulate(inp, { haircut: 1, cutYear: 9999 });
-  const simTrust = simulate(inp, { haircut: 0.81, cutYear: trustCut });
+  const simTrust = simulate(inp, { haircut: SS_PAYABLE_SHARE, cutYear: trustCut });
   const simNone = simulate(inp, { haircut: 0, cutYear: TAX_YEAR });
   const simStress = simulate(inp, { haircut: effHaircut, cutYear: effCutYear, stress: true });
   const simShock = simulate(inp, { haircut: effHaircut, cutYear: effCutYear, includeEmergent: true });

@@ -1,0 +1,38 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source and compared it with the registry on the
+# "checked" date. "documented" means the link is recorded but was not re-read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by tools/refresh and by maintainers, and nothing else depends on its wording.
+
+id: ssa.retirement-age
+publisher: SSA
+name: Retirement Benefits booklet
+kind: web-page
+url: https://www.ssa.gov/pubs/EN-05-10035.pdf
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: US government work; no licence needed.
+attribution: null
+tier: B
+cadence: on-law-change
+release_timing: Set in law
+job: null
+status: documented
+checked: null
+checked_how: Link carried over from the earlier source list. Not re-read in the December 2026 audit.
+prompt: |
+  You are checking one source for the Nest & Next retirement calculator.
+  Source: Retirement Benefits booklet (SSA), https://www.ssa.gov/pubs/EN-05-10035.pdf
+  Find: the full retirement age by year of birth
+  Rules:
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+  2. For each value give the sentence or table row it came from, the page address, and today's date.
+  3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+  4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+  5. Say which year each value applies to.
+  Return a table: parameter id | value | effective date | quoted text | page address.
