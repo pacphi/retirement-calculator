@@ -9,17 +9,25 @@ us.ret.limits.401k:
   confidence: law
   indexation: cpi
   cadence: yearly
-  next_expected: 2026-11-15
-  review_by: 2026-12-31
+  next_expected: 2027-11-15
+  review_by: 2027-12-31
   source:
     id: irs.retirement-plan-limits
-    title: 401(k) limit increases to $24,500 for 2026
+    title: Notice 2026-66 (IR-2026-136, November 12, 2026)
+    url: https://www.irs.gov/pub/irs-drop/n-26-66.pdf
   last_verified: 2026-12-25
   values:
     2026-01-01:
       base: 24500
       catchUp50: 8000
       superCatchUp60to63: 11250
+    2027-01-01:
+      base: 25500
+      catchUp50: 8500
+      superCatchUp60to63: 11750
+  notes: '2027: Notice 2026-66: elective deferrals "increased from $24,500 to $25,500"; catch-up at 50 "from $8,000 to $8,500"; ages
+    60 to 63 "from $11,250 to $11,750". The news release IR-2026-136 gives the same three figures. Read on 2026-12-25 through a web
+    fetch tool (a summary with quotes from a stored copy, not the raw file).'
 
 us.ret.limits.ira:
   label: IRA yearly contribution limits
@@ -28,17 +36,24 @@ us.ret.limits.ira:
   confidence: law
   indexation: cpi
   cadence: yearly
-  next_expected: 2026-11-15
-  review_by: 2026-12-31
+  next_expected: 2027-11-15
+  review_by: 2027-12-31
   source:
     id: irs.retirement-plan-limits
-    title: 401(k) limit increases to $24,500 for 2026
+    title: Notice 2026-66 (IR-2026-136, November 12, 2026)
+    url: https://www.irs.gov/pub/irs-drop/n-26-66.pdf
   last_verified: 2026-12-25
   values:
     2026-01-01:
       base: 7500
       catchUp50: 1100
       superCatchUp60to63: 0
+    2027-01-01:
+      base: 7500
+      catchUp50: 1100
+      superCatchUp60to63: 0
+  notes: '2027: Notice 2026-66: the IRA amount "remains $7,500" and the catch-up "remains $1,100". Read on 2026-12-25 through a web
+    fetch tool (a summary with quotes from a stored copy, not the raw file).'
 
 us.ret.limits.hsa_self:
   label: HSA yearly limit (self-only coverage)
@@ -47,16 +62,23 @@ us.ret.limits.hsa_self:
   confidence: law
   indexation: cpi
   cadence: yearly
-  next_expected: 2026-11-15
-  review_by: 2026-12-31
+  next_expected: 2027-05-31
+  review_by: 2027-12-31
   source:
     id: irs.retirement-plan-limits
-    title: 401(k) limit increases to $24,500 for 2026
+    title: Rev. Proc. 2026-24 (Internal Revenue Bulletin 2026-25, June 15, 2026)
+    url: https://www.irs.gov/irb/2026-25_irb
   last_verified: null
   values:
     2026-01-01:
       base: 4400
       catchUp55: 1000
+    2027-01-01:
+      base: 4500
+      catchUp55: 1000
+  notes: "2027: Rev. Proc. 2026-24: self-only coverage $4,500. The $1,000 catch-up at 55 is set in the statute and is not on that
+    page; it was not re-read. The 2026 figure on file ($4,400) has still not been compared with its source. Read on 2026-12-25
+    through a web fetch tool (a summary with quotes from a stored copy, not the raw file)."
 
 us.ret.limits.hsa_family:
   label: HSA yearly limit (family coverage)
@@ -65,16 +87,23 @@ us.ret.limits.hsa_family:
   confidence: law
   indexation: cpi
   cadence: yearly
-  next_expected: 2026-11-15
-  review_by: 2026-12-31
+  next_expected: 2027-05-31
+  review_by: 2027-12-31
   source:
     id: irs.retirement-plan-limits
-    title: 401(k) limit increases to $24,500 for 2026
+    title: Rev. Proc. 2026-24 (Internal Revenue Bulletin 2026-25, June 15, 2026)
+    url: https://www.irs.gov/irb/2026-25_irb
   last_verified: null
   values:
     2026-01-01:
       base: 8750
       catchUp55: 1000
+    2027-01-01:
+      base: 9000
+      catchUp55: 1000
+  notes: "2027: Rev. Proc. 2026-24: family coverage $9,000. The $1,000 catch-up at 55 is set in the statute and is not on that page;
+    it was not re-read. The 2026 figure on file ($8,750) has still not been compared with its source. Read on 2026-12-25 through a
+    web fetch tool (a summary with quotes from a stored copy, not the raw file)."
 
 us.ret.roth_ira_phaseout:
   label: Income range where Roth IRA contributions phase out
@@ -83,16 +112,23 @@ us.ret.roth_ira_phaseout:
   confidence: law
   indexation: cpi
   cadence: yearly
-  next_expected: 2026-11-15
-  review_by: 2026-12-31
+  next_expected: 2027-11-15
+  review_by: 2027-12-31
   source:
     id: irs.retirement-plan-limits
-    title: 401(k) limit increases to $24,500 for 2026
+    title: Notice 2026-66 (IR-2026-136, November 12, 2026)
+    url: https://www.irs.gov/pub/irs-drop/n-26-66.pdf
   last_verified: 2026-12-25
   values:
     2026-01-01:
       single: [153000, 168000]
       married: [242000, 252000]
+    2027-01-01:
+      single: [158000, 173000]
+      married: [250000, 260000]
+  notes: '2027: Notice 2026-66: "between $158,000 and $173,000" for single and head of household; "between $250,000 and $260,000" for
+    married filing jointly. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw
+    file).'
 
 us.ret.high_earner_roth_catchup_wage_floor:
   label: Prior-year wages above which 401(k) catch-ups must be Roth
@@ -101,14 +137,19 @@ us.ret.high_earner_roth_catchup_wage_floor:
   confidence: law
   indexation: cpi
   cadence: yearly
-  next_expected: 2026-11-15
-  review_by: 2026-12-31
+  next_expected: 2027-11-15
+  review_by: 2027-12-31
   source:
-    id: fidelity.catch-up
-    title: Catch-up contributions for high earners
-  last_verified: null
+    id: irs.retirement-plan-limits
+    title: Notice 2026-66 (IR-2026-136, November 12, 2026)
+    url: https://www.irs.gov/pub/irs-drop/n-26-66.pdf
+  last_verified: 2026-12-25
   values:
     2026-01-01: 150000
+    2027-01-01: 155000
+  notes: "2027: Notice 2026-66: the section 414(v)(7)(A) threshold is \"increased from $150,000 to $155,000\"; it is measured on the
+    prior year's wages. This also confirms the $150,000 figure on file for 2026 and replaces the earlier Fidelity citation. Read on
+    2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file)."
 
 us.ret.rmd.uniform_lifetime:
   label: Required-withdrawal divisor by age (Uniform Lifetime Table)
@@ -123,8 +164,8 @@ us.ret.rmd.uniform_lifetime:
     id: irs.rmd
     title: Required minimum distribution FAQs
   last_verified: 2026-12-25
-  notes: All 29 rows (ages 72 to 100) were compared with the table in 26 CFR 1.401(a)(9)-9 on 2026-12-25; see
-    test/oracles/rmd. The regulation also lists ages 101 to 120, which the app does not use.
+  notes: All 29 rows (ages 72 to 100) were compared with the table in 26 CFR 1.401(a)(9)-9 on 2026-12-25; see test/oracles/rmd. The
+    regulation also lists ages 101 to 120, which the app does not use.
   values:
     2022-01-01:
       {

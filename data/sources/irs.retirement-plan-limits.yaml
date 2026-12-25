@@ -8,7 +8,7 @@ id: irs.retirement-plan-limits
 publisher: IRS
 name: Retirement plan contribution limits (yearly news release)
 kind: web-page
-url: https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500
+url: https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500
 docs: null
 endpoint: null
 auth:
@@ -24,16 +24,20 @@ release_timing: November, for the next year
 job: null
 status: verified
 checked: 2026-12-25
-checked_how: Read the release and compared the 401(k), IRA and Roth IRA phase-out figures with the registry.
-  HSA limits are published separately and were not checked.
+checked_how: "Read the release and compared the 401(k), IRA and Roth IRA phase-out figures with the registry. HSA limits are
+  published separately and were not checked. 2027 release (IR-2026-136, November 12, 2026; Notice 2026-66,
+  https://www.irs.gov/pub/irs-drop/n-26-66.pdf): read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored
+  copy, not the raw page). The release and the notice agree on the 401(k), catch-up, IRA and Roth phase-out figures; the notice also
+  gives the Roth catch-up wage threshold. HSA limits come from a separate document (Rev. Proc. 2026-24); only its 2027 figures were
+  read."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 
   Source: Retirement plan contribution limits (yearly news release) (IRS),
   https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500
 
-  Find: the 401(k) elective deferral limit, the age-50 catch-up, the age 60 to 63 catch-up, the IRA limit and
-  its catch-up, and the Roth IRA income phase-out ranges for single and married filers
+  Find: the 401(k) elective deferral limit, the age-50 catch-up, the age 60 to 63 catch-up, the IRA limit and its catch-up, and the
+  Roth IRA income phase-out ranges for single and married filers
 
   Rules:
 

@@ -102,6 +102,15 @@ describe("deltaMarkdown", () => {
     expect(text).toContain("- Synthetic limit (`synthetic.law`), review by 2026-12-31");
     expect(text.trimEnd().endsWith("(synthetic table)")).toBe(true);
   });
+  it("never leaves two blank lines in a row, with or without added sources (the docs lint rejects them)", () => {
+    expect(text).not.toMatch(/\n\n\n/);
+    const onlyChanged = { ...syntheticBefore, sources: { ...syntheticBefore.sources } };
+    const id = Object.keys(onlyChanged.sources)[0];
+    onlyChanged.sources[id] = { ...onlyChanged.sources[id], status: "verified", checked: "2026-12-25" };
+    const d = computeDelta(syntheticBefore, onlyChanged);
+    expect(d.sourcesChanged.length).toBe(1);
+    expect(deltaMarkdown(d)).not.toMatch(/\n\n\n/);
+  });
 });
 
 describe("resolveSince", () => {

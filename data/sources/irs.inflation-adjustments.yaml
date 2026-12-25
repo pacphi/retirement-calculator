@@ -8,7 +8,7 @@ id: irs.inflation-adjustments
 publisher: IRS
 name: Tax inflation adjustments (yearly news release and revenue procedure)
 kind: web-page
-url: https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill
+url: https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts
 docs: null
 endpoint: null
 auth:
@@ -24,8 +24,13 @@ release_timing: October or November, for the next tax year
 job: null
 status: verified
 checked: 2026-12-25
-checked_how: Read the release and compared every 2026 bracket threshold, the standard deduction and the senior
-  deduction rules with the registry.
+checked_how: "Read the release and compared every 2026 bracket threshold, the standard deduction and the senior deduction rules with
+  the registry. 2027 release (IR-2026-133, November 5, 2026; Rev. Proc. 2026-35, https://www.irs.gov/pub/irs-drop/rp-26-35.pdf):
+  read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw page). The news release and the
+  revenue procedure give the same bracket thresholds and standard deduction; the revenue procedure's running tax amounts are
+  consistent with its thresholds. The earlier release for tax year 2026 is
+  https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beaut\
+  iful-bill."
 prompt: |
   You are checking one source for the Nest & Next retirement calculator.
   Source: Tax inflation adjustments (yearly news release and revenue procedure) (IRS), https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill

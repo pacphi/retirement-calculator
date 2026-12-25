@@ -4,7 +4,7 @@
 
 Each entry is one calculation the app performs: what it does in plain words, where the rule comes from, what it leaves out, and whether an outside referee has checked it. A **referee** is an independent calculator or a published worked example. "Not verified" means nobody has compared the code with its rule source on a recorded date.
 
-Data version **2026.4**, base year **2026**, released 2026-12-25.
+Data version **2026.5**, base year **2026**, released 2026-12-25.
 
 33 calculations. Referee run: 12. Partly run: 4. Not run: 1. No referee exists: 16. Verified on a recorded date: 18. Known issues still open: 2.
 
@@ -54,7 +54,7 @@ Money saved each year goes into the buckets. In simple mode the yearly amount fo
 
 - Id: `contributions.limits` (file `data/formulas/contributions.limits.yaml`)
 - Code: `src/finance/contributions.js` (`vehicleLimit`, `rothIraAllowed`, `contributionPlan`, `realRaiseFactor`, `simpleSavingsShare`, `savingsGrowthFactor`)
-- Based on: an outside rule. [IRS, Retirement plan contribution limits (yearly news release)](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500) (source `irs.retirement-plan-limits`)
+- Based on: an outside rule. [IRS, Retirement plan contribution limits (yearly news release)](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500) (source `irs.retirement-plan-limits`)
 - Inputs: yearly savings, or a list of accounts; each saver's age and pay; employer match terms; whether savings keep pace with prices or stay the same dollar amount
 - Reads 6 registry values: `us.ret.limits.401k`, `us.ret.limits.ira`, `us.ret.limits.hsa_self`, `us.ret.limits.hsa_family`, `us.ret.roth_ira_phaseout`, `us.ret.high_earner_roth_catchup_wage_floor`
 - Referee: **None exists**. The limits are data, compared with the IRS release in the December 2026 audit. No outside calculator applies them the same way.
@@ -559,7 +559,7 @@ Add up the year's taxable income. Take off the deduction. Then tax each slice of
 
 - Id: `us.federal-income-tax` (file `data/formulas/us.federal-income-tax.yaml`)
 - Code: `src/finance/tax.js` (`fedTax`, `calculateFederalTaxYear`, `capitalGainsTax`)
-- Based on: an outside rule. [IRS, Tax inflation adjustments (yearly news release and revenue procedure)](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) (source `irs.inflation-adjustments`)
+- Based on: an outside rule. [IRS, Tax inflation adjustments (yearly news release and revenue procedure)](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts) (source `irs.inflation-adjustments`)
 - Inputs: filing status (single or married filing jointly); wages; pension; rental income; withdrawals from pre-tax accounts; Social Security; long-term capital gains realized by withdrawals from a taxable account
 - Reads 6 registry values: `us.fed.income_tax.brackets.single`, `us.fed.income_tax.brackets.married`, `us.fed.capital_gains.thresholds.single`, `us.fed.capital_gains.thresholds.married`, `us.fed.capital_gains.rates`, `model.tax.taxable_basis_share`
 - Referee: **Run** (PolicyEngine US). 204 retiree households for tax year 2026: income tax matches within $1 for all 204. A second set of 64 households with long-term capital gains (all below the net investment income tax level) also matches within $1 on adjusted gross income, taxable Social Security, taxable income, tax on the gains and total tax.
@@ -692,7 +692,7 @@ Everyone gets the standard deduction. A person who is 65 or older gets an extra 
 
 - Id: `us.standard-deduction` (file `data/formulas/us.standard-deduction.yaml`)
 - Code: `src/finance/tax.js` (`standardDeduction`, `seniorEligibleCount`, `realFactorFor`)
-- Based on: an outside rule. [IRS, Tax inflation adjustments (yearly news release and revenue procedure)](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) (source `irs.inflation-adjustments`)
+- Based on: an outside rule. [IRS, Tax inflation adjustments (yearly news release and revenue procedure)](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts) (source `irs.inflation-adjustments`)
 - Inputs: filing status; each person's age in that year; adjusted gross income; calendar year
 - Reads 9 registry values: `us.fed.std_deduction.single`, `us.fed.std_deduction.married`, `us.fed.std_deduction.senior_addon.single`, `us.fed.std_deduction.senior_addon.married_per_person`, `us.fed.senior_bonus.amount`, `us.fed.senior_bonus.phaseout_start.single`, `us.fed.senior_bonus.phaseout_start.married`, `us.fed.senior_bonus.phaseout_rate`, `us.fed.senior_bonus.last_year`
 - Referee: **Run** (PolicyEngine US). Matches within $1 for all 204 households, including the 18 couples who are both 65 or older with $150,000 to $350,000 of income (each person's $6,000 is reduced separately).

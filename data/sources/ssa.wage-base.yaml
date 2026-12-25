@@ -22,9 +22,10 @@ tier: B
 cadence: yearly
 release_timing: October, for the next year
 job: null
-status: documented
-checked: null
-checked_how: Link carried over from the earlier source list. Not re-read in the December 2026 audit.
+status: verified
+checked: 2026-12-25
+checked_how: 'Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw page): "For
+  earnings in 2027, this base is $192,300"; the table lists 176,100 for 2025, 184,500 for 2026 and 192,300 for 2027.'
 prompt: |
   You are checking one source for the Nest & Next retirement calculator.
   Source: Contribution and benefit base (SSA), https://www.ssa.gov/oact/cola/cbb.html

@@ -24,7 +24,10 @@ release_timing: October, for the next year
 job: null
 status: verified
 checked: 2026-12-25
-checked_how: Read the table and compared the 2026 bend points with the registry.
+checked_how: "Read the table and compared the 2026 bend points with the registry. 2027: read on 2026-12-25 through a web fetch tool
+  (a summary with quotes from a stored copy, not the raw page) on SSA's primary insurance amount page
+  (https://www.ssa.gov/oact/cola/piaformula.html): $1,340 and $8,077; the bend-point table's 2027 row, seen in search results, shows
+  the same."
 prompt: |
   You are checking one source for the Nest & Next retirement calculator.
   Source: Benefit formula bend points (SSA), https://www.ssa.gov/oact/cola/bendpoints.html
