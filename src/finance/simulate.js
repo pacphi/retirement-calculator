@@ -26,8 +26,16 @@ export function benefits(i) {
   const piaB = i.ssModeB === "statement" ? (Number(i.ssFraB) || 0) / 12 : piaFromIncome(i.incomeB);
   const ownA = ownBenefitAtClaimMonthly(piaA, i.claimA) * 12;
   const ownB = ownBenefitAtClaimMonthly(piaB, i.claimB) * 12;
-  const spousalA = piaB > piaA ? spousalBenefitAtClaimMonthly(piaB, i.claimA) * 12 : 0;
-  const spousalB = piaA > piaB ? spousalBenefitAtClaimMonthly(piaA, i.claimB) * 12 : 0;
+  // A spousal benefit is payable only once the higher earner (the "worker") has filed. So it
+  // starts at the LATER of the spouse's own claim and the worker's claim, and its early-claim
+  // reduction is set by the spouse's age on that later date. Until then the spouse receives
+  // only their own benefit. (Simplified: the engine pays the larger of own and spousal, not
+  // SSA's own-benefit-plus-excess computation.)
+  const ageGap = (Number(i.ageA) || 0) - (Number(i.ageB) || 0); // A's age minus B's age
+  const spousalStartAgeA = Math.max(i.claimA, i.claimB + ageGap); // A's age when B has filed
+  const spousalStartAgeB = Math.max(i.claimB, i.claimA - ageGap); // B's age when A has filed
+  const spousalA = piaB > piaA ? spousalBenefitAtClaimMonthly(piaB, spousalStartAgeA) * 12 : 0;
+  const spousalB = piaA > piaB ? spousalBenefitAtClaimMonthly(piaA, spousalStartAgeB) * 12 : 0;
   const ssA = Math.max(ownA, spousalA);
   const ssB = Math.max(ownB, spousalB);
   // pensionType selects the formula behind i.pensionOn: "drs" (Washington State DRS, the
@@ -95,7 +103,7 @@ export function benefits(i) {
       }
     }
   }
-  return { piaA, piaB, ssA, ssB, pension, erf, pensionNote };
+  return { piaA, piaB, ssA, ssB, ownA, ownB, spousalStartAgeA, spousalStartAgeB, pension, erf, pensionNote };
 }
 
 // profile: a typed US_STATE_TAX or INTL_TAX entry, or null for the flat fallback.
@@ -187,7 +195,9 @@ function spendingNeedWithMult(i, ageA, ageB, isSurvivor, survAge, baseCtx, spend
 export function simulate(i, ssOpt) {
   const haircut = ssOpt.haircut == null ? 1 : ssOpt.haircut;
   const cutYear = ssOpt.cutYear == null ? 9999 : ssOpt.cutYear;
-  const { ssA: ssAfull, ssB: ssBfull, pension: pensFull } = benefits(i);
+  const {
+    ssA: ssAfull, ssB: ssBfull, ownA: ssAown, ownB: ssBown, spousalStartAgeA, spousalStartAgeB, pension: pensFull,
+  } = benefits(i);
   const horizon = Number(i.horizonAge) || 95;
   const end = Math.max(0, Math.max(horizon - i.ageA, horizon - i.ageB));
   // Wave 3 D1: three real sub-balances {taxable, deferred, roth}, drawn in a tax-smart
@@ -288,8 +298,10 @@ export function simulate(i, ssOpt) {
       ? (cal >= preRetSurv.startCal ? preRetSurv.annual : 0)
       : (i.pensionOn && aB >= i.pensionAge ? pensFull * (jsPopUp ? 1 : jsFactor) : 0);
     const ssFac = cal >= cutYear ? haircut : 1;
-    const ssAy = aA >= i.claimA ? ssAfull * ssFac : 0;
-    const ssBy = aB >= i.claimB ? ssBfull * ssFac : 0;
+    // Own benefit from the person's own claim age; the spousal amount (if larger) only once
+    // the other spouse has filed too.
+    const ssAy = aA >= i.claimA ? (aA >= spousalStartAgeA ? ssAfull : ssAown) * ssFac : 0;
+    const ssBy = aB >= i.claimB ? (aB >= spousalStartAgeB ? ssBfull : ssBown) * ssFac : 0;
     const isSurvivor = lifeOn
       ? cal >= firstDeathCal
       : !!(i.survivor && i.survivor.on && cal >= Number(i.survivor.year));

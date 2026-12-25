@@ -4,6 +4,10 @@
 import { describe, expect, it } from "vitest";
 import { calculateFederalTaxYear, realFactorFor, standardDeduction, taxableSS } from "./tax.js";
 import { TAX_YEAR, STD, SENIOR_ADDON_MARRIED_PER_PERSON } from "../retirementData.js";
+import { makeDefaultPlan } from "../defaultPlan.js";
+import { buildPlanInputs } from "./plan.js";
+import { benefits, simulate } from "./simulate.js";
+import { ownBenefitAtClaimMonthly, spousalBenefitAtClaimMonthly } from "./socialSecurity.js";
 
 describe("audit issue 1: senior deduction phases out per person", () => {
   // IRS, tax inflation adjustments for 2026: $6,000 per eligible person, reduced by 6% of
@@ -73,5 +77,50 @@ describe("audit issue 2: Social Security tax lines shrink in today's dollars", (
     const flat = calculateFederalTaxYear({ ...base, year: TAX_YEAR + 25 });
     expect(later.taxableSocialSecurity).toBeGreaterThan(now.taxableSocialSecurity);
     expect(later.tax).toBeGreaterThan(flat.tax);
+  });
+});
+
+describe("audit issue 8: a spousal benefit starts only after the higher earner files", () => {
+  // SSA pays a spousal benefit only once the worker it is based on has filed.
+  const base = {
+    ...makeDefaultPlan(),
+    life: { on: false, deathAgeA: 95, deathAgeB: 95, pensionPct: 0 },
+    ageA: 62, ageB: 62, stopA: 62, stopB: 62,
+    ssModeA: "statement", ssModeB: "statement",
+    ssFraA: 6000,   // lower earner: $500 a month at full retirement age
+    ssFraB: 36000,  // higher earner: $3,000 a month
+    claimA: 62, claimB: 70,
+    ssMode: "full",
+  };
+  const rowsFor = (over = {}) => simulate(buildPlanInputs({ ...base, ...over }), { haircut: 1, cutYear: 9999 }).rows;
+
+  it("pays only the lower earner's own benefit until the higher earner claims", () => {
+    const rows = rowsFor();
+    const own = ownBenefitAtClaimMonthly(500, 62) * 12;
+    for (const r of rows.filter((x) => x.aA >= 62 && x.aA < 70)) expect(r.ssA, `age ${r.aA}`).toBeCloseTo(own, 6);
+  });
+
+  it("steps up to the spousal amount in the year the higher earner claims", () => {
+    const rows = rowsFor();
+    // The spousal benefit begins when A is 70, past full retirement age: the full 50%.
+    const spousal = spousalBenefitAtClaimMonthly(3000, 70) * 12;
+    expect(spousal).toBeCloseTo(18000, 6);
+    for (const r of rows.filter((x) => x.aA >= 70)) expect(r.ssA, `age ${r.aA}`).toBeCloseTo(spousal, 6);
+  });
+
+  it("reduces the spousal amount by the spouse's age when it starts, not their own claim age", () => {
+    // Both file at 62: the spousal benefit starts at 62 and takes the full early reduction.
+    const rows = rowsFor({ claimB: 62 });
+    const at62 = spousalBenefitAtClaimMonthly(3000, 62) * 12;
+    expect(rows.find((x) => x.aA === 62).ssA).toBeCloseTo(at62, 6);
+    expect(benefits(buildPlanInputs({ ...base, claimB: 62 })).spousalStartAgeA).toBe(62);
+  });
+
+  it("works when the spouses differ in age", () => {
+    // A is 5 years older than B. B (higher earner) claims at 67, when A is 72.
+    const rows = rowsFor({ ageA: 67, ageB: 62, stopA: 67, stopB: 62, claimA: 67, claimB: 67 });
+    const own = ownBenefitAtClaimMonthly(500, 67) * 12;
+    expect(rows.find((x) => x.aA === 71).ssA).toBeCloseTo(own, 6);
+    expect(rows.find((x) => x.aA === 72).ssA).toBeCloseTo(18000, 6);
   });
 });
