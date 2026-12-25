@@ -1,0 +1,4298 @@
+{
+ "referee": "PolicyEngine US",
+ "package": "policyengine-us",
+ "packageVersion": "2.276.19",
+ "corePackageVersion": "3.50.3",
+ "python": "3.13.18",
+ "generated": "2026-12-25",
+ "generator": "tools/oracles/policyengine_federal.py",
+ "taxYear": 2026,
+ "outputs": {
+  "agi": "adjusted_gross_income",
+  "taxableSocialSecurity": "tax_unit_taxable_social_security",
+  "standardDeduction": "standard_deduction",
+  "seniorDeduction": "additional_senior_deduction",
+  "taxableIncome": "taxable_income",
+  "incomeTaxBeforeCredits": "income_tax_before_credits",
+  "incomeTaxMainRates": "income_tax_main_rates"
+ },
+ "notes": [
+  "All income is held by the first person. Households live in Texas (no state income tax).",
+  "No capital gains, credits, itemized deductions, self-employment or dependants.",
+  "Do not edit by hand. Re-run the generator."
+ ],
+ "policyengineParameters2026": {
+  "bracketRates": [
+   0.1,
+   0.12,
+   0.22,
+   0.24,
+   0.32,
+   0.35,
+   0.37
+  ],
+  "bracketThresholdsSingle": [
+   12400.0,
+   50400.0,
+   105700.0,
+   201775.0,
+   256225.0,
+   640600.0
+  ],
+  "bracketThresholdsJoint": [
+   24800.0,
+   100800.0,
+   211400.0,
+   403550.0,
+   512450.0,
+   768700.0
+  ],
+  "standardDeductionSingle": 16100.0,
+  "standardDeductionJoint": 32200.0,
+  "agedAddOnSingle": 2050.0,
+  "agedAddOnJoint": 1650.0,
+  "seniorDeductionAmount": 6000.0,
+  "seniorDeductionPhaseOutJoint": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    150000.0,
+    0.06
+   ]
+  ],
+  "seniorDeductionPhaseOutOther": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    75000.0,
+    0.06
+   ]
+  ],
+  "socialSecurityBaseThresholdSingle": 25000.0,
+  "socialSecurityBaseThresholdJoint": 32000.0,
+  "socialSecurityAdjustedBaseThresholdSingle": 34000.0,
+  "socialSecurityAdjustedBaseThresholdJoint": 44000.0
+ },
+ "cases": [
+  {
+   "id": "h001",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h002",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h003",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 48000,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h004",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 8000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 12000,
+   "expected": {
+    "agi": 8000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h005",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 12000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 12000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h006",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 25350.0,
+    "taxableSocialSecurity": 5350.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 9250.0,
+    "incomeTaxBeforeCredits": 925.0,
+    "incomeTaxMainRates": 925.0
+   }
+  },
+  {
+   "id": "h007",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 43850.0,
+    "taxableSocialSecurity": 13850.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 27750.0,
+    "incomeTaxBeforeCredits": 3082.0,
+    "incomeTaxMainRates": 3082.0
+   }
+  },
+  {
+   "id": "h008",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 40000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 36000,
+   "expected": {
+    "agi": 64900.0,
+    "taxableSocialSecurity": 24900.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 48800.0,
+    "incomeTaxBeforeCredits": 5608.0,
+    "incomeTaxMainRates": 5608.0
+   }
+  },
+  {
+   "id": "h009",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 85500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 69400.0,
+    "incomeTaxBeforeCredits": 9980.0,
+    "incomeTaxMainRates": 9980.0
+   }
+  },
+  {
+   "id": "h010",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 111000.0,
+    "taxableSocialSecurity": 51000.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 94900.0,
+    "incomeTaxBeforeCredits": 15590.0,
+    "incomeTaxMainRates": 15590.0
+   }
+  },
+  {
+   "id": "h011",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 90000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 40000,
+   "expected": {
+    "agi": 124000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 107900.0,
+    "incomeTaxBeforeCredits": 18494.0,
+    "incomeTaxMainRates": 18494.0
+   }
+  },
+  {
+   "id": "h012",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 25000,
+   "socialSecurity": 20000,
+   "expected": {
+    "agi": 30350.0,
+    "taxableSocialSecurity": 5350.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 14250.0,
+    "incomeTaxBeforeCredits": 1462.0,
+    "incomeTaxMainRates": 1462.0
+   }
+  },
+  {
+   "id": "h013",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 75500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 59400.0,
+    "incomeTaxBeforeCredits": 7780.0,
+    "incomeTaxMainRates": 7780.0
+   }
+  },
+  {
+   "id": "h014",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 80000,
+   "socialSecurity": 45000,
+   "expected": {
+    "agi": 118250.0,
+    "taxableSocialSecurity": 38250.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 102150.0,
+    "incomeTaxBeforeCredits": 17185.0,
+    "incomeTaxMainRates": 17185.0
+   }
+  },
+  {
+   "id": "h015",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 120000,
+   "socialSecurity": 50000,
+   "expected": {
+    "agi": 162500.0,
+    "taxableSocialSecurity": 42500.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 146400.0,
+    "incomeTaxBeforeCredits": 27734.0,
+    "incomeTaxMainRates": 27734.0
+   }
+  },
+  {
+   "id": "h016",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 30000,
+   "iraWithdrawal": 20000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 50000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 33900.0,
+    "incomeTaxBeforeCredits": 3820.0,
+    "incomeTaxMainRates": 3820.0
+   }
+  },
+  {
+   "id": "h017",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 50000,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 100000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 83900.0,
+    "incomeTaxBeforeCredits": 13170.0,
+    "incomeTaxMainRates": 13170.0
+   }
+  },
+  {
+   "id": "h018",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 70000,
+   "iraWithdrawal": 70000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 123900.0,
+    "incomeTaxBeforeCredits": 22334.0,
+    "incomeTaxMainRates": 22334.0
+   }
+  },
+  {
+   "id": "h019",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 100000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 200000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 183900.0,
+    "incomeTaxBeforeCredits": 36734.0,
+    "incomeTaxMainRates": 36734.0
+   }
+  },
+  {
+   "id": "h020",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 150000,
+   "iraWithdrawal": 150000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 300000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 283900.0,
+    "incomeTaxBeforeCredits": 68134.25,
+    "incomeTaxMainRates": 68134.25
+   }
+  },
+  {
+   "id": "h021",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 40000,
+   "socialSecurity": 36000,
+   "expected": {
+    "agi": 130600.0,
+    "taxableSocialSecurity": 30600.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 114500.0,
+    "incomeTaxBeforeCredits": 20078.0,
+    "incomeTaxMainRates": 20078.0
+   }
+  },
+  {
+   "id": "h022",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 80000,
+   "iraWithdrawal": 60000,
+   "socialSecurity": 40000,
+   "expected": {
+    "agi": 174000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 157900.0,
+    "incomeTaxBeforeCredits": 30494.0,
+    "incomeTaxMainRates": 30494.0
+   }
+  },
+  {
+   "id": "h023",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 100000,
+   "iraWithdrawal": 70000,
+   "socialSecurity": 48000,
+   "expected": {
+    "agi": 210800.0,
+    "taxableSocialSecurity": 40800.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 194700.0,
+    "incomeTaxBeforeCredits": 39326.0,
+    "incomeTaxMainRates": 39326.0
+   }
+  },
+  {
+   "id": "h024",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 120000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 50000,
+   "expected": {
+    "agi": 262500.0,
+    "taxableSocialSecurity": 42500.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 246400.0,
+    "incomeTaxBeforeCredits": 55304.0,
+    "incomeTaxMainRates": 55304.0
+   }
+  },
+  {
+   "id": "h025",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 150000,
+   "iraWithdrawal": 130000,
+   "socialSecurity": 55000,
+   "expected": {
+    "agi": 326750.0,
+    "taxableSocialSecurity": 46750.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 310650.0,
+    "incomeTaxBeforeCredits": 77496.75,
+    "incomeTaxMainRates": 77496.75
+   }
+  },
+  {
+   "id": "h026",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 0,
+   "pension": 200000,
+   "iraWithdrawal": 160000,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 411000.0,
+    "taxableSocialSecurity": 51000.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 394900.0,
+    "incomeTaxBeforeCredits": 106984.25,
+    "incomeTaxMainRates": 106984.25
+   }
+  },
+  {
+   "id": "h027",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 40000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 40000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 23900.0,
+    "incomeTaxBeforeCredits": 2620.0,
+    "incomeTaxMainRates": 2620.0
+   }
+  },
+  {
+   "id": "h028",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 85000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 85000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 68900.0,
+    "incomeTaxBeforeCredits": 9870.0,
+    "incomeTaxMainRates": 9870.0
+   }
+  },
+  {
+   "id": "h029",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 120000,
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 123900.0,
+    "incomeTaxBeforeCredits": 22334.0,
+    "incomeTaxMainRates": 22334.0
+   }
+  },
+  {
+   "id": "h030",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 60000,
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 110400.0,
+    "taxableSocialSecurity": 20400.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 94300.0,
+    "incomeTaxBeforeCredits": 15458.0,
+    "incomeTaxMainRates": 15458.0
+   }
+  },
+  {
+   "id": "h031",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 170000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 170000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 153900.0,
+    "incomeTaxBeforeCredits": 29534.0,
+    "incomeTaxMainRates": 29534.0
+   }
+  },
+  {
+   "id": "h032",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 250000,
+   "pension": 50000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 300000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 283900.0,
+    "incomeTaxBeforeCredits": 68134.25,
+    "incomeTaxMainRates": 68134.25
+   }
+  },
+  {
+   "id": "h033",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 400000,
+   "pension": 100000,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 550000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 533900.0,
+    "incomeTaxBeforeCredits": 155634.25,
+    "incomeTaxMainRates": 155634.25
+   }
+  },
+  {
+   "id": "h034",
+   "status": "single",
+   "ages": [
+    60
+   ],
+   "wages": 700000,
+   "pension": 150000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 1001000.0,
+    "taxableSocialSecurity": 51000.0,
+    "standardDeduction": 16100.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 984900.0,
+    "incomeTaxBeforeCredits": 320370.25,
+    "incomeTaxMainRates": 320370.25
+   }
+  },
+  {
+   "id": "h035",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h036",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h037",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 48000,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h038",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 8000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 12000,
+   "expected": {
+    "agi": 8000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h039",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 12000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 12000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h040",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 25350.0,
+    "taxableSocialSecurity": 5350.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 1200.0,
+    "incomeTaxBeforeCredits": 120.0,
+    "incomeTaxMainRates": 120.0
+   }
+  },
+  {
+   "id": "h041",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 43850.0,
+    "taxableSocialSecurity": 13850.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 19700.0,
+    "incomeTaxBeforeCredits": 2116.0,
+    "incomeTaxMainRates": 2116.0
+   }
+  },
+  {
+   "id": "h042",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 40000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 36000,
+   "expected": {
+    "agi": 64900.0,
+    "taxableSocialSecurity": 24900.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 40750.0,
+    "incomeTaxBeforeCredits": 4642.0,
+    "incomeTaxMainRates": 4642.0
+   }
+  },
+  {
+   "id": "h043",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 85500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 5370.0,
+    "taxableIncome": 61980.0,
+    "incomeTaxBeforeCredits": 8347.6,
+    "incomeTaxMainRates": 8347.6
+   }
+  },
+  {
+   "id": "h044",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 111000.0,
+    "taxableSocialSecurity": 51000.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 3840.0,
+    "taxableIncome": 89010.0,
+    "incomeTaxBeforeCredits": 14294.2,
+    "incomeTaxMainRates": 14294.2
+   }
+  },
+  {
+   "id": "h045",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 90000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 40000,
+   "expected": {
+    "agi": 124000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 3060.0,
+    "taxableIncome": 102790.0,
+    "incomeTaxBeforeCredits": 17325.8,
+    "incomeTaxMainRates": 17325.8
+   }
+  },
+  {
+   "id": "h046",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 25000,
+   "socialSecurity": 20000,
+   "expected": {
+    "agi": 30350.0,
+    "taxableSocialSecurity": 5350.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 6200.0,
+    "incomeTaxBeforeCredits": 620.0,
+    "incomeTaxMainRates": 620.0
+   }
+  },
+  {
+   "id": "h047",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 75500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 5970.0,
+    "taxableIncome": 51380.0,
+    "incomeTaxBeforeCredits": 6015.6,
+    "incomeTaxMainRates": 6015.6
+   }
+  },
+  {
+   "id": "h048",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 80000,
+   "socialSecurity": 45000,
+   "expected": {
+    "agi": 118250.0,
+    "taxableSocialSecurity": 38250.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 3405.0,
+    "taxableIncome": 96695.0,
+    "incomeTaxBeforeCredits": 15984.9,
+    "incomeTaxMainRates": 15984.9
+   }
+  },
+  {
+   "id": "h049",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 120000,
+   "socialSecurity": 50000,
+   "expected": {
+    "agi": 162500.0,
+    "taxableSocialSecurity": 42500.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 750.0,
+    "taxableIncome": 143600.0,
+    "incomeTaxBeforeCredits": 27062.0,
+    "incomeTaxMainRates": 27062.0
+   }
+  },
+  {
+   "id": "h050",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 30000,
+   "iraWithdrawal": 20000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 50000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 25850.0,
+    "incomeTaxBeforeCredits": 2854.0,
+    "incomeTaxMainRates": 2854.0
+   }
+  },
+  {
+   "id": "h051",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 50000,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 100000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 4500.0,
+    "taxableIncome": 77350.0,
+    "incomeTaxBeforeCredits": 11729.0,
+    "incomeTaxMainRates": 11729.0
+   }
+  },
+  {
+   "id": "h052",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 70000,
+   "iraWithdrawal": 70000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 2100.0,
+    "taxableIncome": 119750.0,
+    "incomeTaxBeforeCredits": 21338.0,
+    "incomeTaxMainRates": 21338.0
+   }
+  },
+  {
+   "id": "h053",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 100000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 200000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 181850.0,
+    "incomeTaxBeforeCredits": 36242.0,
+    "incomeTaxMainRates": 36242.0
+   }
+  },
+  {
+   "id": "h054",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 150000,
+   "iraWithdrawal": 150000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 300000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 281850.0,
+    "incomeTaxBeforeCredits": 67416.75,
+    "incomeTaxMainRates": 67416.75
+   }
+  },
+  {
+   "id": "h055",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 40000,
+   "socialSecurity": 36000,
+   "expected": {
+    "agi": 130600.0,
+    "taxableSocialSecurity": 30600.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 2664.0,
+    "taxableIncome": 109786.0,
+    "incomeTaxBeforeCredits": 18946.64,
+    "incomeTaxMainRates": 18946.64
+   }
+  },
+  {
+   "id": "h056",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 80000,
+   "iraWithdrawal": 60000,
+   "socialSecurity": 40000,
+   "expected": {
+    "agi": 174000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 60.0,
+    "taxableIncome": 155790.0,
+    "incomeTaxBeforeCredits": 29987.6,
+    "incomeTaxMainRates": 29987.6
+   }
+  },
+  {
+   "id": "h057",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 100000,
+   "iraWithdrawal": 70000,
+   "socialSecurity": 48000,
+   "expected": {
+    "agi": 210800.0,
+    "taxableSocialSecurity": 40800.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 192650.0,
+    "incomeTaxBeforeCredits": 38834.0,
+    "incomeTaxMainRates": 38834.0
+   }
+  },
+  {
+   "id": "h058",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 120000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 50000,
+   "expected": {
+    "agi": 262500.0,
+    "taxableSocialSecurity": 42500.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 244350.0,
+    "incomeTaxBeforeCredits": 54648.0,
+    "incomeTaxMainRates": 54648.0
+   }
+  },
+  {
+   "id": "h059",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 150000,
+   "iraWithdrawal": 130000,
+   "socialSecurity": 55000,
+   "expected": {
+    "agi": 326750.0,
+    "taxableSocialSecurity": 46750.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 308600.0,
+    "incomeTaxBeforeCredits": 76779.25,
+    "incomeTaxMainRates": 76779.25
+   }
+  },
+  {
+   "id": "h060",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 0,
+   "pension": 200000,
+   "iraWithdrawal": 160000,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 411000.0,
+    "taxableSocialSecurity": 51000.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 392850.0,
+    "incomeTaxBeforeCredits": 106266.75,
+    "incomeTaxMainRates": 106266.75
+   }
+  },
+  {
+   "id": "h061",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 40000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 40000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 15850.0,
+    "incomeTaxBeforeCredits": 1654.0,
+    "incomeTaxMainRates": 1654.0
+   }
+  },
+  {
+   "id": "h062",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 85000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 85000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 5400.0,
+    "taxableIncome": 61450.0,
+    "incomeTaxBeforeCredits": 8231.0,
+    "incomeTaxMainRates": 8231.0
+   }
+  },
+  {
+   "id": "h063",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 120000,
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 2100.0,
+    "taxableIncome": 119750.0,
+    "incomeTaxBeforeCredits": 21338.0,
+    "incomeTaxMainRates": 21338.0
+   }
+  },
+  {
+   "id": "h064",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 60000,
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 110400.0,
+    "taxableSocialSecurity": 20400.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 3876.0,
+    "taxableIncome": 88374.0,
+    "incomeTaxBeforeCredits": 14154.28,
+    "incomeTaxMainRates": 14154.28
+   }
+  },
+  {
+   "id": "h065",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 170000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 170000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 300.0,
+    "taxableIncome": 151550.0,
+    "incomeTaxBeforeCredits": 28970.0,
+    "incomeTaxMainRates": 28970.0
+   }
+  },
+  {
+   "id": "h066",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 250000,
+   "pension": 50000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 300000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 281850.0,
+    "incomeTaxBeforeCredits": 67416.75,
+    "incomeTaxMainRates": 67416.75
+   }
+  },
+  {
+   "id": "h067",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 400000,
+   "pension": 100000,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 550000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 531850.0,
+    "incomeTaxBeforeCredits": 154916.75,
+    "incomeTaxMainRates": 154916.75
+   }
+  },
+  {
+   "id": "h068",
+   "status": "single",
+   "ages": [
+    67
+   ],
+   "wages": 700000,
+   "pension": 150000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 1001000.0,
+    "taxableSocialSecurity": 51000.0,
+    "standardDeduction": 18150.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 982850.0,
+    "incomeTaxBeforeCredits": 319611.75,
+    "incomeTaxMainRates": 319611.75
+   }
+  },
+  {
+   "id": "h069",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h070",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h071",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 48000,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h072",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 8000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 12000,
+   "expected": {
+    "agi": 8000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h073",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 12000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 12000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h074",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 21500.0,
+    "taxableSocialSecurity": 1500.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h075",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 36850.0,
+    "taxableSocialSecurity": 6850.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 4650.0,
+    "incomeTaxBeforeCredits": 465.0,
+    "incomeTaxMainRates": 465.0
+   }
+  },
+  {
+   "id": "h076",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 40000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 36000,
+   "expected": {
+    "agi": 57900.0,
+    "taxableSocialSecurity": 17900.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 25700.0,
+    "incomeTaxBeforeCredits": 2588.0,
+    "incomeTaxMainRates": 2588.0
+   }
+  },
+  {
+   "id": "h077",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 85500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 53300.0,
+    "incomeTaxBeforeCredits": 5900.0,
+    "incomeTaxMainRates": 5900.0
+   }
+  },
+  {
+   "id": "h078",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 105100.0,
+    "taxableSocialSecurity": 45100.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 72900.0,
+    "incomeTaxBeforeCredits": 8252.0,
+    "incomeTaxMainRates": 8252.0
+   }
+  },
+  {
+   "id": "h079",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 90000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 40000,
+   "expected": {
+    "agi": 124000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 91800.0,
+    "incomeTaxBeforeCredits": 10520.0,
+    "incomeTaxMainRates": 10520.0
+   }
+  },
+  {
+   "id": "h080",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 25000,
+   "socialSecurity": 20000,
+   "expected": {
+    "agi": 26500.0,
+    "taxableSocialSecurity": 1500.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h081",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 73850.0,
+    "taxableSocialSecurity": 23850.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 41650.0,
+    "incomeTaxBeforeCredits": 4502.0,
+    "incomeTaxMainRates": 4502.0
+   }
+  },
+  {
+   "id": "h082",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 80000,
+   "socialSecurity": 45000,
+   "expected": {
+    "agi": 118250.0,
+    "taxableSocialSecurity": 38250.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 86050.0,
+    "incomeTaxBeforeCredits": 9830.0,
+    "incomeTaxMainRates": 9830.0
+   }
+  },
+  {
+   "id": "h083",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 120000,
+   "socialSecurity": 50000,
+   "expected": {
+    "agi": 162500.0,
+    "taxableSocialSecurity": 42500.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 130300.0,
+    "incomeTaxBeforeCredits": 18090.0,
+    "incomeTaxMainRates": 18090.0
+   }
+  },
+  {
+   "id": "h084",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 30000,
+   "iraWithdrawal": 20000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 50000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 17800.0,
+    "incomeTaxBeforeCredits": 1780.0,
+    "incomeTaxMainRates": 1780.0
+   }
+  },
+  {
+   "id": "h085",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 50000,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 100000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 67800.0,
+    "incomeTaxBeforeCredits": 7640.0,
+    "incomeTaxMainRates": 7640.0
+   }
+  },
+  {
+   "id": "h086",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 70000,
+   "iraWithdrawal": 70000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 107800.0,
+    "incomeTaxBeforeCredits": 13140.0,
+    "incomeTaxMainRates": 13140.0
+   }
+  },
+  {
+   "id": "h087",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 100000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 200000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 167800.0,
+    "incomeTaxBeforeCredits": 26340.0,
+    "incomeTaxMainRates": 26340.0
+   }
+  },
+  {
+   "id": "h088",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 150000,
+   "iraWithdrawal": 150000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 300000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 267800.0,
+    "incomeTaxBeforeCredits": 49468.0,
+    "incomeTaxMainRates": 49468.0
+   }
+  },
+  {
+   "id": "h089",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 40000,
+   "socialSecurity": 36000,
+   "expected": {
+    "agi": 130600.0,
+    "taxableSocialSecurity": 30600.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 98400.0,
+    "incomeTaxBeforeCredits": 11312.0,
+    "incomeTaxMainRates": 11312.0
+   }
+  },
+  {
+   "id": "h090",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 80000,
+   "iraWithdrawal": 60000,
+   "socialSecurity": 40000,
+   "expected": {
+    "agi": 174000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 141800.0,
+    "incomeTaxBeforeCredits": 20620.0,
+    "incomeTaxMainRates": 20620.0
+   }
+  },
+  {
+   "id": "h091",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 100000,
+   "iraWithdrawal": 70000,
+   "socialSecurity": 48000,
+   "expected": {
+    "agi": 210800.0,
+    "taxableSocialSecurity": 40800.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 178600.0,
+    "incomeTaxBeforeCredits": 28716.0,
+    "incomeTaxMainRates": 28716.0
+   }
+  },
+  {
+   "id": "h092",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 120000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 50000,
+   "expected": {
+    "agi": 262500.0,
+    "taxableSocialSecurity": 42500.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 230300.0,
+    "incomeTaxBeforeCredits": 40468.0,
+    "incomeTaxMainRates": 40468.0
+   }
+  },
+  {
+   "id": "h093",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 150000,
+   "iraWithdrawal": 130000,
+   "socialSecurity": 55000,
+   "expected": {
+    "agi": 326750.0,
+    "taxableSocialSecurity": 46750.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 294550.0,
+    "incomeTaxBeforeCredits": 55888.0,
+    "incomeTaxMainRates": 55888.0
+   }
+  },
+  {
+   "id": "h094",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 0,
+   "pension": 200000,
+   "iraWithdrawal": 160000,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 411000.0,
+    "taxableSocialSecurity": 51000.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 378800.0,
+    "incomeTaxBeforeCredits": 76108.0,
+    "incomeTaxMainRates": 76108.0
+   }
+  },
+  {
+   "id": "h095",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 40000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 40000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 7800.0,
+    "incomeTaxBeforeCredits": 780.0,
+    "incomeTaxMainRates": 780.0
+   }
+  },
+  {
+   "id": "h096",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 85000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 85000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 52800.0,
+    "incomeTaxBeforeCredits": 5840.0,
+    "incomeTaxMainRates": 5840.0
+   }
+  },
+  {
+   "id": "h097",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 120000,
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 107800.0,
+    "incomeTaxBeforeCredits": 13140.0,
+    "incomeTaxMainRates": 13140.0
+   }
+  },
+  {
+   "id": "h098",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 60000,
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 110400.0,
+    "taxableSocialSecurity": 20400.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 78200.0,
+    "incomeTaxBeforeCredits": 8888.0,
+    "incomeTaxMainRates": 8888.0
+   }
+  },
+  {
+   "id": "h099",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 170000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 170000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 137800.0,
+    "incomeTaxBeforeCredits": 19740.0,
+    "incomeTaxMainRates": 19740.0
+   }
+  },
+  {
+   "id": "h100",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 250000,
+   "pension": 50000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 300000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 267800.0,
+    "incomeTaxBeforeCredits": 49468.0,
+    "incomeTaxMainRates": 49468.0
+   }
+  },
+  {
+   "id": "h101",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 400000,
+   "pension": 100000,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 550000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 517800.0,
+    "incomeTaxBeforeCredits": 118768.5,
+    "incomeTaxMainRates": 118768.5
+   }
+  },
+  {
+   "id": "h102",
+   "status": "married",
+   "ages": [
+    60,
+    60
+   ],
+   "wages": 700000,
+   "pension": 150000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 1001000.0,
+    "taxableSocialSecurity": 51000.0,
+    "standardDeduction": 32200.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 968800.0,
+    "incomeTaxBeforeCredits": 280620.5,
+    "incomeTaxMainRates": 280620.5
+   }
+  },
+  {
+   "id": "h103",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h104",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h105",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 48000,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h106",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 8000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 12000,
+   "expected": {
+    "agi": 8000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h107",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 12000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 12000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h108",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 21500.0,
+    "taxableSocialSecurity": 1500.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h109",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 36850.0,
+    "taxableSocialSecurity": 6850.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h110",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 40000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 36000,
+   "expected": {
+    "agi": 57900.0,
+    "taxableSocialSecurity": 17900.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 18050.0,
+    "incomeTaxBeforeCredits": 1805.0,
+    "incomeTaxMainRates": 1805.0
+   }
+  },
+  {
+   "id": "h111",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 85500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 45650.0,
+    "incomeTaxBeforeCredits": 4982.0,
+    "incomeTaxMainRates": 4982.0
+   }
+  },
+  {
+   "id": "h112",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 105100.0,
+    "taxableSocialSecurity": 45100.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 65250.0,
+    "incomeTaxBeforeCredits": 7334.0,
+    "incomeTaxMainRates": 7334.0
+   }
+  },
+  {
+   "id": "h113",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 90000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 40000,
+   "expected": {
+    "agi": 124000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 84150.0,
+    "incomeTaxBeforeCredits": 9602.0,
+    "incomeTaxMainRates": 9602.0
+   }
+  },
+  {
+   "id": "h114",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 25000,
+   "socialSecurity": 20000,
+   "expected": {
+    "agi": 26500.0,
+    "taxableSocialSecurity": 1500.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h115",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 73850.0,
+    "taxableSocialSecurity": 23850.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 34000.0,
+    "incomeTaxBeforeCredits": 3584.0,
+    "incomeTaxMainRates": 3584.0
+   }
+  },
+  {
+   "id": "h116",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 80000,
+   "socialSecurity": 45000,
+   "expected": {
+    "agi": 118250.0,
+    "taxableSocialSecurity": 38250.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 78400.0,
+    "incomeTaxBeforeCredits": 8912.0,
+    "incomeTaxMainRates": 8912.0
+   }
+  },
+  {
+   "id": "h117",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 120000,
+   "socialSecurity": 50000,
+   "expected": {
+    "agi": 162500.0,
+    "taxableSocialSecurity": 42500.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 5250.0,
+    "taxableIncome": 123400.0,
+    "incomeTaxBeforeCredits": 16572.0,
+    "incomeTaxMainRates": 16572.0
+   }
+  },
+  {
+   "id": "h118",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 30000,
+   "iraWithdrawal": 20000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 50000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 10150.0,
+    "incomeTaxBeforeCredits": 1015.0,
+    "incomeTaxMainRates": 1015.0
+   }
+  },
+  {
+   "id": "h119",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 50000,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 100000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 60150.0,
+    "incomeTaxBeforeCredits": 6722.0,
+    "incomeTaxMainRates": 6722.0
+   }
+  },
+  {
+   "id": "h120",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 70000,
+   "iraWithdrawal": 70000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 100150.0,
+    "incomeTaxBeforeCredits": 11522.0,
+    "incomeTaxMainRates": 11522.0
+   }
+  },
+  {
+   "id": "h121",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 100000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 200000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 3000.0,
+    "taxableIncome": 163150.0,
+    "incomeTaxBeforeCredits": 25317.0,
+    "incomeTaxMainRates": 25317.0
+   }
+  },
+  {
+   "id": "h122",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 150000,
+   "iraWithdrawal": 150000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 300000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 266150.0,
+    "incomeTaxBeforeCredits": 49072.0,
+    "incomeTaxMainRates": 49072.0
+   }
+  },
+  {
+   "id": "h123",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 40000,
+   "socialSecurity": 36000,
+   "expected": {
+    "agi": 130600.0,
+    "taxableSocialSecurity": 30600.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 90750.0,
+    "incomeTaxBeforeCredits": 10394.0,
+    "incomeTaxMainRates": 10394.0
+   }
+  },
+  {
+   "id": "h124",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 80000,
+   "iraWithdrawal": 60000,
+   "socialSecurity": 40000,
+   "expected": {
+    "agi": 174000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 4560.0,
+    "taxableIncome": 135590.0,
+    "incomeTaxBeforeCredits": 19253.8,
+    "incomeTaxMainRates": 19253.8
+   }
+  },
+  {
+   "id": "h125",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 100000,
+   "iraWithdrawal": 70000,
+   "socialSecurity": 48000,
+   "expected": {
+    "agi": 210800.0,
+    "taxableSocialSecurity": 40800.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 2352.0,
+    "taxableIncome": 174598.0,
+    "incomeTaxBeforeCredits": 27835.56,
+    "incomeTaxMainRates": 27835.56
+   }
+  },
+  {
+   "id": "h126",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 120000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 50000,
+   "expected": {
+    "agi": 262500.0,
+    "taxableSocialSecurity": 42500.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 228650.0,
+    "incomeTaxBeforeCredits": 40072.0,
+    "incomeTaxMainRates": 40072.0
+   }
+  },
+  {
+   "id": "h127",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 150000,
+   "iraWithdrawal": 130000,
+   "socialSecurity": 55000,
+   "expected": {
+    "agi": 326750.0,
+    "taxableSocialSecurity": 46750.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 292900.0,
+    "incomeTaxBeforeCredits": 55492.0,
+    "incomeTaxMainRates": 55492.0
+   }
+  },
+  {
+   "id": "h128",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 0,
+   "pension": 200000,
+   "iraWithdrawal": 160000,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 411000.0,
+    "taxableSocialSecurity": 51000.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 377150.0,
+    "incomeTaxBeforeCredits": 75712.0,
+    "incomeTaxMainRates": 75712.0
+   }
+  },
+  {
+   "id": "h129",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 40000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 40000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 150.0,
+    "incomeTaxBeforeCredits": 15.0,
+    "incomeTaxMainRates": 15.0
+   }
+  },
+  {
+   "id": "h130",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 85000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 85000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 45150.0,
+    "incomeTaxBeforeCredits": 4922.0,
+    "incomeTaxMainRates": 4922.0
+   }
+  },
+  {
+   "id": "h131",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 120000,
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 100150.0,
+    "incomeTaxBeforeCredits": 11522.0,
+    "incomeTaxMainRates": 11522.0
+   }
+  },
+  {
+   "id": "h132",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 60000,
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 110400.0,
+    "taxableSocialSecurity": 20400.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 70550.0,
+    "incomeTaxBeforeCredits": 7970.0,
+    "incomeTaxMainRates": 7970.0
+   }
+  },
+  {
+   "id": "h133",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 170000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 170000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 4800.0,
+    "taxableIncome": 131350.0,
+    "incomeTaxBeforeCredits": 18321.0,
+    "incomeTaxMainRates": 18321.0
+   }
+  },
+  {
+   "id": "h134",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 250000,
+   "pension": 50000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 300000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 266150.0,
+    "incomeTaxBeforeCredits": 49072.0,
+    "incomeTaxMainRates": 49072.0
+   }
+  },
+  {
+   "id": "h135",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 400000,
+   "pension": 100000,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 550000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 516150.0,
+    "incomeTaxBeforeCredits": 118191.0,
+    "incomeTaxMainRates": 118191.0
+   }
+  },
+  {
+   "id": "h136",
+   "status": "married",
+   "ages": [
+    67,
+    60
+   ],
+   "wages": 700000,
+   "pension": 150000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 1001000.0,
+    "taxableSocialSecurity": 51000.0,
+    "standardDeduction": 33850.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 967150.0,
+    "incomeTaxBeforeCredits": 280010.0,
+    "incomeTaxMainRates": 280010.0
+   }
+  },
+  {
+   "id": "h137",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h138",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h139",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 48000,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h140",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 8000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 12000,
+   "expected": {
+    "agi": 8000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h141",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 12000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 12000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h142",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 21500.0,
+    "taxableSocialSecurity": 1500.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h143",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 36850.0,
+    "taxableSocialSecurity": 6850.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h144",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 40000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 36000,
+   "expected": {
+    "agi": 57900.0,
+    "taxableSocialSecurity": 17900.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 10400.0,
+    "incomeTaxBeforeCredits": 1040.0,
+    "incomeTaxMainRates": 1040.0
+   }
+  },
+  {
+   "id": "h145",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 85500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 38000.0,
+    "incomeTaxBeforeCredits": 4064.0,
+    "incomeTaxMainRates": 4064.0
+   }
+  },
+  {
+   "id": "h146",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 105100.0,
+    "taxableSocialSecurity": 45100.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 57600.0,
+    "incomeTaxBeforeCredits": 6416.0,
+    "incomeTaxMainRates": 6416.0
+   }
+  },
+  {
+   "id": "h147",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 90000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 40000,
+   "expected": {
+    "agi": 124000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 76500.0,
+    "incomeTaxBeforeCredits": 8684.0,
+    "incomeTaxMainRates": 8684.0
+   }
+  },
+  {
+   "id": "h148",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 25000,
+   "socialSecurity": 20000,
+   "expected": {
+    "agi": 26500.0,
+    "taxableSocialSecurity": 1500.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h149",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 73850.0,
+    "taxableSocialSecurity": 23850.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 26350.0,
+    "incomeTaxBeforeCredits": 2666.0,
+    "incomeTaxMainRates": 2666.0
+   }
+  },
+  {
+   "id": "h150",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 80000,
+   "socialSecurity": 45000,
+   "expected": {
+    "agi": 118250.0,
+    "taxableSocialSecurity": 38250.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 70750.0,
+    "incomeTaxBeforeCredits": 7994.0,
+    "incomeTaxMainRates": 7994.0
+   }
+  },
+  {
+   "id": "h151",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 120000,
+   "socialSecurity": 50000,
+   "expected": {
+    "agi": 162500.0,
+    "taxableSocialSecurity": 42500.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 10500.0,
+    "taxableIncome": 116500.0,
+    "incomeTaxBeforeCredits": 15054.0,
+    "incomeTaxMainRates": 15054.0
+   }
+  },
+  {
+   "id": "h152",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 30000,
+   "iraWithdrawal": 20000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 50000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 2500.0,
+    "incomeTaxBeforeCredits": 250.0,
+    "incomeTaxMainRates": 250.0
+   }
+  },
+  {
+   "id": "h153",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 50000,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 100000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 52500.0,
+    "incomeTaxBeforeCredits": 5804.0,
+    "incomeTaxMainRates": 5804.0
+   }
+  },
+  {
+   "id": "h154",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 70000,
+   "iraWithdrawal": 70000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 92500.0,
+    "incomeTaxBeforeCredits": 10604.0,
+    "incomeTaxMainRates": 10604.0
+   }
+  },
+  {
+   "id": "h155",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 100000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 200000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 158500.0,
+    "incomeTaxBeforeCredits": 24294.0,
+    "incomeTaxMainRates": 24294.0
+   }
+  },
+  {
+   "id": "h156",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 150000,
+   "iraWithdrawal": 150000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 300000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 264500.0,
+    "incomeTaxBeforeCredits": 48676.0,
+    "incomeTaxMainRates": 48676.0
+   }
+  },
+  {
+   "id": "h157",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 40000,
+   "socialSecurity": 36000,
+   "expected": {
+    "agi": 130600.0,
+    "taxableSocialSecurity": 30600.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 83100.0,
+    "incomeTaxBeforeCredits": 9476.0,
+    "incomeTaxMainRates": 9476.0
+   }
+  },
+  {
+   "id": "h158",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 80000,
+   "iraWithdrawal": 60000,
+   "socialSecurity": 40000,
+   "expected": {
+    "agi": 174000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 9120.0,
+    "taxableIncome": 129380.0,
+    "incomeTaxBeforeCredits": 17887.6,
+    "incomeTaxMainRates": 17887.6
+   }
+  },
+  {
+   "id": "h159",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 100000,
+   "iraWithdrawal": 70000,
+   "socialSecurity": 48000,
+   "expected": {
+    "agi": 210800.0,
+    "taxableSocialSecurity": 40800.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 4704.0,
+    "taxableIncome": 170596.0,
+    "incomeTaxBeforeCredits": 26955.12,
+    "incomeTaxMainRates": 26955.12
+   }
+  },
+  {
+   "id": "h160",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 120000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 50000,
+   "expected": {
+    "agi": 262500.0,
+    "taxableSocialSecurity": 42500.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 227000.0,
+    "incomeTaxBeforeCredits": 39676.0,
+    "incomeTaxMainRates": 39676.0
+   }
+  },
+  {
+   "id": "h161",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 150000,
+   "iraWithdrawal": 130000,
+   "socialSecurity": 55000,
+   "expected": {
+    "agi": 326750.0,
+    "taxableSocialSecurity": 46750.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 291250.0,
+    "incomeTaxBeforeCredits": 55096.0,
+    "incomeTaxMainRates": 55096.0
+   }
+  },
+  {
+   "id": "h162",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 0,
+   "pension": 200000,
+   "iraWithdrawal": 160000,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 411000.0,
+    "taxableSocialSecurity": 51000.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 375500.0,
+    "incomeTaxBeforeCredits": 75316.0,
+    "incomeTaxMainRates": 75316.0
+   }
+  },
+  {
+   "id": "h163",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 40000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 40000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h164",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 85000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 85000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 37500.0,
+    "incomeTaxBeforeCredits": 4004.0,
+    "incomeTaxMainRates": 4004.0
+   }
+  },
+  {
+   "id": "h165",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 120000,
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 92500.0,
+    "incomeTaxBeforeCredits": 10604.0,
+    "incomeTaxMainRates": 10604.0
+   }
+  },
+  {
+   "id": "h166",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 60000,
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 110400.0,
+    "taxableSocialSecurity": 20400.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 62900.0,
+    "incomeTaxBeforeCredits": 7052.0,
+    "incomeTaxMainRates": 7052.0
+   }
+  },
+  {
+   "id": "h167",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 170000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 170000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 9600.0,
+    "taxableIncome": 124900.0,
+    "incomeTaxBeforeCredits": 16902.0,
+    "incomeTaxMainRates": 16902.0
+   }
+  },
+  {
+   "id": "h168",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 250000,
+   "pension": 50000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 300000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 264500.0,
+    "incomeTaxBeforeCredits": 48676.0,
+    "incomeTaxMainRates": 48676.0
+   }
+  },
+  {
+   "id": "h169",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 400000,
+   "pension": 100000,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 550000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 514500.0,
+    "incomeTaxBeforeCredits": 117613.5,
+    "incomeTaxMainRates": 117613.5
+   }
+  },
+  {
+   "id": "h170",
+   "status": "married",
+   "ages": [
+    67,
+    67
+   ],
+   "wages": 700000,
+   "pension": 150000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 1001000.0,
+    "taxableSocialSecurity": 51000.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 965500.0,
+    "incomeTaxBeforeCredits": 279399.5,
+    "incomeTaxMainRates": 279399.5
+   }
+  },
+  {
+   "id": "h171",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h172",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h173",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 48000,
+   "expected": {
+    "agi": 0.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h174",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 8000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 12000,
+   "expected": {
+    "agi": 8000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h175",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 12000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 12000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h176",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 21500.0,
+    "taxableSocialSecurity": 1500.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h177",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 36850.0,
+    "taxableSocialSecurity": 6850.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h178",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 40000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 36000,
+   "expected": {
+    "agi": 57900.0,
+    "taxableSocialSecurity": 17900.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 10400.0,
+    "incomeTaxBeforeCredits": 1040.0,
+    "incomeTaxMainRates": 1040.0
+   }
+  },
+  {
+   "id": "h179",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 85500.0,
+    "taxableSocialSecurity": 25500.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 38000.0,
+    "incomeTaxBeforeCredits": 4064.0,
+    "incomeTaxMainRates": 4064.0
+   }
+  },
+  {
+   "id": "h180",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 105100.0,
+    "taxableSocialSecurity": 45100.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 57600.0,
+    "incomeTaxBeforeCredits": 6416.0,
+    "incomeTaxMainRates": 6416.0
+   }
+  },
+  {
+   "id": "h181",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 90000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 40000,
+   "expected": {
+    "agi": 124000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 76500.0,
+    "incomeTaxBeforeCredits": 8684.0,
+    "incomeTaxMainRates": 8684.0
+   }
+  },
+  {
+   "id": "h182",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 25000,
+   "socialSecurity": 20000,
+   "expected": {
+    "agi": 26500.0,
+    "taxableSocialSecurity": 1500.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h183",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 30000,
+   "expected": {
+    "agi": 73850.0,
+    "taxableSocialSecurity": 23850.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 26350.0,
+    "incomeTaxBeforeCredits": 2666.0,
+    "incomeTaxMainRates": 2666.0
+   }
+  },
+  {
+   "id": "h184",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 80000,
+   "socialSecurity": 45000,
+   "expected": {
+    "agi": 118250.0,
+    "taxableSocialSecurity": 38250.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 70750.0,
+    "incomeTaxBeforeCredits": 7994.0,
+    "incomeTaxMainRates": 7994.0
+   }
+  },
+  {
+   "id": "h185",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 0,
+   "iraWithdrawal": 120000,
+   "socialSecurity": 50000,
+   "expected": {
+    "agi": 162500.0,
+    "taxableSocialSecurity": 42500.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 10500.0,
+    "taxableIncome": 116500.0,
+    "incomeTaxBeforeCredits": 15054.0,
+    "incomeTaxMainRates": 15054.0
+   }
+  },
+  {
+   "id": "h186",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 30000,
+   "iraWithdrawal": 20000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 50000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 2500.0,
+    "incomeTaxBeforeCredits": 250.0,
+    "incomeTaxMainRates": 250.0
+   }
+  },
+  {
+   "id": "h187",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 50000,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 100000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 52500.0,
+    "incomeTaxBeforeCredits": 5804.0,
+    "incomeTaxMainRates": 5804.0
+   }
+  },
+  {
+   "id": "h188",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 70000,
+   "iraWithdrawal": 70000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 92500.0,
+    "incomeTaxBeforeCredits": 10604.0,
+    "incomeTaxMainRates": 10604.0
+   }
+  },
+  {
+   "id": "h189",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 100000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 200000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 6000.0,
+    "taxableIncome": 158500.0,
+    "incomeTaxBeforeCredits": 24294.0,
+    "incomeTaxMainRates": 24294.0
+   }
+  },
+  {
+   "id": "h190",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 150000,
+   "iraWithdrawal": 150000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 300000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 264500.0,
+    "incomeTaxBeforeCredits": 48676.0,
+    "incomeTaxMainRates": 48676.0
+   }
+  },
+  {
+   "id": "h191",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 60000,
+   "iraWithdrawal": 40000,
+   "socialSecurity": 36000,
+   "expected": {
+    "agi": 130600.0,
+    "taxableSocialSecurity": 30600.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 83100.0,
+    "incomeTaxBeforeCredits": 9476.0,
+    "incomeTaxMainRates": 9476.0
+   }
+  },
+  {
+   "id": "h192",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 80000,
+   "iraWithdrawal": 60000,
+   "socialSecurity": 40000,
+   "expected": {
+    "agi": 174000.0,
+    "taxableSocialSecurity": 34000.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 9120.0,
+    "taxableIncome": 129380.0,
+    "incomeTaxBeforeCredits": 17887.6,
+    "incomeTaxMainRates": 17887.6
+   }
+  },
+  {
+   "id": "h193",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 100000,
+   "iraWithdrawal": 70000,
+   "socialSecurity": 48000,
+   "expected": {
+    "agi": 210800.0,
+    "taxableSocialSecurity": 40800.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 4704.0,
+    "taxableIncome": 170596.0,
+    "incomeTaxBeforeCredits": 26955.12,
+    "incomeTaxMainRates": 26955.12
+   }
+  },
+  {
+   "id": "h194",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 120000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 50000,
+   "expected": {
+    "agi": 262500.0,
+    "taxableSocialSecurity": 42500.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 227000.0,
+    "incomeTaxBeforeCredits": 39676.0,
+    "incomeTaxMainRates": 39676.0
+   }
+  },
+  {
+   "id": "h195",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 150000,
+   "iraWithdrawal": 130000,
+   "socialSecurity": 55000,
+   "expected": {
+    "agi": 326750.0,
+    "taxableSocialSecurity": 46750.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 291250.0,
+    "incomeTaxBeforeCredits": 55096.0,
+    "incomeTaxMainRates": 55096.0
+   }
+  },
+  {
+   "id": "h196",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 0,
+   "pension": 200000,
+   "iraWithdrawal": 160000,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 411000.0,
+    "taxableSocialSecurity": 51000.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 375500.0,
+    "incomeTaxBeforeCredits": 75316.0,
+    "incomeTaxMainRates": 75316.0
+   }
+  },
+  {
+   "id": "h197",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 40000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 40000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 0.0,
+    "incomeTaxBeforeCredits": 0.0,
+    "incomeTaxMainRates": 0.0
+   }
+  },
+  {
+   "id": "h198",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 85000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 85000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 37500.0,
+    "incomeTaxBeforeCredits": 4004.0,
+    "incomeTaxMainRates": 4004.0
+   }
+  },
+  {
+   "id": "h199",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 120000,
+   "pension": 20000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 140000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 92500.0,
+    "incomeTaxBeforeCredits": 10604.0,
+    "incomeTaxMainRates": 10604.0
+   }
+  },
+  {
+   "id": "h200",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 60000,
+   "pension": 30000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 24000,
+   "expected": {
+    "agi": 110400.0,
+    "taxableSocialSecurity": 20400.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 12000.0,
+    "taxableIncome": 62900.0,
+    "incomeTaxBeforeCredits": 7052.0,
+    "incomeTaxMainRates": 7052.0
+   }
+  },
+  {
+   "id": "h201",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 170000,
+   "pension": 0,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 170000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 9600.0,
+    "taxableIncome": 124900.0,
+    "incomeTaxBeforeCredits": 16902.0,
+    "incomeTaxMainRates": 16902.0
+   }
+  },
+  {
+   "id": "h202",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 250000,
+   "pension": 50000,
+   "iraWithdrawal": 0,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 300000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 264500.0,
+    "incomeTaxBeforeCredits": 48676.0,
+    "incomeTaxMainRates": 48676.0
+   }
+  },
+  {
+   "id": "h203",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 400000,
+   "pension": 100000,
+   "iraWithdrawal": 50000,
+   "socialSecurity": 0,
+   "expected": {
+    "agi": 550000.0,
+    "taxableSocialSecurity": 0.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 514500.0,
+    "incomeTaxBeforeCredits": 117613.5,
+    "incomeTaxMainRates": 117613.5
+   }
+  },
+  {
+   "id": "h204",
+   "status": "married",
+   "ages": [
+    72,
+    66
+   ],
+   "wages": 700000,
+   "pension": 150000,
+   "iraWithdrawal": 100000,
+   "socialSecurity": 60000,
+   "expected": {
+    "agi": 1001000.0,
+    "taxableSocialSecurity": 51000.0,
+    "standardDeduction": 35500.0,
+    "seniorDeduction": 0.0,
+    "taxableIncome": 965500.0,
+    "incomeTaxBeforeCredits": 279399.5,
+    "incomeTaxMainRates": 279399.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "kind": "published",
+ "about": "Worked examples and tables that pension plans print in their own material, transcribed so each plan's formula in the app can be compared with them. Not generated: change a value only by re-reading the page it came from. Where a plan publishes no worked example, that is recorded under noPublishedExample and nothing is invented.",
+ "readOn": "2026-12-25",
+ "readHow": "Web search and web fetch on the date above. The fetch tool returns a transcription of a page, not the raw file.",
+ "waDrs": {
+  "source": "Washington DRS, TRS Plan 2",
+  "url": "https://www.drs.wa.gov/plan/trs2/",
+  "examples": [
+   {
+    "id": "drs-trs2-under30",
+    "quote": "= 2% x 22 years x $3,600 x 40.92%",
+    "quote2": "= $648.17 per month",
+    "plan": 2,
+    "age": 55,
+    "years": 22,
+    "monthlyAfc": 3600,
+    "factor": 0.4092,
+    "monthlyBenefit": 648.17
+   },
+   {
+    "id": "drs-trs2-30plus-5pct",
+    "summary": "Age 62, 30 years, $4,400 average pay, three years early at 5% each leaves 85%: $2,244 a month.",
+    "plan": 2,
+    "age": 62,
+    "years": 30,
+    "monthlyAfc": 4400,
+    "factor": 0.85,
+    "monthlyBenefit": 2244
+   }
+  ],
+  "erf30PlusTable": {
+   "meaning": "Early-retirement factor by age for members with 30 or more years who joined on or after May 1, 2013 (the 5% schedule).",
+   "factorByAge": {
+    "55": 0.5,
+    "56": 0.55,
+    "57": 0.6,
+    "58": 0.65,
+    "59": 0.7,
+    "60": 0.75,
+    "61": 0.8,
+    "62": 0.85,
+    "63": 0.9,
+    "64": 0.95
+   }
+  },
+  "erfUnder30RoundedTable": {
+   "meaning": "Early-retirement factor by age for members with fewer than 30 years, as shown on the plan page in whole percents. The plan's worked example uses the exact factor (40.92% at 55), so this table is only a coarse check.",
+   "percentByAge": {
+    "55": 40,
+    "56": 44,
+    "57": 48,
+    "58": 52,
+    "59": 57,
+    "60": 62,
+    "61": 68,
+    "62": 75,
+    "63": 82,
+    "64": 91
+   }
+  },
+  "notModeled": "The page also prints a gentler schedule (the 2008 ERF) for members with 30 or more years who joined before May 1, 2013, with the example 2% x 30 x $4,400 x 95% = $2,508 at age 60. The app does not model that schedule, so the example is recorded here and not tested."
+ },
+ "nystrs": {
+  "source": "NYSTRS, Tier 6 Contributions (employer presentation)",
+  "url": "https://nystrs.org/Employers/Tier-6-Contributions",
+  "pensionFactorExample": {
+   "quote": "First 20 years (35%) + next 10 years (20%) = 55% Pension Factor",
+   "years": 30,
+   "pensionFactor": 0.55
+  },
+  "ageFactorTable": {
+   "meaning": "Tier 6 age factor: percent of the full pension paid at each retirement age.",
+   "percentByAge": {
+    "63": 100,
+    "62": 93.5,
+    "61": 87,
+    "60": 80.5,
+    "59": 74,
+    "58": 67.5,
+    "57": 61,
+    "56": 54.5,
+    "55": 48
+   }
+  },
+  "ageFactorExample": {
+   "summary": "30 years of service retiring at 55: 55% pension factor times the 0.48 age factor gives 26.4%.",
+   "years": 30,
+   "age": 55,
+   "pensionFactor": 0.55,
+   "ageFactor": 0.48,
+   "adjustedFactor": 0.264
+  },
+  "workedExample": {
+   "summary": "Age 63, 31 years of service, $100,000 final average salary: 57% pension factor, $57,000 maximum pension.",
+   "age": 63,
+   "years": 31,
+   "finalAverageSalary": 100000,
+   "annualPension": 57000
+  },
+  "publishedButNotUsed": "The same page gives two more examples ($100,000 salary; age 55 with 23 years: 19.90%, $19,900; age 59 with 27 years: 36.53%, $36,530). They cannot be reproduced from the whole-year ages and service printed with them, so they are not used as vectors.",
+  "corroboration": {
+   "source": "SUNY, Retirement Plan Comparison (rev. 7.2026)",
+   "url": "https://www.suny.edu/media/suny/content-assets/documents/benefits/retirement-systems/Retirement-Plan-Comparison-Tier-Rev-7.2026.pdf",
+   "quote": "May retire as early as age 55 with a 6.5% reduction for each year under age 63."
+  }
+ },
+ "txTrs": {
+  "examples": [
+   {
+    "id": "txtrs-faq",
+    "source": "Texas TRS, Estimates and Benefit Calculator FAQs",
+    "url": "https://trs.texas.gov/learning-resources/faqs/estimates-and-benefit-calculator-faqs",
+    "quote": "2.3% × $50,000 × 22 = $25,300 gross annual annuity, or $2,108.33 gross monthly annuity.",
+    "years": 22,
+    "averageSalary": 50000,
+    "annualAnnuity": 25300,
+    "note": "The published member is 58 with membership from before September 2007, an older tier than the one the app models. Only the standard annuity formula is compared, at an age where the modeled tier pays it unreduced."
+   },
+   {
+    "id": "txtrs-packet",
+    "source": "Texas TRS benefit presentation packet (copy hosted by the University of Houston)",
+    "url": "https://uh.edu/human-resources/benefits/retirement-workshops/trs-higher-ed-benefit-presentation-packet-fy21.pdf",
+    "quote": "$78,024 X 34.50% = $26,918 Standard Annuity per year (gross)",
+    "years": 15,
+    "averageSalary": 78024,
+    "annualAnnuity": 26918,
+    "note": "The packet rounds to a whole dollar."
+   }
+  ]
+ },
+ "calstrs": {
+  "source": "CalSTRS, The Age Factor",
+  "url": "https://www.calstrs.com/files/27c793b44/theagefactor.pdf",
+  "examples": [
+   {
+    "id": "calstrs-2at60-25",
+    "quote": "25 years of service credit at age 60 = 50% of your final compensation",
+    "tier": "2at60",
+    "age": 60,
+    "years": 25,
+    "shareOfFinalCompensation": 0.5
+   },
+   {
+    "id": "calstrs-2at60-30",
+    "quote": "30 years of service credit at age 60 = 66% of your final compensation, including the career factor enhancement",
+    "tier": "2at60",
+    "age": 60,
+    "years": 30,
+    "shareOfFinalCompensation": 0.66
+   },
+   {
+    "id": "calstrs-2at62-25",
+    "quote": "25 years of service credit at age 62 = 50% of your final compensation",
+    "tier": "2at62",
+    "age": 62,
+    "years": 25,
+    "shareOfFinalCompensation": 0.5
+   }
+  ],
+  "ageFactorRows": {
+   "source": "CalSTRS, My Retirement Decisions (presentation slides)",
+   "url": "https://www.calstrs.com/files/8b9399eb7/MyRetirementDecisionsPresentationSlides.pdf",
+   "quote": "55 1.40% 1.16% / 56 1.52% 1.28% / 57 1.64% 1.40%",
+   "rows": [
+    {
+     "age": 55,
+     "twoAt60": 0.014,
+     "twoAt62": 0.0116
+    },
+    {
+     "age": 56,
+     "twoAt60": 0.0152,
+     "twoAt62": 0.0128
+    },
+    {
+     "age": 57,
+     "twoAt60": 0.0164,
+     "twoAt62": 0.014
+    }
+   ]
+  }
+ },
+ "calpers": {
+  "source": "CalPERS PERSpective, Retirement Benefits",
+  "url": "https://news.calpers.ca.gov/?p=5021",
+  "examples": [
+   {
+    "id": "calpers-carla",
+    "quote": "25 years × 2% benefit factor = 50%",
+    "age": 55,
+    "years": 25,
+    "shareOfFinalCompensation": 0.5,
+    "note": "The published member is under the State Miscellaneous 2% at 55 formula; the app's classic tier is Local Miscellaneous 2% at 55. Both pay 2% at age 55."
+   }
+  ]
+ },
+ "ohioStrs": {
+  "source": "STRS Ohio, Defined Benefit Plan",
+  "url": "https://strsoh.org/actives/new-members/higher-ed/db-plan.html",
+  "examples": [
+   {
+    "id": "strsoh-34",
+    "quote": "with 34 years of service credit, you would receive 34 x 2.2% = 74.8% of your final average salary",
+    "years": 34,
+    "shareOfFinalAverageSalary": 0.748
+   }
+  ]
+ },
+ "military": {
+  "examples": [
+   {
+    "id": "mil-high36-24",
+    "source": "US Army, Retired Pay benefit fact sheet",
+    "url": "https://myarmybenefits.us.army.mil/Benefit-Library/Federal-Benefits/Retired-Pay?serv=122",
+    "quote": "50% +10% (2.5% x four years)",
+    "plan": "highThree",
+    "years": 24,
+    "shareOfPay": 0.6
+   },
+   {
+    "id": "mil-brs-20",
+    "source": "US Department of Defense, Military Compensation: Fact or Fiction",
+    "url": "https://militarypay.defense.gov/Retirement/Fact-or-Fiction/definedBenefit/",
+    "quote": "Under BRS, the multiplier changes to 2.0 percent (20 years = 40 percent)",
+    "plan": "brs",
+    "years": 20,
+    "shareOfPay": 0.4
+   },
+   {
+    "id": "mil-high36-20",
+    "source": "US Department of Defense, Military Compensation: Fact or Fiction",
+    "url": "https://militarypay.defense.gov/Retirement/Fact-or-Fiction/definedBenefit/",
+    "quote": "multiplies years of service by 2.5 percent (20 years = 50 percent)",
+    "plan": "highThree",
+    "years": 20,
+    "shareOfPay": 0.5
+   }
+  ]
+ },
+ "fers": {
+  "source": "OPM, FERS Information: Computation",
+  "url": "https://www.opm.gov/retirement-center/fers-information/computation/",
+  "rule": [
+   {
+    "quote": "1 percent of your high-3 average salary for each year of service",
+    "appliesTo": "Under age 62 at separation, or age 62 or older with less than 20 years of service",
+    "multiplier": 0.01
+   },
+   {
+    "quote": "1.1 percent of your high-3 average salary for each year of service",
+    "appliesTo": "Age 62 or older at separation with 20 or more years of service",
+    "multiplier": 0.011
+   }
+  ]
+ },
+ "noPublishedExample": [
+  {
+   "plan": "FERS",
+   "note": "OPM's computation page prints the formula in words but no worked dollar example was found. The rule itself is recorded above and tested as a rule, not as a referee case."
+  },
+  {
+   "plan": "Generic pension",
+   "note": "A user-entered monthly amount; there is no formula to referee."
+  }
+ ]
+}

@@ -1,0 +1,427 @@
+{
+ "kind": "published",
+ "about": "Numbers the Social Security Administration prints on its own pages, transcribed so the app's Social Security formulas can be compared with them. These are not generated: change a value only by re-reading the page it came from.",
+ "readOn": "2026-12-25",
+ "readHow": "Web fetch and web search of ssa.gov on the date above. The fetch tool returns a transcription of the page, not the raw file, so each table is also checked for internal consistency by the test.",
+ "earlyRetirementTable": {
+  "source": "SSA, Retirement Planner: Benefits By Year Of Birth (born 1960 or later)",
+  "url": "https://www.ssa.gov/benefits/retirement/planner/1960.html",
+  "quote": "If you were born in 1960 or later, your full retirement age is 67.",
+  "meaning": "Percent of the full retirement benefit paid when benefits start at each age: for the worker (percent of own full benefit) and for a spouse (percent of the worker's full benefit).",
+  "rows": [
+   {
+    "ageYears": 62,
+    "ageMonths": 0,
+    "workerPercent": 70.0,
+    "spousePercent": 32.5
+   },
+   {
+    "ageYears": 62,
+    "ageMonths": 1,
+    "workerPercent": 70.4,
+    "spousePercent": 32.7
+   },
+   {
+    "ageYears": 62,
+    "ageMonths": 2,
+    "workerPercent": 70.8,
+    "spousePercent": 32.9
+   },
+   {
+    "ageYears": 62,
+    "ageMonths": 3,
+    "workerPercent": 71.3,
+    "spousePercent": 33.1
+   },
+   {
+    "ageYears": 62,
+    "ageMonths": 4,
+    "workerPercent": 71.7,
+    "spousePercent": 33.3
+   },
+   {
+    "ageYears": 62,
+    "ageMonths": 5,
+    "workerPercent": 72.1,
+    "spousePercent": 33.5
+   },
+   {
+    "ageYears": 62,
+    "ageMonths": 6,
+    "workerPercent": 72.5,
+    "spousePercent": 33.8
+   },
+   {
+    "ageYears": 62,
+    "ageMonths": 7,
+    "workerPercent": 72.9,
+    "spousePercent": 34.0
+   },
+   {
+    "ageYears": 62,
+    "ageMonths": 8,
+    "workerPercent": 73.3,
+    "spousePercent": 34.2
+   },
+   {
+    "ageYears": 62,
+    "ageMonths": 9,
+    "workerPercent": 73.8,
+    "spousePercent": 34.4
+   },
+   {
+    "ageYears": 62,
+    "ageMonths": 10,
+    "workerPercent": 74.2,
+    "spousePercent": 34.6
+   },
+   {
+    "ageYears": 62,
+    "ageMonths": 11,
+    "workerPercent": 74.6,
+    "spousePercent": 34.8
+   },
+   {
+    "ageYears": 63,
+    "ageMonths": 0,
+    "workerPercent": 75.0,
+    "spousePercent": 35.0
+   },
+   {
+    "ageYears": 63,
+    "ageMonths": 1,
+    "workerPercent": 75.4,
+    "spousePercent": 35.2
+   },
+   {
+    "ageYears": 63,
+    "ageMonths": 2,
+    "workerPercent": 75.8,
+    "spousePercent": 35.4
+   },
+   {
+    "ageYears": 63,
+    "ageMonths": 3,
+    "workerPercent": 76.3,
+    "spousePercent": 35.6
+   },
+   {
+    "ageYears": 63,
+    "ageMonths": 4,
+    "workerPercent": 76.7,
+    "spousePercent": 35.8
+   },
+   {
+    "ageYears": 63,
+    "ageMonths": 5,
+    "workerPercent": 77.1,
+    "spousePercent": 36.0
+   },
+   {
+    "ageYears": 63,
+    "ageMonths": 6,
+    "workerPercent": 77.5,
+    "spousePercent": 36.3
+   },
+   {
+    "ageYears": 63,
+    "ageMonths": 7,
+    "workerPercent": 77.9,
+    "spousePercent": 36.5
+   },
+   {
+    "ageYears": 63,
+    "ageMonths": 8,
+    "workerPercent": 78.3,
+    "spousePercent": 36.7
+   },
+   {
+    "ageYears": 63,
+    "ageMonths": 9,
+    "workerPercent": 78.8,
+    "spousePercent": 36.9
+   },
+   {
+    "ageYears": 63,
+    "ageMonths": 10,
+    "workerPercent": 79.2,
+    "spousePercent": 37.1
+   },
+   {
+    "ageYears": 63,
+    "ageMonths": 11,
+    "workerPercent": 79.6,
+    "spousePercent": 37.3
+   },
+   {
+    "ageYears": 64,
+    "ageMonths": 0,
+    "workerPercent": 80.0,
+    "spousePercent": 37.5
+   },
+   {
+    "ageYears": 64,
+    "ageMonths": 1,
+    "workerPercent": 80.6,
+    "spousePercent": 37.8
+   },
+   {
+    "ageYears": 64,
+    "ageMonths": 2,
+    "workerPercent": 81.1,
+    "spousePercent": 38.2
+   },
+   {
+    "ageYears": 64,
+    "ageMonths": 3,
+    "workerPercent": 81.7,
+    "spousePercent": 38.5
+   },
+   {
+    "ageYears": 64,
+    "ageMonths": 4,
+    "workerPercent": 82.2,
+    "spousePercent": 38.9
+   },
+   {
+    "ageYears": 64,
+    "ageMonths": 5,
+    "workerPercent": 82.8,
+    "spousePercent": 39.2
+   },
+   {
+    "ageYears": 64,
+    "ageMonths": 6,
+    "workerPercent": 83.3,
+    "spousePercent": 39.6
+   },
+   {
+    "ageYears": 64,
+    "ageMonths": 7,
+    "workerPercent": 83.9,
+    "spousePercent": 39.9
+   },
+   {
+    "ageYears": 64,
+    "ageMonths": 8,
+    "workerPercent": 84.4,
+    "spousePercent": 40.3
+   },
+   {
+    "ageYears": 64,
+    "ageMonths": 9,
+    "workerPercent": 85.0,
+    "spousePercent": 40.6
+   },
+   {
+    "ageYears": 64,
+    "ageMonths": 10,
+    "workerPercent": 85.6,
+    "spousePercent": 41.0
+   },
+   {
+    "ageYears": 64,
+    "ageMonths": 11,
+    "workerPercent": 86.1,
+    "spousePercent": 41.3
+   },
+   {
+    "ageYears": 65,
+    "ageMonths": 0,
+    "workerPercent": 86.7,
+    "spousePercent": 41.7
+   },
+   {
+    "ageYears": 65,
+    "ageMonths": 1,
+    "workerPercent": 87.2,
+    "spousePercent": 42.0
+   },
+   {
+    "ageYears": 65,
+    "ageMonths": 2,
+    "workerPercent": 87.8,
+    "spousePercent": 42.4
+   },
+   {
+    "ageYears": 65,
+    "ageMonths": 3,
+    "workerPercent": 88.3,
+    "spousePercent": 42.7
+   },
+   {
+    "ageYears": 65,
+    "ageMonths": 4,
+    "workerPercent": 88.9,
+    "spousePercent": 43.1
+   },
+   {
+    "ageYears": 65,
+    "ageMonths": 5,
+    "workerPercent": 89.4,
+    "spousePercent": 43.4
+   },
+   {
+    "ageYears": 65,
+    "ageMonths": 6,
+    "workerPercent": 90.0,
+    "spousePercent": 43.8
+   },
+   {
+    "ageYears": 65,
+    "ageMonths": 7,
+    "workerPercent": 90.6,
+    "spousePercent": 44.1
+   },
+   {
+    "ageYears": 65,
+    "ageMonths": 8,
+    "workerPercent": 91.1,
+    "spousePercent": 44.4
+   },
+   {
+    "ageYears": 65,
+    "ageMonths": 9,
+    "workerPercent": 91.7,
+    "spousePercent": 44.8
+   },
+   {
+    "ageYears": 65,
+    "ageMonths": 10,
+    "workerPercent": 92.2,
+    "spousePercent": 45.1
+   },
+   {
+    "ageYears": 65,
+    "ageMonths": 11,
+    "workerPercent": 92.8,
+    "spousePercent": 45.5
+   },
+   {
+    "ageYears": 66,
+    "ageMonths": 0,
+    "workerPercent": 93.3,
+    "spousePercent": 45.8
+   },
+   {
+    "ageYears": 66,
+    "ageMonths": 1,
+    "workerPercent": 93.9,
+    "spousePercent": 46.2
+   },
+   {
+    "ageYears": 66,
+    "ageMonths": 2,
+    "workerPercent": 94.4,
+    "spousePercent": 46.5
+   },
+   {
+    "ageYears": 66,
+    "ageMonths": 3,
+    "workerPercent": 95.0,
+    "spousePercent": 46.9
+   },
+   {
+    "ageYears": 66,
+    "ageMonths": 4,
+    "workerPercent": 95.6,
+    "spousePercent": 47.2
+   },
+   {
+    "ageYears": 66,
+    "ageMonths": 5,
+    "workerPercent": 96.1,
+    "spousePercent": 47.6
+   },
+   {
+    "ageYears": 66,
+    "ageMonths": 6,
+    "workerPercent": 96.7,
+    "spousePercent": 47.9
+   },
+   {
+    "ageYears": 66,
+    "ageMonths": 7,
+    "workerPercent": 97.2,
+    "spousePercent": 48.3
+   },
+   {
+    "ageYears": 66,
+    "ageMonths": 8,
+    "workerPercent": 97.8,
+    "spousePercent": 48.6
+   },
+   {
+    "ageYears": 66,
+    "ageMonths": 9,
+    "workerPercent": 98.3,
+    "spousePercent": 49.0
+   },
+   {
+    "ageYears": 66,
+    "ageMonths": 10,
+    "workerPercent": 98.9,
+    "spousePercent": 49.3
+   },
+   {
+    "ageYears": 66,
+    "ageMonths": 11,
+    "workerPercent": 99.4,
+    "spousePercent": 49.7
+   },
+   {
+    "ageYears": 67,
+    "ageMonths": 0,
+    "workerPercent": 100.0,
+    "spousePercent": 50.0
+   }
+  ]
+ },
+ "primaryInsuranceAmountExamples": [
+  {
+   "id": "ssa-2026-case-a",
+   "source": "SSA, Benefit Calculation Examples for Workers Retiring in 2026 (case A)",
+   "url": "https://www.ssa.gov/oact/progdata/retirebenefit2.html",
+   "quote": ".9(1286) + .32(5825 - 1286) = $2,609.88",
+   "quote2": "the case-A PIA is the case A amount computed above truncated to the next lower dime, or $2,609.80",
+   "note": "Read from the search engine's copy of the 2026 edition. By 25 Dec 2026 the live page had moved on to the 2027 edition (case A: AIME $6,072, bend points $1,340 and $8,077), which uses a different year's formula and is not comparable with a 2026 base year.",
+   "aime": 5825,
+   "bendPoints": [
+    1286,
+    7749
+   ],
+   "formulaResult": 2609.88,
+   "pia": 2609.8
+  }
+ ],
+ "maximumEarnerExamples": [
+  {
+   "id": "ssa-max-2026-age62",
+   "source": "SSA, Workers with Maximum-Taxable Earnings (retirement in January 2026 at age 62)",
+   "url": "https://www.ssa.gov/OACT/cola/examplemax.html",
+   "quote": "2026 | 14,358 | 2,969",
+   "footnote": "Retirement at age 62 is assumed to be at exact age 62 and 1 month.",
+   "aime": 14358,
+   "claimAgeYears": 62,
+   "claimAgeMonths": 1,
+   "monthlyBenefit": 2969,
+   "note": "SSA rounds the benefit down to a whole dollar; the app does not round. Only the age-62 column is comparable: the other ages in that row belong to people who first became eligible in earlier years and so use earlier years' bend points plus cost-of-living increases the app does not model."
+  }
+ ],
+ "delayedRetirementCredit": {
+  "source": "SSA, Retirement Planner: Delayed Retirement Credits",
+  "url": "https://www.ssa.gov/benefits/retirement/planner/delayret.html",
+  "quote": "1943 or later | 8.0% | 2/3 of 1%",
+  "quote2": "The benefit increase stops when you reach age 70.",
+  "yearlyRate": 0.08,
+  "monthlyRate": "2/3 of 1%",
+  "stopsAtAge": 70
+ },
+ "notRun": [
+  {
+   "referee": "SSA Detailed Calculator (AnyPIA), batch version",
+   "url": "https://www.ssa.gov/OACT/anypia/anypiab.html",
+   "why": "It is a Windows program distributed from ssa.gov. The build machine can reach only package registries and GitHub, so it could not be downloaded or run here. No AnyPIA vectors exist yet."
+  }
+ ]
+}
