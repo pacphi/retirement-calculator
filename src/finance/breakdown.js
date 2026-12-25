@@ -6,6 +6,8 @@
 // Genuinely lumpy, one-time items (a home sale, the first RMD year, a survivor transition)
 // are NOT smeared across months; they are surfaced as flagged milestones instead.
 
+import { MEDICARE_ELIGIBILITY_AGE } from "./ruleConstants.js";
+
 const m = (x) => (Number(x) || 0) / 12;
 
 // Break a simulation row into a typical month's income, portfolio draw, and expenses.
@@ -72,8 +74,8 @@ export function yearMilestones(row, prevRow, inputs = {}, depAge = null) {
   if (began("pens")) out.push({ key: "pens", label: "WA pension starts", kind: "income" });
   if (began("rmd")) out.push({ key: "rmd", label: "RMDs begin", kind: "tax" });
 
-  if (row.aA === 65) out.push({ key: "med-a", label: "Medicare eligibility (you)", kind: "life" });
-  if (row.aB === 65) out.push({ key: "med-b", label: "Medicare eligibility (spouse)", kind: "life" });
+  if (row.aA === MEDICARE_ELIGIBILITY_AGE) out.push({ key: "med-a", label: "Medicare eligibility (you)", kind: "life" });
+  if (row.aB === MEDICARE_ELIGIBILITY_AGE) out.push({ key: "med-b", label: "Medicare eligibility (spouse)", kind: "life" });
   if (inputs.stopA != null && row.aA === Number(inputs.stopA)) out.push({ key: "stop-a", label: "You stop working", kind: "life" });
   if (inputs.stopB != null && row.aB === Number(inputs.stopB)) out.push({ key: "stop-b", label: "Spouse stops working", kind: "life" });
 

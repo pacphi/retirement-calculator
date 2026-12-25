@@ -13,6 +13,7 @@ import {
   MILITARY_MIN_YEARS, MILITARY_HIGH3_BASE, MILITARY_HIGH3_PER_YEAR, MILITARY_BRS_MULTIPLIER,
   PENSION_COLA,
 } from "../pensionData.js";
+import { CALPERS_MIN_YEARS, FERS_ENHANCED_FROM, FERS_MRA_YEARS, FERS_UNREDUCED_PATHS } from "./ruleConstants.js";
 import { DEFAULT_PENSION_TYPE } from "../retirementData.js";
 
 export const pensionERF = (ageRaw, years, plan = 2) => {
@@ -77,23 +78,22 @@ export const genericPensionAnnual = (monthlyBenefit) => (Number(monthlyBenefit) 
 
 // FERS (Federal Employees Retirement System) accrual. Source: docs/research/pension-systems-data.md §2.
 export const fersMultiplier = (age, years) =>
-  age >= 62 && years >= 20 ? FERS_ENHANCED_MULTIPLIER : FERS_STANDARD_MULTIPLIER;
+  age >= FERS_ENHANCED_FROM.age && years >= FERS_ENHANCED_FROM.years ? FERS_ENHANCED_MULTIPLIER : FERS_STANDARD_MULTIPLIER;
 
 // Immediate-retirement eligibility paths (OPM: FERS Eligibility) — MRA+30, 60+20, or 62+5.
 // The MRA+10 reduced-immediate path is not modeled as a separate option (see the FERS_MRA
 // comment in retirementData.js); a member who would qualify only under MRA+10 is treated as
 // ineligible here rather than approximated with a fabricated reduction.
 export const fersEligible = (age, years) => {
-  if (age >= 62 && years >= 5) return true;
-  if (age >= 60 && years >= 20) return true;
-  if (age >= FERS_MRA && years >= 30) return true;
+  if (FERS_UNREDUCED_PATHS.some((p) => age >= p.age && years >= p.years)) return true;
+  if (age >= FERS_MRA && years >= FERS_MRA_YEARS) return true;
   return false;
 };
 
 export const fersEligibilityNote = (age, years) =>
   fersEligible(age, years)
     ? ""
-    : `FERS immediate retirement in this simplified model needs age 62+ with 5+ years, 60+ with 20+ years, or ${FERS_MRA}+ with 30+ years of service (the reduced MRA+10 path isn't modeled).`;
+    : `FERS immediate retirement in this simplified model needs age ${FERS_UNREDUCED_PATHS.map((p) => `${p.age}+ with ${p.years}+ years`).join(", ")}, or ${FERS_MRA}+ with ${FERS_MRA_YEARS}+ years of service (the reduced MRA+10 path isn't modeled).`;
 
 export const fersPensionAnnual = (age, years, high3Salary) =>
   fersEligible(age, years) ? fersMultiplier(age, years) * years * (Number(high3Salary) || 0) : 0;
@@ -149,7 +149,6 @@ export const calstrsEligibilityNote = (age, years, tier = "2at60") => {
 export const calpersAgeFactor = (age, tier = "classic2at55") =>
   lookupAgeFactor(tier === "pepra2at62" ? CALPERS_AGE_FACTOR_PEPRA_2AT62 : CALPERS_AGE_FACTOR_CLASSIC_2AT55, age);
 
-const CALPERS_MIN_YEARS = 5;
 
 // calpersAgeFactor's table lookup alone doesn't enforce the 5-year vesting minimum both
 // eligibility notes below advertise -- calpersEligible is the single source of truth both
