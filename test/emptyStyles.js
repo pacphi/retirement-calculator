@@ -7,7 +7,9 @@
 //
 // Emptying each <style> while it is still on the page drops its rules, so whatever jsdom
 // keeps is an empty sheet. Call this before unmounting. Nothing is asserted after it runs.
-export function emptyStyleElements(doc = document) {
+// Tests marked `@vitest-environment node` have no page; there is nothing to do for them.
+export function emptyStyleElements(doc = globalThis.document) {
+  if (!doc) return;
   for (const el of doc.querySelectorAll("style")) el.textContent = "";
 }
 

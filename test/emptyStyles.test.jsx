@@ -30,4 +30,8 @@ describe("style rules left behind between tests", () => {
     }
     expect(styleRuleCount()).toBe(before);
   });
+
+  it("does nothing, and does not throw, where there is no page (tests that run in plain Node)", () => {
+    expect(() => emptyStyleElements(undefined)).not.toThrow();
+  });
 });
