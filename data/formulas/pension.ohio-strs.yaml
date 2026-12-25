@@ -1,0 +1,42 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: pension.ohio-strs
+name: Ohio teachers' pension (STRS Ohio)
+statement: Pension = 2.2% for each year of service, times final average salary. The app only works out the full,
+  unreduced pension.
+code:
+  - file: src/finance/pension.js
+    exports: [ohioStrsUnreducedEligible, ohioStrsPensionAnnual, ohioStrsEligibilityNote]
+inputs: [age at retirement, years of service, final average salary]
+parameters:
+  - pension.ohio-strs.multiplier
+  - pension.ohio-strs.unreduced_age
+  - pension.ohio-strs.unreduced_min_years
+  - pension.ohio-strs.unreduced_long_service_years
+basis: rule
+rule_source:
+  id: strs-ohio.eligibility
+simplifications:
+  - A reduced early pension is not modeled. A member who qualifies only for a reduced pension shows $0.
+  - The years of service needed for a full pension at any age are 32 in the registry. An STRS Ohio page read on
+    2026-12-25 said 34. This has not been resolved against the board's current rule.
+  - The plan's cost-of-living rule is not modeled; the pension is treated as fully inflation-proof (audit issue 3).
+  - The audit flags that jobs in this plan may not pay into Social Security; the app does not check this (audit issue
+    9).
+tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
+referee:
+  name: Worked example on STRS Ohio's Defined Benefit Plan page
+  status: partly-run
+  vectors: test/oracles/pensions/published.json
+  test: test/oracles/pensions.test.js
+  note: One printed example reproduces (34 years pays 74.8%). The eligibility ages have no referee case.
+last_verified: null
+verified_how: null
+known_issues:
+  - audit: issue 3
+    summary: Treated as fully inflation-proof.
+  - audit: issue 9
+    summary: No check that the job pays into Social Security.

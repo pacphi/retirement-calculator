@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildRegistry, loadSources, valueFor } from "./lib.mjs";
+import { loadFormulas, validateFormulas } from "./formulas.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const dataDir = join(root, "data");
@@ -161,7 +162,67 @@ function assumptionsPage() {
   return out;
 }
 
+// ---------- formulas.md ----------
+const REFEREE_WORDS = {
+  run: "Run",
+  "partly-run": "Partly run",
+  "not-run": "Not run",
+  "none-exists": "None exists",
+};
+const BASIS_WORDS = { rule: "An outside rule", method: "Our own arithmetic", assumption: "Our assumption" };
+
+function formulasPage() {
+  const { formulas, errors: loadErrors } = loadFormulas(dataDir);
+  const errors = [...loadErrors, ...validateFormulas(formulas, registry, root)];
+  if (errors.length) throw new Error(`Formula registry is invalid:\n  ${errors.join("\n  ")}`);
+  const fids = Object.keys(formulas).sort();
+  const count = (status) => fids.filter((f) => formulas[f].referee.status === status).length;
+  const verified = fids.filter((f) => formulas[f].last_verified).length;
+  const open = fids.reduce((n, f) => n + formulas[f].known_issues.length, 0);
+
+  let out = HEADER(
+    "How we calculate",
+    "Each entry is one calculation the app performs: what it does in plain words, where the rule comes from, what it leaves out, and whether an outside referee has checked it. A **referee** is an independent calculator or a published worked example. \"Not verified\" means nobody has compared the code with its rule source on a recorded date.",
+  );
+  out += `\n${fids.length} calculations. Referee run: ${count("run")}. Partly run: ${count("partly-run")}. Not run: ${count("not-run")}. No referee exists: ${count("none-exists")}. Verified on a recorded date: ${verified}. Known issues still open: ${open}.\n`;
+
+  out += `\n## At a glance\n\n| Calculation | Based on | Referee | Referee status | Last verified | Open issues |\n| --- | --- | --- | --- | --- | --- |\n`;
+  for (const fid of fids) {
+    const f = formulas[fid];
+    out += `| ${esc(f.name)}<br>\`${fid}\` | ${BASIS_WORDS[f.basis]} | ${dash(f.referee.name)} | ${REFEREE_WORDS[f.referee.status]} | ${f.last_verified ?? "not verified"} | ${f.known_issues.length || "none"} |\n`;
+  }
+
+  out += `\n## Each calculation\n`;
+  for (const fid of fids) {
+    const f = formulas[fid];
+    out += `\n### ${esc(f.name)}\n\n${esc(f.statement)}\n\n- Id: \`${fid}\` (file \`data/${f.file}\`)\n`;
+    out += `- Code: ${f.code.map((c) => `\`${c.file}\` (${c.exports.map((x) => `\`${x}\``).join(", ")})`).join("; ")}\n`;
+    if (f.basis === "rule") {
+      const s = f.rule_source;
+      const src = s.id ? sources[s.id] : null;
+      const text = src ? `${src.publisher}, ${src.name}` : s.url;
+      out += `- Based on: an outside rule. ${link(text, s.url ?? src?.url)}${s.id ? ` (source \`${s.id}\`)` : ""}\n`;
+    } else {
+      out += `- Based on: ${f.basis === "method" ? "our own arithmetic" : "our assumption"}. ${esc(f.rationale)}\n`;
+    }
+    out += f.inputs.length ? `- Inputs: ${f.inputs.map(esc).join("; ")}\n` : "";
+    out += f.parameters.length
+      ? `- Reads ${f.parameters.length} registry value${f.parameters.length === 1 ? "" : "s"}: ${f.parameters.map((p) => `\`${p}\``).join(", ")}\n`
+      : "- Reads no registry value.\n";
+    out += `- Referee: **${REFEREE_WORDS[f.referee.status]}**${f.referee.name ? ` (${esc(f.referee.name)})` : ""}. ${esc(f.referee.note)}\n`;
+    if (f.referee.vectors) out += `- Referee answers: \`${f.referee.vectors}\`, checked by \`${f.referee.test}\`\n`;
+    out += `- Tests: ${f.tests.map((t) => `\`${t}\``).join(", ")}\n`;
+    out += f.last_verified ? `- Verified ${f.last_verified}: ${esc(f.verified_how)}\n` : "- Not verified against its rule source on a recorded date.\n";
+    out += `\nWhat it leaves out:\n\n${f.simplifications.map((x) => `- ${esc(x)}`).join("\n")}\n`;
+    if (f.known_issues.length) {
+      out += `\nKnown issues:\n\n${f.known_issues.map((k) => `- ${k.audit ? `Audit ${esc(k.audit)}: ` : ""}${esc(k.summary)}`).join("\n")}\n`;
+    }
+  }
+  return out;
+}
+
 const pages = {
+  "formulas.md": formulasPage(),
   "parameters.md": parametersPage(),
   "sources.md": sourcesPage(),
   "assumptions.md": assumptionsPage(),

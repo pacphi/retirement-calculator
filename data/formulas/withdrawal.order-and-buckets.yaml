@@ -1,0 +1,36 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: withdrawal.order-and-buckets
+name: Three kinds of savings and the order they are spent
+statement: "Savings are split into three buckets: taxable, pre-tax and Roth. By default the app spends the taxable
+  bucket first, then pre-tax, then Roth. Only the pre-tax part of a withdrawal counts as income for tax."
+code:
+  - file: src/finance/buckets.js
+    exports: [seedBuckets, derivedTradFrac, splitWithdrawal]
+inputs:
+  - total savings
+  - how savings are split between the buckets
+  - withdrawal order
+parameters: []
+basis: assumption
+rationale: The default order (taxable, then pre-tax, then Roth) and the default split (70% pre-tax, 30% taxable, no
+  Roth) are common rules of thumb chosen by this project. Both are written in the code, not in the registry, and
+  neither has a citation.
+simplifications:
+  - Money taken from the taxable bucket is never taxed, and neither is its growth. There is no cost basis and no
+    capital-gains tax (audit issue 7).
+  - All three buckets earn the same return unless the by-bucket return model is switched on.
+  - Roth conversions are not modeled.
+tests: [src/finance/buckets.test.js, src/calculatorCore.test.js]
+referee:
+  name: null
+  status: none-exists
+  note: These are this project's choices.
+last_verified: null
+verified_how: null
+known_issues:
+  - audit: issue 7
+    summary: The taxable account is tax-free.

@@ -1,0 +1,38 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: pension.fers
+name: Federal employee pension (FERS)
+statement: Pension = 1% of your highest three-year average pay for each year of service, or 1.1% if you retire at 62
+  or older with at least 20 years.
+code:
+  - file: src/finance/pension.js
+    exports: [fersMultiplier, fersEligible, fersPensionAnnual, fersEligibilityNote]
+inputs: [age at retirement, years of service, highest three-year average pay]
+parameters: [pension.fers.mra, pension.fers.standard_multiplier, pension.fers.enhanced_multiplier]
+basis: rule
+rule_source:
+  id: opm.fers
+simplifications:
+  - The minimum retirement age is fixed at 57, the value for people born in 1970 or later. Older workers have a lower
+    one.
+  - The reduced pension for retiring at the minimum age with 10 to 29 years is not modeled; those members show as not
+    eligible.
+  - The extra payment some retirees get until 62 (the annuity supplement) is not modeled.
+  - FERS pays no cost-of-living raise before 62 and a capped one after. The model treats the pension as fully
+    inflation-proof (audit issue 3).
+  - The cost of leaving a survivor benefit is not modeled.
+  - The age and service tests for eligibility (62 with 5, 60 with 20) are written in the code, not in the registry.
+tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
+referee:
+  name: null
+  status: none-exists
+  note: OPM prints the formula in words; no worked dollar example was found on its computation page. The rule as printed
+    is checked as a rule.
+last_verified: null
+verified_how: null
+known_issues:
+  - audit: issue 3
+    summary: Treated as fully inflation-proof.

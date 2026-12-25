@@ -1,0 +1,27 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: report.monthly-breakdown
+name: Monthly view and year milestones
+statement: The monthly view is each year's figure divided by 12. One-off things, like a home sale or the first
+  required withdrawal, are flagged on the year they happen, not placed in a month.
+code:
+  - file: src/finance/breakdown.js
+    exports: [monthlyBreakdown, yearMilestones]
+inputs: [one row of the year-by-year projection]
+parameters: []
+basis: method
+rationale: A display step. The engine has no timing within a year, so a monthly figure can only be the yearly figure
+  divided by 12.
+simplifications:
+  - No month-by-month timing exists anywhere in the model.
+tests: [src/finance/breakdown.test.js]
+referee:
+  name: null
+  status: none-exists
+  note: A display step.
+last_verified: null
+verified_how: null
+known_issues: []

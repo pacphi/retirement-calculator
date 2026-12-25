@@ -1,0 +1,33 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: spending.smile
+name: Spending that eases with age
+statement: "An optional rule: flexible spending falls a little each year after retirement, stops falling at a floor,
+  and edges back up late in life."
+code:
+  - file: src/finance/spending/smile.js
+    exports: [smileMultiplier]
+inputs:
+  - age
+  - retirement age
+  - yearly decline, floor and late-life upturn
+parameters: [model.spending.smile]
+basis: assumption
+rationale: A straight-line simplification of research on how retirees' spending changes with age.
+simplifications:
+  - A straight line, not the published curve. With the default settings spending is 19% lower at 84; the research this
+    is named for finds about 26% for a $100,000 budget (audit claim 13).
+  - It is anchored to one person's age.
+tests: [src/finance/spending/smile.test.js]
+referee:
+  name: null
+  status: none-exists
+  note: A simplified house rule.
+last_verified: null
+verified_how: null
+known_issues:
+  - audit: claim 13
+    summary: Labelled as Blanchett's smile; it is a straight-line stand-in.

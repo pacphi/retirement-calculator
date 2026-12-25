@@ -1,0 +1,52 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: pension.wa-drs
+name: Washington DRS pension (TRS Plans 2 and 3)
+statement: Pension = 2% (Plan 2) or 1% (Plan 3) for each year of service, times average final pay. Retiring before 65
+  shrinks it by a factor from the plan's table. Choosing to leave a pension to a survivor shrinks it by another
+  factor.
+code:
+  - file: src/finance/pension.js
+    exports: [pensionERF, survivorOptionFactor, drsEligibilityNote, resolveAfc, afcIsAuto]
+  - file: src/finance/simulate.js
+    exports: [benefits]
+inputs:
+  - plan (2 or 3)
+  - age at retirement
+  - years of service
+  - average final pay
+  - survivor share chosen
+  - age difference between member and survivor
+parameters: [pension.wa-drs.erf_under_30, pension.wa-drs.erf_30_plus, pension.wa-drs.survivor_factors]
+basis: rule
+rule_source:
+  id: wa-drs.admin-factors
+  url: https://www.drs.wa.gov/plan/trs2/
+simplifications:
+  - Members with 30 or more years who joined before May 1, 2013 can use a gentler early-retirement schedule. It is not
+    modeled, so their pension is understated.
+  - Ages are whole years; the plan prorates by month.
+  - The 2% and 1% multipliers are written in the code (src/finance/simulate.js), not in the registry.
+  - Average final pay defaults to today's income when none is entered.
+  - The pension is treated as keeping full buying power for life. The plan's cost-of-living rule is not modeled (audit
+    issue 3).
+  - The Plan 3 savings account is not part of this formula.
+tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
+referee:
+  name: Worked examples and tables on the DRS TRS Plan 2 page
+  status: run
+  vectors: test/oracles/pensions/published.json
+  test: test/oracles/pensions.test.js
+  note: Two printed examples reproduce to the cent ($648.17 and $2,244 a month). The 30-or-more-years table matches at
+    every age. The under-30 table is within one point of the page's whole-percent table. The survivor factors have no
+    referee case.
+last_verified: 2026-12-25
+verified_how: Two worked examples and the 30-or-more-years factor table on the plan's own page reproduce. The
+  survivor-option table was compared with the 2026 DRS workbook on 2026-07-09 (recorded in the repository) and not
+  re-read since.
+known_issues:
+  - audit: issue 3
+    summary: Treated as fully inflation-proof.

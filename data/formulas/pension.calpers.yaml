@@ -1,0 +1,38 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: pension.calpers
+name: California public employees' pension (CalPERS)
+statement: Pension = years of service, times a benefit factor for your age, times final pay. CalPERS has many
+  formulas; the app carries two common ones.
+code:
+  - file: src/finance/pension.js
+    exports: [calpersAgeFactor, calpersEligible, calpersPensionAnnual, calpersEligibilityNote]
+inputs: [formula (2% at 55 or 2% at 62), age at retirement, years of service, final pay]
+parameters:
+  - pension.calpers.age_factor_classic_2at55
+  - pension.calpers.age_factor_pepra_2at62
+basis: rule
+rule_source:
+  id: calpers.benefit-factors
+simplifications:
+  - Only two of CalPERS's many formulas are included. A member under another formula will get a wrong figure.
+  - Ages are whole years; the plan sets the factor by quarter year.
+  - The cost of leaving a survivor benefit is not modeled.
+  - The plan's cost-of-living rule is not modeled (audit issue 3).
+  - The five-year service minimum is written in the code, not in the registry.
+tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
+referee:
+  name: Worked example in CalPERS PERSpective
+  status: partly-run
+  vectors: test/oracles/pensions/published.json
+  test: test/oracles/pensions.test.js
+  note: One printed example reproduces (25 years at age 55 pays 50%). The other ages in both factor tables have no
+    referee case.
+last_verified: null
+verified_how: null
+known_issues:
+  - audit: issue 3
+    summary: Treated as fully inflation-proof.

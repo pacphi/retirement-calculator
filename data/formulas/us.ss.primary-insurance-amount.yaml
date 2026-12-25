@@ -1,0 +1,43 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: us.ss.primary-insurance-amount
+name: Social Security full benefit, estimated from income
+statement: "When there is no Social Security statement to read from, the full benefit is estimated from today's pay:
+  90% of the first slice of monthly earnings, 32% of the next slice and 15% of the rest, up to the yearly earnings
+  cap."
+code:
+  - file: src/finance/socialSecurity.js
+    exports: [piaFromIncome, proratedFraEstimate]
+inputs:
+  - yearly income
+  - years of work covered by Social Security (optional)
+parameters: [us.ss.pia.bend_points, us.ss.pia.factors, us.ss.wage_base]
+basis: rule
+rule_source:
+  id: ssa.pia-formula
+simplifications:
+  - Today's income stands in for the 35-year average of wage-indexed earnings that Social Security actually uses. The
+    statement figure is always better.
+  - The base year's formula is used for everyone, whatever year they turn 62.
+  - No cost-of-living increases are added between age 62 and the claiming age.
+  - A short career is scaled by covered years divided by 35.
+  - The result is not rounded down to the dime as Social Security does.
+  - Jobs that do not pay into Social Security are not detected (audit issue 9).
+tests: [src/calculatorCore.test.js, test/oracles/social-security.test.js]
+referee:
+  name: SSA published worked examples
+  status: partly-run
+  vectors: test/oracles/social-security/published.json
+  test: test/oracles/social-security.test.js
+  note: "Two published cases with 2026 bend points reproduce: case A (full benefit $2,609.80) and the maximum earner
+    claiming at 62 and 1 month ($2,969 a month). The SSA Detailed Calculator (AnyPIA) could not be run on the build
+    machine, so no full earnings-history cases exist."
+last_verified: 2026-12-25
+verified_how: The formula reproduces two worked examples printed by SSA for 2026. The bend points were compared with
+  SSA's table in the December 2026 audit.
+known_issues:
+  - audit: issue 9
+    summary: A teacher in a plan outside Social Security still gets an income-based benefit estimate.

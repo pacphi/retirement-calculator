@@ -1,0 +1,46 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: returns.model
+name: Investment returns
+statement: "Savings grow each year by a return above inflation that you choose: a preset or your own number. Optional
+  models shift the mix from stocks toward bonds as retirement nears, or give each bucket its own return. A stress test
+  puts a market drop in the first years."
+code:
+  - file: src/finance/returns.js
+    exports: [resolveReturn, blendedMean, resolveYearReturn]
+  - file: src/finance/seams.js
+    exports: [yearReturn, stressReturnForYear]
+inputs: [chosen preset or custom return, return model settings, year of the plan]
+parameters:
+  - model.returns.real.conservative
+  - model.returns.real.balanced
+  - model.returns.real.growth
+  - model.returns.glidepath
+  - model.stress.early_drop
+basis: assumption
+rationale: Future returns are unknown. The presets are this project's choices, meant to bracket the long-run record of
+  a mixed portfolio.
+simplifications:
+  - No investment fees are taken off (audit issue 5).
+  - The same return every year unless a stress test or simulation is running.
+  - "The presets sit above the long-run record the audit found: a 60/40 mix of US stocks and bonds earned about 4.6%
+    above inflation from 1900 to 2025, before fees (audit claim 10)."
+  - The stress test's later-years haircut (2 points for three years) is written in the code, not in the registry.
+tests: [src/finance/returns.test.js, test/oracles/historical-replay.test.js]
+referee:
+  name: Shiller US stock market data, 1871 to 2025
+  status: partly-run
+  vectors: test/oracles/historical-returns/annual-real-stock-returns.json
+  test: test/oracles/historical-replay.test.js
+  note: "A real yearly return series for US stocks is generated and agrees with an independent long-run figure. It is
+    not yet used to set or test the presets: it has no bonds and no fees."
+last_verified: null
+verified_how: null
+known_issues:
+  - audit: issue 5
+    summary: No fees.
+  - audit: claim 10
+    summary: Presets above the long-run record.

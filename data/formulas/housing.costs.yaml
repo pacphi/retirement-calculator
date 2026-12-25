@@ -1,0 +1,42 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: housing.costs
+name: "Housing: rent, mortgage and owning"
+statement: Renters pay rent. Owners pay property tax, insurance and upkeep. A mortgage adds a fixed monthly payment
+  worked out from the loan amount, rate and term. Because the payment is fixed in dollars, it gets lighter each year
+  as prices rise, and it stops when the loan is paid off.
+code:
+  - file: src/finance/housing.js
+    exports:
+      - monthlyPI
+      - remainingBalance
+      - payoffYear
+      - housingCostForYear
+      - resolveDwelling
+      - retirementDwellingAnnualCost
+inputs:
+  - rent or home value
+  - mortgage amount, rate, term and start year
+  - inflation
+  - property tax rate of the state
+parameters: [model.housing.home_sell_net, model.housing.home_rent_yield]
+basis: method
+rationale: The monthly payment is standard loan arithmetic (a level payment that clears the loan over its term). No
+  outside source is recorded for it; the other housing figures are user inputs or labeled assumptions.
+simplifications:
+  - The mortgage payment is the only cost in the model that is fixed in dollars. Rent, property tax, insurance and
+    upkeep all rise exactly with inflation.
+  - Upkeep is a flat share of the home's value (1% a year by default, written in the code).
+  - Selling a home keeps a flat share of the price for costs and assumes no capital-gains tax.
+  - Home values do not grow faster or slower than prices.
+tests: [src/finance/housing.test.js]
+referee:
+  name: null
+  status: none-exists
+  note: Standard loan arithmetic. Checked by reading the code in the audit, not against an outside calculator.
+last_verified: 2026-12-25
+verified_how: Read line by line and run directly in the December 2026 audit.
+known_issues: []

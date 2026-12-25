@@ -31,6 +31,7 @@
     "data:stale": "node tools/registry/stale.mjs",
     "test": "vitest run",
     "test:data": "vitest run --config vitest.data.config.js",
+    "test:oracles": "vitest run test/oracles",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run"

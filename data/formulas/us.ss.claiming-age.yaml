@@ -1,0 +1,37 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: us.ss.claiming-age
+name: Claiming Social Security early or late
+statement: "Claiming before 67 cuts the monthly benefit for life: 5/9 of 1% for each of the first 36 months early and
+  5/12 of 1% for each month before that. Waiting past 67 adds 2/3 of 1% a month until 70."
+code:
+  - file: src/finance/socialSecurity.js
+    exports: [ownBenefitAtClaimMonthly]
+inputs: [full benefit, claiming age]
+parameters: [us.ss.full_retirement_age]
+basis: rule
+rule_source:
+  id: ssa.retirement-age
+  url: https://www.ssa.gov/benefits/retirement/planner/1960.html
+simplifications:
+  - Full retirement age is 67 for everyone. People born before 1960 have a lower one; the app has no birth-year input.
+  - The earliest claiming age is 62.
+  - The earnings test for people who claim while still working is not modeled.
+  - Credits for waiting are paid in full from the claiming month; Social Security adds some of them the following
+    January.
+  - The monthly reduction and credit rates are written in the code, not in the registry.
+tests: [src/calculatorCore.test.js, test/oracles/social-security.test.js]
+referee:
+  name: SSA published table (born 1960 or later)
+  status: run
+  vectors: test/oracles/social-security/published.json
+  test: test/oracles/social-security.test.js
+  note: All 61 monthly ages from 62 to 67 match SSA's printed percentages. Late claiming is checked against SSA's
+    published rate by hand-derived cases, labeled as such.
+last_verified: 2026-12-25
+verified_how: Read line by line and run directly in the December 2026 audit. The early-claiming result also matches
+  SSA's printed table at all 61 ages.
+known_issues: []

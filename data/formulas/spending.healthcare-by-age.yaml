@@ -1,0 +1,35 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: spending.healthcare-by-age
+name: Health costs before and after 65
+statement: Before 65 a retired person pays the place's pre-Medicare cost. From 65 they pay its Medicare-age cost. A
+  person who is still working is assumed to be covered by their employer.
+code:
+  - file: src/finance/seams.js
+    exports: [spendingComponents]
+inputs: [each person's age, whether each person is working, the chosen place's health costs]
+parameters: [places.index]
+basis: assumption
+rationale: The costs are curated estimates stored with each place (hcPre and hcPost in its profile). Splitting a
+  couple's figure in half per person and switching at 65 are this project's simplifications.
+simplifications:
+  - Health costs rise only with general inflation (audit issue 4).
+  - No income-based Medicare surcharge.
+  - No marketplace subsidy is calculated for the years before 65; the extra subsidies ended after 2025 (audit claim
+    15).
+  - The switch at 65 is written in the code, not in the registry.
+tests: [src/calculatorCore.test.js]
+referee:
+  name: CMS Marketplace API and Medicare premium notices
+  status: not-run
+  note: Planned as a data cross-check for the per-place health costs. No job exists yet.
+last_verified: null
+verified_how: null
+known_issues:
+  - audit: issue 4
+    summary: Health costs never outrun inflation.
+  - audit: claim 15
+    summary: App text still says low income can unlock subsidies.

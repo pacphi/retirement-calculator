@@ -1,0 +1,45 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: us.federal-income-tax
+name: Federal income tax
+statement: Add up the year's taxable income. Take off the deduction. Then tax each slice of what is left at its
+  bracket rate, from 10% up to 37%.
+code:
+  - file: src/finance/tax.js
+    exports: [fedTax, calculateFederalTaxYear]
+inputs:
+  - filing status (single or married filing jointly)
+  - wages
+  - pension
+  - rental income
+  - withdrawals from pre-tax accounts
+  - Social Security
+parameters: [us.fed.income_tax.brackets.single, us.fed.income_tax.brackets.married]
+basis: rule
+rule_source:
+  id: irs.inflation-adjustments
+simplifications:
+  - "Only two filing statuses: single and married filing jointly."
+  - All income is taxed at ordinary rates. There are no capital-gains or dividend rates.
+  - Money taken from the taxable account is treated as untaxed, and its growth is never taxed (audit issue 7).
+  - No tax credits, no itemized deductions, no alternative minimum tax, no net investment income tax.
+  - Payroll taxes on wages (Social Security and Medicare tax) are not modeled.
+  - The base year's brackets are used for every future year. In today's dollars that is right for inflation-indexed
+    brackets and assumes Congress leaves the rates alone.
+tests: [src/calculatorCore.test.js, test/oracles/federal-tax.test.js]
+referee:
+  name: PolicyEngine US
+  status: run
+  vectors: test/oracles/federal-tax/vectors.json
+  test: test/oracles/federal-tax.test.js
+  note: 204 retiree households for tax year 2026. Income tax matches within $1 for the 186 outside audit issue 1.
+last_verified: 2026-12-25
+verified_how: Read line by line and run directly in the December 2026 audit. Bracket math also matches PolicyEngine US
+  2.276.19 on 186 of 204 households; the other 18 differ only through the senior deduction (see
+  us.standard-deduction).
+known_issues:
+  - audit: issue 7
+    summary: Withdrawals from the taxable account are tax-free in the model.

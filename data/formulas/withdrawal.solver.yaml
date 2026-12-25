@@ -1,0 +1,31 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: withdrawal.solver
+name: How much to take from savings each year
+statement: Each year the app works out what the household needs to spend. If pensions, Social Security and other
+  income do not cover it after tax, the app finds the smallest withdrawal that does, counting the extra tax the
+  withdrawal itself causes.
+code:
+  - file: src/finance/simulate.js
+    exports: [simulate, spendingNeed]
+inputs: [the year's income, the year's spending need, account balances, tax rules for the year]
+parameters: []
+basis: method
+rationale: A search by halving (32 steps) for the withdrawal at which income after tax equals the need. It is a
+  numerical method, not a rule from an outside source.
+simplifications:
+  - One step per year. There is no timing within a year.
+  - Everything is in today's dollars. Each year is taxed with the base year's rules.
+  - When savings cannot cover the need, the whole balance is taken and the year is marked as running out.
+tests: [src/calculatorCore.test.js]
+referee:
+  name: null
+  status: none-exists
+  note: No outside calculator solves the same problem with the same inputs. Covered by property tests and the historical
+    replay's invariants.
+last_verified: 2026-12-25
+verified_how: Read line by line and run directly in the December 2026 audit.
+known_issues: []

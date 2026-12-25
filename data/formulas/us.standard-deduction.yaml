@@ -1,0 +1,46 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: us.standard-deduction
+name: Standard deduction and the deductions for people 65 or older
+statement: Everyone gets the standard deduction. A person who is 65 or older gets an extra amount. From 2025 to 2028
+  each person 65 or older also gets a temporary $6,000 deduction, which shrinks by 6 cents for every dollar of income
+  above a set line.
+code:
+  - file: src/finance/tax.js
+    exports: [standardDeduction, seniorEligibleCount]
+inputs: [filing status, each person's age in that year, adjusted gross income, calendar year]
+parameters:
+  - us.fed.std_deduction.single
+  - us.fed.std_deduction.married
+  - us.fed.std_deduction.senior_addon.single
+  - us.fed.std_deduction.senior_addon.married_per_person
+  - us.fed.senior_bonus.amount
+  - us.fed.senior_bonus.phaseout_start.single
+  - us.fed.senior_bonus.phaseout_start.married
+  - us.fed.senior_bonus.phaseout_rate
+  - us.fed.senior_bonus.last_year
+basis: rule
+rule_source:
+  id: irs.inflation-adjustments
+simplifications:
+  - The extra deduction for blindness is not modeled.
+  - Adjusted gross income stands in for the modified figure the law uses for the phase-out.
+  - The temporary deduction and its income lines are fixed dollars in law; the model does not shrink them for
+    inflation in 2027 and 2028.
+tests: [src/calculatorCore.test.js, test/oracles/federal-tax.test.js]
+referee:
+  name: PolicyEngine US
+  status: run
+  vectors: test/oracles/federal-tax/vectors.json
+  test: test/oracles/federal-tax.test.js
+  note: Matches for single filers and for couples with one spouse 65 or older. For couples who are both 65 or older with
+    $150,000 to $350,000 of income, 18 households disagree; they sit behind it.fails until audit issue 1 is fixed.
+last_verified: null
+verified_how: null
+known_issues:
+  - audit: issue 1
+    summary: For a couple who are both 65 or older, the $6,000 deduction is phased out once on the combined $12,000. The
+      law reduces each spouse's $6,000 separately. PolicyEngine US confirms the difference.

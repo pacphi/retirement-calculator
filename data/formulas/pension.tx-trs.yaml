@@ -1,0 +1,56 @@
+# One calculation the app performs. Field reference: data/README.md ("A formula, field by field").
+# The statement is shown to users, so keep it plain. "simplifications" lists what is NOT modeled: be blunt.
+# "last_verified" stays null unless someone compared the code with its rule source on that date.
+# After editing, run: pnpm data:build && pnpm data:docs
+
+id: pension.tx-trs
+name: Texas teachers' pension (TRS)
+statement: Pension = 2.3% for each year of service, times the average of your five highest salaries. Retiring before
+  you qualify for the full amount shrinks it.
+code:
+  - file: src/finance/pension.js
+    exports:
+      - txTrsRuleOf80Met
+      - txTrsEligible
+      - txTrsReductionFactor
+      - txTrsPensionAnnual
+      - txTrsEligibilityNote
+inputs: [age at retirement, years of service, average of the five highest salaries]
+parameters:
+  - pension.tx-trs.multiplier
+  - pension.tx-trs.normal_age
+  - pension.tx-trs.rule_of_80
+  - pension.tx-trs.early_reduction_per_year
+  - pension.tx-trs.min_early_age
+  - pension.tx-trs.min_years
+  - pension.tx-trs.long_service_years
+  - pension.tx-trs.long_service_reduction_per_year
+  - pension.tx-trs.long_service_floor_age
+basis: rule
+rule_source:
+  id: tx-trs.eligibility
+simplifications:
+  - Only the newest membership tier is modeled. Members who joined earlier have different rules and a three-salary
+    average.
+  - The early-retirement cut is a flat 5% a year below 65 when the Rule of 80 is not met. TRS uses age-and-service
+    tables for this, and says the cut can be as large as 53%. The flat rate has not been compared with those tables.
+  - Texas TRS has no automatic cost-of-living raise. The model treats the pension as fully inflation-proof (audit
+    issue 3).
+  - The audit flags that jobs in this plan may not pay into Social Security; the app does not check this (audit issue
+    9).
+  - The age 65 used for the unreduced benefit and for the reduction is written in the code, not in the registry.
+tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
+referee:
+  name: Worked examples printed by Texas TRS
+  status: partly-run
+  vectors: test/oracles/pensions/published.json
+  test: test/oracles/pensions.test.js
+  note: Two printed examples of the unreduced formula reproduce ($25,300 and $26,918 a year). The early-retirement
+    reduction has no referee case.
+last_verified: null
+verified_how: null
+known_issues:
+  - audit: issue 3
+    summary: No automatic raise exists, yet the pension is treated as fully inflation-proof.
+  - audit: issue 9
+    summary: No check that the job pays into Social Security.

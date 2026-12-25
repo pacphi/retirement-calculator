@@ -9,9 +9,9 @@ test/oracles/federal-tax.test.js.
 
 Run (PyPI must be reachable; takes about a minute):
 
-    python3 -m venv .venv-oracles
-    .venv-oracles/bin/pip install policyengine-us
-    .venv-oracles/bin/python tools/oracles/policyengine_federal.py
+    python3 -m venv ~/.venvs/nest-oracles      # keep it outside the repository
+    ~/.venvs/nest-oracles/bin/pip install policyengine-us
+    ~/.venvs/nest-oracles/bin/python tools/oracles/policyengine_federal.py
 
 Rules:
   * Never edit vectors.json by hand. Re-run this script and commit what it writes.
