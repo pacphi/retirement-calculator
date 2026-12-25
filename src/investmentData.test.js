@@ -37,6 +37,34 @@ describe("INVESTMENT_FUNDS", () => {
   });
 });
 
+describe("INVESTMENT_FUNDS: honest labels (December 2026 audit, claims 6 to 9)", () => {
+  it("calls an S&P 500 fund an S&P 500 fund, not a total-market fund", () => {
+    for (const id of ["voo", "fxaix", "swppx"]) {
+      const f = INVESTMENT_FUNDS.find((x) => x.id === id);
+      expect(f.category).toBe("S&P 500 index");
+      expect(f.indexGroup).toBe("sp500");
+    }
+    expect(INVESTMENT_FUNDS.some((f) => /total market/i.test(f.category))).toBe(false);
+  });
+
+  it("carries no past-return figure, and says what each fund holds and costs", () => {
+    for (const f of INVESTMENT_FUNDS) {
+      expect(f.annualizedReturn, f.id).toBeUndefined();
+      expect(f.returnBasis, f.id).toBeUndefined();
+      expect(f.holds, f.id).toBeTruthy();
+      expect(f.expenseRatio, f.id).toBeGreaterThan(0);
+      expect(f.expenseRatio, f.id).toBeLessThan(0.01);
+    }
+  });
+
+  it("has no single-company stock in the bond group and no private fund", () => {
+    const ids = INVESTMENT_FUNDS.map((f) => f.id);
+    expect(ids).not.toContain("arcc");
+    expect(ids).not.toContain("bxpe");
+    expect(INVESTMENT_FUNDS.filter((f) => f.assetClass === "bond").map((f) => f.id)).toEqual(["bnd"]);
+  });
+});
+
 describe("ALLOCATION_SPLIT", () => {
   it("sums equity + bond to 100 for every risk tier × phase combination", () => {
     for (const tier of ["conservative", "moderate", "aggressive"]) {

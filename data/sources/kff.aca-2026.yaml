@@ -1,0 +1,41 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source and compared it with the registry on the
+# "checked" date. "documented" means the link is recorded but was not re-read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by tools/refresh and by maintainers, and nothing else depends on its wording.
+
+id: kff.aca-2026
+publisher: KFF
+name: What We Know So Far About 2026 ACA Marketplace Enrollment, Premiums, and Deductibles
+kind: web-page
+url: https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: Non-profit publisher; cited by link only.
+attribution: null
+tier: B
+cadence: on-law-change
+release_timing: Article published May 19, 2026. The rule changes only if Congress changes the premium tax credit.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how:
+  Read the article through a stored copy. It says the enhanced premium tax credits expired at the end of 2025 and
+  that people with income above 400% of the poverty line lost eligibility for the credit. This is a secondary
+  source; the statute and IRS guidance were not read.
+prompt: |
+  You are checking one source for the Nest & Next retirement calculator.
+  Source: What We Know So Far About 2026 ACA Marketplace Enrollment, Premiums, and Deductibles (KFF), https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/
+  Find: whether the enhanced premium tax credits are still expired, and the income level (as a percent of the federal poverty level) above which no premium tax credit is available this year. If Congress has changed the rule, say what changed and from which year.
+  Rules:
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+  2. For each value give the sentence or table row it came from, the page address, and today's date.
+  3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+  4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+  5. Say which year each value applies to.
+  Return a table: parameter id | value | effective date | quoted text | page address.

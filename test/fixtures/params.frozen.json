@@ -2,7 +2,7 @@
  "dataVersion": "2026.1",
  "baseYear": 2026,
  "released": "2026-12-25",
- "contentHash": "8395961b5e85",
+ "contentHash": "09814c86d9ac",
  "sources": {
   "army.retired-pay": {
    "publisher": "US Army",
@@ -59,6 +59,17 @@
    "checked": null,
    "attribution": null
   },
+  "hhs-aspe.ltss-2022": {
+   "publisher": "HHS ASPE",
+   "name": "Long-Term Services and Supports for Older Americans: Risks and Financing, 2022",
+   "kind": "file",
+   "url": "https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf",
+   "tier": "C",
+   "cadence": "ad-hoc",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
   "irs.inflation-adjustments": {
    "publisher": "IRS",
    "name": "Tax inflation adjustments (yearly news release and revenue procedure)",
@@ -86,6 +97,17 @@
    "name": "Required minimum distribution FAQs and Publication 590-B",
    "kind": "web-page",
    "url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs",
+   "tier": "B",
+   "cadence": "on-law-change",
+   "status": "verified",
+   "checked": "2026-12-25",
+   "attribution": null
+  },
+  "kff.aca-2026": {
+   "publisher": "KFF",
+   "name": "What We Know So Far About 2026 ACA Marketplace Enrollment, Premiums, and Deductibles",
+   "kind": "web-page",
+   "url": "https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/",
    "tier": "B",
    "cadence": "on-law-change",
    "status": "verified",
@@ -313,7 +335,7 @@
    ]
   },
   "invest.funds": {
-   "label": "Curated example funds",
+   "label": "Example low-cost funds",
    "unit": "list",
    "tier": "C",
    "confidence": "estimate",
@@ -321,10 +343,10 @@
    "cadence": "quarterly",
    "nextExpected": null,
    "reviewBy": "2027-03-31",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": null,
-   "rationale": "Hand-curated examples with a citation on each fund. Past returns are not forecasts.",
-   "notes": null,
+   "rationale": "Hand-picked examples, not a ranking and not advice. Each fund lists what it holds and what it costs. Past returns are left out on purpose because they are not forecasts. coreWeight is our own choice (see notes).",
+   "notes": "Checked on 2026-12-25 against the page in each fund's citation. Two costs had mixed evidence. FXAIX is shown as 0.015% (Morningstar's adjusted figure; other pages round it to 0.01% or 0.02%). VUG is shown as 0.03% (2026 pages); Vanguard's own page still showed 0.04% as of April 2025. VOO, FXAIX and SWPPX all track the S&P 500, so the app shows one and lists the others as the same thing. coreWeight 3 keeps the S&P 500 at the same share of the stock money it had when the three were listed separately. Removed in the December 2026 audit - ARCC (one company's stock, not a bond fund) and BXPE (open only to investors who are both accredited and qualified purchasers; its listed return was the firm's record, not the fund's).",
    "bounds": null,
    "file": "params/investments/funds.yaml",
    "values": [
@@ -337,10 +359,11 @@
        "ticker": "VOO",
        "provider": "Vanguard",
        "vehicle": "ETF",
-       "category": "US Total Market Index",
+       "category": "S&P 500 index",
        "assetClass": "equity",
-       "annualizedReturn": 0.139,
-       "returnBasis": "5-yr annualized (13.92% CAGR), 2026 research pass (InvestSnips)",
+       "holds": "Stocks of about 500 of the largest US companies (the S&P 500 index).",
+       "indexGroup": "sp500",
+       "coreWeight": 3,
        "expenseRatio": 0.0003,
        "feeNote": null,
        "minInvestment": null,
@@ -354,7 +377,7 @@
         "decumulation"
        ],
        "accreditedOnly": false,
-       "citation": "https://investsnips.com/voo-performance/",
+       "citation": "https://investor.vanguard.com/investment-products/etfs/profile/VOO",
        "signupUrl": "https://investor.vanguard.com/investment-products/etfs/profile/voo"
       },
       {
@@ -363,10 +386,11 @@
        "ticker": "FXAIX",
        "provider": "Fidelity",
        "vehicle": "Mutual Fund",
-       "category": "US Total Market Index",
+       "category": "S&P 500 index",
        "assetClass": "equity",
-       "annualizedReturn": 0.135,
-       "returnBasis": "10-yr annualized, highest among S&P 500 index peers (Forbes, 2026)",
+       "holds": "Stocks of about 500 of the largest US companies (the S&P 500 index).",
+       "indexGroup": "sp500",
+       "coreWeight": 3,
        "expenseRatio": 0.00015,
        "feeNote": null,
        "minInvestment": null,
@@ -380,7 +404,7 @@
         "decumulation"
        ],
        "accreditedOnly": false,
-       "citation": "https://www.forbes.com/advisor/investing/best-index-funds/",
+       "citation": "https://www.morningstar.com/funds/xnas/fxaix/quote",
        "signupUrl": "https://www.fidelity.com/mutual-funds/fidelity-fund-portfolios/overview"
       },
       {
@@ -389,10 +413,11 @@
        "ticker": "SWPPX",
        "provider": "Charles Schwab",
        "vehicle": "Mutual Fund",
-       "category": "US Total Market Index",
+       "category": "S&P 500 index",
        "assetClass": "equity",
-       "annualizedReturn": 0.134,
-       "returnBasis": "5-yr annualized (13.4%, grade B), 2026 research pass (AAII)",
+       "holds": "Stocks of about 500 of the largest US companies (the S&P 500 index).",
+       "indexGroup": "sp500",
+       "coreWeight": 3,
        "expenseRatio": 0.0002,
        "feeNote": null,
        "minInvestment": null,
@@ -406,7 +431,7 @@
         "decumulation"
        ],
        "accreditedOnly": false,
-       "citation": "https://www.aaii.com/fund/ticker/SWPPX",
+       "citation": "https://schwabassetmanagement.com/products/SWPPX",
        "signupUrl": "https://www.schwab.com/ira"
       },
       {
@@ -415,10 +440,11 @@
        "ticker": "BND",
        "provider": "Vanguard",
        "vehicle": "ETF",
-       "category": "Bond Index",
+       "category": "US bond index",
        "assetClass": "bond",
-       "annualizedReturn": 0.032,
-       "returnBasis": "5-yr annualized, Vanguard fund page (verify on refresh — bond yields move with rates)",
+       "holds": "A broad mix of US government, company and mortgage bonds rated investment grade.",
+       "indexGroup": null,
+       "coreWeight": 1,
        "expenseRatio": 0.0003,
        "feeNote": null,
        "minInvestment": null,
@@ -432,7 +458,7 @@
         "decumulation"
        ],
        "accreditedOnly": false,
-       "citation": "https://investor.vanguard.com/investment-products/etfs/profile/bnd",
+       "citation": "https://workplace.vanguard.com/investments/product-details/fund/0928",
        "signupUrl": "https://investor.vanguard.com/investment-products/etfs/profile/bnd"
       },
       {
@@ -441,10 +467,11 @@
        "ticker": "VUG",
        "provider": "Vanguard",
        "vehicle": "ETF",
-       "category": "Growth/Tech",
+       "category": "Large US growth stocks",
        "assetClass": "equity",
-       "annualizedReturn": 0.177,
-       "returnBasis": "10-yr annualized, 2026 research pass (PortfoliosLab)",
+       "holds": "Stocks of large US companies that are growing fast (the CRSP US Large Cap Growth index).",
+       "indexGroup": null,
+       "coreWeight": 1,
        "expenseRatio": 0.0003,
        "feeNote": null,
        "minInvestment": null,
@@ -456,7 +483,7 @@
         "accumulation"
        ],
        "accreditedOnly": false,
-       "citation": "https://portfolioslab.com/symbol/VUG",
+       "citation": "https://investor.vanguard.com/etf/profile/portfolio/vug",
        "signupUrl": "https://investor.vanguard.com/investment-products/etfs/profile/vug"
       },
       {
@@ -465,10 +492,11 @@
        "ticker": "QQQ",
        "provider": "Invesco",
        "vehicle": "ETF",
-       "category": "Growth/Tech",
+       "category": "Nasdaq-100 index",
        "assetClass": "equity",
-       "annualizedReturn": 0.219,
-       "returnBasis": "trailing 10-yr annualized total return of 21.9%, 2026 research pass (The Motley Fool)",
+       "holds": "Stocks of 100 of the largest non-financial companies listed on the Nasdaq exchange, mostly technology.",
+       "indexGroup": null,
+       "coreWeight": 1,
        "expenseRatio": 0.0018,
        "feeNote": null,
        "minInvestment": null,
@@ -479,55 +507,8 @@
         "accumulation"
        ],
        "accreditedOnly": false,
-       "citation": "https://www.fool.com/investing/2026/06/05/where-will-qqq-be-in-10-years/",
+       "citation": "https://www.invesco.com/qqq-etf/en/home.html",
        "signupUrl": "https://www.invesco.com/qqq-etf/en/home.html"
-      },
-      {
-       "id": "arcc",
-       "name": "Ares Capital Corporation",
-       "ticker": "ARCC",
-       "provider": "Ares",
-       "vehicle": "BDC (exchange-traded)",
-       "category": "Private Credit (BDC)",
-       "assetClass": "bond",
-       "annualizedReturn": 0.12,
-       "returnBasis": "~10-yr annualized / since 2004 IPO, 2026 research pass (PortfoliosLab; Ares IR)",
-       "expenseRatio": null,
-       "feeNote": "Externally managed BDC — operating/incentive fees disclosed in ARCC's 10-K, not a fund expense ratio.",
-       "minInvestment": null,
-       "riskTiers": [
-        "aggressive"
-       ],
-       "phases": [
-        "accumulation",
-        "decumulation"
-       ],
-       "accreditedOnly": false,
-       "citation": "https://www.arescapitalcorp.com/investor-relations",
-       "signupUrl": "https://www.arescapitalcorp.com"
-      },
-      {
-       "id": "bxpe",
-       "name": "Blackstone Private Equity Strategies",
-       "ticker": "BXPE",
-       "provider": "Blackstone",
-       "vehicle": "Evergreen fund (3(c)(7))",
-       "category": "Private Equity (accredited)",
-       "assetClass": "equity",
-       "annualizedReturn": 0.15,
-       "returnBasis": "Blackstone's PE business IRR since 1987 — firm-level, not this fund specifically (2026 research pass)",
-       "expenseRatio": null,
-       "feeNote": "~1.25% annual management fee plus a 12.5% performance fee above a 5% hurdle (per BXPE prospectus).",
-       "minInvestment": 25000,
-       "riskTiers": [
-        "aggressive"
-       ],
-       "phases": [
-        "accumulation"
-       ],
-       "accreditedOnly": true,
-       "citation": "https://www.sec.gov/Archives/edgar/data/1930054/000119312526106084/d71061d10k1.pdf",
-       "signupUrl": "https://www.blackstone.com/pws/"
       }
      ]
     ]
@@ -4699,6 +4680,186 @@
     [
      "2026-01-01",
      16100
+    ]
+   ]
+  },
+  "us.health.aca.credit_income_limit_fpl": {
+   "label": "Income, as a multiple of the poverty line, above which marketplace health plans get no premium tax credit",
+   "unit": "multiple of the federal poverty line",
+   "tier": "B",
+   "confidence": "law",
+   "indexation": "statute",
+   "cadence": "on-law-change",
+   "nextExpected": null,
+   "reviewBy": "2027-06-30",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "kff.aca-2026",
+    "publisher": "KFF",
+    "title": "What We Know So Far About 2026 ACA Marketplace Enrollment, Premiums, and Deductibles",
+    "url": "https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/"
+   },
+   "rationale": null,
+   "notes": "The larger credits of 2021 to 2025 had no upper income limit. They ended after 2025, so the limit of four times the poverty line applies again from 2026. Checked against a KFF summary, not the statute itself.",
+   "bounds": {
+    "min": 1,
+    "max": 10
+   },
+   "file": "params/us/health-facts.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     4
+    ]
+   ]
+  },
+  "us.health.ltc.avg_lifetime_cost": {
+   "label": "Average lifetime spending on long-term care for a person turning 65, from all payers",
+   "unit": "USD",
+   "tier": "C",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "ad-hoc",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "hhs-aspe.ltss-2022",
+    "publisher": "HHS ASPE",
+    "title": "Long-Term Services and Supports for Older Americans: Risks and Financing, 2022",
+    "url": "https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf"
+   },
+   "rationale": null,
+   "notes": "In 2020 dollars, as published. It is an average over everyone, so people who do need care spend much more.",
+   "bounds": {
+    "min": 0,
+    "max": 1000000
+   },
+   "file": "params/us/health-facts.yaml",
+   "values": [
+    [
+     "2022-08-01",
+     120900
+    ]
+   ]
+  },
+  "us.health.ltc.avg_years_of_need": {
+   "label": "Average number of years long-term care is needed, among everyone turning 65",
+   "unit": "years",
+   "tier": "C",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "ad-hoc",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "hhs-aspe.ltss-2022",
+    "publisher": "HHS ASPE",
+    "title": "Long-Term Services and Supports for Older Americans: Risks and Financing, 2022",
+    "url": "https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf"
+   },
+   "rationale": null,
+   "notes": "An average over everyone, including people who never need care. About 22% need care for more than five years.",
+   "bounds": {
+    "min": 0,
+    "max": 20
+   },
+   "file": "params/us/health-facts.yaml",
+   "values": [
+    [
+     "2022-08-01",
+     3.1
+    ]
+   ]
+  },
+  "us.health.ltc.family_paid_share": {
+   "label": "Share of long-term care costs that families pay themselves",
+   "unit": "share",
+   "tier": "C",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "ad-hoc",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "hhs-aspe.ltss-2022",
+    "publisher": "HHS ASPE",
+    "title": "Long-Term Services and Supports for Older Americans: Risks and Financing, 2022",
+    "url": "https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf"
+   },
+   "rationale": null,
+   "notes": null,
+   "bounds": {
+    "min": 0,
+    "max": 1
+   },
+   "file": "params/us/health-facts.yaml",
+   "values": [
+    [
+     "2022-08-01",
+     0.37
+    ]
+   ]
+  },
+  "us.health.ltc.share_needing_care": {
+   "label": "Share of people turning 65 who will need serious help with daily living at some point",
+   "unit": "share",
+   "tier": "C",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "ad-hoc",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "hhs-aspe.ltss-2022",
+    "publisher": "HHS ASPE",
+    "title": "Long-Term Services and Supports for Older Americans: Risks and Financing, 2022",
+    "url": "https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf"
+   },
+   "rationale": null,
+   "notes": "The brief words it as developing \"a disability serious enough to require\" long-term services and supports.",
+   "bounds": {
+    "min": 0,
+    "max": 1
+   },
+   "file": "params/us/health-facts.yaml",
+   "values": [
+    [
+     "2022-08-01",
+     0.56
+    ]
+   ]
+  },
+  "us.health.ltc.share_using_paid_care": {
+   "label": "Share of people turning 65 who will use paid long-term care at some point",
+   "unit": "share",
+   "tier": "C",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "ad-hoc",
+   "nextExpected": null,
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "hhs-aspe.ltss-2022",
+    "publisher": "HHS ASPE",
+    "title": "Long-Term Services and Supports for Older Americans: Risks and Financing, 2022",
+    "url": "https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf"
+   },
+   "rationale": null,
+   "notes": "Table 2 of the brief gives 45.3%. Its text says 55% will not use any paid care.",
+   "bounds": {
+    "min": 0,
+    "max": 1
+   },
+   "file": "params/us/health-facts.yaml",
+   "values": [
+    [
+     "2022-08-01",
+     0.453
     ]
    ]
   },

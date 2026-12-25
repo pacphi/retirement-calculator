@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  BASE_YEAR, DATA_VERSION, hasParam, isStale, listParamIds, param, paramEntry, paramMeta, realIndexFactor, staleParamIds,
+  BASE_YEAR, DATA_VERSION, TRUST_HELP, TRUST_WORDS, assumptionsList, hasParam, isSoft, isStale, listParamIds, param,
+  paramEntry, paramMeta, provenance, realIndexFactor, requiredAttributions, sourceMeta, sourcesFor, staleParamIds, staleSummary,
 } from "./registry.js";
 
 describe("parameter registry", () => {
@@ -81,5 +82,74 @@ describe("staleness", () => {
     const law = staleParamIds("9999-01-01", { confidence: ["law"] });
     expect(law.length).toBeGreaterThan(0);
     for (const id of law) expect(paramMeta(id).confidence).toBe("law");
+  });
+});
+
+describe("provenance helpers", () => {
+  it("describes a legal number: trust words, source, dates", () => {
+    const p = provenance("us.fed.std_deduction.single");
+    expect(p.trust).toBe("Set by law");
+    expect(p.soft).toBe(false);
+    expect(p.source.publisher).toBe("IRS");
+    expect(p.source.url).toMatch(/^https:\/\/www\.irs\.gov\//);
+    expect(p.source.status).toBe("verified");
+    expect(p.effective).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(p.value).toBe(param("us.fed.std_deduction.single"));
+    expect(p.lastVerified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it("describes a judgment call: marked soft, with its reason", () => {
+    const p = provenance("model.returns.volatility");
+    expect(p.trust).toBe("Our assumption");
+    expect(p.soft).toBe(true);
+    expect(p.rationale).toBeTruthy();
+    expect(p.lastVerified).toBeNull();
+    expect(isSoft("model.returns.volatility")).toBe(true);
+    expect(isSoft("us.fed.std_deduction.single")).toBe(false);
+  });
+
+  it("has plain words for every confidence level in the data", () => {
+    for (const id of listParamIds()) {
+      const { confidence } = paramMeta(id);
+      expect(TRUST_WORDS[confidence], confidence).toBeTruthy();
+      expect(TRUST_HELP[confidence], confidence).toBeTruthy();
+    }
+  });
+
+  it("returns a source record without prompts or key handling", () => {
+    const s = sourceMeta("irs.inflation-adjustments");
+    expect(s.publisher).toBe("IRS");
+    expect(s.prompt).toBeUndefined();
+    expect(s.auth).toBeUndefined();
+    expect(sourceMeta("no.such.source")).toBeNull();
+  });
+
+  it("lists each source once, with the parameters it feeds, skipping unknown ids", () => {
+    const list = sourcesFor(["us.fed.std_deduction.single", "us.fed.std_deduction.married", "us.ss.pia.bend_points", "no.such.id", "model.returns.volatility"]);
+    expect(list.map((s) => s.id)).toEqual(["irs.inflation-adjustments", "ssa.bend-points"]);
+    expect(list[0].params).toEqual(["us.fed.std_deduction.single", "us.fed.std_deduction.married"]);
+    expect(list[0].url).toMatch(/^https:/);
+  });
+
+  it("lists only assumptions, estimates and placeholders, each with a reason", () => {
+    const list = assumptionsList(["us.fed.std_deduction.single", "model.returns.volatility", "model.returns.volatility", "no.such.id"]);
+    expect(list.map((a) => a.id)).toEqual(["model.returns.volatility"]);
+    for (const a of assumptionsList()) {
+      expect(["assumption", "estimate", "placeholder"]).toContain(a.confidence);
+      expect(a.rationale, a.id).toBeTruthy();
+    }
+  });
+
+  it("collects wording that publishers require (none is an empty list, never invented text)", () => {
+    for (const a of requiredAttributions()) expect(a.text).toBeTruthy();
+    expect(requiredAttributions(["us.fed.std_deduction.single"])).toEqual([]);
+  });
+
+  it("counts law and official numbers past their review date", () => {
+    expect(staleSummary("1999-01-01")).toEqual({ count: 0, ids: [], oldestReviewBy: null });
+    const later = staleSummary("9999-01-01");
+    expect(later.count).toBeGreaterThan(0);
+    expect(later.oldestReviewBy).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    for (const id of later.ids) expect(["law", "official"]).toContain(paramMeta(id).confidence);
   });
 });

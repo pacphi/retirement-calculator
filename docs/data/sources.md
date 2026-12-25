@@ -6,7 +6,7 @@ This is the record of every outside page, file and service the project reads. It
 
 Data version **2026.1**, base year **2026**, released 2026-12-25.
 
-23 sources, 0 of them APIs.
+25 sources, 0 of them APIs.
 
 ## At a glance
 
@@ -17,9 +17,11 @@ Data version **2026.1**, base year **2026**, released 2026-12-25.
 | [The Age Factor](https://www.calstrs.com/files/27c793b44/theagefactor.pdf)<br>`calstrs.age-factor` | CalSTRS | file | C | on-law-change | none (read by a person) | documented | — |
 | [Performance of the 60/40 portfolio](https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio)<br>`cfa.60-40` | CFA Institute | web-page | D | ad-hoc | none (read by a person) | documented | — |
 | [Catch-up contributions for high earners (explainer)](https://www.fidelity.com/learning-center/personal-finance/401k-catch-up-contributions-high-earners)<br>`fidelity.catch-up` | Fidelity | web-page | B | yearly | none (read by a person) | documented | — |
+| [Long-Term Services and Supports for Older Americans: Risks and Financing, 2022](https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf)<br>`hhs-aspe.ltss-2022` | HHS ASPE | file | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
 | [Tax inflation adjustments (yearly news release and revenue procedure)](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill)<br>`irs.inflation-adjustments` | IRS | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Retirement plan contribution limits (yearly news release)](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500)<br>`irs.retirement-plan-limits` | IRS | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Required minimum distribution FAQs and Publication 590-B](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs)<br>`irs.rmd` | IRS | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [What We Know So Far About 2026 ACA Marketplace Enrollment, Premiums, and Deductibles](https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/)<br>`kff.aca-2026` | KFF | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Guyton-Klinger guardrails](https://www.kitces.com/blog/guyton-klinger-guardrails-retirement-income-rules-risk-based/)<br>`kitces.guardrails` | Kitces | web-page | D | ad-hoc | none (read by a person) | documented | — |
 | [The retirement spending smile](https://www.kitces.com/blog/estimating-changes-in-retirement-expenditures-and-the-retirement-spending-smile/)<br>`kitces.spending-smile` | Kitces | web-page | D | ad-hoc | none (read by a person) | documented | — |
 | [Tier 6 overview](https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf)<br>`nystrs.tier6` | NYSTRS | file | C | on-law-change | none (read by a person) | documented | — |
@@ -49,9 +51,11 @@ No API is called yet. Every source is read by a person.
 | `calstrs.age-factor` | State agency publication. | — |
 | `cfa.60-40` | Cited by link only. | — |
 | `fidelity.catch-up` | Commercial site; cited by link only. | — |
+| `hhs-aspe.ltss-2022` | US government work; no licence needed. | — |
 | `irs.inflation-adjustments` | US government work; no licence needed. | — |
 | `irs.retirement-plan-limits` | US government work; no licence needed. | — |
 | `irs.rmd` | US government work; no licence needed. | — |
+| `kff.aca-2026` | Non-profit publisher; cited by link only. | — |
 | `kitces.guardrails` | Cited by link only. | — |
 | `kitces.spending-smile` | Cited by link only. | — |
 | `nystrs.tier6` | State agency publication. | — |
@@ -190,6 +194,30 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
+### Long-Term Services and Supports for Older Americans: Risks and Financing, 2022
+
+- Id: `hhs-aspe.ltss-2022` (file `data/sources/hhs-aspe.ltss-2022.yaml`)
+- Publisher: HHS ASPE
+- Address: <https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf>
+- Published: Research brief dated August 2022 (revised). Reissued every few years, on no fixed schedule.
+- Status: **verified**, checked 2026-12-25. Read the brief through a stored copy of the PDF and compared five figures with the registry - 56% need serious help, 45.3% use paid care (Table 2), 3.1 years average need, $120,900 average lifetime spending, 37% paid by families. The tables were not re-read page by page.
+- Feeds 5 parameters: `us.health.ltc.avg_lifetime_cost`, `us.health.ltc.avg_years_of_need`, `us.health.ltc.family_paid_share`, `us.health.ltc.share_needing_care`, `us.health.ltc.share_using_paid_care`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Long-Term Services and Supports for Older Americans: Risks and Financing (HHS ASPE research brief), https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf
+Find: the share of people turning 65 who will need long-term services and supports, the share who will use paid care, the average years of need, the average lifetime spending from all payers (and which year's dollars), and the share families pay out of pocket. Also check whether ASPE has published a newer edition.
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
 ### Tax inflation adjustments (yearly news release and revenue procedure)
 
 - Id: `irs.inflation-adjustments` (file `data/sources/irs.inflation-adjustments.yaml`)
@@ -253,6 +281,30 @@ Review prompt:
 You are checking one source for the Nest & Next retirement calculator.
 Source: Required minimum distribution FAQs and Publication 590-B (IRS), https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs
 Find: the age required withdrawals start, the penalty for a missed withdrawal, and every row of the Uniform Lifetime Table (age and divisor)
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence or table row it came from, the page address, and today's date.
+3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+5. Say which year each value applies to.
+Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### What We Know So Far About 2026 ACA Marketplace Enrollment, Premiums, and Deductibles
+
+- Id: `kff.aca-2026` (file `data/sources/kff.aca-2026.yaml`)
+- Publisher: KFF
+- Address: <https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/>
+- Published: Article published May 19, 2026. The rule changes only if Congress changes the premium tax credit.
+- Status: **verified**, checked 2026-12-25. Read the article through a stored copy. It says the enhanced premium tax credits expired at the end of 2025 and that people with income above 400% of the poverty line lost eligibility for the credit. This is a secondary source; the statute and IRS guidance were not read.
+- Feeds 1 parameter: `us.health.aca.credit_income_limit_fpl`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: What We Know So Far About 2026 ACA Marketplace Enrollment, Premiums, and Deductibles (KFF), https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/
+Find: whether the enhanced premium tax credits are still expired, and the income level (as a percent of the federal poverty level) above which no premium tax credit is available this year. If Congress has changed the rule, say what changed and from which year.
 Rules:
 1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
 2. For each value give the sentence or table row it came from, the page address, and today's date.

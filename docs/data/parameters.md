@@ -6,14 +6,25 @@ Each row is one parameter: what it is, the value in effect for the base year, ho
 
 Data version **2026.1**, base year **2026**, released 2026-12-25.
 
-146 parameters.
+152 parameters.
+
+## Health costs
+
+| Parameter | Value (2026) | In effect from | Tier | Confidence | Moves with | Source | Last verified | Review by |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Income, as a multiple of the poverty line, above which marketplace health plans get no premium tax credit<br>`us.health.aca.credit_income_limit_fpl` | `4` | 2026-01-01 | B | law | statute | [KFF](https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/) | 2026-12-25 | 2027-06-30 |
+| Average lifetime spending on long-term care for a person turning 65, from all payers<br>`us.health.ltc.avg_lifetime_cost` | `120900` | 2022-08-01 | C | official | n/a | [HHS ASPE](https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf) | 2026-12-25 | 2027-12-31 |
+| Average number of years long-term care is needed, among everyone turning 65<br>`us.health.ltc.avg_years_of_need` | `3.1` | 2022-08-01 | C | official | n/a | [HHS ASPE](https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf) | 2026-12-25 | 2027-12-31 |
+| Share of long-term care costs that families pay themselves<br>`us.health.ltc.family_paid_share` | `0.37` | 2022-08-01 | C | official | n/a | [HHS ASPE](https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf) | 2026-12-25 | 2027-12-31 |
+| Share of people turning 65 who will need serious help with daily living at some point<br>`us.health.ltc.share_needing_care` | `0.56` | 2022-08-01 | C | official | n/a | [HHS ASPE](https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf) | 2026-12-25 | 2027-12-31 |
+| Share of people turning 65 who will use paid long-term care at some point<br>`us.health.ltc.share_using_paid_care` | `0.453` | 2022-08-01 | C | official | n/a | [HHS ASPE](https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf) | 2026-12-25 | 2027-12-31 |
 
 ## Investments
 
 | Parameter | Value (2026) | In effect from | Tier | Confidence | Moves with | Source | Last verified | Review by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Target stock and bond mix by risk level and life phase<br>`invest.allocation_split` | table of 3 | 2026-01-01 | D | assumption | n/a | none (see rationale) | not verified | 2027-12-31 |
-| Curated example funds<br>`invest.funds` | list of 8 | 2026-01-01 | C | estimate | n/a | none (see rationale) | not verified | 2027-03-31 |
+| Example low-cost funds<br>`invest.funds` | list of 6 | 2026-01-01 | C | estimate | n/a | none (see rationale) | 2026-12-25 | 2027-03-31 |
 
 ## Model assumptions
 

@@ -1,5 +1,6 @@
 import { Field, NumberInput, Segmented, Select, Section } from "../atoms/index.jsx";
 import { C, inputStyle } from "../theme.js";
+import { hasAccreditedOnlyFunds } from "../../investmentAdvisor.js";
 
 const RISK_OPTIONS = [
   { label: "Conservative", value: "conservative" },
@@ -36,15 +37,17 @@ export function Investments({ s, set, addAccount, removeAccount, setAccount }) {
   return (
     <Section eyebrow="Step two" title="Investments">
       <div style={{ fontSize: 12, color: C.slate, lineHeight: 1.5, marginBottom: 14 }}>
-        Risk tolerance and your account list drive the curated fund recommendations in the
-        report — a separate set for while you're still working and for once you've retired.
+        Risk tolerance and your account list decide which example funds the report shows — one
+        set for while you're still working and one for once you've retired.
       </div>
 
-      <Field label="Risk tolerance" hint="Aggressive unlocks growth/tech funds and, with accreditation, private-market options.">
+      <Field label="Risk tolerance" hint="Aggressive adds funds that hold fast-growing and technology companies. They can rise and fall more.">
         <Segmented aria-label="Risk tolerance" value={s.riskTolerance} onChange={set("riskTolerance")} options={RISK_OPTIONS} />
       </Field>
 
-      {s.riskTolerance === "aggressive" && (
+      {/* Shown only when the fund list has a fund limited to accredited investors for this
+          risk level. The current list has none, so this stays hidden. */}
+      {hasAccreditedOnlyFunds(s.riskTolerance) && (
         <label style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16, fontSize: 12.5, color: C.slate, cursor: "pointer" }}>
           <input
             type="checkbox"
@@ -107,8 +110,8 @@ export function Investments({ s, set, addAccount, removeAccount, setAccount }) {
       </button>
 
       <p style={{ fontSize: 11, color: C.mut, lineHeight: 1.5, margin: "14px 0 0" }}>
-        Educational only — not financial advice. Return figures are historical and cited in the
-        report; past performance does not guarantee future results.
+        Educational only — not financial advice. The report shows what each example fund holds
+        and what it costs. It does not show past returns, because they do not predict the future.
       </p>
     </Section>
   );

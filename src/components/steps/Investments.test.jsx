@@ -25,9 +25,9 @@ describe("Investments step", () => {
     expect(screen.queryByLabelText(/accredited investor/i)).not.toBeInTheDocument();
   });
 
-  it("shows the accreditation checkbox when risk tolerance is aggressive", () => {
+  it("does not ask about accreditation at aggressive risk either: no fund on the list needs it", () => {
     setup({ riskTolerance: "aggressive" });
-    expect(screen.getByLabelText(/accredited investor/i)).toBeInTheDocument();
+    expect(screen.queryByLabelText(/accredited investor/i)).not.toBeInTheDocument();
   });
 
   it("renders an existing account's fields", () => {

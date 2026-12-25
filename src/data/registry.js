@@ -99,3 +99,136 @@ export function staleParamIds(today, { confidence } = {}) {
     return Boolean(rec.reviewBy) && today > rec.reviewBy;
   });
 }
+
+// ---------------------------------------------------------------------------------------
+// Provenance helpers (what the app shows a user about where a number comes from).
+// ---------------------------------------------------------------------------------------
+
+/** Plain words for how far to trust a number, written for a general reader. */
+export const TRUST_WORDS = {
+  law: "Set by law",
+  official: "Official figure",
+  "plan-rule": "Plan rule",
+  estimate: "Estimate",
+  assumption: "Our assumption",
+  placeholder: "Placeholder",
+};
+
+/** One short sentence explaining each trust level. */
+export const TRUST_HELP = {
+  law: "A law or regulation sets this number.",
+  official: "A government body measured or projected this number.",
+  "plan-rule": "This comes from the pension plan's own published rules.",
+  estimate: "This is an approximation, not an exact rule.",
+  assumption: "This is a choice this tool makes. It is not a fact.",
+  placeholder: "No source was found yet. This number is a stand-in.",
+};
+
+const SOFT = ["estimate", "assumption", "placeholder"];
+
+/** True when a parameter is a judgment call rather than a sourced rule. */
+export const isSoft = (id) => SOFT.includes(record(id).confidence);
+
+/** A source record as the app may show it (no prompts or keys are in the bundle). */
+export function sourceMeta(sourceId) {
+  const s = registry.sources?.[sourceId];
+  return s ? { id: sourceId, ...s } : null;
+}
+
+/**
+ * Everything the app shows about one parameter: what it is, the value in effect, how far
+ * to trust it, who published it, and when it was last checked.
+ */
+export function provenance(id, year = BASE_YEAR) {
+  const meta = paramMeta(id);
+  const { effective, value } = paramEntry(id, year);
+  const src = meta.source ? sourceMeta(meta.source.id) : null;
+  return {
+    id,
+    label: meta.label,
+    unit: meta.unit,
+    value,
+    effective,
+    tier: meta.tier,
+    confidence: meta.confidence,
+    trust: TRUST_WORDS[meta.confidence] ?? meta.confidence,
+    trustHelp: TRUST_HELP[meta.confidence] ?? "",
+    soft: SOFT.includes(meta.confidence),
+    source: meta.source
+      ? { ...meta.source, status: src?.status ?? null, checked: src?.checked ?? null, attribution: src?.attribution ?? null }
+      : null,
+    rationale: meta.rationale,
+    notes: meta.notes,
+    lastVerified: meta.lastVerified,
+    reviewBy: meta.reviewBy,
+  };
+}
+
+/**
+ * The distinct sources behind a list of parameter ids, in first-use order.
+ * Unknown ids are skipped so a caller can pass ids another data release may not have.
+ * @returns {Array<{id, publisher, name, url, status, checked, attribution, params: string[]}>}
+ */
+export function sourcesFor(ids) {
+  const out = new Map();
+  for (const id of ids) {
+    if (!hasParam(id)) continue;
+    const src = registry.params[id].source;
+    if (!src) continue;
+    if (!out.has(src.id)) {
+      const s = sourceMeta(src.id);
+      out.set(src.id, {
+        id: src.id,
+        publisher: s?.publisher ?? src.publisher,
+        name: s?.name ?? src.title,
+        url: s?.url ?? src.url,
+        status: s?.status ?? null,
+        checked: s?.checked ?? null,
+        attribution: s?.attribution ?? null,
+        params: [],
+      });
+    }
+    out.get(src.id).params.push(id);
+  }
+  return [...out.values()];
+}
+
+/** Attribution wording that publishers require, for the sources behind `ids` (default: all). */
+export function requiredAttributions(ids = listParamIds()) {
+  return sourcesFor(ids).filter((s) => s.attribution).map((s) => ({ id: s.id, publisher: s.publisher, text: s.attribution }));
+}
+
+/**
+ * The judgment calls among `ids` (default: every parameter): assumptions, estimates and
+ * placeholders, each with the reason it has the value it has.
+ */
+export function assumptionsList(ids = listParamIds()) {
+  const seen = new Set();
+  const out = [];
+  for (const id of ids) {
+    if (seen.has(id) || !hasParam(id)) continue;
+    seen.add(id);
+    const rec = registry.params[id];
+    if (!SOFT.includes(rec.confidence)) continue;
+    out.push({
+      id,
+      label: rec.label,
+      confidence: rec.confidence,
+      trust: TRUST_WORDS[rec.confidence],
+      rationale: rec.rationale,
+      notes: rec.notes,
+      reviewBy: rec.reviewBy,
+    });
+  }
+  return out;
+}
+
+/**
+ * How many law or official numbers are past their review-by date on `today`.
+ * @returns {{ count: number, ids: string[], oldestReviewBy: string|null }}
+ */
+export function staleSummary(today, { confidence = ["law", "official"] } = {}) {
+  const ids = staleParamIds(today, { confidence });
+  const dates = ids.map((id) => registry.params[id].reviewBy).sort();
+  return { count: ids.length, ids, oldestReviewBy: dates[0] ?? null };
+}

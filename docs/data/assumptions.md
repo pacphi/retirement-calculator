@@ -6,7 +6,7 @@ These numbers are not facts. An **assumption** is a choice this project made. An
 
 Data version **2026.1**, base year **2026**, released 2026-12-25.
 
-15 assumptions, 67 estimates, 0 placeholders, out of 146 parameters.
+15 assumptions, 67 estimates, 0 placeholders, out of 152 parameters.
 
 ## Assumptions: choices this project made
 
@@ -32,7 +32,7 @@ Data version **2026.1**, base year **2026**, released 2026-12-25.
 
 | Parameter | Value (2026) | Why this value | Cited reference | Review by |
 | --- | --- | --- | --- | --- |
-| Curated example funds<br>`invest.funds` | list of 8 | Hand-curated examples with a citation on each fund. Past returns are not forecasts. | none | 2027-03-31 |
+| Example low-cost funds<br>`invest.funds` | list of 6 | Hand-picked examples, not a ranking and not advice. Each fund lists what it holds and what it costs. Past returns are left out on purpose because they are not forecasts. coreWeight is our own choice (see notes). | none | 2027-03-31 |
 | Australia: cost of living, health and long-term care<br>`place.australia.profile` | table of 11 | Planning-grade basket for a couple. Sources are listed in docs/sources.md (sections 11 to 13, 17 and 23); basket vintage 2026. | none | 2027-06-30 |
 | Australia: tax a US citizen pays as a resident, net of treaty and foreign tax credit<br>`place.australia.residence_tax` | table of 9 | One effective added rate stands in for the residence country's tax after treaty relief and the US foreign tax credit. It is an estimate, not a treaty article. | [US Treasury](https://home.treasury.gov/policy-issues/tax-policy/international-tax) | 2027-06-30 |
 | Austria: cost of living, health and long-term care<br>`place.austria.profile` | table of 10 | Planning-grade basket for a couple. Sources are listed in docs/sources.md (sections 11 to 13, 17 and 23); basket vintage not recorded. | none | 2027-01-31 |
