@@ -123,6 +123,7 @@ const taxForYear = (i, aA, aB, wages, pens, rent, ss, grossWithdrawal, statusOve
       grossWithdrawal,
       tradFrac,
       year,
+      inflation: i.inflation,
       stateRate: 0,
     });
     // Thread the deferred-withdrawal share into the residence base so income-type
@@ -149,6 +150,7 @@ const taxForYear = (i, aA, aB, wages, pens, rent, ss, grossWithdrawal, statusOve
     grossWithdrawal,
     tradFrac,
     year,
+    inflation: i.inflation,
     stateRate: flatStateRate ?? i.taxRate,
   }).tax;
 };
@@ -521,6 +523,7 @@ export function simulate(i, ssOpt) {
             grossWithdrawal: rmdGrossWithdrawal,
             tradFrac: 1,
             year: cal,
+            inflation: i.inflation,
             stateRate: 0,
           });
           const rmdResidenceTax = residenceTaxForYear(yearProfile, {
@@ -545,6 +548,7 @@ export function simulate(i, ssOpt) {
             grossWithdrawal: rmdGrossWithdrawal,
             tradFrac: 1,
             year: cal,
+            inflation: i.inflation,
             stateRate: rmdStateRate,
           }).tax;
         }
@@ -704,25 +708,25 @@ export function steadyState(i, sim) {
     ? composeTyped(
         calculateFederalTaxYear({
           status: yearStatus, ageA, ageB, pension, rental: rentInc, socialSecurity: ssHouse,
-          grossWithdrawal: wd, tradFrac: wdTradFrac, year: row.cal, stateRate: 0,
+          grossWithdrawal: wd, tradFrac: wdTradFrac, year: row.cal, inflation: i.inflation, stateRate: 0,
         }),
         wd * wdTradFrac,
       )
     : calculateFederalTaxYear({
         status: yearStatus, ageA, ageB, pension, rental: rentInc, socialSecurity: ssHouse,
-        grossWithdrawal: wd, tradFrac: wdTradFrac, year: row.cal, stateRate: i.taxRate,
+        grossWithdrawal: wd, tradFrac: wdTradFrac, year: row.cal, inflation: i.inflation, stateRate: i.taxRate,
       });
   const guaranteedTaxDetails = retireProf
     ? composeTyped(
         calculateFederalTaxYear({
           status: yearStatus, ageA, ageB, pension, rental: 0, socialSecurity: ssHouse,
-          grossWithdrawal: 0, tradFrac: i.tradFrac, year: row.cal, stateRate: 0,
+          grossWithdrawal: 0, tradFrac: i.tradFrac, year: row.cal, inflation: i.inflation, stateRate: 0,
         }),
         0, // no withdrawal in the guaranteed-only base
       )
     : calculateFederalTaxYear({
         status: yearStatus, ageA, ageB, pension, rental: 0, socialSecurity: ssHouse,
-        grossWithdrawal: 0, tradFrac: i.tradFrac, year: row.cal, stateRate: i.taxRate,
+        grossWithdrawal: 0, tradFrac: i.tradFrac, year: row.cal, inflation: i.inflation, stateRate: i.taxRate,
       });
   const targetNeed = row.need; // sourced from the simulated row so events/healthcare flow through
   const net = gross - taxDetails.tax;
