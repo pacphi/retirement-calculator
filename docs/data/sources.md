@@ -6,7 +6,7 @@ This is the record of every outside page, file and service the project reads. It
 
 Data version **2026.3**, base year **2026**, released 2026-12-25.
 
-65 sources, 10 of them APIs.
+87 sources, 14 of them APIs.
 
 ## At a glance
 
@@ -16,6 +16,7 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | [Which states tax Social Security benefits](https://www.aarp.org/social-security/faq/which-states-do-not-tax-benefits/)<br>`aarp.state-social-security-tax` | AARP | web-page | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Retired pay benefit fact sheet](https://myarmybenefits.us.army.mil/Benefit-Library/Federal-Benefits/Retired-Pay?serv=122)<br>`army.retired-pay` | US Army | web-page | C | on-law-change | none (read by a person) | documented | — |
 | [Regional Price Parities by state and metro area](https://bea.gov/products/regional-price-parities-state-and-metro-area)<br>`bea.regional-price-parities` | U.S. Bureau of Economic Analysis | api | A | yearly | none (read by a person) | verified | 2026-12-25 |
+| [Average price data (food, utilities, motor fuel)](https://www.bls.gov/cpi/factsheets/average-prices.htm)<br>`bls.average-prices` | U.S. Bureau of Labor Statistics | web-page | A | monthly | none (read by a person) | verified | 2026-12-25 |
 | [BLS Public Data API (consumer price indexes)](https://www.bls.gov/developers/api_faqs.htm)<br>`bls.public-data-api` | U.S. Bureau of Labor Statistics | api | A | monthly | none (read by a person) | verified | 2026-12-25 |
 | [Benefit factor charts](https://www.calpers.ca.gov/members/retirement-benefits/benefit-factor-charts)<br>`calpers.benefit-factors` | CalPERS | web-page | C | on-law-change | none (read by a person) | documented | — |
 | [Cost-of-living adjustment (COLA)](https://calpers.ca.gov/retirees/cost-of-living/cola)<br>`calpers.cola` | CalPERS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
@@ -27,8 +28,14 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | [Marketplace API (HealthCare.gov plans and premium estimates)](https://developer.cms.gov/marketplace-api/)<br>`cms.marketplace-api` | Centers for Medicare & Medicaid Services | api | A | yearly | none (read by a person) | verified | 2026-12-25 |
 | [National Health Expenditure projections](https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/projected)<br>`cms.nhe-projections` | Centers for Medicare & Medicaid Services, Office of the Actuary | file | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Medicare Parts A and B premiums and deductibles (yearly fact sheet)](https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles)<br>`cms.part-b-premium` | Centers for Medicare & Medicaid Services | web-page | B | yearly | none (read by a person) | documented | — |
+| [Overseas cost-of-living allowance index by location](https://www.travel.dod.mil/Allowances/Overseas-Cost-of-Living-Allowance/Overseas-COLA-Tables/)<br>`dod.overseas-cola` | U.S. Department of Defense, Defense Travel Management Office | web-page | C | monthly | none (read by a person) | verified | 2026-12-25 |
 | [Military retired pay and COLA](https://militarypay.defense.gov/Pay/Retirement/calc)<br>`dod.retired-pay-cola` | US Department of Defense | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [EIU Worldwide Cost of Living (commercial)](https://www.eiu.com)<br>`eiu.worldwide-cost-of-living` | Economist Intelligence Unit | web-page | C | yearly | none (read by a person) | documented | — |
+| [Correction coefficients for EU staff by city (datasets prc_colc_tot and prc_colc_ext, Brussels = 100)](https://ec.europa.eu/eurostat/web/civil-servants-remuneration/correction-coefficients)<br>`eurostat.duty-station-correction-coefficients` | Eurostat | api | B | twice-yearly | none (read by a person) | verified | 2026-12-25 |
+| [Correction coefficients for pensioners by country (dataset prc_colc_nat, Belgium = 100)](https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_nat_esms.htm)<br>`eurostat.pensioner-correction-coefficients` | Eurostat | api | A | twice-yearly | `tools/refresh/jobs/eurostat-pensioner-coefficients.mjs` (fixture-tested) | verified | 2026-12-25 |
 | [Price level indices (dataset prc_ppp_ind)](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data)<br>`eurostat.price-level-indices` | Eurostat | api | A | twice-yearly | `tools/refresh/jobs/eurostat-price-levels.mjs` (fixture-tested) | verified | 2026-12-25 |
+| [Price level indices by spending category (dataset prc_ppp_ind_1, COICOP 2018)](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data)<br>`eurostat.price-level-indices-2018` | Eurostat | api | A | twice-yearly | none (read by a person) | verified | 2026-12-25 |
+| [Expatistan cost of living (crowd-sourced)](https://www.expatistan.com/api)<br>`expatistan.cost-of-living` | Expatistan | web-page | C | ad-hoc | none (read by a person) | documented | — |
 | [Catch-up contributions for high earners (explainer)](https://www.fidelity.com/learning-center/personal-finance/401k-catch-up-contributions-high-earners)<br>`fidelity.catch-up` | Fidelity | web-page | B | yearly | none (read by a person) | documented | — |
 | [10-year inflation-indexed Treasury yield (series DFII10)](https://fred.stlouisfed.org/graph/?id=DFII10)<br>`fred.dfii10` | Federal Reserve Bank of St. Louis (FRED); data from the Federal Reserve Board | api | A | daily | none (read by a person) | verified | 2026-12-25 |
 | [Long-Term Services and Supports for Older Americans: Risks and Financing, 2022](https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf)<br>`hhs-aspe.ltss-2022` | HHS ASPE | file | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
@@ -38,16 +45,23 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | [Tax inflation adjustments (yearly news release and revenue procedure)](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill)<br>`irs.inflation-adjustments` | IRS | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Retirement plan contribution limits (yearly news release)](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500)<br>`irs.retirement-plan-limits` | IRS | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Required minimum distribution FAQs and Publication 590-B](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs)<br>`irs.rmd` | IRS | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [Regional Difference Index of Consumer Prices (all Japan = 100)](https://www.stat.go.jp/english/data/kouri/kouzou/pdf/note_e_2025.pdf)<br>`japan.regional-difference-index` | Statistics Bureau of Japan | web-page | B | yearly | none (read by a person) | documented | — |
 | [What We Know So Far About 2026 ACA Marketplace Enrollment, Premiums, and Deductibles](https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/)<br>`kff.aca-2026` | KFF | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Guyton-Klinger guardrails](https://www.kitces.com/blog/guyton-klinger-guardrails-retirement-income-rules-risk-based/)<br>`kitces.guardrails` | Kitces | web-page | D | ad-hoc | none (read by a person) | documented | — |
 | [The retirement spending smile](https://www.kitces.com/blog/estimating-changes-in-retirement-expenditures-and-the-retirement-spending-smile/)<br>`kitces.spending-smile` | Kitces | web-page | D | ad-hoc | none (read by a person) | documented | — |
+| [Cost of living by city (crowd-sourced and modelled)](https://livingcost.org/about)<br>`livingcost.org` | LivingCost.org | web-page | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
+| [Mercer Cost of Living survey (commercial)](https://www.mercer.com/insights/total-rewards/talent-mobility-insights/cost-of-living/)<br>`mercer.cost-of-living` | Mercer | web-page | C | yearly | none (read by a person) | documented | — |
 | [The State of Retirement Income (yearly research on starting withdrawal rates)](https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026)<br>`morningstar.state-of-retirement-income` | Morningstar | web-page | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Individual income tax: general information](https://www.dor.ms.gov/general-information)<br>`ms-dor.general-information` | Mississippi Department of Revenue | web-page | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Internet TAXSIM](https://taxsim.nber.org/taxsim35)<br>`nber.taxsim` | National Bureau of Economic Research | manual | B | ad-hoc | none (read by a person) | documented | — |
 | [Cost of living data (licence terms)](https://www.numbeo.com/premium/commercial-license)<br>`numbeo.cost-of-living` | Numbeo | web-page | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
+| [Numbeo terms of use, Data API and academic licence](https://www.numbeo.com/common/terms_of_use.jsp)<br>`numbeo.data-api` | Numbeo | web-page | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
 | [Cost-of-living adjustment](https://nystrs.org/Retirees/Cost-of-Living-Adjustment)<br>`nystrs.cola` | NYSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Tier 6 overview](https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf)<br>`nystrs.tier6` | NYSTRS | file | C | on-law-change | none (read by a person) | documented | — |
 | [Tier 6 early-retirement reduction and the 2026 law change](https://www.nystrs.org/about-us/press-room/news/new-law-impacts-tier-6-members/)<br>`nystrs.tier6-early-retirement` | NYSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [OECD Health Statistics (health spending and long-term care)](https://www.oecd.org/en/data/datasets/oecd-health-statistics.html)<br>`oecd.health-statistics` | OECD | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
+| [Price level indices and monthly comparative price levels](https://www.oecd.org/en/data/indicators/price-level-indices.html)<br>`oecd.price-level-indices` | OECD | web-page | A | monthly | none (read by a person) | verified | 2026-12-25 |
+| [Relative regional consumer price levels (UK = 100)](https://www.ons.gov.uk/economy/inflationandpriceindices/articles/relativeregionalconsumerpricelevelsuk/2016)<br>`ons.regional-price-levels` | UK Office for National Statistics | web-page | C | ad-hoc | none (read by a person) | documented | — |
 | [FERS computation and eligibility](https://www.opm.gov/retirement-center/fers-information/computation/)<br>`opm.fers` | OPM | web-page | C | on-law-change | none (read by a person) | documented | — |
 | [How the cost-of-living adjustment is determined](https://opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined)<br>`opm.fers-cola` | OPM | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [PolicyEngine US (open-source tax and benefit model)](https://pypi.org/project/policyengine-us/)<br>`policyengine.us` | PolicyEngine | manual | B | ad-hoc | none (read by a person) | documented | — |
@@ -64,6 +78,8 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | [Retirement Benefits booklet](https://www.ssa.gov/pubs/EN-05-10035.pdf)<br>`ssa.retirement-age` | SSA | web-page | B | on-law-change | none (read by a person) | documented | — |
 | [Social Security Trustees report (summary of the annual reports)](https://www.ssa.gov/oact/TRSUM/)<br>`ssa.trustees-report` | SSA | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Contribution and benefit base](https://www.ssa.gov/oact/cola/cbb.html)<br>`ssa.wage-base` | SSA | web-page | B | yearly | none (read by a person) | documented | — |
+| [Foreign per diem rates by location (DSSR 925)](https://allowances.state.gov/web920/per_diem.asp)<br>`state.foreign-per-diem` | U.S. Department of State, Office of Allowances | file | C | monthly | none (read by a person) | verified | 2026-12-25 |
+| [Post (cost-of-living) allowance and living quarters allowance by post](https://allowances.state.gov/web920/cola.asp)<br>`state.post-allowance` | U.S. Department of State, Office of Allowances | web-page | B | monthly | none (read by a person) | verified | 2026-12-25 |
 | [Why there is no repeating COLA (newsroom update, 2024)](https://strsoh.org/newsroom/2024/strs-ohio-update-from-acting-executive-director-lynn-hoover-4.html)<br>`strs-ohio.cola` | STRS Ohio | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Eligibility requirements](https://www.strsoh.org/during-your-career/eligibility-requirements.html)<br>`strs-ohio.eligibility` | STRS Ohio | web-page | C | on-law-change | none (read by a person) | documented | — |
 | [Social Security and your pension](https://strsoh.org/resources/newsroom/2024/social-security-and-your-pension.html)<br>`strs-ohio.social-security` | STRS Ohio | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
@@ -75,8 +91,14 @@ Data version **2026.3**, base year **2026**, released 2026-12-25.
 | [Retirement eligibility requirements](https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements)<br>`tx-trs.eligibility` | Texas TRS | web-page | C | on-law-change | none (read by a person) | documented | — |
 | [New hire information (Social Security participation)](https://www.trs.texas.gov/learning-resources/life-and-job-changes/job-changes/new-hire)<br>`tx-trs.social-security` | Texas TRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Global Investment Returns Yearbook, summary edition](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf)<br>`ubs.global-investment-returns-yearbook` | UBS (Dimson, Marsh and Staunton) | file | C | yearly | none (read by a person) | verified | 2026-12-25 |
+| [Retail price indices by duty station (New York = 100)](https://icsc.un.org/Home/DataRPI)<br>`un.icsc-retail-price-indices` | United Nations International Civil Service Commission (ICSC) | web-page | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
 | [Administrative factors (early-retirement and survivor option tables)](https://www.drs.wa.gov/sitemap/adminfactors/)<br>`wa-drs.admin-factors` | Washington DRS | file | C | yearly | none (read by a person) | documented | 2026-07-09 |
 | [Cost-of-living adjustments (COLA)](https://www.drs.wa.gov/life/retired/cola/)<br>`wa-drs.cola` | Washington DRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [WhereNext open data (compiled country cost-of-living datasets)](https://getwherenext.com/data)<br>`wherenext.open-data` | WhereNext | file | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
+| [Global Health Expenditure Database](https://apps.who.int/nha/database)<br>`who.global-health-expenditure` | World Health Organization | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
+| [International Comparison Program (benchmark price surveys)](https://www.worldbank.org/en/programs/icp/data)<br>`worldbank.icp` | World Bank | web-page | B | ad-hoc | none (read by a person) | documented | — |
+| [Price level index for household spending (World Development Indicators, PA.NUS.PRVT.PLI)](https://data.worldbank.org/indicator/PA.NUS.PRVT.PLI)<br>`worldbank.price-level-index` | World Bank | api | A | yearly | `tools/refresh/jobs/worldbank-price-levels.mjs` (fixture-tested) | verified | 2026-12-25 |
+| [Zillow Observed Rent Index and other housing research data](https://www.zillow.com/research/data/)<br>`zillow.research-data` | Zillow | file | C | monthly | none (read by a person) | verified | 2026-12-25 |
 
 ## APIs and keys
 
@@ -87,13 +109,17 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | Regional Price Parities by state and metro area<br>`bea.regional-price-parities` | `https://apps.bea.gov/api/data` | [docs](https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf) | `BEA_API_KEY` | — | 100 requests a minute, 100 MB of data a minute, and 30 errors a minute. Going over returns HTTP 429 with a RETRY-AFTER header; the timeout is currently one minute. | no job |
 | BLS Public Data API (consumer price indexes)<br>`bls.public-data-api` | `https://api.bls.gov/publicAPI/v2/timeseries/data/` | [docs](https://www.bls.gov/developers/api_signature_v2.htm) | `BLS_API_KEY` | At least once a year (the FAQ says registration must be renewed yearly). | Version 2 (registered): 500 queries a day, 50 series per query, 20 years per query. Version 1 (unregistered): 25 queries a day, 25 series per query, 10 years per query. | no job |
 | Marketplace API (HealthCare.gov plans and premium estimates)<br>`cms.marketplace-api` | `https://marketplace.api.healthcare.gov/api/v1` | [docs](https://developer.cms.gov/marketplace-api/api-spec) | `CMS_MARKETPLACE_API_KEY` | Keys expire every 60 days. CMS emails a new key automatically when one expires. | Keys are rate limited and the limit is passed in the response headers. No number is given. | no job |
+| Correction coefficients for EU staff by city (datasets prc_colc_tot and prc_colc_ext, Brussels = 100)<br>`eurostat.duty-station-correction-coefficients` | `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_ext` | [docs](https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_ext_esms.htm) | none needed | — | None stated on the pages read. | no job |
+| Correction coefficients for pensioners by country (dataset prc_colc_nat, Belgium = 100)<br>`eurostat.pensioner-correction-coefficients` | `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_nat` | [docs](https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api) | none needed | — | None stated on the pages read. | fixture-tested |
 | Price level indices (dataset prc_ppp_ind)<br>`eurostat.price-level-indices` | `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind` | [docs](https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api) | none needed | — | None stated on the pages read. | fixture-tested |
+| Price level indices by spending category (dataset prc_ppp_ind_1, COICOP 2018)<br>`eurostat.price-level-indices-2018` | `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1` | [docs](https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api) | none needed | — | None stated on the pages read. | no job |
 | 10-year inflation-indexed Treasury yield (series DFII10)<br>`fred.dfii10` | `https://api.stlouisfed.org/fred/series/observations` | [docs](https://fred.stlouisfed.org/docs/api/fred/series_observations.html) | `FRED_API_KEY` | — | No number given. The API terms say the bank may impose or adjust limits. | no job |
 | Poverty Guidelines API<br>`hhs.poverty-guidelines-api` | `https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/api/` | [docs](https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api) | none needed | — | None stated on the page. | no job |
 | Fair Market Rents<br>`hud.fair-market-rents` | `https://www.huduser.gov/hudapi/public/fmr` | [docs](https://www.huduser.gov/portal/node/8148) | `HUD_API_TOKEN` | — | The terms of service say the limit is 60 queries a minute. | no job |
 | Public Plans Database API<br>`ppd.public-plans-data` | `https://publicplansdata.org/api/` | [docs](https://publicplansdata.org/public-plans-database/api/) | none needed | — | None stated on the page. | no job |
 | Average Interest Rates on U.S. Treasury Securities (Fiscal Data API)<br>`treasury.fiscal-data-avg-interest-rates` | `https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates` | [docs](https://fiscaldata.treasury.gov/api-documentation/) | none needed | — | No number given. The documentation lists HTTP 429 for rate limiting. | no job |
 | Treasury Reporting Rates of Exchange (Fiscal Data API)<br>`treasury.fiscal-data-fx` | `https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange` | [docs](https://fiscaldata.treasury.gov/api-documentation/) | none needed | — | No number given. The documentation lists HTTP 429 for rate limiting. | fixture-tested |
+| Price level index for household spending (World Development Indicators, PA.NUS.PRVT.PLI)<br>`worldbank.price-level-index` | `https://api.worldbank.org/v2` | [docs](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation) | none needed | — | No rate limit is stated. The call-structure page says: at most 60 indicators per call, 1,500 characters between two slashes, 4,000 characters in the whole address. | fixture-tested |
 
 ## Terms and required wording
 
@@ -103,6 +129,7 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | `aarp.state-social-security-tax` | Commercial site; cited by link only. | — |
 | `army.retired-pay` | US government work; no licence needed. | — |
 | `bea.regional-price-parities` | Users agree to BEA's published terms of service when registering. The terms text was not read. | — |
+| `bls.average-prices` | US government work; BLS data is in the public domain per the terms already recorded under bls.public-data-api (that page was not re-read here). | — |
 | `bls.public-data-api` | Not stated on the FAQ page. It links to a Terms of Service page that was not read. | — |
 | `calpers.benefit-factors` | State agency publication. | — |
 | `calpers.cola` | State agency publication. | — |
@@ -114,8 +141,14 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | `cms.marketplace-api` | The API is designed for live access by front-end applications. It is not designed to be scraped or used to extract the whole data set. | — |
 | `cms.nhe-projections` | US government work; no licence stated or needed on the pages read. | — |
 | `cms.part-b-premium` | US government work; no licence stated or needed on the pages read. | — |
+| `dod.overseas-cola` | US government work; no licence statement was found on the page read. | — |
 | `dod.retired-pay-cola` | US government work; no licence needed. | — |
+| `eiu.worldwide-cost-of-living` | Commercial subscription product (per an EIU report seen in search results). Terms not read. | — |
+| `eurostat.duty-station-correction-coefficients` | Eurostat's copyright notice says re-use is authorised provided the source is acknowledged, with an exception: data for countries outside the EU, EFTA and candidate countries 'may not be reused for commercial purposes, but non-commercial reuse is possible without restriction'. Whether that exception applies to the extra-EU coefficients was not stated on the pages read. | Source: [DOI number of the Eurostat dataset], [access date] |
+| `eurostat.pensioner-correction-coefficients` | Eurostat's copyright notice says re-use of its statistical data 'for commercial or non-commercial purposes is authorised provided the source is acknowledged'. | Source: https://doi.org/10.2908/PRC_COLC_NAT, [access date] |
 | `eurostat.price-level-indices` | Not stated on the pages read. Eurostat links to a separate copyright and re-use notice that was not read. | — |
+| `eurostat.price-level-indices-2018` | Eurostat's copyright notice says re-use of its statistical data 'for commercial or non-commercial purposes is authorised provided the source is acknowledged'. It lists exceptions, including data for countries outside the EU, EFTA and candidate countries, which may be reused for non-commercial purposes only. | Source: [DOI number of the Eurostat dataset], [access date] |
+| `expatistan.cost-of-living` | Not read: the site could not be opened. | — |
 | `fidelity.catch-up` | Commercial site; cited by link only. | — |
 | `fred.dfii10` | FRED API Terms of Use (https://fred.stlouisfed.org/docs/api/terms_of_use.html). For third-party series, anything beyond personal use needs the data owner's permission. The series page asks for a citation to the Board of Governors, retrieved from FRED. | This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. |
 | `hhs-aspe.ltss-2022` | US government work; no licence needed. | — |
@@ -125,16 +158,23 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | `irs.inflation-adjustments` | US government work; no licence needed. | — |
 | `irs.retirement-plan-limits` | US government work; no licence needed. | — |
 | `irs.rmd` | US government work; no licence needed. | — |
+| `japan.regional-difference-index` | Not read. | — |
 | `kff.aca-2026` | Non-profit publisher; cited by link only. | — |
 | `kitces.guardrails` | Cited by link only. | — |
 | `kitces.spending-smile` | Cited by link only. | — |
+| `livingcost.org` | No licence or reuse terms are stated on the page read; only a general 'as is' disclaimer. | — |
+| `mercer.cost-of-living` | Commercial product. Mercer's shop pages, as shown in search results, sell the data as tables or subscriptions; the free pages show a ranking only. | — |
 | `morningstar.state-of-retirement-income` | Commercial research; cited by link only. Do not copy its tables. | — |
 | `ms-dor.general-information` | State agency publication. | — |
 | `nber.taxsim` | Not read. Older TAXSIM pages ask that the paper and address be cited when results are published. | — |
 | `numbeo.cost-of-living` | Free for personal, academic and journalistic use with appropriate credit. The page says commercial use, including internal business applications, requires a paid subscription. Plans shown on 2026-12-25: 3,000 USD a year (single user) and 6,400 USD a year (multiple users), before VAT. The data API is a separate subscription. | — |
+| `numbeo.data-api` | Terms of use: 'Use of Numbeo data is free for personal use', with a link back when reused on blogs, websites or social media. Academic and media reuse 'must give appropriate credit'. Scraping, crawling and other automated collection are 'strictly prohibited' without prior written permission. Copying, distributing or creating derivative works from the data is barred unless the terms, another licence or written permission allow it. Paid plans grant 'a non-exclusive, non-transferable, worldwide, limited commercial license'. | — |
 | `nystrs.cola` | State agency publication. | — |
 | `nystrs.tier6` | State agency publication. | — |
 | `nystrs.tier6-early-retirement` | State agency publication. | — |
+| `oecd.health-statistics` | OECD terms: Data may be used 'for any purpose' with credit to the OECD in the citation form the terms give; check for third-party ownership. | OECD (year), (dataset name), (data source) DOI or URL (accessed on (date)). |
+| `oecd.price-level-indices` | The OECD terms' Data section says users 'can extract from, download, copy, adapt, print, distribute, share and embed Data for any purpose', must credit the OECD with the citation given for the data, and must check whether any part belongs to a third party. | OECD (year), (dataset name), (data source) DOI or URL (accessed on (date)). |
+| `ons.regional-price-levels` | Not read. | — |
 | `opm.fers` | US government work; no licence needed. | — |
 | `opm.fers-cola` | US government work; no licence needed. | — |
 | `policyengine.us` | A package index listing seen in search results gives the licence as AGPL-3.0. Confirm on the project page before bundling any of its code or data. | — |
@@ -151,6 +191,8 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | `ssa.retirement-age` | US government work; no licence needed. | — |
 | `ssa.trustees-report` | US government work; no licence needed. | — |
 | `ssa.wage-base` | US government work; no licence needed. | — |
+| `state.foreign-per-diem` | US government work; no licence statement was found on the page read. | — |
+| `state.post-allowance` | US government work; no licence statement was found on the pages read. | — |
 | `strs-ohio.cola` | State agency publication. | — |
 | `strs-ohio.eligibility` | State agency publication. | — |
 | `strs-ohio.social-security` | State agency publication. | — |
@@ -162,8 +204,14 @@ Keys are stored as GitHub Actions secrets under the names below. No key is ever 
 | `tx-trs.eligibility` | State agency publication. | — |
 | `tx-trs.social-security` | State agency publication. | — |
 | `ubs.global-investment-returns-yearbook` | Commercial publication; cited by link only. Do not copy its tables or charts. | — |
+| `un.icsc-retail-price-indices` | The site's terms, as read on the page, allow 'personal, non-commercial use, without any right to resell or redistribute', and forbid compiling or creating derivative works. The index files sit behind a login. | — |
 | `wa-drs.admin-factors` | State government publication. | — |
 | `wa-drs.cola` | State agency publication. | — |
+| `wherenext.open-data` | The page offers its datasets under CC BY 4.0: 'Use them for anything, also paid work, if you name WhereNext and link to the page'. It adds: 'Figures from the World Bank, OECD, WHO and others keep their own terms.' | — |
+| `who.global-health-expenditure` | No licence is stated on the page read. It says the data has 'open access to the public'. | — |
+| `worldbank.icp` | The data catalogue entry for the 2021 cycle, as shown in search results, lists 'License: Creative Commons Attribution 4.0'. The catalogue page itself was not opened. | — |
+| `worldbank.price-level-index` | The indicator page says 'License : CC BY-4.0'. The World Bank's licence page says CC BY 4.0 'is the default license for all Datasets produced by the World Bank itself' and that users must give appropriate credit and say if they made changes. It gives no fixed credit wording. | — |
+| `zillow.research-data` | Not found. The data page carries only 'All rights reserved'; a separate terms page could not be opened. | — |
 
 ## Each source in detail
 
@@ -264,6 +312,32 @@ Rules:
 3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
 4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
 5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Average price data (food, utilities, motor fuel)
+
+- Id: `bls.average-prices` (file `data/sources/bls.average-prices.yaml`)
+- Publisher: U.S. Bureau of Labor Statistics
+- Address: <https://www.bls.gov/cpi/factsheets/average-prices.htm>
+- Published: Released with each monthly CPI release.
+- Status: **verified**, checked 2026-12-25. Read the fact sheet through a fetch tool. No price was read. The series ids and whether the public API serves them were not checked.
+- Notes: The one official source found that publishes actual shelf prices: about 70 food items, electricity per kWh, utility gas per therm and gasoline per gallon. The page says prices are published for the US and four regions when the sample allows, and for more areas for utilities and fuel, and that BLS 'does not publish average price data for services or durable goods'. Useful for teaching (what a dozen eggs costs) and for checking the US grocery and utility lines.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Average price data (food, utilities, motor fuel) (U.S. Bureau of Labor Statistics)
+Open: https://www.bls.gov/cpi/factsheets/average-prices.htm
+Find: the newest US average price for eggs, milk, bread, ground beef, electricity per kWh, utility gas per therm and regular gasoline, with the month
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
 Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
@@ -539,6 +613,32 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
+### Overseas cost-of-living allowance index by location
+
+- Id: `dod.overseas-cola` (file `data/sources/dod.overseas-cola.yaml`)
+- Publisher: U.S. Department of Defense, Defense Travel Management Office
+- Address: <https://www.travel.dod.mil/Allowances/Overseas-Cost-of-Living-Allowance/Overseas-COLA-Tables/>
+- Published: The page says currency changes can adjust the allowance twice a month and that pay tables are published once a year.
+- Status: **verified**, checked 2026-12-25. Read the tables page through a fetch tool. It lists areas with authorised allowances under 'Indices'. No index value was read and no download was found. The definition below comes from search-result excerpts of other pages on the same site.
+- Notes: Per the Department's own pages (search excerpts): the index compares the price of about 150 goods and services at the overseas location with the average in the continental United States, it leaves housing out, and an allowance is paid only where the location is costlier. Locations are where service members are stationed, which rarely matches retiree destinations. From 2026 the price data comes from a contractor.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Overseas cost-of-living allowance index by location (U.S. Department of Defense, Defense Travel Management Office)
+Open: https://www.travel.dod.mil/Allowances/Overseas-Cost-of-Living-Allowance/Overseas-COLA-Tables/
+Find: the index for each listed location in a country the app covers, and the date
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
 ### Military retired pay and COLA
 
 - Id: `dod.retired-pay-cola` (file `data/sources/dod.retired-pay-cola.yaml`)
@@ -561,6 +661,88 @@ Rules:
 4. If the page has moved or a newer edition has replaced it, report the new address and stop.
 5. Say which year each value applies to.
 Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### EIU Worldwide Cost of Living (commercial)
+
+- Id: `eiu.worldwide-cost-of-living` (file `data/sources/eiu.worldwide-cost-of-living.yaml`)
+- Publisher: Economist Intelligence Unit
+- Address: <https://www.eiu.com>
+- Published: Not read.
+- Status: **documented**. Not opened. A 2018 EIU report seen in search results describes it as part of EIU's subscription services. The address above is the site named in that report; the product's own page was not found or opened.
+- Notes: Recorded so nobody adds it by mistake: paid, and built for employers.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: EIU Worldwide Cost of Living (commercial) (Economist Intelligence Unit)
+Open: https://www.eiu.com
+Find: nothing to capture; confirm it is still a paid product and record the correct address
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Correction coefficients for EU staff by city (datasets prc_colc_tot and prc_colc_ext, Brussels = 100)
+
+- Id: `eurostat.duty-station-correction-coefficients` (file `data/sources/eurostat.duty-station-correction-coefficients.yaml`)
+- Publisher: Eurostat
+- Address: <https://ec.europa.eu/eurostat/web/civil-servants-remuneration/correction-coefficients>
+- Published: Yearly at 1 July, published in autumn; intermediate updates when a place moves past a threshold.
+- Status: **verified**, checked 2026-12-25. Read the overview page and the metadata pages for the intra-EU (prc_colc_tot) and extra-EU (prc_colc_ext) datasets, through a fetch tool. Neither dataset was called through the API, so the city codes are unknown and no value was read. No job is written.
+- Required wording: "Source: [DOI number of the Eurostat dataset], [access date]"
+- Notes: City-level and official. Intra-EU (prc_colc_tot): EU capitals plus a few other cities (the page names Bonn, Karlsruhe, Munich and Varese; The Hague stands in for Amsterdam); rent IS included, and tables are shown with and without rents. Extra-EU (prc_colc_ext): 'the duty station cities, which are generally the capital cities', about 146 in a 2020 report seen in search results; 'Housing costs are excluded' in these. Prices for many extra-EU cities come from the UN's ICSC surveys. Both describe international officials, not local residents or retirees, and the metadata says detailed results below the total are generally not published. A related dataset, prc_colc_rents, holds average rents for the intra-EU cities; it was seen in search results and not opened.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Correction coefficients for EU staff by city (datasets prc_colc_tot and prc_colc_ext, Brussels = 100) (Eurostat)
+Open: https://ec.europa.eu/eurostat/web/civil-servants-remuneration/correction-coefficients (documentation: https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_ext_esms.htm; endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_ext)
+Find: the city code and newest coefficient for each capital or listed city in a country the app covers, saying for each whether rent is included
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Correction coefficients for pensioners by country (dataset prc_colc_nat, Belgium = 100)
+
+- Id: `eurostat.pensioner-correction-coefficients` (file `data/sources/eurostat.pensioner-correction-coefficients.yaml`)
+- Publisher: Eurostat
+- Address: <https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_nat_esms.htm>
+- Published: The metadata page says figures are yearly with a 1 July reference date, published in autumn, with a possible intermediate update at 1 January.
+- Status: **verified**, checked 2026-12-25. Read the metadata page and the copyright notice (through a fetch tool), then called the API once through a browser for nine countries from 2024. The response is saved as tools/refresh/fixtures/eurostat-pensioner-coefficients.response.json and every value was compared with the registry. A second, independent reading through a fetch tool returned Bulgaria only and agreed on those ten values; the other eight countries rest on one reading. The job has not yet run against the live service.
+- Fetch job: `tools/refresh/jobs/eurostat-pensioner-coefficients.mjs`, fixture-tested
+- Job settings (edit `job_config` in the source file): `{"since_year":2024,"series":{"TOTAL":"total","TOT_X_CP041_042":"excl_rent"},"geos":[{"geo":"BG","param":"econ.eu.pensioner_coefficient.bg"},{"geo":"RO","param":"econ.eu.pensioner_coefficient.ro"},{"geo":"EL","param":"econ.eu.pensioner_coefficient.el"},{"geo":"PT","param":"econ.eu.pensioner_coefficient.pt"},{"geo":"ES","param":"econ.eu.pensioner_coefficient.es"},{"geo":"IT","param":"econ.eu.pensioner_coefficient.it"},{"geo":"FR","param":"econ.eu.pensioner_coefficient.fr"},{"geo":"AT","param":"econ.eu.pensioner_coefficient.at"},{"geo":"NL","param":"econ.eu.pensioner_coefficient.nl"}]}`
+- Required wording: "Source: https://doi.org/10.2908/PRC_COLC_NAT, [access date]"
+- Notes: The closest official series to the app's own question. The metadata page says these coefficients are 'calculated to adjust the pensions of retired international officials', that Belgium is the reference, that rents ARE included (with a six-year moving average), and that tables are published for total consumption and for total without rents. It is a country figure, the basket is that of retired EU officials, and it covers EU member states only. The response labels periods as half-years: this registry dates S1 as 1 January and S2 as 1 July of that year. Luxembourg has no coefficient (deemed equal to Belgium). The response's 2024-S1 values sit well above 2024-S2 for several countries (Italy 96.3 then 86.2); the reason was not found on the pages read, so compare within one period only.
+- Feeds 18 parameters: `econ.eu.pensioner_coefficient.at.excl_rent`, `econ.eu.pensioner_coefficient.at.total`, `econ.eu.pensioner_coefficient.bg.excl_rent`, `econ.eu.pensioner_coefficient.bg.total`, `econ.eu.pensioner_coefficient.el.excl_rent`, `econ.eu.pensioner_coefficient.el.total`, `econ.eu.pensioner_coefficient.es.excl_rent`, `econ.eu.pensioner_coefficient.es.total`, `econ.eu.pensioner_coefficient.fr.excl_rent`, `econ.eu.pensioner_coefficient.fr.total`, `econ.eu.pensioner_coefficient.it.excl_rent`, `econ.eu.pensioner_coefficient.it.total`, `econ.eu.pensioner_coefficient.nl.excl_rent`, `econ.eu.pensioner_coefficient.nl.total`, `econ.eu.pensioner_coefficient.pt.excl_rent`, `econ.eu.pensioner_coefficient.pt.total`, `econ.eu.pensioner_coefficient.ro.excl_rent`, `econ.eu.pensioner_coefficient.ro.total`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Correction coefficients for pensioners by country (dataset prc_colc_nat, Belgium = 100) (Eurostat)
+Open: https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_nat_esms.htm (documentation: https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api; endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_nat)
+Find: the newest coefficient for each country under job_config.geos, for 'Total' and for 'Total except actual rents', and the half-year it applies to
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
 ### Price level indices (dataset prc_ppp_ind)
@@ -588,6 +770,59 @@ Rules:
 3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
 4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
 5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Price level indices by spending category (dataset prc_ppp_ind_1, COICOP 2018)
+
+- Id: `eurostat.price-level-indices-2018` (file `data/sources/eurostat.price-level-indices-2018.yaml`)
+- Publisher: Eurostat
+- Address: <https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data>
+- Published: The page says updates are incorporated every June and December.
+- Status: **verified**, checked 2026-12-25. Read the Eurostat information page and the copyright notice (through a fetch tool). The page calls prc_ppp_ind the 'earlier dataset' and prc_ppp_ind_1 the 'new dataset' with 64 categories, household consumption on COICOP 2018, introduced in December 2025 for 2022 to 2024. The endpoint above follows the documented address pattern with the new dataset code; it was NOT called, so its dimension codes are unknown. No job is written.
+- Required wording: "Source: [DOI number of the Eurostat dataset], [access date]"
+- Notes: This answers the question an earlier workstream left on eurostat.price-level-indices: the registry's Eurostat job reads the EARLIER dataset. Before switching, capture a real response from this one and record its category codes. The category detail (food, housing, restaurants, transport, health) is what the federation needs from it.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Price level indices by spending category (dataset prc_ppp_ind_1, COICOP 2018) (Eurostat)
+Open: https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data (documentation: https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api; endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1)
+Find: the category codes for food, actual rentals for housing, electricity and gas, transport services, restaurants and hotels, recreation, and health, and the newest price level index (EU27_2020 = 100) in each category for each EU country the app covers
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Expatistan cost of living (crowd-sourced)
+
+- Id: `expatistan.cost-of-living` (file `data/sources/expatistan.cost-of-living.yaml`)
+- Publisher: Expatistan
+- Address: <https://www.expatistan.com/api>
+- Published: Not read.
+- Status: **documented**. The site's API page returned an error to the fetch tool on 2026-12-25 and nothing was read. The app's Places footer credits Expatistan among its sources, so its terms matter and are unknown.
+- Notes: Unknown terms mean not usable until someone reads them.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Expatistan cost of living (crowd-sourced) (Expatistan)
+Open: https://www.expatistan.com/api
+Find: the terms of use for reusing figures, whether an API or data licence is sold and at what price
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
 Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
@@ -817,6 +1052,32 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
+### Regional Difference Index of Consumer Prices (all Japan = 100)
+
+- Id: `japan.regional-difference-index` (file `data/sources/japan.regional-difference-index.yaml`)
+- Publisher: Statistics Bureau of Japan
+- Address: <https://www.stat.go.jp/english/data/kouri/kouzou/pdf/note_e_2025.pdf>
+- Published: Not read.
+- Status: **documented**. Not opened. Search-result excerpts of the Bureau's own documents on 2026-12-25 describe an index of regional price differences by district, prefecture and city, by ten major spending groups, with all Japan = 100, and notes for a 2025 edition.
+- Notes: An example of a national statistical office that publishes official city-level price levels by spending group. It would give the Tokyo-versus-Osaka difference the app's note mentions. The UK's equivalent (relative regional consumer price levels) was last published for 2016 per ONS pages seen in search results, so it is too old to use. No official regional price index was found for Germany; a research institute publishes one. Australia and others were not investigated.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Regional Difference Index of Consumer Prices (all Japan = 100) (Statistics Bureau of Japan)
+Open: https://www.stat.go.jp/english/data/kouri/kouzou/pdf/note_e_2025.pdf
+Find: the newest index (all Japan = 100) for Tokyo and Osaka, all items and each of the ten major groups, with the year
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
 ### What We Know So Far About 2026 ACA Marketplace Enrollment, Premiums, and Deductibles
 
 - Id: `kff.aca-2026` (file `data/sources/kff.aca-2026.yaml`)
@@ -887,6 +1148,58 @@ Rules:
 4. If the page has moved or a newer edition has replaced it, report the new address and stop.
 5. Say which year each value applies to.
 Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### Cost of living by city (crowd-sourced and modelled)
+
+- Id: `livingcost.org` (file `data/sources/livingcost.org.yaml`)
+- Publisher: LivingCost.org
+- Address: <https://livingcost.org/about>
+- Published: Not stated.
+- Status: **verified**, checked 2026-12-25. Read the about page through a fetch tool. No figure was read.
+- Notes: The page says prices come from user submissions combined with more than 20 public datasets and that a 'predictor algorithm' fills and adjusts numbers using things like GDP per person and average salary, for 9,294 cities in 197 countries. Part of what it shows is therefore modelled, not observed, and it says figures for the least developed countries may run high because much of the data comes from expatriates. With no stated licence it cannot be stored.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Cost of living by city (crowd-sourced and modelled) (LivingCost.org)
+Open: https://livingcost.org/about
+Find: whether a licence or reuse terms have been published
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Mercer Cost of Living survey (commercial)
+
+- Id: `mercer.cost-of-living` (file `data/sources/mercer.cost-of-living.yaml`)
+- Publisher: Mercer
+- Address: <https://www.mercer.com/insights/total-rewards/talent-mobility-insights/cost-of-living/>
+- Published: Yearly ranking.
+- Status: **documented**. Not opened. Search-result excerpts of Mercer's own pages on 2026-12-25 describe a paid survey for setting expatriate employees' allowances, with a free top-of-ranking list.
+- Notes: Recorded so nobody adds it by mistake: it is paid, it measures expatriate employees' costs, and a ranking is not a price.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Mercer Cost of Living survey (commercial) (Mercer)
+Open: https://www.mercer.com/insights/total-rewards/talent-mobility-insights/cost-of-living/
+Find: nothing to capture; confirm it is still a paid product
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
 ### The State of Retirement Income (yearly research on starting withdrawal rates)
@@ -991,6 +1304,32 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
+### Numbeo terms of use, Data API and academic licence
+
+- Id: `numbeo.data-api` (file `data/sources/numbeo.data-api.yaml`)
+- Publisher: Numbeo
+- Address: <https://www.numbeo.com/common/terms_of_use.jsp>
+- Published: Crowd-sourced and updated continuously.
+- Status: **verified**, checked 2026-12-25. Read three Numbeo pages through a fetch tool, from stored copies: the terms of use (copy dated 2026-12-25), the Data API page (2026-12-25) and the academic licence page (2026-09-27). The fetch tool quotes only short passages, so the terms above are short quotes plus a faithful summary; read the full page before relying on them. No Numbeo figure was read or stored.
+- Notes: Answers to the owner's questions. (1) Is an account and API token needed? For the API, yes: it is a paid product. The API page lists Basic at 260 USD a month (200,000 queries), Professional at 480 USD and Enterprise at 1,250 USD, and says the API 'Includes commercial usage rights'. (2) Is there a free academic route? The page titled 'Application for Free Academic API License' says 'Temporary unavailable.' (3) Can a job collect the public pages instead? No: the terms prohibit automated collection without written permission. (4) May a person read a city page and write the figure down with a credit link? The terms allow free personal use and credited academic and media reuse, and separately bar derivative works without permission; whether an open-source calculator's stored baskets count as permitted reuse is a question for Numbeo and a decision for the owner. This is not legal advice. See also numbeo.cost-of-living for the licence prices.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Numbeo terms of use, Data API and academic licence (Numbeo)
+Open: https://www.numbeo.com/common/terms_of_use.jsp (documentation: https://www.numbeo.com/common/api.jsp)
+Find: the current wording of the terms on personal, academic and commercial use, automated collection and derivative works; the API plans and prices; and whether the academic licence application has reopened
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
 ### Cost-of-living adjustment
 
 - Id: `nystrs.cola` (file `data/sources/nystrs.cola.yaml`)
@@ -1061,6 +1400,86 @@ Rules:
 4. If the page has moved or a newer edition has replaced it, report the new address and stop.
 5. Say which year each value applies to.
 Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### OECD Health Statistics (health spending and long-term care)
+
+- Id: `oecd.health-statistics` (file `data/sources/oecd.health-statistics.yaml`)
+- Publisher: OECD
+- Address: <https://www.oecd.org/en/data/datasets/oecd-health-statistics.html>
+- Published: The page says the 2026 edition is available on the OECD Data Explorer.
+- Status: **verified**, checked 2026-12-25. Read the dataset page through a fetch tool. It lists dataset areas including health expenditure and financing, and long-term care. No value was read.
+- Required wording: "OECD (year), (dataset name), (data source) DOI or URL (accessed on (date))."
+- Notes: The only official cross-country source found for long-term care. Four of the app's places carry a placeholder for long-term-care cost; this is where a sourced replacement would start, for OECD members.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: OECD Health Statistics (health spending and long-term care) (OECD)
+Open: https://www.oecd.org/en/data/datasets/oecd-health-statistics.html (documentation: https://www.oecd.org/en/about/terms-conditions.html)
+Find: long-term care spending per recipient, or the price of a nursing-home stay where published, for each OECD country the app covers, newest year
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Price level indices and monthly comparative price levels
+
+- Id: `oecd.price-level-indices` (file `data/sources/oecd.price-level-indices.yaml`)
+- Publisher: OECD
+- Address: <https://www.oecd.org/en/data/indicators/price-level-indices.html>
+- Published: Not stated on the pages read. OECD's monthly comparative price levels are described elsewhere as monthly; that was seen in search results only.
+- Status: **verified**, checked 2026-12-25. Read the indicator page and the terms page (through a fetch tool, from stored copies). The indicator page says the index is presented 'with OECD as the reference' and links to the Data Explorer dataset 'PPP detailed results, 2020 onwards'. The Data Explorer and its API were not opened, no value was read, and the country list was not confirmed. No job is written.
+- Required wording: "OECD (year), (dataset name), (data source) DOI or URL (accessed on (date))."
+- Notes: For its member countries the OECD offers what the World Bank series does not: monthly updates. A third-party listing seen in search results describes a monthly series for 38 members with the United States = 100; that was not confirmed at the OECD's own pages. Of the app's countries, the OECD members are the US, Mexico, Costa Rica, Colombia, Japan, Australia, New Zealand and the European ones.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Price level indices and monthly comparative price levels (OECD)
+Open: https://www.oecd.org/en/data/indicators/price-level-indices.html (documentation: https://www.oecd.org/en/about/terms-conditions.html)
+Find: the newest monthly comparative price level for each OECD country the app covers, the reference (which country or group = 100), and the month it applies to
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Relative regional consumer price levels (UK = 100)
+
+- Id: `ons.regional-price-levels` (file `data/sources/ons.regional-price-levels.yaml`)
+- Publisher: UK Office for National Statistics
+- Address: <https://www.ons.gov.uk/economy/inflationandpriceindices/articles/relativeregionalconsumerpricelevelsuk/2016>
+- Published: The ONS release page, as shown in search results, lists the 2016 edition (released 1 March 2018) with the next release 'to be confirmed'.
+- Status: **documented**. Not opened. Search-result excerpts of ONS pages on 2026-12-25.
+- Notes: Kept as a warning about national regional price levels: they exist, but can be years out of date. The UK is not one of the app's places.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Relative regional consumer price levels (UK = 100) (UK Office for National Statistics)
+Open: https://www.ons.gov.uk/economy/inflationandpriceindices/articles/relativeregionalconsumerpricelevelsuk/2016
+Find: whether a newer edition has been published
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
 ### FERS computation and eligibility
@@ -1460,6 +1879,58 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
+### Foreign per diem rates by location (DSSR 925)
+
+- Id: `state.foreign-per-diem` (file `data/sources/state.foreign-per-diem.yaml`)
+- Publisher: U.S. Department of State, Office of Allowances
+- Address: <https://allowances.state.gov/web920/per_diem.asp>
+- Published: Not stated on the page read.
+- Status: **verified**, checked 2026-12-25. Read the per diem lookup page through a fetch tool (stored copy dated 2026-12-14). It offers a lookup by country and post and a link labelled 'Excel Versions of Foreign Per Diem'. The file was not downloaded; no rate was read; what the rate covers was not stated on that page.
+- Notes: Per diem is a travel allowance (hotel plus meals), so it describes a short business trip, not a household's month. It covers many more cities per country than any other official source found, which makes it a possible signal of how cities WITHIN a country differ. That use is untested: hotel prices can swing with tourism in ways rents do not.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Foreign per diem rates by location (DSSR 925) (U.S. Department of State, Office of Allowances)
+Open: https://allowances.state.gov/web920/per_diem.asp
+Find: the lodging rate and the meals-and-incidentals rate for each listed city in a country the app covers, with the effective date
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Post (cost-of-living) allowance and living quarters allowance by post
+
+- Id: `state.post-allowance` (file `data/sources/state.post-allowance.yaml`)
+- Publisher: U.S. Department of State, Office of Allowances
+- Address: <https://allowances.state.gov/web920/cola.asp>
+- Published: The page showed rates effective 12/13/2026 with earlier effective dates about two weeks apart; the site has a 'Biweekly Allowance Updates' link.
+- Status: **verified**, checked 2026-12-25. Read the post allowance page and the allowances menu page through a fetch tool (stored copies from November and December 2026). The table has columns Country Name, Post Name and Post Allowance (a percentage of spendable income). No rate was copied. The FAQ page could not be opened, so the definitions below come from the Department's own archived quarterly reports as shown in search results.
+- Notes: A coarse city signal, not a price index. The allowance is a percentage paid on top of spendable income where living costs exceed Washington, D.C.; a post at or below Washington's cost shows no allowance, so it cannot rank cheaper places, which is most of the app's destinations. The Department's archived reports say the underlying index compared 'representative goods and services (excluding housing and education)' with Washington, and that a separate 'local index' measured costs for private Americans. The Department's reports page says the quarterly 'Indexes of Living Costs Abroad' stopped after October 2019. Living quarters allowances (maximum rent paid for employees) are listed by post on the same site and were not opened.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Post (cost-of-living) allowance and living quarters allowance by post (U.S. Department of State, Office of Allowances)
+Open: https://allowances.state.gov/web920/cola.asp
+Find: the post allowance percentage for each post in a country the app covers, the effective date, and whether the quarterly index report has resumed
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
 ### Why there is no repeating COLA (newsroom update, 2024)
 
 - Id: `strs-ohio.cola` (file `data/sources/strs-ohio.cola.yaml`)
@@ -1732,6 +2203,32 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
+### Retail price indices by duty station (New York = 100)
+
+- Id: `un.icsc-retail-price-indices` (file `data/sources/un.icsc-retail-price-indices.yaml`)
+- Publisher: United Nations International Civil Service Commission (ICSC)
+- Address: <https://icsc.un.org/Home/DataRPI>
+- Published: The page says the indices are 'calculated and published six times a year (February, April, June, August, October and December)'.
+- Status: **verified**, checked 2026-12-25. Read the data page through a fetch tool (stored copy dated 2026-10-25). The index files themselves are marked restricted access and were not opened; no value was read.
+- Notes: Not usable as data in the registry: the terms forbid redistribution and derivative works, and the files need a login. The page itself warns that 'these indices may Not reflect the general price levels In the cities indicated' because UN staff spend differently from local people. It matters to the design for one reason: Eurostat says its extra-EU coefficients draw on these surveys, so they are an upstream of a source that IS reusable.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Retail price indices by duty station (New York = 100) (United Nations International Civil Service Commission (ICSC))
+Open: https://icsc.un.org/Home/DataRPI
+Find: whether the retail price index files are still behind a login, and the exact wording of the terms of use on redistribution
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
 ### Administrative factors (early-retirement and survivor option tables)
 
 - Id: `wa-drs.admin-factors` (file `data/sources/wa-drs.admin-factors.yaml`)
@@ -1778,4 +2275,136 @@ Rules:
 4. If the page has moved or a newer edition has replaced it, report the new address and stop.
 5. Say which year each value applies to.
 Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### WhereNext open data (compiled country cost-of-living datasets)
+
+- Id: `wherenext.open-data` (file `data/sources/wherenext.open-data.yaml`)
+- Publisher: WhereNext
+- Address: <https://getwherenext.com/data>
+- Published: Not stated.
+- Status: **verified**, checked 2026-12-25. Read the open data page and one of the site's articles through a fetch tool. No dataset was downloaded and its methodology page was not read.
+- Notes: A compiled, openly licensed dataset built from the same official sources this design names (World Bank, OECD, WHO, ILO, national statistics offices). The page says its five datasets are country-level, offered as CSV and JSON, and the site counts 95 countries and 345 cities overall. Its own article notes that official figures give one number per country. It is a derived work: anything it adds on top of the official sources is its own modelling, so the federation should read the official sources directly and use this only to compare results.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: WhereNext open data (compiled country cost-of-living datasets) (WhereNext)
+Open: https://getwherenext.com/data
+Find: the methodology (how country and city figures are built), the data years, and whether city-level open data has been added
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Global Health Expenditure Database
+
+- Id: `who.global-health-expenditure` (file `data/sources/who.global-health-expenditure.yaml`)
+- Publisher: World Health Organization
+- Address: <https://apps.who.int/nha/database>
+- Published: The page says the database is updated annually; the last update was December 2025 and added 2023.
+- Status: **verified**, checked 2026-12-25. Read the database landing page through a fetch tool. It says the database 'provides comparable data on health expenditure for 195 countries and territories since 2000'. No indicator was read; download and API options were not found on that page.
+- Notes: Shows what households in each country pay for health out of pocket. That is spending by residents inside the national system. A newly arrived American retiree usually buys private cover, so this is context for the health line, not a price for it.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Global Health Expenditure Database (World Health Organization)
+Open: https://apps.who.int/nha/database
+Find: out-of-pocket health spending per person in US dollars for each country the app covers, newest year, and the terms of use
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### International Comparison Program (benchmark price surveys)
+
+- Id: `worldbank.icp` (file `data/sources/worldbank.icp.yaml`)
+- Publisher: World Bank
+- Address: <https://www.worldbank.org/en/programs/icp/data>
+- Published: Benchmark cycles every few years. The programme page, as shown in search results, says the 2021 cycle was published in May 2024.
+- Status: **documented**. Not opened. What is recorded here comes from search-result excerpts of worldbank.org pages on 2026-12-25: the 2021 cycle covers reference year 2021 with revised 2017 results, and detailed results exist by spending heading (the 2017 cycle listed 44 headings for 176 economies).
+- Notes: This is where the country index in worldbank.price-level-index comes from. Its value for the federation is the detail by spending heading (food, housing, transport, restaurants, health), which would let the design scale each basket line separately. Whether heading-level price levels can be fetched by API was not checked.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: International Comparison Program (benchmark price surveys) (World Bank)
+Open: https://www.worldbank.org/en/programs/icp/data
+Find: for each country the app covers, the price level index (world or US = 100; say which) for the spending headings food, housing and utilities, transport, restaurants and hotels, recreation, and health in the newest benchmark year
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Price level index for household spending (World Development Indicators, PA.NUS.PRVT.PLI)
+
+- Id: `worldbank.price-level-index` (file `data/sources/worldbank.price-level-index.yaml`)
+- Publisher: World Bank
+- Address: <https://data.worldbank.org/indicator/PA.NUS.PRVT.PLI>
+- Published: No schedule is stated on the pages read. The response captured on 2026-12-25 said it was last updated 2026-12-16 and held values through 2025.
+- Status: **verified**, checked 2026-12-25. Read the API documentation pages (through a fetch tool, from stored copies), the indicator page and the licence page. Called the API twice through a browser: once for the indicator's own description and once for the 24 countries the app covers, 2021 to 2025. The second response was also read independently through a fetch tool; the two readings agreed on all 120 values. It is saved as tools/refresh/fixtures/worldbank-price-levels.response.json and the job's parser is tested against it. The job has not yet run against the live service.
+- Fetch job: `tools/refresh/jobs/worldbank-price-levels.mjs`, fixture-tested
+- Job settings (edit `job_config` in the source file): `{"indicator":"PA.NUS.PRVT.PLI","since_year":2021,"countries":[{"iso3":"BGR","param":"econ.wb.price_level.bg"},{"iso3":"ROU","param":"econ.wb.price_level.ro"},{"iso3":"GRC","param":"econ.wb.price_level.gr"},{"iso3":"PRT","param":"econ.wb.price_level.pt"},{"iso3":"ESP","param":"econ.wb.price_level.es"},{"iso3":"ITA","param":"econ.wb.price_level.it"},{"iso3":"FRA","param":"econ.wb.price_level.fr"},{"iso3":"AUT","param":"econ.wb.price_level.at"},{"iso3":"NLD","param":"econ.wb.price_level.nl"},{"iso3":"USA","param":"econ.wb.price_level.us"},{"iso3":"BHS","param":"econ.wb.price_level.bs"},{"iso3":"MEX","param":"econ.wb.price_level.mx"},{"iso3":"PAN","param":"econ.wb.price_level.pa"},{"iso3":"CRI","param":"econ.wb.price_level.cr"},{"iso3":"THA","param":"econ.wb.price_level.th"},{"iso3":"VNM","param":"econ.wb.price_level.vn"},{"iso3":"MYS","param":"econ.wb.price_level.my"},{"iso3":"PHL","param":"econ.wb.price_level.ph"},{"iso3":"AUS","param":"econ.wb.price_level.au"},{"iso3":"URY","param":"econ.wb.price_level.uy"},{"iso3":"ZAF","param":"econ.wb.price_level.za"},{"iso3":"COL","param":"econ.wb.price_level.co"},{"iso3":"NZL","param":"econ.wb.price_level.nz"},{"iso3":"JPN","param":"econ.wb.price_level.jp"}]}`
+- Notes: The API's own description of the series: the price level index is the ratio of a purchasing power parity to the market exchange rate, 'expressed relative to a base country that is set equal to 100. For this series the base country is the United States', at the level of household final consumption. So Portugal at 64.9 means a typical basket of household spending cost about 65% of its US price in dollars that year. It is ONE number per country: it says nothing about one city versus another, and the basket is the whole population's, not a retired couple's. The index moves with exchange rates (Japan fell from 99.7 in 2021 to 65.7 in 2024). Years after the last benchmark survey (2021) are World Bank extrapolations and get revised; the refresh runner sends any revision to a person. The same API serves consumer price inflation (FP.CPI.TOTL) for carrying a price forward between benchmark years; that series was not captured. job_config.countries maps a three-letter country code to the parameter it feeds.
+- Feeds 24 parameters: `econ.wb.price_level.at`, `econ.wb.price_level.au`, `econ.wb.price_level.bg`, `econ.wb.price_level.bs`, `econ.wb.price_level.co`, `econ.wb.price_level.cr`, `econ.wb.price_level.es`, `econ.wb.price_level.fr`, `econ.wb.price_level.gr`, `econ.wb.price_level.it`, `econ.wb.price_level.jp`, `econ.wb.price_level.mx`, `econ.wb.price_level.my`, `econ.wb.price_level.nl`, `econ.wb.price_level.nz`, `econ.wb.price_level.pa`, `econ.wb.price_level.ph`, `econ.wb.price_level.pt`, `econ.wb.price_level.ro`, `econ.wb.price_level.th`, `econ.wb.price_level.us`, `econ.wb.price_level.uy`, `econ.wb.price_level.vn`, `econ.wb.price_level.za`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Price level index for household spending (World Development Indicators, PA.NUS.PRVT.PLI) (World Bank)
+Open: https://data.worldbank.org/indicator/PA.NUS.PRVT.PLI (documentation: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation; endpoint: https://api.worldbank.org/v2)
+Find: the newest value of indicator PA.NUS.PRVT.PLI for each country code under job_config.countries, and the 'lastupdated' date in the response
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Zillow Observed Rent Index and other housing research data
+
+- Id: `zillow.research-data` (file `data/sources/zillow.research-data.yaml`)
+- Publisher: Zillow
+- Address: <https://www.zillow.com/research/data/>
+- Published: The page says 'The CSVs are updated monthly.'
+- Status: **verified**, checked 2026-12-25. Read the research data page through a fetch tool: free CSV downloads, rent index by metro, county, city and ZIP code. No file was downloaded and no terms of use were found, so reuse is NOT cleared.
+- Notes: US only. Until its terms are read, treat it as cross-check only. HUD Fair Market Rents (already on file, government data) stay the primary US rent source.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Zillow Observed Rent Index and other housing research data (Zillow)
+Open: https://www.zillow.com/research/data/
+Find: the terms of use for the research data (permitted uses, attribution wording, redistribution), and the newest metro rent index for the US metros the app names
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+Return a table: parameter id | value | effective date | quoted text | address.
 ```

@@ -1,0 +1,109 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+# The "federation" block says how this source fits the cost-of-living design
+# (docs/design/cost-of-living-federation.md): what level it describes, whose costs it measures,
+# and whether it may be used as primary data, only as a cross-check, or not at all.
+
+id: worldbank.price-level-index
+publisher: World Bank
+name: Price level index for household spending (World Development Indicators, PA.NUS.PRVT.PLI)
+kind: api
+url: https://data.worldbank.org/indicator/PA.NUS.PRVT.PLI
+docs: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation
+endpoint: https://api.worldbank.org/v2
+auth: {type: none, env: null, renewal: null}
+limits: "No rate limit is stated. The call-structure page says: at most 60 indicators per call, 1,500 characters
+  between two slashes, 4,000 characters in the whole address."
+terms: "The indicator page says 'License : CC BY-4.0'. The World Bank's licence page says CC BY 4.0 'is the
+  default license for all Datasets produced by the World Bank itself' and that users must give appropriate
+  credit and say if they made changes. It gives no fixed credit wording."
+attribution: null
+tier: A
+cadence: yearly
+release_timing: No schedule is stated on the pages read. The response captured on 2026-12-25 said it was last
+  updated 2026-12-16 and held values through 2025.
+job: tools/refresh/jobs/worldbank-price-levels.mjs
+job_status: fixture-tested
+job_config:
+  indicator: PA.NUS.PRVT.PLI
+  since_year: 2021
+  countries:
+    - {iso3: BGR, param: econ.wb.price_level.bg}
+    - {iso3: ROU, param: econ.wb.price_level.ro}
+    - {iso3: GRC, param: econ.wb.price_level.gr}
+    - {iso3: PRT, param: econ.wb.price_level.pt}
+    - {iso3: ESP, param: econ.wb.price_level.es}
+    - {iso3: ITA, param: econ.wb.price_level.it}
+    - {iso3: FRA, param: econ.wb.price_level.fr}
+    - {iso3: AUT, param: econ.wb.price_level.at}
+    - {iso3: NLD, param: econ.wb.price_level.nl}
+    - {iso3: USA, param: econ.wb.price_level.us}
+    - {iso3: BHS, param: econ.wb.price_level.bs}
+    - {iso3: MEX, param: econ.wb.price_level.mx}
+    - {iso3: PAN, param: econ.wb.price_level.pa}
+    - {iso3: CRI, param: econ.wb.price_level.cr}
+    - {iso3: THA, param: econ.wb.price_level.th}
+    - {iso3: VNM, param: econ.wb.price_level.vn}
+    - {iso3: MYS, param: econ.wb.price_level.my}
+    - {iso3: PHL, param: econ.wb.price_level.ph}
+    - {iso3: AUS, param: econ.wb.price_level.au}
+    - {iso3: URY, param: econ.wb.price_level.uy}
+    - {iso3: ZAF, param: econ.wb.price_level.za}
+    - {iso3: COL, param: econ.wb.price_level.co}
+    - {iso3: NZL, param: econ.wb.price_level.nz}
+    - {iso3: JPN, param: econ.wb.price_level.jp}
+status: verified
+checked: 2026-12-25
+checked_how: "Read the API documentation pages (through a fetch tool, from stored copies), the indicator page
+  and the licence page. Called the API twice through a browser: once for the indicator's own description and
+  once for the 24 countries the app covers, 2021 to 2025. The second response was also read independently
+  through a fetch tool; the two readings agreed on all 120 values. It is saved as
+  tools/refresh/fixtures/worldbank-price-levels.response.json and the job's parser is tested against it. The job
+  has not yet run against the live service."
+notes: "The API's own description of the series: the price level index is the ratio of a purchasing power parity
+  to the market exchange rate, 'expressed relative to a base country that is set equal to 100. For this series
+  the base country is the United States', at the level of household final consumption. So Portugal at 64.9 means
+  a typical basket of household spending cost about 65% of its US price in dollars that year. It is ONE number
+  per country: it says nothing about one city versus another, and the basket is the whole population's, not a
+  retired couple's. The index moves with exchange rates (Japan fell from 99.7 in 2021 to 65.7 in 2024). Years
+  after the last benchmark survey (2021) are World Bank extrapolations and get revised; the refresh runner sends
+  any revision to a person. The same API serves consumer price inflation (FP.CPI.TOTL) for carrying a price
+  forward between benchmark years; that series was not captured. job_config.countries maps a three-letter
+  country code to the parameter it feeds."
+federation:
+  level: country
+  coverage: 24 of the app's 24 countries returned values for every year 2021 to 2025
+  measures: Price level of all household spending, United States = 100
+  for_whom: The whole resident population of each country
+  role: primary
+  basket_use: "The country layer: how a whole basket in country X compares with the same basket in the United
+    States. Cannot split the basket into rent, food and so on, and cannot tell cities apart."
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Price level index for household spending (World Development Indicators, PA.NUS.PRVT.PLI) (World Bank)
+
+  Open: https://data.worldbank.org/indicator/PA.NUS.PRVT.PLI (documentation:
+  https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation;
+  endpoint: https://api.worldbank.org/v2)
+
+  Find: the newest value of indicator PA.NUS.PRVT.PLI for each country code under job_config.countries, and the
+  'lastupdated' date in the response
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+
+  Return a table: parameter id | value | effective date | quoted text | address.

@@ -1,0 +1,65 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+# The "federation" block says how this source fits the cost-of-living design
+# (docs/design/cost-of-living-federation.md): what level it describes, whose costs it measures,
+# and whether it may be used as primary data, only as a cross-check, or not at all.
+
+id: bls.average-prices
+publisher: U.S. Bureau of Labor Statistics
+name: Average price data (food, utilities, motor fuel)
+kind: web-page
+url: https://www.bls.gov/cpi/factsheets/average-prices.htm
+docs: null
+endpoint: null
+auth: {type: none, env: null, renewal: null}
+limits: null
+terms: US government work; BLS data is in the public domain per the terms already recorded under
+  bls.public-data-api (that page was not re-read here).
+attribution: null
+tier: A
+cadence: monthly
+release_timing: Released with each monthly CPI release.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: Read the fact sheet through a fetch tool. No price was read. The series ids and whether the public
+  API serves them were not checked.
+notes: "The one official source found that publishes actual shelf prices: about 70 food items, electricity per
+  kWh, utility gas per therm and gasoline per gallon. The page says prices are published for the US and four
+  regions when the sample allows, and for more areas for utilities and fuel, and that BLS 'does not publish
+  average price data for services or durable goods'. Useful for teaching (what a dozen eggs costs) and for
+  checking the US grocery and utility lines."
+federation:
+  level: region
+  coverage: United States and its four census regions; more areas for utilities and fuel
+  measures: Average price paid for named items
+  for_whom: Urban consumers
+  role: primary (not yet captured)
+  basket_use: Item-level check on the US groceries and utilities lines.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Average price data (food, utilities, motor fuel) (U.S. Bureau of Labor Statistics)
+
+  Open: https://www.bls.gov/cpi/factsheets/average-prices.htm
+
+  Find: the newest US average price for eggs, milk, bread, ground beef, electricity per kWh, utility gas per
+  therm and regular gasoline, with the month
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+
+  Return a table: parameter id | value | effective date | quoted text | address.

@@ -1,0 +1,63 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+# The "federation" block says how this source fits the cost-of-living design
+# (docs/design/cost-of-living-federation.md): what level it describes, whose costs it measures,
+# and whether it may be used as primary data, only as a cross-check, or not at all.
+
+id: oecd.health-statistics
+publisher: OECD
+name: OECD Health Statistics (health spending and long-term care)
+kind: web-page
+url: https://www.oecd.org/en/data/datasets/oecd-health-statistics.html
+docs: https://www.oecd.org/en/about/terms-conditions.html
+endpoint: null
+auth: {type: none, env: null, renewal: null}
+limits: null
+terms: "OECD terms: Data may be used 'for any purpose' with credit to the OECD in the citation form the terms
+  give; check for third-party ownership."
+attribution: OECD (year), (dataset name), (data source) DOI or URL (accessed on (date)).
+tier: B
+cadence: yearly
+release_timing: The page says the 2026 edition is available on the OECD Data Explorer.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: Read the dataset page through a fetch tool. It lists dataset areas including health expenditure and
+  financing, and long-term care. No value was read.
+notes: The only official cross-country source found for long-term care. Four of the app's places carry a
+  placeholder for long-term-care cost; this is where a sourced replacement would start, for OECD members.
+federation:
+  level: country
+  coverage: OECD and partner countries
+  measures: Health and long-term care spending, resources and use
+  for_whom: Residents
+  role: primary (not yet captured)
+  basket_use: The long-term care line for OECD countries.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: OECD Health Statistics (health spending and long-term care) (OECD)
+
+  Open: https://www.oecd.org/en/data/datasets/oecd-health-statistics.html (documentation:
+  https://www.oecd.org/en/about/terms-conditions.html)
+
+  Find: long-term care spending per recipient, or the price of a nursing-home stay where published, for each
+  OECD country the app covers, newest year
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+
+  Return a table: parameter id | value | effective date | quoted text | address.

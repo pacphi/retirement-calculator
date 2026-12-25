@@ -1,0 +1,61 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+# The "federation" block says how this source fits the cost-of-living design
+# (docs/design/cost-of-living-federation.md): what level it describes, whose costs it measures,
+# and whether it may be used as primary data, only as a cross-check, or not at all.
+
+id: zillow.research-data
+publisher: Zillow
+name: Zillow Observed Rent Index and other housing research data
+kind: file
+url: https://www.zillow.com/research/data/
+docs: null
+endpoint: null
+auth: {type: none, env: null, renewal: null}
+limits: null
+terms: Not found. The data page carries only 'All rights reserved'; a separate terms page could not be opened.
+attribution: null
+tier: C
+cadence: monthly
+release_timing: The page says 'The CSVs are updated monthly.'
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read the research data page through a fetch tool: free CSV downloads, rent index by metro, county,
+  city and ZIP code. No file was downloaded and no terms of use were found, so reuse is NOT cleared."
+notes: US only. Until its terms are read, treat it as cross-check only. HUD Fair Market Rents (already on file,
+  government data) stay the primary US rent source.
+federation:
+  level: city
+  coverage: US metros, counties, cities and ZIP codes
+  measures: Typical asking rent
+  for_whom: Renters of listed homes
+  role: cross-check only
+  basket_use: A market check on the US rent line, which HUD's figures (a 40th-percentile standard) may understate.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Zillow Observed Rent Index and other housing research data (Zillow)
+
+  Open: https://www.zillow.com/research/data/
+
+  Find: the terms of use for the research data (permitted uses, attribution wording, redistribution), and the
+  newest metro rent index for the US metros the app names
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+
+  Return a table: parameter id | value | effective date | quoted text | address.

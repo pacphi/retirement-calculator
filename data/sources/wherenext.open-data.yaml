@@ -1,0 +1,67 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+# The "federation" block says how this source fits the cost-of-living design
+# (docs/design/cost-of-living-federation.md): what level it describes, whose costs it measures,
+# and whether it may be used as primary data, only as a cross-check, or not at all.
+
+id: wherenext.open-data
+publisher: WhereNext
+name: WhereNext open data (compiled country cost-of-living datasets)
+kind: file
+url: https://getwherenext.com/data
+docs: null
+endpoint: null
+auth: {type: none, env: null, renewal: null}
+limits: null
+terms: "The page offers its datasets under CC BY 4.0: 'Use them for anything, also paid work, if you name
+  WhereNext and link to the page'. It adds: 'Figures from the World Bank, OECD, WHO and others keep their own
+  terms.'"
+attribution: null
+tier: C
+cadence: ad-hoc
+release_timing: Not stated.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: Read the open data page and one of the site's articles through a fetch tool. No dataset was
+  downloaded and its methodology page was not read.
+notes: "A compiled, openly licensed dataset built from the same official sources this design names (World Bank,
+  OECD, WHO, ILO, national statistics offices). The page says its five datasets are country-level, offered as
+  CSV and JSON, and the site counts 95 countries and 345 cities overall. Its own article notes that official
+  figures give one number per country. It is a derived work: anything it adds on top of the official sources is
+  its own modelling, so the federation should read the official sources directly and use this only to compare
+  results."
+federation:
+  level: country
+  coverage: 95 countries (its own count); city figures exist on the site but the open datasets are country-level
+  measures: Compiled cost-of-living, food price and salary tables
+  for_whom: General relocation readers
+  role: cross-check only
+  basket_use: "A comparison point: does an independent compilation of the same official sources land near ours?"
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: WhereNext open data (compiled country cost-of-living datasets) (WhereNext)
+
+  Open: https://getwherenext.com/data
+
+  Find: the methodology (how country and city figures are built), the data years, and whether city-level open
+  data has been added
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period and which place each value applies to, and what the index's base is (which place = 100).
+
+  Return a table: parameter id | value | effective date | quoted text | address.
