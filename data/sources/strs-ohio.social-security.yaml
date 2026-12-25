@@ -1,0 +1,49 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source and compared it with the registry on the
+# "checked" date. "documented" means the link is recorded but was not re-read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by tools/refresh and by maintainers, and nothing else depends on its wording.
+
+id: strs-ohio.social-security
+publisher: STRS Ohio
+name: Social Security and your pension
+kind: web-page
+url: https://strsoh.org/resources/newsroom/2024/social-security-and-your-pension.html
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: State agency publication.
+attribution: null
+tier: C
+cadence: on-law-change
+release_timing: Changes only with legislation
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read as an excerpt returned by a web search of the page: Ohio public employees do not contribute
+  to Social Security. The page was not opened in full."
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Social Security and your pension (STRS Ohio),
+  https://strsoh.org/resources/newsroom/2024/social-security-and-your-pension.html
+
+  Find: whether STRS Ohio members contribute to Social Security for their public employment
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence or table row it came from, the page address, and today's date.
+
+  3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+
+  5. Say which year each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | page address.

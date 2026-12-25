@@ -1,4 +1,5 @@
-import { BEND, PIA_FACTORS, SS_CAP, SS_FULL_RETIREMENT_AGE } from "../retirementData.js";
+import { BEND, DEFAULT_PENSION_TYPE, PIA_FACTORS, SS_CAP, SS_FULL_RETIREMENT_AGE, SS_JOB_COVERED_BY_DEFAULT } from "../retirementData.js";
+import { PENSION_SS_COVERED } from "../pensionData.js";
 
 const FRA = SS_FULL_RETIREMENT_AGE;
 
@@ -43,3 +44,31 @@ export const spousalBenefitAtClaimMonthly = (workerPia, claimAgeRaw) => {
     : (36 * (25 / 36) + (months - 36) * (5 / 12)) / 100;
   return fullSpousal * (1 - reduction);
 };
+
+/**
+ * Does this person's job pay into Social Security?
+ *
+ * Some public pensions replace Social Security: the job pays no Social Security tax and earns
+ * no benefit. The user's own answer (i.ssCoveredA / i.ssCoveredB, true or false) always wins.
+ * With no answer, the pension-holder (spouse B) starts from their plan's flag in the registry;
+ * everyone else starts from the labeled default.
+ * @param {object} i plan inputs
+ * @param {"A"|"B"} who
+ */
+export function ssJobCovered(i, who) {
+  const answer = who === "A" ? i.ssCoveredA : i.ssCoveredB;
+  if (answer === true || answer === false) return answer;
+  if (who === "B" && i.pensionOn) {
+    const flag = PENSION_SS_COVERED[i.pensionType || DEFAULT_PENSION_TYPE];
+    if (flag === true || flag === false) return flag;
+  }
+  return SS_JOB_COVERED_BY_DEFAULT;
+}
+
+/**
+ * The income-based benefit estimate at full retirement age (monthly), or 0 when the job does
+ * not pay into Social Security. A person in that position may still have a benefit from other
+ * work, which is why the app asks them for the figure on their SSA statement instead.
+ */
+export const piaEstimate = (i, who) =>
+  ssJobCovered(i, who) ? piaFromIncome(who === "A" ? i.incomeA : i.incomeB) : 0;

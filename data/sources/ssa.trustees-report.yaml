@@ -6,9 +6,9 @@
 
 id: ssa.trustees-report
 publisher: SSA
-name: Social Security Trustees report
+name: Social Security Trustees report (summary of the annual reports)
 kind: web-page
-url: https://www.ssa.gov/news/en/press/releases/2025-06-18.html
+url: https://www.ssa.gov/oact/TRSUM/
 docs: null
 endpoint: null
 auth:
@@ -20,18 +20,22 @@ terms: US government work; no licence needed.
 attribution: null
 tier: B
 cadence: yearly
-release_timing: Usually spring or early summer
+release_timing: Usually spring or early summer (the 2026 report came out on 9 June 2026)
 job: null
-status: documented
-checked: null
-checked_how: This link is the 2025 press release the app has used. The registry still holds the 2025 figures.
+status: verified
+checked: 2026-12-25
+checked_how: "Read the summary of the 2026 reports: retirement (OASI) fund reserves last until the fourth
+  quarter of 2032, then 78% of scheduled benefits is payable; the combined funds last until the third quarter
+  of 2034, then 83%. The 2025 values in the registry came from the 2025 press release
+  (https://www.ssa.gov/news/en/press/releases/2025-06-18.html) and were not re-read."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 
-  Source: Social Security Trustees report (SSA), https://www.ssa.gov/news/en/press/releases/2025-06-18.html
+  Source: Social Security Trustees report (summary of the annual reports) (SSA),
+  https://www.ssa.gov/oact/TRSUM/
 
-  Find: the year the combined trust funds are projected to run short, the share of scheduled benefits payable
-  at that point, and the same two facts for the retirement (OASI) fund alone
+  Find: the year and quarter the retirement (OASI) fund reserves are projected to run out and the share of
+  scheduled benefits payable then, and the same two facts for the combined OASI and DI funds
 
   Rules:
 

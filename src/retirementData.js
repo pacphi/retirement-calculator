@@ -1,7 +1,7 @@
 // Sourced numbers live in the parameter registry (data/params/**/*.yaml, compiled by
 // `pnpm data:build`). This module keeps the names the rest of the app imports and reads
 // each value from the registry, so a data refresh never edits code.
-import { BASE_YEAR, hasParam, param } from "./data/registry.js";
+import { BASE_YEAR, hasParam, param, paramEntry } from "./data/registry.js";
 
 // The tax year the model treats as "today". Set by data/meta.yaml (base_year).
 export const TAX_YEAR = BASE_YEAR;
@@ -159,6 +159,14 @@ export const SS_FULL_RETIREMENT_AGE = param("us.ss.full_retirement_age");
 // and the first year that cut applies.
 export const SS_PAYABLE_SHARE = param("us.ss.trust_fund.payable_share");
 export const SS_SHORTFALL_YEAR = param("us.ss.trust_fund.shortfall_year");
+// The same two facts for the retirement (OASI) fund on its own, which runs short sooner.
+export const SS_OASI_PAYABLE_SHARE = param("us.ss.trust_fund.oasi_payable_share");
+export const SS_OASI_SHORTFALL_YEAR = param("us.ss.trust_fund.oasi_shortfall_year");
+// Which Trustees report those figures come from (the year of the dated registry entry).
+export const SS_TRUSTEES_REPORT_YEAR = Number(paramEntry("us.ss.trust_fund.payable_share").effective.slice(0, 4));
+// Starting answer to "Does this job pay into Social Security?" when a pension plan does not
+// say otherwise (see PENSION_SS_COVERED in pensionData.js). An assumption, labeled as one.
+export const SS_JOB_COVERED_BY_DEFAULT = param("model.ss.job_covered_by_default");
 export const PROV = {
   single: param("us.fed.ss_benefit_tax.thresholds.single"),
   married: param("us.fed.ss_benefit_tax.thresholds.married"),

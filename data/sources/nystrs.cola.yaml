@@ -1,0 +1,51 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source and compared it with the registry on the
+# "checked" date. "documented" means the link is recorded but was not re-read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by tools/refresh and by maintainers, and nothing else depends on its wording.
+
+id: nystrs.cola
+publisher: NYSTRS
+name: Cost-of-living adjustment
+kind: web-page
+url: https://nystrs.org/Retirees/Cost-of-Living-Adjustment
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: State agency publication.
+attribution: null
+tier: C
+cadence: on-law-change
+release_timing: Changes only when the law or plan rules change
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Read the page: the COLA is 50% of the CPI increase from one March to the next, rounded up to the
+  nearest tenth, no less than 1% and no more than 3%, applied only to the first $18,000 of the retirement
+  benefit. Eligible: at least 62 and retired five years, or at least 55 and retired ten years (also some
+  disability and survivor cases)."
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Cost-of-living adjustment (NYSTRS), https://nystrs.org/Retirees/Cost-of-Living-Adjustment
+
+  Find: how the COLA percentage is calculated, its minimum and maximum, the benefit amount it applies to, and
+  who is eligible
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence or table row it came from, the page address, and today's date.
+
+  3. If a value is not on the page, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page has moved or a newer edition has replaced it, report the new address and stop.
+
+  5. Say which year each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | page address.

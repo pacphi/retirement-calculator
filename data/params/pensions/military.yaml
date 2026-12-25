@@ -1,7 +1,6 @@
 # US military retired pay (High-3 and Blended Retirement System).
 # Field reference: data/README.md. Edit here, then run: pnpm data:build
 
-
 pension.military.min_years:
   label: "Military: Service needed for retired pay"
   unit: years
@@ -65,3 +64,21 @@ pension.military.brs_multiplier:
     title: Retired pay
   values:
     2026-01-01: 0.02
+
+pension.military.cola:
+  label: "Military (High-3 and Blended Retirement System): yearly cost-of-living adjustment after retirement"
+  unit: rule
+  tier: C
+  confidence: plan-rule
+  indexation: n/a
+  cadence: on-law-change
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: 2026-12-25
+  source:
+    id: dod.retired-pay-cola
+  notes: "Not modeled: the reduced COLA for members who took the Career Status Bonus (REDUX), and the smaller first-year adjustment."
+  values:
+    2026-01-01:
+      type: full
+      summary: Rises with prices every year.

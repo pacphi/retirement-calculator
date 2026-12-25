@@ -77,23 +77,21 @@ export const TX_TRS_LONG_SERVICE_YEARS = param("pension.tx-trs.long_service_year
 export const TX_TRS_LONG_SERVICE_REDUCTION_PER_YEAR = param("pension.tx-trs.long_service_reduction_per_year");
 export const TX_TRS_LONG_SERVICE_FLOOR_AGE = param("pension.tx-trs.long_service_floor_age");
 
-/* NYSTRS Tier 6 (members first joining on/after April 1, 2012). Source:
-   docs/research/pension-systems-data.md §6, sourced to NYSTRS's own Tier 6 overview PDF
-   (browser-verified) plus the site index for FAS/COLA facts (not independently browser-verified,
-   since nystrs.org's HTML pages are Cloudflare-blocked to all automation).
+/* NYSTRS Tier 6 (members first joining on/after April 1, 2012).
    Pension factor: <20 years -> 1.67%/yr; exactly 20 years -> 1.75% flat (all years); >20 years ->
-   35% base + 2%/yr beyond 20. Unreduced at age 63 (or 58 with 30+ years). NYSTRS_EARLY_RETIREMENT_ANCHORS
-   are the only two age points the phase-0 research sourced from the Tier 6 PDF (the full age-by-age
-   reduction table exists in that PDF but was not extracted row-by-row) — nystrsPensionAnnual linearly
-   interpolates between these sourced anchors and the unreduced age (63 -> 100%) rather than
-   fabricating intermediate values; a future refresh should pull the complete published table. */
+   35% base + 2%/yr beyond 20. Unreduced at age 63, or at 58 with 30+ years (2026 law).
+   Early retirement: the pension is reduced 6.5% for each year before 63 (NYSTRS_EARLY_REDUCTION_PER_YEAR),
+   prorated by month. This replaced two interpolation anchors (73% at 55, 94% at 61) that the December
+   2026 audit found did not match the published rule (48% at 55, 87% at 61). Not confirmed at the
+   source: how the reduction is measured for a 30-year member who retires before 58; the model
+   still measures it from 63. See data/params/pensions/nystrs.yaml. */
 export const NYSTRS_TIER6 = param("pension.nystrs.tier6_factor");
 export const NYSTRS_MIN_AGE = param("pension.nystrs.min_age");
 export const NYSTRS_MIN_YEARS = param("pension.nystrs.min_years");
 export const NYSTRS_UNREDUCED_AGE = param("pension.nystrs.unreduced_age");
 export const NYSTRS_LONG_SERVICE_UNREDUCED_AGE = param("pension.nystrs.long_service_unreduced_age");
 export const NYSTRS_LONG_SERVICE_YEARS = param("pension.nystrs.long_service_years");
-export const NYSTRS_EARLY_RETIREMENT_ANCHORS = param("pension.nystrs.early_retirement_anchors");
+export const NYSTRS_EARLY_REDUCTION_PER_YEAR = param("pension.nystrs.early_reduction_per_year");
 
 /* Ohio STRS. Source: docs/research/pension-systems-data.md §7 (strsoh.org site index / plan
    summary PDF; strsoh.org itself is Cloudflare-blocked to all automation, so not independently
@@ -124,3 +122,38 @@ export const MILITARY_HIGH3_PER_YEAR = param("pension.military.high3_per_year");
 export const MILITARY_BRS_MULTIPLIER = param("pension.military.brs_multiplier");
 
 export const DRS_SURVIVOR_FACTORS = param("pension.wa-drs.survivor_factors");
+
+/* Cost-of-living adjustment (COLA) rule for each pensionType: what happens to the pension's
+   buying power AFTER it starts. Each rule was read at the plan's own site (see the source on
+   each record in data/params/pensions/*.yaml) and says in its `notes` what is simplified.
+   Shapes (see pensionRealFactor in src/finance/pension.js):
+     { type: "full" }                         keeps pace with prices
+     { type: "none" }                         never rises: loses buying power by inflation
+     { type: "compound", cap, firstYear }     rises with prices up to `cap`, compounding
+     { type: "simple", fixedRate | share/floor/cap, baseLimit, eligibility, purchasingPowerFloor }
+                                              a fixed-dollar step each year, not compounded
+     { type: "fers", startAge, ... }          the FERS tiers, from age 62
+     { type: "user" }                         the yearly increase the user types in
+   Keyed by the pensionType values used in the app. */
+export const PENSION_COLA = {
+  drs: param("pension.wa-drs.cola"),
+  fers: param("pension.fers.cola"),
+  calstrs: param("pension.calstrs.cola"),
+  calpers: param("pension.calpers.cola"),
+  txtrs: param("pension.tx-trs.cola"),
+  nystrs: param("pension.nystrs.cola"),
+  ohiostrs: param("pension.ohio-strs.cola"),
+  military: param("pension.military.cola"),
+  generic: param("pension.generic.cola"),
+};
+// Pre-filled value of the "yearly increase" box for the generic pension, in percent.
+export const GENERIC_COLA_DEFAULT = param("pension.generic.cola_default");
+
+/* Plans whose members generally do NOT pay into Social Security for that job. Only plans
+   checked at the source are listed; every other plan uses SS_JOB_COVERED_BY_DEFAULT. Texas is
+   mixed (most districts do not pay in, some do), so the app asks the user to confirm. */
+export const PENSION_SS_COVERED = {
+  calstrs: param("pension.calstrs.social_security_covered"),
+  txtrs: param("pension.tx-trs.social_security_covered"),
+  ohiostrs: param("pension.ohio-strs.social_security_covered"),
+};

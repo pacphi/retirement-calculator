@@ -1,4 +1,4 @@
-import { LOCATIONS, inheritanceRulesForPlace, RETURN_MODEL_DEFAULTS, TAX_YEAR, TIERS, US_STATE_TAX, SS_PAYABLE_SHARE, SS_SHORTFALL_YEAR } from "../retirementData.js";
+import { LOCATIONS, inheritanceRulesForPlace, RETURN_MODEL_DEFAULTS, TAX_YEAR, TIERS, US_STATE_TAX, SS_PAYABLE_SHARE, SS_SHORTFALL_YEAR, SS_OASI_PAYABLE_SHARE, SS_OASI_SHORTFALL_YEAR } from "../retirementData.js";
 import { seedBuckets, derivedTradFrac } from "./buckets.js";
 import { resolveReturn } from "./returns.js";
 import { simulate, steadyState } from "./simulate.js";
@@ -24,13 +24,21 @@ export const propEcon = (place, value) => {
   return { sell: value * m.sellNet, rent: value * m.rentYield, live: m.rentMo * 12 - value * m.ownRate };
 };
 
+// Social Security funding scenarios. The shares and years come from the Trustees report in
+// the registry (data/params/us/social-security.yaml):
+//   "full"     Congress acts; 100% of scheduled benefits.
+//   "trustees" the combined trust funds: SS_PAYABLE_SHARE from SS_SHORTFALL_YEAR (the user
+//              may move the year).
+//   "oasi"     the retirement fund on its own, which is what current law provides for:
+//              SS_OASI_PAYABLE_SHARE from SS_OASI_SHORTFALL_YEAR.
+//   "custom"   the user's own share and year.
 export function resolveSocialSecurityScenario(s) {
-  const effHaircut = s.ssMode === "full"
-    ? 1
-    : s.ssMode === "trustees"
-      ? SS_PAYABLE_SHARE
-      : Math.max(0, Math.min(1, (Number(s.ssHaircut) || 0) / 100));
-  const effCutYear = s.ssMode === "full" ? 9999 : (Number(s.ssCutYear) || SS_SHORTFALL_YEAR);
+  if (s.ssMode === "full") return { effHaircut: 1, effCutYear: 9999 };
+  if (s.ssMode === "oasi") return { effHaircut: SS_OASI_PAYABLE_SHARE, effCutYear: SS_OASI_SHORTFALL_YEAR };
+  const effHaircut = s.ssMode === "trustees"
+    ? SS_PAYABLE_SHARE
+    : Math.max(0, Math.min(1, (Number(s.ssHaircut) || 0) / 100));
+  const effCutYear = Number(s.ssCutYear) || SS_SHORTFALL_YEAR;
   return { effHaircut, effCutYear };
 }
 

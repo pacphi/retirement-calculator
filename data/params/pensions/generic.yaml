@@ -1,0 +1,39 @@
+# Any pension not listed by name: the user enters the monthly benefit and its yearly increase.
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+
+
+pension.generic.cola:
+  label: "Other pension: yearly cost-of-living adjustment after retirement"
+  unit: rule
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: The rule of an unlisted pension is unknown, so the user enters the yearly increase and the model applies it, compounding.
+    If nothing is entered the pension is assumed to keep pace with prices, as the app did before this rule existed.
+  values:
+    2026-01-01:
+      type: user
+      summary: Uses the yearly increase you enter. Enter 0 if your plan has none.
+
+pension.generic.cola_default:
+  label: "Other pension: yearly increase pre-filled in the box"
+  unit: percent a year
+  tier: D
+  confidence: assumption
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2027-12-31
+  last_verified: null
+  rationale: Pre-filled at 0 because a pension with no automatic increase is the safer thing to assume until the user says otherwise.
+    The December 2026 audit cites one survey that found automatic increases in 4% of private plans. Public plans often do have one,
+    so the box asks the user to check.
+  bounds:
+    min: 0
+    max: 10
+  values:
+    2026-01-01: 0
