@@ -12,9 +12,9 @@
 
 <a href="https://pacphi.github.io/retirement-calculator" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/🚀_Try_it_online-Launch_calculator-2ea44f?style=for-the-badge" alt="Try it online"></a>
 
-Nest & Next is an **interactive retirement planning tool** that projects a U.S. household's cash flow from today to age 95 — then shows how that plan holds up across several places to live. No spreadsheets, no logins, no data leaving your browser.
+Nest & Next is an **interactive retirement planning tool** that projects a U.S. household's cash flow from today to age 95 — then shows how that plan holds up across several places to live. No spreadsheets, no logins, no data leaving your browser. It opens on a labeled example household; change the numbers to your own and, if you like, save them as a profile on your device.
 
-🔒 **Planning-grade, source-linked, and private.** Rules that come from a law, an official publication or a pension plan link to their source. Cost-of-living baskets, foreign tax rates, return presets and a number of other inputs are **estimates or assumptions**, and the app labels them as such. See [every number](docs/data/parameters.md), [every assumption and estimate](docs/data/assumptions.md) and [every source](docs/data/sources.md). The math runs entirely in your browser.
+🔒 **Planning-grade, source-linked, and private.** Rules that come from a law, an official publication or a pension plan link to their source. Cost-of-living baskets, foreign tax rates, return presets and a number of other inputs are **estimates or assumptions**, and the app labels them as such. See [every number](docs/data/parameters.md), [every assumption and estimate](docs/data/assumptions.md) and [every source](docs/data/sources.md). The math runs entirely in your browser, and the app makes no network calls with your numbers. The only thing it stores is a profile you choose to save, and that stays in your browser's own storage on your device.
 
 ---
 
@@ -33,6 +33,7 @@ Most retirement calculators give you one number and a leap of faith. Nest & Next
 - 🪣 **Three buckets** — taxable, pre-tax, and Roth accounts drawn down in the order you choose, with SECURE 2.0 required minimum distributions. Pre-tax withdrawals are taxed as income, and each person's required withdrawals start at that person's own age. The growth part of money taken from a taxable account is taxed as a long-term capital gain at the federal 0%, 15% and 20% rates. Not counted: yearly tax on its dividends and interest, the 3.8% investment-income surtax, and state or foreign tax on the gain.
 - 🎚️ **Tunable strategy** — optional glidepath returns, simple spending guardrails (one band and one step size, a simpler rule than the published Guyton-Klinger method), and spending that eases with age (a straight-line stand-in for the "retirement spending smile" research, not the published equation).
 - 📈 **Counts the years before, too** — pre-retirement accumulation with your contributions and employer match, not just the drawdown.
+- 👤 **Profiles that stay with you** — the app opens on an **Example household** (an example to learn from, not a typical result) and also ships a fuller sample of a couple retiring abroad. Save your own plans as named profiles, switch between them, and export or import a profile as a file stamped with the data version. Saved profiles are kept in your browser on your device; nothing is sent anywhere.
 - 🧭 **Guided, then printable** — a step-by-step wizard to build the plan, then a sectioned report you can read on screen or print / save to PDF.
 - 🔗 **Show your work** — a "where this number comes from" control on the main figures, a label on every estimate and assumption, a list of the sources and assumptions your own plan uses, and a "data version" line on every screen and printed report.
 

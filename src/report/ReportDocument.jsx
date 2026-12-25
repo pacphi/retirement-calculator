@@ -13,9 +13,9 @@ import { DataAsOf } from "../components/provenance/index.jsx";
  * `.report-keep` block (which `@media print` marks `break-inside: avoid`). Remaining panels
  * render normally — each also break-inside:avoid — so charts never split from their headings.
  *
- * @param {{ verdict: React.ReactNode, sections: Array<{id,num,title,render}> }} props
+ * @param {{ verdict: React.ReactNode, sections: Array<{id,num,title,render}>, profileName?: string }} props
  */
-export function ReportDocument({ verdict, sections }) {
+export function ReportDocument({ verdict, sections, profileName }) {
   return (
     <div className="report-root" style={{ width: "100%", background: "#fff", padding: "0 4px" }}>
       <header style={{ marginBottom: 14 }}>
@@ -26,8 +26,11 @@ export function ReportDocument({ verdict, sections }) {
           Nest &amp; Next — Retirement Report
         </h1>
         <p style={{ margin: 0, fontSize: 12.5, color: C.slate }}>This is about your money, your home, and what comes next.</p>
-        {/* Stamp every printed or saved copy with the data it was made from. */}
-        <p style={{ margin: "4px 0 0", fontSize: 11 }}><DataAsOf /></p>
+        {/* Stamp every printed or saved copy with the profile it shows and the data it was made from. */}
+        <p style={{ margin: "4px 0 0", fontSize: 11 }}>
+          {profileName && <span data-testid="report-profile" style={{ color: C.mut }}>Profile: {profileName} · </span>}
+          <DataAsOf />
+        </p>
       </header>
 
       <div className="report-block">{verdict}</div>

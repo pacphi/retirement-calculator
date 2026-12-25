@@ -26,6 +26,12 @@ vi.mock("recharts", () => {
   };
 });
 
+// These tests exercise the app's features on the built-in sample household ("Sample: couple
+// retiring abroad"), the richer of the two built-in profiles: two homes, a move abroad. The app
+// itself opens on the simpler Example household; that, and saving and loading profiles, is
+// covered in src/profiles/profiles.ui.test.jsx.
+const renderSample = () => render(<RetirementCalculator initialProfileId="sample-abroad" />);
+
 // --- Two-stage wizard/report navigation helpers ------------------------------
 // Inputs live in a step wizard (one step visible at a time); results live in a
 // sectioned report reached via "Generate report". Tests navigate via the Stepper
@@ -49,7 +55,7 @@ const headlineText = () => screen.getByText(/can sustain up to/i).textContent;
 describe("RetirementCalculator UI", () => {
   it("shows plain-language source links for the main formulas", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await gotoSection(user, /reference/i);
     // The source list is read from the parameter registry and shows only what this plan uses.
@@ -62,7 +68,7 @@ describe("RetirementCalculator UI", () => {
 
   it("makes place rows keyboard-operable buttons", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await gotoSection(user, /taxes/i);
     // Austria (the default retirement location) is the expanded place by default.
@@ -74,14 +80,14 @@ describe("RetirementCalculator UI", () => {
 
   it("renders the Add event button for family milestones", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /milestones/i);
     expect(screen.getByRole("button", { name:/add event/i })).toBeInTheDocument();
   });
 
   it("exposes the withdrawal-order control", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await gotoSection(user, /portfolio/i);
     expect(screen.getByLabelText("Withdrawal order")).toBeInTheDocument();
@@ -89,7 +95,7 @@ describe("RetirementCalculator UI", () => {
 
   it("collapses and expands the header via its toggle button", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     const tagline = /This is about your money, your home, and what comes next\./i;
     // Without matchMedia (jsdom) the header starts expanded, so the tagline is visible.
     expect(screen.getByText(tagline)).toBeInTheDocument();
@@ -107,14 +113,14 @@ describe("RetirementCalculator UI", () => {
 
   it("keeps the brand name visible in the collapsed header", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await user.click(screen.getByRole("button", { name:/collapse header/i }));
     expect(screen.getByRole("heading", { name:/Nest & Next/i })).toBeInTheDocument();
   });
 
   it("prices the DRS survivor election in the pension step", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await user.click(screen.getByRole("button", { name: "Pension", exact: true }));
     // Pension is off by default (pension-location-data phase 2) -- opt in; the default
     // pensionType is "drs" so the DRS fields render once included.
@@ -129,7 +135,7 @@ describe("RetirementCalculator UI", () => {
 
   it("points from the longevity step to the pension step for the survivor election", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     // This pointer note only renders when a pension is included (off by default since
     // pension-location-data phase 2) -- opt in on the Pension step first.
     await user.click(screen.getByRole("button", { name: "Pension", exact: true }));
@@ -141,7 +147,7 @@ describe("RetirementCalculator UI", () => {
   it("toggles between light and dark themes from the header", async () => {
     const user = userEvent.setup();
     delete document.documentElement.dataset.theme;
-    render(<RetirementCalculator />);
+    renderSample();
     // Without matchMedia (jsdom) the app resolves the "auto" theme as light.
     const toggle = screen.getByRole("button", { name:/switch to dark theme/i });
     expect(toggle).toHaveAttribute("aria-pressed", "false");
@@ -160,7 +166,7 @@ describe("RetirementCalculator UI", () => {
 describe("reframed headline", () => {
   it("labels the headline as spending capacity, not guaranteed income", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     // The pinned verdict must distinguish what you spend from the return-dependent ceiling.
     expect(screen.getByText(/can sustain up to/i)).toBeInTheDocument();
@@ -171,7 +177,7 @@ describe("reframed headline", () => {
 describe("dynamic life events", () => {
   it("adds a new event row when 'Add event' is clicked", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /milestones/i);
     const before = screen.getAllByRole("button", { name: /remove event/i }).length;
     fireEvent.click(screen.getByRole("button", { name: /add event/i }));
@@ -181,7 +187,7 @@ describe("dynamic life events", () => {
 
   it("removes an event row when its remove button is clicked", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /milestones/i);
     const before = screen.getAllByRole("button", { name: /remove event/i }).length;
     fireEvent.click(screen.getAllByRole("button", { name: /remove event/i })[0]);
@@ -191,7 +197,7 @@ describe("dynamic life events", () => {
 
   it("exposes event type and emergent controls", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /milestones/i);
     expect(screen.getAllByLabelText(/event type/i).length).toBeGreaterThan(0);
     expect(screen.getAllByLabelText(/emergent/i).length).toBeGreaterThan(0);
@@ -201,7 +207,7 @@ describe("dynamic life events", () => {
 describe("Monte Carlo trigger", () => {
   it("offers an opt-in button and does not run automatically", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await gotoSection(user, /portfolio/i);
     const btn = screen.getByRole("button", { name: /run monte carlo/i });
@@ -247,7 +253,7 @@ describe("Monte Carlo summary formatting", () => {
 describe("Social Security statement guidance", () => {
   it("links to ssa.gov for the FRA amount and shows no estimate warning by default", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /timing/i);
     expect(screen.getByRole("link", { name: /my Social Security/i })).toHaveAttribute(
       "href",
@@ -260,7 +266,7 @@ describe("Social Security statement guidance", () => {
 describe("healthcare basis disclosure", () => {
   it("shows the US pre-65 cost gap when a non-US basis (Austria default) is selected", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await gotoSection(user, /income/i);
     expect(screen.getByText(/until Medicare at 65/i)).toBeInTheDocument();
@@ -271,14 +277,14 @@ describe("healthcare basis disclosure", () => {
 describe("long-term care disclosure", () => {
   it("warns that long-term care is not modeled by default", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await gotoSection(user, /reference/i);
     expect(screen.getByText(/Long-term care is not modeled/i)).toBeInTheDocument();
   });
 
   it("shows the app semantic version in the footer", () => {
-    render(<RetirementCalculator />);
+    renderSample();
     expect(screen.getByText(/Nest & Next · v\d+\.\d+\.\d+/)).toBeInTheDocument();
   });
 });
@@ -291,7 +297,7 @@ describe("Plan horizon input", () => {
 
   it("does not jump to the age floor while typing a low leading digit", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     const input = await openAssumptions(user);
     // First keystroke of "100": the leading "1" must NOT be clamped up to the
     // older-spouse age floor (57) mid-edit — that's what produced "5700".
@@ -301,7 +307,7 @@ describe("Plan horizon input", () => {
 
   it("lets you replace the default 95 with 100", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     const input = await openAssumptions(user);
     fireEvent.change(input, { target: { value: "100" } });
     fireEvent.blur(input);
@@ -310,7 +316,7 @@ describe("Plan horizon input", () => {
 
   it("floors a below-minimum entry to the older spouse's age on blur", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     const input = await openAssumptions(user);
     fireEvent.change(input, { target: { value: "30" } });
     expect(input).toHaveValue(30); // not clamped while editing
@@ -320,7 +326,7 @@ describe("Plan horizon input", () => {
 
   it("drives the never-depletes labels off the chosen horizon, not a hardcoded 95", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     // Default plan doesn't deplete, so labels read "beyond 95".
     await openReport(user);
     await gotoSection(user, /verdict/i);
@@ -343,7 +349,7 @@ describe("Strategy & assumptions controls update the projection", () => {
   // in the report, so each test mutates a control then re-opens the report to compare.
   it("Return assumption preset moves the sustainable-income headline", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     const before = headlineText();
     await editInputs(user);
@@ -355,7 +361,7 @@ describe("Strategy & assumptions controls update the projection", () => {
 
   it("Withdrawal rate selection moves the headline", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     const before = headlineText();
     await editInputs(user);
@@ -371,7 +377,7 @@ describe("Strategy & assumptions controls update the projection", () => {
 
   it("Pre-tax share slider moves the headline", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     const before = headlineText();
     await editInputs(user);
@@ -383,7 +389,7 @@ describe("Strategy & assumptions controls update the projection", () => {
 
   it("toggling the pre-tax share to a dollar amount keeps it in sync and moves the headline", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     const before = headlineText();
     await editInputs(user);
@@ -399,7 +405,7 @@ describe("Strategy & assumptions controls update the projection", () => {
 
   it("Extra income tax moves the headline", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     const before = headlineText();
     await editInputs(user);
@@ -411,7 +417,7 @@ describe("Strategy & assumptions controls update the projection", () => {
 
   it("Inflation slider updates the future-dollar cost-of-living figures", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     const infFigure = () => screen.getByText(/inflation over/i).textContent;
     await openReport(user);
     await gotoSection(user, /taxes/i);
@@ -426,7 +432,7 @@ describe("Strategy & assumptions controls update the projection", () => {
 
   it("exposes the active segmented option via aria-pressed", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /assumptions/i);
     expect(screen.getByRole("button", { name: "Research estimate 3.9%" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("button", { name: "My own" })).toHaveAttribute("aria-pressed", "false");
@@ -436,7 +442,7 @@ describe("Strategy & assumptions controls update the projection", () => {
 describe("deterministic headline caveat", () => {
   it("flags that the headline assumes steady returns and points to Monte Carlo", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     // Balanced preset 4.6% less 0.4% of yearly costs.
     expect(screen.getByText(/assumes the same 4\.2% return above inflation every single year \(4\.6% before investment costs\)/i)).toBeInTheDocument();
@@ -448,7 +454,7 @@ describe("deterministic headline caveat", () => {
 describe("investments chart view toggle", () => {
   it("defaults to the cash-flow view and switches to the tax-bucket view", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await gotoSection(user, /portfolio/i);
     expect(screen.getByRole("button", { name: "Cash flow" })).toHaveAttribute("aria-pressed", "true");
@@ -461,7 +467,7 @@ describe("investments chart view toggle", () => {
 
   it("offers the reinvestment view with a dynamic three-engines caption", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await gotoSection(user, /portfolio/i);
     const reinvest = screen.getByRole("button", { name: "Money going back in" });
@@ -476,7 +482,7 @@ describe("investments chart view toggle", () => {
 describe("year-by-year navigator", () => {
   it("renders the navigable year section with a year slider", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await gotoSection(user, /income/i);
     expect(screen.getByText(/A month in the life of/i)).toBeInTheDocument();
@@ -485,7 +491,7 @@ describe("year-by-year navigator", () => {
 
   it("advances the displayed year when Next is clicked", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await gotoSection(user, /income/i);
     const slider = screen.getByRole("slider", { name: /select year/i });
@@ -496,7 +502,7 @@ describe("year-by-year navigator", () => {
 
   it("exposes play and step controls for moving through the years", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await gotoSection(user, /income/i);
     expect(screen.getByRole("button", { name: /^play$/i })).toBeInTheDocument();
@@ -506,26 +512,26 @@ describe("year-by-year navigator", () => {
 
 describe("spending basis toggle", () => {
   it("defaults to the income-share basis and shows the total-replacement slider", () => {
-    render(<RetirementCalculator />); // Income step is the default first step
+    renderSample(); // Income step is the default first step
     expect(screen.getByRole("button", { name: "% of income" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText(/Replace this share of income in retirement/i)).toBeInTheDocument();
   });
 
   it("switches to the location-cost basis, hiding the total-replacement slider and revealing the lifestyle slider", () => {
-    render(<RetirementCalculator />);
+    renderSample();
     fireEvent.click(screen.getByRole("button", { name: "Location cost" }));
     expect(screen.queryByText(/Replace this share of income in retirement/i)).not.toBeInTheDocument();
     expect(screen.getByText(/Lifestyle —/i)).toBeInTheDocument();
   });
 
   it("shows the total-replacement spending control with an accessible label", () => {
-    render(<RetirementCalculator />);
+    renderSample();
     expect(screen.getByLabelText("Replace this share of income in retirement")).toBeInTheDocument();
   });
 
   it("exposes the spending-strategy control", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /spending/i);
     expect(screen.getByLabelText("Spending strategy")).toBeInTheDocument();
   });
@@ -534,7 +540,7 @@ describe("spending basis toggle", () => {
 describe("recurring life events editor", () => {
   it("seeds a recurring vehicle default with a repeat field", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /milestones/i);
     expect(screen.getByDisplayValue("Vehicle replacement")).toBeInTheDocument();
     expect(screen.getAllByLabelText(/repeat every years/i).length).toBeGreaterThan(0);
@@ -544,7 +550,7 @@ describe("recurring life events editor", () => {
 describe("year-by-year polish", () => {
   it("offers a month vs full-year view toggle, defaulting to typical month", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await gotoSection(user, /income/i);
     expect(screen.getByRole("button", { name: "Typical month" })).toHaveAttribute("aria-pressed", "true");
@@ -555,7 +561,7 @@ describe("year-by-year polish", () => {
 
   it("collapses the section, hiding the year slider", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await gotoSection(user, /income/i);
     expect(screen.getByRole("slider", { name: /select year/i })).toBeInTheDocument();
@@ -567,14 +573,14 @@ describe("year-by-year polish", () => {
 describe("B2 sequence-of-returns stress toggle", () => {
   it("exposes a sequence-of-returns stress toggle", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /assumptions/i);
     expect(screen.getByLabelText(/bad first decade|sequence stress/i)).toBeInTheDocument();
   });
 
   it("stress toggle is unchecked by default", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /assumptions/i);
     const toggle = screen.getByLabelText(/bad first decade|sequence stress/i);
     expect(toggle).not.toBeChecked();
@@ -584,14 +590,14 @@ describe("B2 sequence-of-returns stress toggle", () => {
 describe("B1 return preset and variability controls", () => {
   it("exposes the Return assumption label in the advanced panel", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /assumptions/i);
     expect(screen.getByText(/Return assumption/i)).toBeInTheDocument();
   });
 
   it("exposes the Variability label in the advanced panel", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /assumptions/i);
     expect(screen.getByText(/Yearly swing in returns/i)).toBeInTheDocument();
     // The swing follows the preset: Balanced uses the figure measured for a 60% stock mix.
@@ -600,7 +606,7 @@ describe("B1 return preset and variability controls", () => {
 
   it("preset buttons are accessible and balanced is active by default", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /assumptions/i);
     const balanced = screen.getAllByText(/Balanced 4\.6%/i)[0].closest("button");
     const conservative = screen.getAllByText(/Conservative 3\.6%/i)[0].closest("button");
@@ -612,7 +618,7 @@ describe("B1 return preset and variability controls", () => {
 
   it("the headline return caption tracks the selected preset, not the raw slider", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     // Default preset is Balanced (4.6% before costs, 4.2% after); the caption lives in the report headline.
     await openReport(user);
     expect(screen.getByText(/assumes the same 4\.2% return above inflation every single year/i)).toBeInTheDocument();
@@ -630,7 +636,7 @@ describe("B1 return preset and variability controls", () => {
 
   it("switching to Custom reveals the custom real return input", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /assumptions/i);
     expect(screen.queryByLabelText(/Custom real return/i)).not.toBeInTheDocument();
     // "Custom" also appears in the ssMode Segmented (Timing step). Within the Assumptions
@@ -643,14 +649,14 @@ describe("B1 return preset and variability controls", () => {
 
   it("exposes the Return model label in the advanced panel", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /assumptions/i);
     expect(screen.getByText(/Return model/i)).toBeInTheDocument();
   });
 
   it("Return model defaults to Blended with aria-pressed true", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /assumptions/i);
     const blended = screen.getAllByText(/^Blended$/i)[0].closest("button");
     expect(blended).toHaveAttribute("aria-pressed", "true");
@@ -658,7 +664,7 @@ describe("B1 return preset and variability controls", () => {
 
   it("switching to Glidepath reveals Equity % now and Equity % at retirement inputs", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /assumptions/i);
     expect(screen.queryByLabelText(/Equity % now/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/Equity % at retirement/i)).not.toBeInTheDocument();
@@ -670,7 +676,7 @@ describe("B1 return preset and variability controls", () => {
 
   it("Glidepath inputs are hidden when Blended is re-selected", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /assumptions/i);
     const glidepath = screen.getAllByText(/^Glidepath$/i)[0].closest("button");
     await user.click(glidepath);
@@ -685,7 +691,7 @@ describe("B1 return preset and variability controls", () => {
 describe("spending smile (C1)", () => {
   it("exposes the retirement spending smile control", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /spending/i);
     expect(screen.getAllByText(/Retirement spending/i)[0]).toBeInTheDocument();
     expect(screen.getAllByText(/Eases with age/i)[0]).toBeInTheDocument();
@@ -695,7 +701,7 @@ describe("spending smile (C1)", () => {
 describe("lifestyle step-changes (C2)", () => {
   it("can add a lifestyle change row", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /spending/i);
     const btn = screen.getByRole("button", { name: /add a lifestyle change/i });
     fireEvent.click(btn);
@@ -706,7 +712,7 @@ describe("lifestyle step-changes (C2)", () => {
 describe("live headroom read-out (E1)", () => {
   it("shows a live headroom read-out", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user); // Verdict section is the default report section
     expect(screen.getByText(/raise spending by up to|over budget/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/spending headroom/i)).toBeInTheDocument();
@@ -716,7 +722,7 @@ describe("live headroom read-out (E1)", () => {
 describe("accumulation summary read-out (A3)", () => {
   it("shows an accumulation summary while still working", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />); // default state has yearsToRet > 0
+    renderSample(); // default state has yearsToRet > 0
     await openReport(user);
     await gotoSection(user, /portfolio/i);
     expect(screen.getAllByText(/at retirement/i).length).toBeGreaterThan(0);
@@ -728,7 +734,7 @@ describe("accumulation summary read-out (A3)", () => {
 describe("Housing step (Wave 2 Task 4)", () => {
   it("renders the Housing section and shows the monthly rent input by default", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /housing/i);
     expect(screen.getAllByText(/housing/i).length).toBeGreaterThan(0);
     expect(screen.getByLabelText(/monthly rent/i)).toBeInTheDocument();
@@ -736,7 +742,7 @@ describe("Housing step (Wave 2 Task 4)", () => {
 
   it("switches to mortgage mode and reveals mortgage-specific inputs", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /housing/i);
     const mortgageBtns = screen.getAllByRole("button", { name: /^mortgage$/i });
     const unpressed = mortgageBtns.find(b => b.getAttribute("aria-pressed") === "false");
@@ -748,7 +754,7 @@ describe("Housing step (Wave 2 Task 4)", () => {
 
   it("switches to own-outright mode and hides rent input", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /housing/i);
     const ownBtns = screen.getAllByRole("button", { name: /own outright/i });
     const unpressed = ownBtns.find(b => b.getAttribute("aria-pressed") === "false");
@@ -759,7 +765,7 @@ describe("Housing step (Wave 2 Task 4)", () => {
 
   it("shows the housing-outside-floor disclosure note", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /housing/i);
     expect(screen.getAllByText(/outside.*35%.*floor|hard.*obligation/i).length).toBeGreaterThan(0);
   });
@@ -768,21 +774,21 @@ describe("Housing step (Wave 2 Task 4)", () => {
 describe("RetirementPlace step (Step 5 — Wave 2.5 Task 3a)", () => {
   it("renders the Retirement state select with accessible label", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /retiring to/i);
     expect(screen.getByLabelText(/retirement state/i)).toBeInTheDocument();
   });
 
   it("shows the state rate override input with accessible label", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /retiring to/i);
     expect(screen.getByLabelText(/state rate override/i)).toBeInTheDocument();
   });
 
   it("shows a plain-language note when a no-tax state is selected", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /retiring to/i);
     const select = screen.getByLabelText(/retirement state/i);
     await user.selectOptions(select, "TX");
@@ -791,7 +797,7 @@ describe("RetirementPlace step (Step 5 — Wave 2.5 Task 3a)", () => {
 
   it("shows a typed-rate note when CA is selected", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /retiring to/i);
     const select = screen.getByLabelText(/retirement state/i);
     await user.selectOptions(select, "CA");
@@ -800,14 +806,14 @@ describe("RetirementPlace step (Step 5 — Wave 2.5 Task 3a)", () => {
 
   it("renders the relocation-year input with an accessible label", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /retiring to/i);
     expect(screen.getByLabelText(/relocation year/i)).toBeInTheDocument();
   });
 
   it("shows the simplified-transition / Pension Source Tax Act note near relocation year", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /retiring to/i);
     expect(screen.getByText(/transition year is simplified/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Pension Source Tax Act/i })).toBeInTheDocument();
@@ -815,7 +821,7 @@ describe("RetirementPlace step (Step 5 — Wave 2.5 Task 3a)", () => {
 
   it("places work-state on the Income step and retirement-place controls on Step 5", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     // Work state is on the default (Income) step.
     expect(screen.getByLabelText("Where you live and earn now")).toBeInTheDocument();
     // Retirement-place controls live on Step 5.
@@ -837,14 +843,14 @@ describe("relocation home disposition (Wave 2 Task 8)", () => {
 
   it("hides the disposition controls while the work home is a rental", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /housing/i);
     expect(screen.queryAllByLabelText(/work home at relocation/i).length).toBe(0);
   });
 
   it("reveals the work-home disposition control when the work home is owned in a different state", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /housing/i);
     await ownTheWorkHome(user);
     expect(screen.getAllByLabelText(/work home at relocation/i).length).toBeGreaterThan(0);
@@ -852,7 +858,7 @@ describe("relocation home disposition (Wave 2 Task 8)", () => {
 
   it("offers an estimated-sale-value input with a planning-grade caption for the sell action", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /housing/i);
     await ownTheWorkHome(user);
     expect(screen.getAllByLabelText(/estimated sale value/i).length).toBeGreaterThan(0);
@@ -861,7 +867,7 @@ describe("relocation home disposition (Wave 2 Task 8)", () => {
 
   it("exposes a retirement-home control labeled for the post-relocation dwelling", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /housing/i);
     await ownTheWorkHome(user);
     expect(screen.getAllByText(/^Retirement home$/i).length).toBeGreaterThan(0);
@@ -869,7 +875,7 @@ describe("relocation home disposition (Wave 2 Task 8)", () => {
 
   it("shows the keep-as-rental caption when that disposition is chosen", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /housing/i);
     await ownTheWorkHome(user);
     const keepBtn = screen
@@ -883,7 +889,7 @@ describe("relocation home disposition (Wave 2 Task 8)", () => {
 describe("Tax & residency panel (generalized from DualTaxExposure)", () => {
   it("renders the Tax & residency section for the default international location (Austria)", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await gotoSection(user, /taxes/i);
     const region = screen.getByRole("region", { name: /tax and residency/i });
@@ -893,7 +899,7 @@ describe("Tax & residency panel (generalized from DualTaxExposure)", () => {
 
   it("shows the worldwide taxation and government pension notes for an international location", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     // The government-pension note only renders when a pension is included (off by default
     // since pension-location-data phase 2) -- opt in on the Pension step first.
     await user.click(screen.getByRole("button", { name: "Pension", exact: true }));
@@ -906,7 +912,7 @@ describe("Tax & residency panel (generalized from DualTaxExposure)", () => {
 
   it("still renders (with US-state facts) when a US state is selected", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     // Pick a US retirement state on Step 5, then view the report.
     await gotoStep(user, /retiring to/i);
     await user.selectOptions(screen.getByLabelText(/retirement state/i), "TX");
@@ -922,7 +928,7 @@ describe("Tax & residency panel (generalized from DualTaxExposure)", () => {
 
 describe("two-stage wizard navigation", () => {
   it("starts on the first input step (Income)", () => {
-    render(<RetirementCalculator />);
+    renderSample();
     const nav = screen.getByRole("navigation", { name: /input steps/i });
     expect(within(nav).getByRole("button", { name: /income/i })).toHaveAttribute("aria-current", "step");
     // First-step content is visible.
@@ -930,7 +936,7 @@ describe("two-stage wizard navigation", () => {
   });
 
   it("lists the eleven input steps in order with distinct titles", () => {
-    render(<RetirementCalculator />);
+    renderSample();
     const nav = screen.getByRole("navigation", { name: /input steps/i });
     const titles = within(nav).getAllByRole("button").map((b) => b.textContent.replace(/^[0-9✓]+/, "").trim());
     expect(titles).toEqual([
@@ -941,14 +947,14 @@ describe("two-stage wizard navigation", () => {
 
   it("jumps non-linearly to any step via the breadcrumb bubbles", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /milestones/i);
     expect(screen.getByRole("button", { name: /add event/i })).toBeInTheDocument();
   });
 
   it("'Generate report' switches to the report and 'Edit inputs' returns to the wizard", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     expect(screen.getByRole("navigation", { name: /report sections/i })).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: /input steps/i })).not.toBeInTheDocument();
@@ -958,7 +964,7 @@ describe("two-stage wizard navigation", () => {
 
   it("preserves input state across the report round-trip", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await user.selectOptions(screen.getByLabelText(/where you live and earn now/i), "TX");
     await openReport(user);
     await editInputs(user);
@@ -968,7 +974,7 @@ describe("two-stage wizard navigation", () => {
 
   it("navigates the eight report sections via their bubbles", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     const nav = screen.getByRole("navigation", { name: /report sections/i });
     const titles = within(nav).getAllByRole("button").map((b) => b.textContent.replace(/^[0-9✓]+/, "").trim());
@@ -988,7 +994,7 @@ describe("report export", () => {
 
   it("exposes a single Print button in the report", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     expect(screen.getByRole("button", { name: /^print$/i })).toBeInTheDocument();
     // No app-level paper or HTML controls — the OS print dialog handles both.
@@ -998,7 +1004,7 @@ describe("report export", () => {
 
   it("opens the browser print dialog when Print is clicked", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await user.click(screen.getByRole("button", { name: /^print$/i }));
     await waitFor(() => expect(printSpy).toHaveBeenCalled());
@@ -1007,19 +1013,19 @@ describe("report export", () => {
 
 describe("Task 8 — work-vs-retire jurisdiction split UI", () => {
   it("renders the Work state selector with an accessible label", () => {
-    render(<RetirementCalculator />);
+    renderSample();
     expect(screen.getByLabelText(/where you live and earn now/i)).toBeInTheDocument();
   });
 
   it("renders the Relocation year input with an accessible label", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /retiring to/i);
     expect(screen.getByLabelText(/relocation year/i)).toBeInTheDocument();
   });
 
   it("defaults the work state to Washington (WA)", () => {
-    render(<RetirementCalculator />);
+    renderSample();
     const workStateSelect = screen.getByLabelText(/where you live and earn now/i);
     expect(workStateSelect.value).toBe("WA");
   });
@@ -1028,7 +1034,7 @@ describe("Task 8 — work-vs-retire jurisdiction split UI", () => {
 describe("Places panel — housing caption (Wave 2.5 Part 5)", () => {
   it("should_renderHousingCostCaption_when_placesAreDisplayed", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     await gotoSection(user, /taxes/i);
     expect(screen.getByLabelText(/housing cost note/i)).toBeInTheDocument();
@@ -1039,7 +1045,7 @@ describe("Places panel — housing caption (Wave 2.5 Part 5)", () => {
 
 describe("Saving controls — accessible (Wave 3 Task 1)", () => {
   it("exposes the contributions controls on the Income step", () => {
-    render(<RetirementCalculator />); // Saving is grouped into the default Income step
+    renderSample(); // Saving is grouped into the default Income step
     expect(screen.getByLabelText("Contribution mode")).toBeInTheDocument();
     expect(screen.getByLabelText("Real raise")).toBeInTheDocument();
   });
@@ -1048,7 +1054,7 @@ describe("Saving controls — accessible (Wave 3 Task 1)", () => {
 describe("Real Estate step — dynamic property list", () => {
   it("starts with the default Klagenfurt (active) and Texas (inactive) properties", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /real estate/i);
     expect(screen.getByDisplayValue("Klagenfurt home")).toBeInTheDocument();
     expect(screen.getByDisplayValue("Texas home")).toBeInTheDocument();
@@ -1058,7 +1064,7 @@ describe("Real Estate step — dynamic property list", () => {
 
   it("adds a property when '+ Add property' is clicked", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /real estate/i);
     const before = screen.getAllByLabelText(/property name/i).length;
     await user.click(screen.getByRole("button", { name: /add property/i }));
@@ -1067,7 +1073,7 @@ describe("Real Estate step — dynamic property list", () => {
 
   it("removes a property when its × button is clicked", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /real estate/i);
     const before = screen.getAllByLabelText(/remove property/i).length;
     await user.click(screen.getAllByLabelText(/remove property/i)[0]);
@@ -1076,7 +1082,7 @@ describe("Real Estate step — dynamic property list", () => {
 
   it("derives the sale/rent/live economics from the chosen location", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /real estate/i);
     // Klagenfurt in Austria ($324k, sellNet 0.90) → sell nets ~$291,600.
     expect(screen.getByText(/sell nets ~\$291,600/i)).toBeInTheDocument();
@@ -1087,7 +1093,7 @@ describe("Real Estate step — dynamic property list", () => {
 
   it("shows the Form 3520 filing card only when a foreign property is included", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     // Default: Austria (foreign) property → Form 3520 appears in the Tax & residency panel.
     await openReport(user);
     await gotoSection(user, /taxes/i);
@@ -1108,14 +1114,14 @@ describe("Real Estate step — dynamic property list", () => {
 
 describe("data provenance in the app", () => {
   it("shows which data the numbers come from in the footer", () => {
-    render(<RetirementCalculator />);
+    renderSample();
     const footer = screen.getByRole("contentinfo");
     expect(within(footer).getByTestId("data-as-of")).toHaveTextContent(/Data version \d{4}\.\d+ · \d{4} rules · released /);
   });
 
   it("warns calmly when legal or official numbers are past review, and leads to the sources", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     // Under test, "today" is the data release date, so this depends only on the frozen data.
     const due = staleSummary(DATA_RELEASED).count;
     if (due === 0) {
@@ -1130,7 +1136,7 @@ describe("data provenance in the app", () => {
 
   it("lets a reader open where the federal tax rules come from, and says what tax is not counted", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await openReport(user);
     expect(screen.getAllByText(/the growth part is taxed as a long-term capital gain at the federal 0%, 15% and 20% rates\. Not counted: yearly tax on its dividends and interest/).length).toBeGreaterThan(0);
     await user.click(screen.getByRole("button", { name: "Where the federal tax rules come from" }));
@@ -1141,7 +1147,7 @@ describe("data provenance in the app", () => {
 
   it("labels the return preset as this tool's assumption", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /assumptions/i);
     expect(screen.getAllByText("Our assumption").length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: "Where this return comes from" })).toBeInTheDocument();
@@ -1149,7 +1155,7 @@ describe("data provenance in the app", () => {
 
   it("describes long-term care with the published HHS figures, not the old 70% claim", async () => {
     const user = userEvent.setup();
-    render(<RetirementCalculator />);
+    renderSample();
     await gotoStep(user, /assumptions/i);
     expect(screen.getByText(/About 56 in 100 people turning 65 will need serious help with daily living/)).toBeInTheDocument();
     expect(screen.queryByText(/70% of/)).not.toBeInTheDocument();
