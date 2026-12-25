@@ -27,6 +27,26 @@ export const SOURCE_KINDS = ["api", "web-page", "file", "manual"];
 export const SOURCE_STATUS = ["verified", "documented"];
 export const JOB_STATUS = ["live-tested", "fixture-tested", "untested"];
 export const AUTH_TYPES = ["none", "api-key", "token"];
+// How a value was compared with its source (the optional `evidence` block on a parameter).
+// "raw-page" and "api-response" mean the publisher's own bytes were read; "summary-tool" means
+// a tool returned a summary with quotes from a stored copy; "screenshot" means a person's capture.
+export const EVIDENCE_METHODS = ["raw-page", "api-response", "screenshot", "summary-tool"];
+export const EVIDENCE_METHOD_WORDS = {
+  "raw-page": "read at the page",
+  "api-response": "read from the service's reply",
+  screenshot: "read from a screenshot",
+  "summary-tool": "read through a summary tool",
+};
+const EVIDENCE_QUOTE_MAX = 300;
+
+/**
+ * The "Last verified" cell on the parameters page, from a BUILT record: the date, with how the
+ * value was read when the record says so. A record without evidence shows the date alone.
+ */
+export const verifiedCell = (built) => {
+  if (!built.lastVerified) return "not verified";
+  return built.evidence ? `${built.lastVerified}<br>${EVIDENCE_METHOD_WORDS[built.evidence.method]}` : built.lastVerified;
+};
 // first: the owner registers this key now.  later: optional, nothing depends on it yet.
 export const SIGNUP_PRIORITY = ["first", "later"];
 
@@ -214,6 +234,22 @@ export function validateRecord(id, rec, sources = null) {
       }
     }
   }
+  // Optional: what was looked at when the value was compared with its source. Never required,
+  // so a record without it still builds; when present it must be complete enough to re-check.
+  if (rec.evidence != null) {
+    const ev = rec.evidence;
+    if (typeof ev !== "object" || Array.isArray(ev)) err("evidence must be a map");
+    else {
+      for (const k of Object.keys(ev)) if (!["url", "captured", "method", "quote"].includes(k)) err(`evidence.${k} is not a known field`);
+      if (typeof ev.url !== "string" || !/^https:\/\//.test(ev.url)) err("evidence.url must be an https URL");
+      if (!isDate(ev.captured)) err("evidence.captured must be a YYYY-MM-DD date");
+      if (!EVIDENCE_METHODS.includes(ev.method)) err(`evidence.method must be one of ${EVIDENCE_METHODS.join(", ")}`);
+      if (ev.quote != null && (typeof ev.quote !== "string" || !ev.quote.trim())) err("evidence.quote must be text, or left out");
+      else if (typeof ev.quote === "string" && ev.quote.length > EVIDENCE_QUOTE_MAX) err(`evidence.quote must be at most ${EVIDENCE_QUOTE_MAX} characters: quote the one line that shows the value`);
+      if (rec.last_verified == null) err("evidence without last_verified: set the date the value was compared with it");
+      else if (isDate(ev.captured) && isDate(rec.last_verified) && ev.captured > rec.last_verified) err("evidence.captured is later than last_verified");
+    }
+  }
   if (rec.bounds != null) {
     const b = rec.bounds;
     for (const k of Object.keys(b)) {
@@ -269,6 +305,8 @@ const toBuiltRecord = (rec, file, sources) => ({
   rationale: rec.rationale ?? null,
   notes: rec.notes ?? null,
   bounds: rec.bounds ?? null,
+  // Only present when the record has it, so records without evidence build exactly as before.
+  ...(rec.evidence ? { evidence: { url: rec.evidence.url, captured: rec.evidence.captured, method: rec.evidence.method, quote: rec.evidence.quote ?? null } } : {}),
   file,
   // [[date, value], ...] oldest first, so the resolver can scan from the end.
   values: Object.entries(rec.values).map(([d, v]) => [d, sortKeys(v)]),

@@ -10,7 +10,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildRegistry, loadSources, valueFor } from "./lib.mjs";
+import { buildRegistry, loadSources, valueFor, verifiedCell } from "./lib.mjs";
 import { loadFormulas, validateFormulas } from "./formulas.mjs";
 import { declaredSecrets, DEFAULT_FILE, EXAMPLE_FILE } from "../refresh/secrets.mjs";
 import { computeDelta, deltaMarkdown, loadReleases, previousRelease, snapshotOf } from "../refresh/delta.mjs";
@@ -77,7 +77,7 @@ function parametersPage() {
       const p = params[id];
       const [effective, value] = valueFor(p, registry.baseYear);
       const src = p.source ? link(p.source.publisher, p.source.url) : "none (see rationale)";
-      out += `| ${esc(p.label)}<br>\`${id}\` | ${show(value)} | ${effective} | ${p.tier} | ${p.confidence} | ${p.indexation} | ${src} | ${p.lastVerified ?? "not verified"} | ${p.reviewBy} |\n`;
+      out += `| ${esc(p.label)}<br>\`${id}\` | ${show(value)} | ${effective} | ${p.tier} | ${p.confidence} | ${p.indexation} | ${src} | ${verifiedCell(p)} | ${p.reviewBy} |\n`;
     }
   }
   return out;
