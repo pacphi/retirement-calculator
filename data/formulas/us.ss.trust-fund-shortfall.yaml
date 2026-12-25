@@ -11,8 +11,12 @@ code:
   - file: src/finance/plan.js
     exports: [resolveSocialSecurityScenario]
 inputs:
-  - scenario chosen by the user (full benefits, the Trustees' projection, or a custom cut)
-parameters: [us.ss.trust_fund.payable_share, us.ss.trust_fund.shortfall_year]
+  - scenario chosen by the user (full benefits, the combined trust funds, the retirement fund alone, or a custom cut)
+parameters:
+  - us.ss.trust_fund.payable_share
+  - us.ss.trust_fund.shortfall_year
+  - us.ss.trust_fund.oasi_payable_share
+  - us.ss.trust_fund.oasi_shortfall_year
 basis: rule
 rule_source:
   id: ssa.trustees-report
@@ -25,6 +29,7 @@ referee:
   name: null
   status: none-exists
   note: The Trustees report is the only authority; the figures are data, checked by the yearly review of the source.
-last_verified: null
-verified_how: null
+last_verified: 2026-12-25
+verified_how: The shares and years were read from the 2026 Trustees report summary on 2026-12-25. The retirement fund is
+  projected to run short in the last quarter of 2032; the app starts that cut in 2033, the first full year.
 known_issues: []

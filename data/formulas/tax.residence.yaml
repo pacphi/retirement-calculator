@@ -9,7 +9,7 @@ statement: On top of federal tax the app adds one flat rate for the state or cou
   knows whether Social Security, pensions and pre-tax withdrawals are taxed there.
 code:
   - file: src/finance/residenceTax.js
-    exports: [residenceTaxForYear]
+    exports: [residenceTaxForYear, ssExemptShareFor]
   - file: src/finance/jurisdiction.js
     exports: [activeJurisdiction]
 inputs:
@@ -18,6 +18,8 @@ inputs:
   - pension
   - Social Security
   - pre-tax withdrawals
+  - each person's age
+  - rental income
 parameters: [us.state.index, places.index]
 basis: assumption
 rationale: One effective rate per place stands in for its full tax schedule. For countries it stands in for the tax left
@@ -25,9 +27,11 @@ rationale: One effective rate per place stands in for its full tax schedule. For
 simplifications:
   - A single flat rate, not brackets.
   - Only 15 US states have a profile.
-  - Rental income is left out of the state or foreign tax base (audit issue 12).
+  - Rental income is taxed at the same flat rate as other retirement income, wherever the property is.
   - Roth withdrawals are never taxed by the place of residence.
   - Foreign rates are estimates, not treaty articles.
+  - An age rule for taxing Social Security exists only where a profile has one (Colorado, 65 and older). Other states'
+    age and income tests are not modeled.
 tests:
   - src/finance/residenceTax.test.js
   - src/finance/jurisdiction.test.js

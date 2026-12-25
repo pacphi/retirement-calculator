@@ -6,7 +6,7 @@ Each entry is one calculation the app performs: what it does in plain words, whe
 
 Data version **2026.2**, base year **2026**, released 2026-12-25.
 
-32 calculations. Referee run: 10. Partly run: 6. Not run: 2. No referee exists: 14. Verified on a recorded date: 11. Known issues still open: 14.
+33 calculations. Referee run: 10. Partly run: 6. Not run: 2. No referee exists: 15. Verified on a recorded date: 15. Known issues still open: 14.
 
 ## At a glance
 
@@ -18,10 +18,11 @@ Data version **2026.2**, base year **2026**, released 2026-12-25.
 | An inherited home: sell it, rent it out, or live in it<br>`inheritance.property` | Our assumption | — | None exists | not verified | 1 |
 | California public employees' pension (CalPERS)<br>`pension.calpers` | An outside rule | Worked example in CalPERS PERSpective | Partly run | not verified | none |
 | California teachers' pension (CalSTRS)<br>`pension.calstrs` | An outside rule | Examples printed in CalSTRS's "The Age Factor" and presentation slides | Run | 2026-12-25 | none |
+| What a pension buys as prices rise (cost-of-living rules)<br>`pension.cola` | An outside rule | — | None exists | 2026-12-25 | none |
 | Federal employee pension (FERS)<br>`pension.fers` | An outside rule | — | None exists | not verified | none |
 | Any other pension (amount entered by the user)<br>`pension.generic` | Our own arithmetic | — | None exists | not verified | none |
 | Military retired pay<br>`pension.military` | An outside rule | Examples printed by the US Army and the Department of Defense | Run | 2026-12-25 | none |
-| New York teachers' pension (NYSTRS Tier 6)<br>`pension.nystrs` | An outside rule | Age factor table and examples on NYSTRS's Tier 6 page | Run | not verified | none |
+| New York teachers' pension (NYSTRS Tier 6)<br>`pension.nystrs` | An outside rule | Age factor table and examples on NYSTRS's Tier 6 page | Run | 2026-12-25 | none |
 | Ohio teachers' pension (STRS Ohio)<br>`pension.ohio-strs` | An outside rule | Worked example on STRS Ohio's Defined Benefit Plan page | Partly run | not verified | none |
 | Texas teachers' pension (TRS)<br>`pension.tx-trs` | An outside rule | Worked examples printed by Texas TRS | Partly run | not verified | none |
 | Washington DRS pension (TRS Plans 2 and 3)<br>`pension.wa-drs` | An outside rule | Worked examples and tables on the DRS TRS Plan 2 page | Run | 2026-12-25 | none |
@@ -39,8 +40,8 @@ Data version **2026.2**, base year **2026**, released 2026-12-25.
 | Claiming Social Security early or late<br>`us.ss.claiming-age` | An outside rule | SSA published table (born 1960 or later) | Run | 2026-12-25 | none |
 | Social Security full benefit, estimated from income<br>`us.ss.primary-insurance-amount` | An outside rule | SSA published worked examples | Partly run | 2026-12-25 | none |
 | Social Security for a spouse, and for a survivor<br>`us.ss.spousal-benefit` | An outside rule | SSA published table (born 1960 or later) | Run | 2026-12-25 | none |
-| Social Security if the trust funds run short<br>`us.ss.trust-fund-shortfall` | An outside rule | — | None exists | not verified | none |
-| Standard deduction and the deductions for people 65 or older<br>`us.standard-deduction` | An outside rule | PolicyEngine US | Run | not verified | none |
+| Social Security if the trust funds run short<br>`us.ss.trust-fund-shortfall` | An outside rule | — | None exists | 2026-12-25 | none |
+| Standard deduction and the deductions for people 65 or older<br>`us.standard-deduction` | An outside rule | PolicyEngine US | Run | 2026-12-25 | none |
 | How much of Social Security is taxed<br>`us.taxable-social-security` | An outside rule | PolicyEngine US | Run | 2026-12-25 | none |
 | Three kinds of savings and the order they are spent<br>`withdrawal.order-and-buckets` | Our assumption | — | None exists | not verified | 1 |
 | How much to take from savings each year<br>`withdrawal.solver` | Our own arithmetic | — | None exists | 2026-12-25 | none |
@@ -158,7 +159,7 @@ What it leaves out:
 - Only two of CalPERS's many formulas are included. A member under another formula will get a wrong figure.
 - Ages are whole years; the plan sets the factor by quarter year.
 - The cost of leaving a survivor benefit is not modeled.
-- The plan's cost-of-living rule is not modeled (audit issue 3).
+- Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as prices rise" for what that rule leaves out.
 - The five-year service minimum is written in the code, not in the registry.
 
 ### California teachers' pension (CalSTRS)
@@ -179,8 +180,36 @@ What it leaves out:
 
 - Ages are whole years; the plan sets the factor by year and month.
 - The cost of leaving a survivor benefit is not modeled.
-- The plan's cost-of-living rule is not modeled; the pension is treated as fully inflation-proof (audit issue 3).
-- The audit notes that CalSTRS teachers do not pay into Social Security; the app does not check this (audit issue 9).
+- Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as prices rise" for what that rule leaves out.
+- CalSTRS members do not pay into Social Security in this job. The app asks about this in the Social Security step and sets the income-based estimate to zero unless the user says the job is covered.
+
+### What a pension buys as prices rise (cost-of-living rules)
+
+Each pension plan has its own rule for yearly raises. If the raise is smaller than the rise in prices, the pension buys a little less every year. The app applies each plan's rule from the first payment on and shows the pension in today's dollars. A pension with no raise buys about 61% as much after 20 years of 2.5% inflation.
+
+- Id: `pension.cola` (file `data/formulas/pension.cola.yaml`)
+- Code: `src/finance/pension.js` (`pensionColaRule`, `colaYearlyRate`, `pensionRealFactor`)
+- Based on: an outside rule. [https://www.opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined](https://www.opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined)
+- Inputs: pension type; age when the pension starts; the plan's inflation rate; the yearly raise the user enters (for a pension typed in by hand)
+- Reads 10 registry values: `pension.wa-drs.cola`, `pension.fers.cola`, `pension.calstrs.cola`, `pension.calpers.cola`, `pension.tx-trs.cola`, `pension.nystrs.cola`, `pension.ohio-strs.cola`, `pension.military.cola`, `pension.generic.cola`, `pension.generic.cola_default`
+- Referee: **None exists**. No outside calculator applies these rules to a constant inflation rate. Each rule was read at the plan's own page (see the source on each pension.<system>.cola parameter); the arithmetic check is that a pension with no raise is worth 1/1.025^20 = 61% after 20 years.
+- Tests: `src/finance/audit-regressions.test.js`, `src/calculatorCore.test.js`
+- Verified 2026-12-25: Each plan's rule was read at the plan's own page on 2026-12-25 and recorded on its parameter, except the military rule, which came from a search excerpt of the Defense Department page (the page itself would not open). The code was compared with those rules when it was written; no outside calculator was run.
+
+What it leaves out:
+
+- One inflation rate is used for every year. Real inflation jumps around, and several rules behave differently in a high-inflation year than in an average one.
+- Raises are counted in whole years from the first payment. Plans pay them on set dates and often prorate the first one.
+- Washington DRS: inflation above the 3% cap is banked by the plan and can be paid later. With one inflation rate the bank never comes into play. The plan uses Seattle-area prices; the app uses the plan's one inflation rate.
+- FERS: no raise before 62, then the three-tier rule. Raises paid before 62 on disability, survivor and special-provision retirements are not modeled.
+- CalSTRS: 2% of the starting benefit each year, not compounded. The 85% purchasing-power payments are applied even though CalSTRS does not guarantee them. The app measures buying power with its own inflation rate, not the California price index.
+- CalPERS: up to 2% a year, the rate most state and all school agencies contract for. Contracts of 3%, 4% or 5% and the purchasing-power allowance are not modeled.
+- Texas TRS: no automatic raise. One-time increases passed by the legislature are not modeled.
+- NYSTRS: half of inflation, between 1% and 3%, on the first $18,000 of the pension, once age and years-retired tests are met. The percentage is not rounded as the plan rounds it, and the $18,000 is treated as dollars of the year the pension starts.
+- STRS Ohio: no automatic raise. The board may grant one in any year; those are not modeled.
+- Military: rises with prices every year. The reduced raise for members who took the Career Status Bonus is not modeled.
+- A pension typed in by hand uses the yearly raise the user enters. A blank box keeps pace with prices; the box is pre-filled with 0, because most private pensions have no automatic raise.
+- The same rule is applied to a survivor's share of the pension.
 
 ### Federal employee pension (FERS)
 
@@ -200,7 +229,7 @@ What it leaves out:
 - The minimum retirement age is fixed at 57, the value for people born in 1970 or later. Older workers have a lower one.
 - The reduced pension for retiring at the minimum age with 10 to 29 years is not modeled; those members show as not eligible.
 - The extra payment some retirees get until 62 (the annuity supplement) is not modeled.
-- FERS pays no cost-of-living raise before 62 and a capped one after. The model treats the pension as fully inflation-proof (audit issue 3).
+- Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as prices rise" for what that rule leaves out.
 - The cost of leaving a survivor benefit is not modeled.
 - The age and service tests for eligibility (62 with 5, 60 with 20) are written in the code, not in the registry.
 
@@ -211,15 +240,15 @@ You type in the monthly pension your plan has told you to expect. The app multip
 - Id: `pension.generic` (file `data/formulas/pension.generic.yaml`)
 - Code: `src/finance/pension.js` (`genericPensionAnnual`)
 - Based on: our own arithmetic. There is no formula to apply: the figure comes from the user's own plan.
-- Inputs: monthly pension amount; assumed yearly raise (shown, not used)
-- Reads no registry value.
+- Inputs: monthly pension amount; assumed yearly raise
+- Reads 2 registry values: `pension.generic.cola`, `pension.generic.cola_default`
 - Referee: **None exists**. A user-entered amount has nothing to referee.
 - Tests: `src/calculatorCore.test.js`
 - Not verified against its rule source on a recorded date.
 
 What it leaves out:
 
-- The "assumed COLA" box is ignored. Every pension is treated as rising with prices for life, which overstates a pension with no raise (audit issue 3, claim 5).
+- The yearly raise is whatever the user enters; the app cannot check it against the plan. A blank box keeps pace with prices. The box is pre-filled with 0.
 - Survivor terms are whatever the user's plan says; none are modeled.
 
 ### Military retired pay
@@ -251,16 +280,16 @@ Pension = a pension factor based on years of service, times final average salary
 - Based on: an outside rule. [NYSTRS, Tier 6 overview](https://nystrs.org/Employers/Tier-6-Contributions) (source `nystrs.tier6`)
 - Inputs: age at retirement; years of service; final average salary
 - Reads 7 registry values: `pension.nystrs.tier6_factor`, `pension.nystrs.min_age`, `pension.nystrs.min_years`, `pension.nystrs.unreduced_age`, `pension.nystrs.long_service_unreduced_age`, `pension.nystrs.long_service_years`, `pension.nystrs.early_reduction_per_year`
-- Referee: **Run** (Age factor table and examples on NYSTRS's Tier 6 page). The pension factor (55% for 30 years) and the unreduced example ($57,000) reproduce. The early-retirement factors do NOT: NYSTRS prints 48% at 55 and 87% at 61; the registry holds 73% and 94%. Those cases sit behind it.fails until audit claim 4 is fixed.
+- Referee: **Run** (Age factor table and examples on NYSTRS's Tier 6 page). The pension factor (55% for 30 years), the unreduced example ($57,000), the age-factor table at every age from 55 to 62 (48% at 55, 87% at 61) and the 30-years-at-55 example (26.4% of salary) all reproduce.
 - Referee answers: `test/oracles/pensions/published.json`, checked by `test/oracles/pensions.test.js`
 - Tests: `src/calculatorCore.test.js`, `test/oracles/pensions.test.js`
-- Not verified against its rule source on a recorded date.
+- Verified 2026-12-25: The pension factor, the age-factor table and two worked examples printed on NYSTRS's Tier 6 page reproduce (test/oracles/pensions). The rule of 6.5% a year before 63 was read in the December 2026 audit.
 
 What it leaves out:
 
 - Only Tier 6 is modeled (members who joined on or after April 1, 2012).
-- Ages are whole years; the plan prorates by month.
-- The plan's cost-of-living rule is not modeled; the pension is treated as fully inflation-proof (audit issue 3).
+- For a member with 30 or more years who retires before 58, the reduction is still measured from age 63. That case was not confirmed at the plan's page.
+- Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as prices rise" for what that rule leaves out.
 
 ### Ohio teachers' pension (STRS Ohio)
 
@@ -280,8 +309,8 @@ What it leaves out:
 
 - A reduced early pension is not modeled. A member who qualifies only for a reduced pension shows $0.
 - The years of service needed for a full pension at any age are 32 in the registry. An STRS Ohio page read on 2026-12-25 said 34. This has not been resolved against the board's current rule.
-- The plan's cost-of-living rule is not modeled; the pension is treated as fully inflation-proof (audit issue 3).
-- The audit flags that jobs in this plan may not pay into Social Security; the app does not check this (audit issue 9).
+- Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as prices rise" for what that rule leaves out.
+- STRS Ohio members do not pay into Social Security in this job. The app asks about this in the Social Security step and sets the income-based estimate to zero unless the user says the job is covered.
 
 ### Texas teachers' pension (TRS)
 
@@ -301,8 +330,8 @@ What it leaves out:
 
 - Only the newest membership tier is modeled. Members who joined earlier have different rules and a three-salary average.
 - The early-retirement cut is a flat 5% a year below 65 when the Rule of 80 is not met. TRS uses age-and-service tables for this, and says the cut can be as large as 53%. The flat rate has not been compared with those tables.
-- Texas TRS has no automatic cost-of-living raise. The model treats the pension as fully inflation-proof (audit issue 3).
-- The audit flags that jobs in this plan may not pay into Social Security; the app does not check this (audit issue 9).
+- Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as prices rise" for what that rule leaves out.
+- Most Texas school employers do not pay into Social Security, but some do. The app asks about this in the Social Security step and sets the income-based estimate to zero unless the user says the job is covered.
 - The age 65 used for the unreduced benefit and for the reduction is written in the code, not in the registry.
 
 ### Washington DRS pension (TRS Plans 2 and 3)
@@ -325,7 +354,7 @@ What it leaves out:
 - Ages are whole years; the plan prorates by month.
 - The 2% and 1% multipliers are written in the code (src/finance/simulate.js), not in the registry.
 - Average final pay defaults to today's income when none is entered.
-- The pension is treated as keeping full buying power for life. The plan's cost-of-living rule is not modeled (audit issue 3).
+- Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as prices rise" for what that rule leaves out.
 - The Plan 3 savings account is not part of this formula.
 
 ### Monthly view and year milestones
@@ -506,9 +535,9 @@ What it leaves out:
 On top of federal tax the app adds one flat rate for the state or country you live in. For each place it knows whether Social Security, pensions and pre-tax withdrawals are taxed there.
 
 - Id: `tax.residence` (file `data/formulas/tax.residence.yaml`)
-- Code: `src/finance/residenceTax.js` (`residenceTaxForYear`); `src/finance/jurisdiction.js` (`activeJurisdiction`)
+- Code: `src/finance/residenceTax.js` (`residenceTaxForYear`, `ssExemptShareFor`); `src/finance/jurisdiction.js` (`activeJurisdiction`)
 - Based on: our assumption. One effective rate per place stands in for its full tax schedule. For countries it stands in for the tax left after treaty relief and the US foreign tax credit. Every rate is an estimate (see docs/data/assumptions.md).
-- Inputs: state or country before and after the move; wages; pension; Social Security; pre-tax withdrawals
+- Inputs: state or country before and after the move; wages; pension; Social Security; pre-tax withdrawals; each person's age; rental income
 - Reads 2 registry values: `us.state.index`, `places.index`
 - Referee: **Not run** (PolicyEngine US state models). PolicyEngine US also computes state income tax and could referee the US state profiles. Not run in this pass. No referee exists for the foreign rates.
 - Tests: `src/finance/residenceTax.test.js`, `src/finance/jurisdiction.test.js`, `src/finance/plan.wave2.test.js`
@@ -518,9 +547,10 @@ What it leaves out:
 
 - A single flat rate, not brackets.
 - Only 15 US states have a profile.
-- Rental income is left out of the state or foreign tax base (audit issue 12).
+- Rental income is taxed at the same flat rate as other retirement income, wherever the property is.
 - Roth withdrawals are never taxed by the place of residence.
 - Foreign rates are estimates, not treaty articles.
+- An age rule for taxing Social Security exists only where a profile has one (Colorado, 65 and older). Other states' age and income tests are not modeled.
 
 ### Federal income tax
 
@@ -531,7 +561,7 @@ Add up the year's taxable income. Take off the deduction. Then tax each slice of
 - Based on: an outside rule. [IRS, Tax inflation adjustments (yearly news release and revenue procedure)](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) (source `irs.inflation-adjustments`)
 - Inputs: filing status (single or married filing jointly); wages; pension; rental income; withdrawals from pre-tax accounts; Social Security
 - Reads 2 registry values: `us.fed.income_tax.brackets.single`, `us.fed.income_tax.brackets.married`
-- Referee: **Run** (PolicyEngine US). 204 retiree households for tax year 2026. Income tax matches within $1 for the 186 outside audit issue 1.
+- Referee: **Run** (PolicyEngine US). 204 retiree households for tax year 2026. Income tax matches within $1 for all 204.
 - Referee answers: `test/oracles/federal-tax/vectors.json`, checked by `test/oracles/federal-tax.test.js`
 - Tests: `src/calculatorCore.test.js`, `test/oracles/federal-tax.test.js`
 - Verified 2026-12-25: Read line by line and run directly in the December 2026 audit. Bracket math also matches PolicyEngine US 2.276.19 on 186 of 204 households; the other 18 differ only through the senior deduction (see us.standard-deduction).
@@ -603,10 +633,10 @@ What it leaves out:
 When there is no Social Security statement to read from, the full benefit is estimated from today's pay: 90% of the first slice of monthly earnings, 32% of the next slice and 15% of the rest, up to the yearly earnings cap.
 
 - Id: `us.ss.primary-insurance-amount` (file `data/formulas/us.ss.primary-insurance-amount.yaml`)
-- Code: `src/finance/socialSecurity.js` (`piaFromIncome`, `proratedFraEstimate`)
+- Code: `src/finance/socialSecurity.js` (`piaFromIncome`, `proratedFraEstimate`, `ssJobCovered`, `piaEstimate`)
 - Based on: an outside rule. [SSA, Primary insurance amount formula](https://www.ssa.gov/oact/progdata/retirebenefit2.html) (source `ssa.pia-formula`)
-- Inputs: yearly income; years of work covered by Social Security (optional)
-- Reads 3 registry values: `us.ss.pia.bend_points`, `us.ss.pia.factors`, `us.ss.wage_base`
+- Inputs: yearly income; years of work covered by Social Security (optional); whether the job pays into Social Security
+- Reads 7 registry values: `us.ss.pia.bend_points`, `us.ss.pia.factors`, `us.ss.wage_base`, `model.ss.job_covered_by_default`, `pension.calstrs.social_security_covered`, `pension.tx-trs.social_security_covered`, `pension.ohio-strs.social_security_covered`
 - Referee: **Partly run** (SSA published worked examples). Two published cases with 2026 bend points reproduce: case A (full benefit $2,609.80) and the maximum earner claiming at 62 and 1 month ($2,969 a month). The SSA Detailed Calculator (AnyPIA) could not be run on the build machine, so no full earnings-history cases exist.
 - Referee answers: `test/oracles/social-security/published.json`, checked by `test/oracles/social-security.test.js`
 - Tests: `src/calculatorCore.test.js`, `test/oracles/social-security.test.js`
@@ -619,7 +649,8 @@ What it leaves out:
 - No cost-of-living increases are added between age 62 and the claiming age.
 - A short career is scaled by covered years divided by 35.
 - The result is not rounded down to the dime as Social Security does.
-- Jobs that do not pay into Social Security are not detected (audit issue 9).
+- The app cannot see whether a job pays into Social Security. It asks. The answer defaults to "no" for CalSTRS, Texas TRS and STRS Ohio pensions and "yes" otherwise; a "no" sets this estimate to zero.
+- A benefit earned in other, covered jobs is not estimated when the answer is "no". The statement figure covers it.
 
 ### Social Security for a spouse, and for a survivor
 
@@ -630,14 +661,14 @@ A lower-earning spouse gets the larger of their own benefit or a spouse's benefi
 - Based on: an outside rule. [SSA, Retirement Benefits booklet](https://www.ssa.gov/OACT/quickcalc/earlyretire.html) (source `ssa.retirement-age`)
 - Inputs: each spouse's full benefit; each spouse's claiming age
 - Reads 1 registry value: `us.ss.full_retirement_age`
-- Referee: **Run** (SSA published table (born 1960 or later)). The spouse column matches SSA's printed percentages at all 61 monthly ages. The timing rule in audit issue 8 has no referee case.
+- Referee: **Run** (SSA published table (born 1960 or later)). The spouse column matches SSA's printed percentages at all 61 monthly ages. The start-date rule has no referee case.
 - Referee answers: `test/oracles/social-security/published.json`, checked by `test/oracles/social-security.test.js`
 - Tests: `src/calculatorCore.test.js`, `test/oracles/social-security.test.js`
-- Verified 2026-12-25: The reduction for a spouse claiming early matches SSA's printed table at all 61 ages. The start-date rule (audit issue 8) was found wrong in the December 2026 audit and is not verified.
+- Verified 2026-12-25: The reduction for a spouse claiming early matches SSA's printed table at all 61 ages. The start-date rule was corrected after the December 2026 audit; it has regression tests but no outside referee.
 
 What it leaves out:
 
-- The spouse's benefit starts at the spouse's own claiming age even if the higher earner has not filed yet. Social Security pays it only after the worker files (audit issue 8).
+- The spouse's benefit starts at the later of the two claiming dates, in whole years. The app pays the larger of the own and the spouse's benefit, not Social Security's own-benefit-plus-top-up arithmetic; the totals are the same.
 - A survivor simply keeps the larger of the two checks being paid. Reductions for claiming a survivor benefit early are not modeled.
 - Benefits for divorced spouses and for children are not modeled.
 - The spouse's 50% share and its monthly reduction rates are written in the code, not in the registry.
@@ -649,11 +680,11 @@ If Congress does nothing, Social Security can pay only part of each check once i
 - Id: `us.ss.trust-fund-shortfall` (file `data/formulas/us.ss.trust-fund-shortfall.yaml`)
 - Code: `src/finance/plan.js` (`resolveSocialSecurityScenario`)
 - Based on: an outside rule. [SSA, Social Security Trustees report (summary of the annual reports)](https://www.ssa.gov/oact/TRSUM/) (source `ssa.trustees-report`)
-- Inputs: scenario chosen by the user (full benefits, the Trustees' projection, or a custom cut)
-- Reads 2 registry values: `us.ss.trust_fund.payable_share`, `us.ss.trust_fund.shortfall_year`
+- Inputs: scenario chosen by the user (full benefits, the combined trust funds, the retirement fund alone, or a custom cut)
+- Reads 4 registry values: `us.ss.trust_fund.payable_share`, `us.ss.trust_fund.shortfall_year`, `us.ss.trust_fund.oasi_payable_share`, `us.ss.trust_fund.oasi_shortfall_year`
 - Referee: **None exists**. The Trustees report is the only authority; the figures are data, checked by the yearly review of the source.
 - Tests: `src/finance/plan.test.js`
-- Not verified against its rule source on a recorded date.
+- Verified 2026-12-25: The shares and years were read from the 2026 Trustees report summary on 2026-12-25. The retirement fund is projected to run short in the last quarter of 2032; the app starts that cut in 2033, the first full year.
 
 What it leaves out:
 
@@ -666,20 +697,20 @@ What it leaves out:
 Everyone gets the standard deduction. A person who is 65 or older gets an extra amount. From 2025 to 2028 each person 65 or older also gets a temporary $6,000 deduction, which shrinks by 6 cents for every dollar of income above a set line.
 
 - Id: `us.standard-deduction` (file `data/formulas/us.standard-deduction.yaml`)
-- Code: `src/finance/tax.js` (`standardDeduction`, `seniorEligibleCount`)
+- Code: `src/finance/tax.js` (`standardDeduction`, `seniorEligibleCount`, `realFactorFor`)
 - Based on: an outside rule. [IRS, Tax inflation adjustments (yearly news release and revenue procedure)](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) (source `irs.inflation-adjustments`)
 - Inputs: filing status; each person's age in that year; adjusted gross income; calendar year
 - Reads 9 registry values: `us.fed.std_deduction.single`, `us.fed.std_deduction.married`, `us.fed.std_deduction.senior_addon.single`, `us.fed.std_deduction.senior_addon.married_per_person`, `us.fed.senior_bonus.amount`, `us.fed.senior_bonus.phaseout_start.single`, `us.fed.senior_bonus.phaseout_start.married`, `us.fed.senior_bonus.phaseout_rate`, `us.fed.senior_bonus.last_year`
-- Referee: **Run** (PolicyEngine US). Matches for single filers and for couples with one spouse 65 or older. For couples who are both 65 or older with $150,000 to $350,000 of income, 18 households disagree; they sit behind it.fails until audit issue 1 is fixed.
+- Referee: **Run** (PolicyEngine US). Matches within $1 for all 204 households, including the 18 couples who are both 65 or older with $150,000 to $350,000 of income (each person's $6,000 is reduced separately).
 - Referee answers: `test/oracles/federal-tax/vectors.json`, checked by `test/oracles/federal-tax.test.js`
 - Tests: `src/calculatorCore.test.js`, `test/oracles/federal-tax.test.js`
-- Not verified against its rule source on a recorded date.
+- Verified 2026-12-25: The base-year result matches PolicyEngine US 2.276.19 on all 204 households. The per-person phase-out was compared with the IRS release in the December 2026 audit.
 
 What it leaves out:
 
 - The extra deduction for blindness is not modeled.
 - Adjusted gross income stands in for the modified figure the law uses for the phase-out.
-- The temporary deduction and its income lines are fixed dollars in law; the model does not shrink them for inflation in 2027 and 2028.
+- The temporary deduction and its income lines are fixed dollars in law. The year-by-year plan and the headline figure shrink them by the plan's inflation rate in 2027 and 2028.
 
 ### How much of Social Security is taxed
 
@@ -698,7 +729,7 @@ Add half of the year's Social Security to the other income. Below the first line
 What it leaves out:
 
 - Tax-exempt interest and the other add-backs in the law's income test are not modeled.
-- The income lines are fixed dollars in law and have never been raised. The model keeps them at full value in every future year, so it understates this tax later in life (audit issue 2).
+- The income lines are fixed dollars in law and have never been raised. The year-by-year plan shrinks them by the plan's inflation rate each year. If Congress ever indexes them, this tax will be lower than shown.
 
 ### Three kinds of savings and the order they are spent
 

@@ -20,8 +20,8 @@ rule_source:
   id: ssa.retirement-age
   url: https://www.ssa.gov/OACT/quickcalc/earlyretire.html
 simplifications:
-  - The spouse's benefit starts at the spouse's own claiming age even if the higher earner has not filed yet. Social
-    Security pays it only after the worker files (audit issue 8).
+  - The spouse's benefit starts at the later of the two claiming dates, in whole years. The app pays the larger of the
+    own and the spouse's benefit, not Social Security's own-benefit-plus-top-up arithmetic; the totals are the same.
   - A survivor simply keeps the larger of the two checks being paid. Reductions for claiming a survivor benefit early
     are not modeled.
   - Benefits for divorced spouses and for children are not modeled.
@@ -32,9 +32,8 @@ referee:
   status: run
   vectors: test/oracles/social-security/published.json
   test: test/oracles/social-security.test.js
-  note: The spouse column matches SSA's printed percentages at all 61 monthly ages. The timing rule in audit issue 8 has
-    no referee case.
+  note: The spouse column matches SSA's printed percentages at all 61 monthly ages. The start-date rule has no referee case.
 last_verified: 2026-12-25
 verified_how: The reduction for a spouse claiming early matches SSA's printed table at all 61 ages. The start-date rule
-  (audit issue 8) was found wrong in the December 2026 audit and is not verified.
+  was corrected after the December 2026 audit; it has regression tests but no outside referee.
 known_issues: []

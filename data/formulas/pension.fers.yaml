@@ -21,8 +21,8 @@ simplifications:
   - The reduced pension for retiring at the minimum age with 10 to 29 years is not modeled; those members show as not
     eligible.
   - The extra payment some retirees get until 62 (the annuity supplement) is not modeled.
-  - FERS pays no cost-of-living raise before 62 and a capped one after. The model treats the pension as fully
-    inflation-proof (audit issue 3).
+  - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as
+    prices rise" for what that rule leaves out.
   - The cost of leaving a survivor benefit is not modeled.
   - The age and service tests for eligibility (62 with 5, 60 with 20) are written in the code, not in the registry.
 tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]

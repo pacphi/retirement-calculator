@@ -122,7 +122,9 @@ us.ret.rmd.uniform_lifetime:
   source:
     id: irs.rmd
     title: Required minimum distribution FAQs
-  last_verified: null
+  last_verified: 2026-12-25
+  notes: All 29 rows (ages 72 to 100) were compared with the table in 26 CFR 1.401(a)(9)-9 on 2026-12-25; see
+    test/oracles/rmd. The regulation also lists ages 101 to 120, which the app does not use.
   values:
     2022-01-01:
       {

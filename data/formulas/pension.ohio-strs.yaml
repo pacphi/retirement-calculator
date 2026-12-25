@@ -23,8 +23,10 @@ simplifications:
   - A reduced early pension is not modeled. A member who qualifies only for a reduced pension shows $0.
   - The years of service needed for a full pension at any age are 32 in the registry. An STRS Ohio page read on
     2026-12-25 said 34. This has not been resolved against the board's current rule.
-  - The plan's cost-of-living rule is not modeled; the pension is treated as fully inflation-proof (audit issue 3).
-  - The audit flags that jobs in this plan may not pay into Social Security; the app does not check this (audit issue 9).
+  - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as
+    prices rise" for what that rule leaves out.
+  - STRS Ohio members do not pay into Social Security in this job. The app asks about this in the Social Security step
+    and sets the income-based estimate to zero unless the user says the job is covered.
 tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
 referee:
   name: Worked example on STRS Ohio's Defined Benefit Plan page

@@ -10,7 +10,7 @@ statement: Everyone gets the standard deduction. A person who is 65 or older get
   above a set line.
 code:
   - file: src/finance/tax.js
-    exports: [standardDeduction, seniorEligibleCount]
+    exports: [standardDeduction, seniorEligibleCount, realFactorFor]
 inputs: [filing status, each person's age in that year, adjusted gross income, calendar year]
 parameters:
   - us.fed.std_deduction.single
@@ -28,16 +28,17 @@ rule_source:
 simplifications:
   - The extra deduction for blindness is not modeled.
   - Adjusted gross income stands in for the modified figure the law uses for the phase-out.
-  - The temporary deduction and its income lines are fixed dollars in law; the model does not shrink them for inflation
-    in 2027 and 2028.
+  - The temporary deduction and its income lines are fixed dollars in law. The year-by-year plan and the headline figure
+    shrink them by the plan's inflation rate in 2027 and 2028.
 tests: [src/calculatorCore.test.js, test/oracles/federal-tax.test.js]
 referee:
   name: PolicyEngine US
   status: run
   vectors: test/oracles/federal-tax/vectors.json
   test: test/oracles/federal-tax.test.js
-  note: Matches for single filers and for couples with one spouse 65 or older. For couples who are both 65 or older with
-    $150,000 to $350,000 of income, 18 households disagree; they sit behind it.fails until audit issue 1 is fixed.
-last_verified: null
-verified_how: null
+  note: Matches within $1 for all 204 households, including the 18 couples who are both 65 or older with $150,000 to
+    $350,000 of income (each person's $6,000 is reduced separately).
+last_verified: 2026-12-25
+verified_how: The base-year result matches PolicyEngine US 2.276.19 on all 204 households. The per-person phase-out was
+  compared with the IRS release in the December 2026 audit.
 known_issues: []

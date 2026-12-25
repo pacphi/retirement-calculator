@@ -183,7 +183,7 @@ Data version **2026.2**, base year **2026**, released 2026-12-25.
 | IRA yearly contribution limits<br>`us.ret.limits.ira` | `{"base":7500,"catchUp50":1100,"superCatchUp60to63":0}` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500) | 2026-12-25 | 2026-12-31 |
 | Penalty on a missed required withdrawal<br>`us.ret.rmd.penalty` | `{"rate":0.25,"correctedRate":0.1}` | 2023-01-01 | B | law | n/a | [IRS](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs) | 2026-12-25 | 2027-12-31 |
 | Age required withdrawals begin, by birth year<br>`us.ret.rmd.start_age` | `{"bornBefore1960":73,"born1960OrLater":75}` | 2023-01-01 | B | law | statute | [IRS](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs) | 2026-12-25 | 2027-12-31 |
-| Required-withdrawal divisor by age (Uniform Lifetime Table)<br>`us.ret.rmd.uniform_lifetime` | table of 29 | 2022-01-01 | B | law | n/a | [IRS](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs) | not verified | 2027-12-31 |
+| Required-withdrawal divisor by age (Uniform Lifetime Table)<br>`us.ret.rmd.uniform_lifetime` | table of 29 | 2022-01-01 | B | law | n/a | [IRS](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs) | 2026-12-25 | 2027-12-31 |
 | Income range where Roth IRA contributions phase out<br>`us.ret.roth_ira_phaseout` | table of 2 | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500) | 2026-12-25 | 2026-12-31 |
 
 ## Social Security

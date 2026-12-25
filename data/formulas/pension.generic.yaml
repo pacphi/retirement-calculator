@@ -9,13 +9,15 @@ statement: You type in the monthly pension your plan has told you to expect. The
 code:
   - file: src/finance/pension.js
     exports: [genericPensionAnnual]
-inputs: [monthly pension amount, "assumed yearly raise (shown, not used)"]
-parameters: []
+inputs:
+  - monthly pension amount
+  - assumed yearly raise
+parameters: [pension.generic.cola, pension.generic.cola_default]
 basis: method
 rationale: "There is no formula to apply: the figure comes from the user's own plan."
 simplifications:
-  - The "assumed COLA" box is ignored. Every pension is treated as rising with prices for life, which overstates a
-    pension with no raise (audit issue 3, claim 5).
+  - The yearly raise is whatever the user enters; the app cannot check it against the plan. A blank box keeps pace with
+    prices. The box is pre-filled with 0.
   - Survivor terms are whatever the user's plan says; none are modeled.
 tests: [src/calculatorCore.test.js]
 referee:

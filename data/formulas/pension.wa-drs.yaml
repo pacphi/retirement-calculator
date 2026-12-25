@@ -30,8 +30,8 @@ simplifications:
   - Ages are whole years; the plan prorates by month.
   - The 2% and 1% multipliers are written in the code (src/finance/simulate.js), not in the registry.
   - Average final pay defaults to today's income when none is entered.
-  - The pension is treated as keeping full buying power for life. The plan's cost-of-living rule is not modeled (audit
-    issue 3).
+  - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as
+    prices rise" for what that rule leaves out.
   - The Plan 3 savings account is not part of this formula.
 tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
 referee:

@@ -9,11 +9,19 @@ statement: "When there is no Social Security statement to read from, the full be
   of the first slice of monthly earnings, 32% of the next slice and 15% of the rest, up to the yearly earnings cap."
 code:
   - file: src/finance/socialSecurity.js
-    exports: [piaFromIncome, proratedFraEstimate]
+    exports: [piaFromIncome, proratedFraEstimate, ssJobCovered, piaEstimate]
 inputs:
   - yearly income
   - years of work covered by Social Security (optional)
-parameters: [us.ss.pia.bend_points, us.ss.pia.factors, us.ss.wage_base]
+  - whether the job pays into Social Security
+parameters:
+  - us.ss.pia.bend_points
+  - us.ss.pia.factors
+  - us.ss.wage_base
+  - model.ss.job_covered_by_default
+  - pension.calstrs.social_security_covered
+  - pension.tx-trs.social_security_covered
+  - pension.ohio-strs.social_security_covered
 basis: rule
 rule_source:
   id: ssa.pia-formula
@@ -24,7 +32,9 @@ simplifications:
   - No cost-of-living increases are added between age 62 and the claiming age.
   - A short career is scaled by covered years divided by 35.
   - The result is not rounded down to the dime as Social Security does.
-  - Jobs that do not pay into Social Security are not detected (audit issue 9).
+  - The app cannot see whether a job pays into Social Security. It asks. The answer defaults to "no" for CalSTRS, Texas
+    TRS and STRS Ohio pensions and "yes" otherwise; a "no" sets this estimate to zero.
+  - A benefit earned in other, covered jobs is not estimated when the answer is "no". The statement figure covers it.
 tests: [src/calculatorCore.test.js, test/oracles/social-security.test.js]
 referee:
   name: SSA published worked examples

@@ -30,17 +30,19 @@ rule_source:
   url: https://nystrs.org/Employers/Tier-6-Contributions
 simplifications:
   - Only Tier 6 is modeled (members who joined on or after April 1, 2012).
-  - Ages are whole years; the plan prorates by month.
-  - The plan's cost-of-living rule is not modeled; the pension is treated as fully inflation-proof (audit issue 3).
+  - For a member with 30 or more years who retires before 58, the reduction is still measured from age 63. That case was
+    not confirmed at the plan's page.
+  - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as
+    prices rise" for what that rule leaves out.
 tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
 referee:
   name: Age factor table and examples on NYSTRS's Tier 6 page
   status: run
   vectors: test/oracles/pensions/published.json
   test: test/oracles/pensions.test.js
-  note: "The pension factor (55% for 30 years) and the unreduced example ($57,000) reproduce. The early-retirement factors
-    do NOT: NYSTRS prints 48% at 55 and 87% at 61; the registry holds 73% and 94%. Those cases sit behind it.fails until
-    audit claim 4 is fixed."
-last_verified: null
-verified_how: null
+  note: The pension factor (55% for 30 years), the unreduced example ($57,000), the age-factor table at every age from 55
+    to 62 (48% at 55, 87% at 61) and the 30-years-at-55 example (26.4% of salary) all reproduce.
+last_verified: 2026-12-25
+verified_how: The pension factor, the age-factor table and two worked examples printed on NYSTRS's Tier 6 page reproduce
+  (test/oracles/pensions). The rule of 6.5% a year before 63 was read in the December 2026 audit.
 known_issues: []

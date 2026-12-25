@@ -34,9 +34,10 @@ simplifications:
     average.
   - The early-retirement cut is a flat 5% a year below 65 when the Rule of 80 is not met. TRS uses age-and-service
     tables for this, and says the cut can be as large as 53%. The flat rate has not been compared with those tables.
-  - Texas TRS has no automatic cost-of-living raise. The model treats the pension as fully inflation-proof (audit issue
-    3).
-  - The audit flags that jobs in this plan may not pay into Social Security; the app does not check this (audit issue 9).
+  - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as
+    prices rise" for what that rule leaves out.
+  - Most Texas school employers do not pay into Social Security, but some do. The app asks about this in the Social
+    Security step and sets the income-based estimate to zero unless the user says the job is covered.
   - The age 65 used for the unreduced benefit and for the reduction is written in the code, not in the registry.
 tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
 referee:

@@ -5,8 +5,8 @@
 
 id: us.federal-income-tax
 name: Federal income tax
-statement: Add up the year's taxable income. Take off the deduction. Then tax each slice of what is left at its
-  bracket rate, from 10% up to 37%.
+statement: Add up the year's taxable income. Take off the deduction. Then tax each slice of what is left at its bracket
+  rate, from 10% up to 37%.
 code:
   - file: src/finance/tax.js
     exports: [fedTax, calculateFederalTaxYear]
@@ -35,11 +35,10 @@ referee:
   status: run
   vectors: test/oracles/federal-tax/vectors.json
   test: test/oracles/federal-tax.test.js
-  note: 204 retiree households for tax year 2026. Income tax matches within $1 for the 186 outside audit issue 1.
+  note: 204 retiree households for tax year 2026. Income tax matches within $1 for all 204.
 last_verified: 2026-12-25
 verified_how: Read line by line and run directly in the December 2026 audit. Bracket math also matches PolicyEngine US
-  2.276.19 on 186 of 204 households; the other 18 differ only through the senior deduction (see
-  us.standard-deduction).
+  2.276.19 on 186 of 204 households; the other 18 differ only through the senior deduction (see us.standard-deduction).
 known_issues:
   - audit: issue 7
     summary: Withdrawals from the taxable account are tax-free in the model.

@@ -26,8 +26,10 @@ rule_source:
 simplifications:
   - Ages are whole years; the plan sets the factor by year and month.
   - The cost of leaving a survivor benefit is not modeled.
-  - The plan's cost-of-living rule is not modeled; the pension is treated as fully inflation-proof (audit issue 3).
-  - The audit notes that CalSTRS teachers do not pay into Social Security; the app does not check this (audit issue 9).
+  - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as
+    prices rise" for what that rule leaves out.
+  - CalSTRS members do not pay into Social Security in this job. The app asks about this in the Social Security step and
+    sets the income-based estimate to zero unless the user says the job is covered.
 tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
 referee:
   name: Examples printed in CalSTRS's "The Age Factor" and presentation slides

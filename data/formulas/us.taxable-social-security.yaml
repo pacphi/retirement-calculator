@@ -19,8 +19,8 @@ rule_source:
   id: ssa.benefit-taxation
 simplifications:
   - Tax-exempt interest and the other add-backs in the law's income test are not modeled.
-  - The income lines are fixed dollars in law and have never been raised. The model keeps them at full value in every
-    future year, so it understates this tax later in life (audit issue 2).
+  - The income lines are fixed dollars in law and have never been raised. The year-by-year plan shrinks them by the
+    plan's inflation rate each year. If Congress ever indexes them, this tax will be lower than shown.
 tests: [src/calculatorCore.test.js, test/oracles/federal-tax.test.js]
 referee:
   name: PolicyEngine US

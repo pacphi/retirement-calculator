@@ -21,7 +21,8 @@ simplifications:
   - Only two of CalPERS's many formulas are included. A member under another formula will get a wrong figure.
   - Ages are whole years; the plan sets the factor by quarter year.
   - The cost of leaving a survivor benefit is not modeled.
-  - The plan's cost-of-living rule is not modeled (audit issue 3).
+  - Yearly raises after the pension starts follow the plan's cost-of-living rule; see the record "What a pension buys as
+    prices rise" for what that rule leaves out.
   - The five-year service minimum is written in the code, not in the registry.
 tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
 referee:
