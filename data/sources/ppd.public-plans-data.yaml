@@ -1,0 +1,59 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: ppd.public-plans-data
+publisher: Public Plans Data (Center for Retirement Research at Boston College and partners)
+name: Public Plans Database API
+kind: api
+url: https://publicplansdata.org/public-plans-database/api/
+docs: https://publicplansdata.org/public-plans-database/api/
+endpoint: https://publicplansdata.org/api/
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: None stated on the page.
+terms: Terms of Use are at https://publicplansdata.org/terms-of-use. They were not read.
+attribution: null
+tier: C
+cadence: yearly
+release_timing: Not stated. On 2026-12-25 the API reported most finance tables last updated 2026-09-02.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: Read the API page and called q=LastUpdate through a browser. The reply listed 38 tables. The
+  tables that hold benefit rules (COLA benefit, early retirement reduction, normal retirement benefit and
+  eligibility, final average salary) were last updated in October 2017, and plan provisions in 2014. No job is
+  written and no pension rule was taken from this source.
+notes: Queries are GET requests with q= (LastUpdate, ListVariables, ListDataSets, QVariables, QDataSet) and
+  format=json, xml or csv. Because the benefit-rule tables are years old, treat this as a finance and funding
+  source and as a pointer to plan documents, not as the current rule book.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Public Plans Database API (Public Plans Data (Center for Retirement Research at Boston College and
+  partners))
+
+  Open: https://publicplansdata.org/public-plans-database/api/ (documentation:
+  https://publicplansdata.org/public-plans-database/api/; endpoint: https://publicplansdata.org/api/)
+
+  Find: for each pension plan in the registry: the plan's id, and what the COLA and early-retirement tables
+  say, with the table's last-update date beside each value
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's
+  date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | address.

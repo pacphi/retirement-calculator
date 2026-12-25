@@ -1,0 +1,54 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: ssa.detailed-calculator
+publisher: SSA, Office of the Chief Actuary
+name: Social Security Detailed Calculator (AnyPIA)
+kind: manual
+url: https://www.ssa.gov/oact/anypia/anypia.html
+docs: null
+endpoint: null
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: null
+terms: SSA's user guide says the source program is not copyrighted and asks for acknowledgment to the Office
+  of the Chief Actuary (from a search-result snippet; the guide was not opened).
+attribution: null
+tier: B
+cadence: twice-yearly
+release_timing: A January release with the new year's figures; a later one with the Trustees report assumptions.
+job: null
+status: documented
+checked: null
+checked_how: Not opened in this session. Search-result snippets of SSA's pages say version 2026.1 was released
+  on January 2, 2026 and that source code and a batch version are offered.
+notes: Used as an outside referee for benefit formulas (see the formula workstream), not as a source of
+  registry values.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Social Security Detailed Calculator (AnyPIA) (SSA, Office of the Chief Actuary)
+
+  Open: https://www.ssa.gov/oact/anypia/anypia.html
+
+  Find: the current version and release date, and the benefit it computes for each sample case
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's
+  date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | address.

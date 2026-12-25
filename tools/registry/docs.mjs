@@ -124,6 +124,9 @@ function sourcesPage() {
     const s = sources[sid];
     out += `\n### ${esc(s.name)}\n\n- Id: \`${sid}\` (file \`data/${s.file}\`)\n- Publisher: ${esc(s.publisher)}\n- Address: <${s.url}>\n- Published: ${esc(s.release_timing)}\n- Status: **${s.status}**${s.checked ? `, checked ${s.checked}` : ""}. ${esc(s.checked_how)}\n`;
     if (s.job) out += `- Fetch job: \`${s.job}\`, ${s.job_status}\n`;
+    if (s.job_config) out += `- Job settings (edit \`job_config\` in the source file): \`${esc(JSON.stringify(s.job_config))}\`\n`;
+    if (s.attribution) out += `- Required wording: "${esc(s.attribution)}"\n`;
+    if (s.notes) out += `- Notes: ${esc(s.notes)}\n`;
     const fed = feeds[sid] ?? [];
     out += fed.length ? `- Feeds ${fed.length} parameter${fed.length === 1 ? "" : "s"}: ${fed.map((f) => `\`${f}\``).join(", ")}\n` : "- Feeds no parameter yet (reference or cross-check only).\n";
     out += `\nReview prompt:\n\n\`\`\`text\n${s.prompt.trim()}\n\`\`\`\n`;

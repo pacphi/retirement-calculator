@@ -6,64 +6,119 @@ This is the record of every outside page, file and service the project reads. It
 
 Data version **2026.1**, base year **2026**, released 2026-12-25.
 
-23 sources, 0 of them APIs.
+44 sources, 10 of them APIs.
 
 ## At a glance
 
 | Source | Publisher | Kind | Tier | Changes | Fetch job | Status | Checked |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Retired pay benefit fact sheet](https://myarmybenefits.us.army.mil/Benefit-Library/Federal-Benefits/Retired-Pay?serv=122)<br>`army.retired-pay` | US Army | web-page | C | on-law-change | none (read by a person) | documented | — |
+| [Regional Price Parities by state and metro area](https://bea.gov/products/regional-price-parities-state-and-metro-area)<br>`bea.regional-price-parities` | U.S. Bureau of Economic Analysis | api | A | yearly | none (read by a person) | verified | 2026-12-25 |
+| [BLS Public Data API (consumer price indexes)](https://www.bls.gov/developers/api_faqs.htm)<br>`bls.public-data-api` | U.S. Bureau of Labor Statistics | api | A | monthly | none (read by a person) | verified | 2026-12-25 |
 | [Benefit factor charts](https://www.calpers.ca.gov/members/retirement-benefits/benefit-factor-charts)<br>`calpers.benefit-factors` | CalPERS | web-page | C | on-law-change | none (read by a person) | documented | — |
 | [The Age Factor](https://www.calstrs.com/files/27c793b44/theagefactor.pdf)<br>`calstrs.age-factor` | CalSTRS | file | C | on-law-change | none (read by a person) | documented | — |
+| [Cost of Care Survey](https://www.carescout.com/cost-of-care)<br>`carescout.cost-of-care` | CareScout | web-page | B | yearly | none (read by a person) | documented | — |
 | [Performance of the 60/40 portfolio](https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio)<br>`cfa.60-40` | CFA Institute | web-page | D | ad-hoc | none (read by a person) | documented | — |
+| [Marketplace API (HealthCare.gov plans and premium estimates)](https://developer.cms.gov/marketplace-api/)<br>`cms.marketplace-api` | Centers for Medicare & Medicaid Services | api | A | yearly | none (read by a person) | verified | 2026-12-25 |
+| [National Health Expenditure projections](https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/projected)<br>`cms.nhe-projections` | Centers for Medicare & Medicaid Services, Office of the Actuary | file | B | yearly | none (read by a person) | verified | 2026-12-25 |
+| [Medicare Parts A and B premiums and deductibles (yearly fact sheet)](https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles)<br>`cms.part-b-premium` | Centers for Medicare & Medicaid Services | web-page | B | yearly | none (read by a person) | documented | — |
+| [Price level indices (dataset prc_ppp_ind)](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data)<br>`eurostat.price-level-indices` | Eurostat | api | A | twice-yearly | `tools/refresh/jobs/eurostat-price-levels.mjs` (fixture-tested) | verified | 2026-12-25 |
 | [Catch-up contributions for high earners (explainer)](https://www.fidelity.com/learning-center/personal-finance/401k-catch-up-contributions-high-earners)<br>`fidelity.catch-up` | Fidelity | web-page | B | yearly | none (read by a person) | documented | — |
+| [10-year inflation-indexed Treasury yield (series DFII10)](https://fred.stlouisfed.org/graph/?id=DFII10)<br>`fred.dfii10` | Federal Reserve Bank of St. Louis (FRED); data from the Federal Reserve Board | api | A | daily | none (read by a person) | verified | 2026-12-25 |
+| [Poverty Guidelines API](https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api)<br>`hhs.poverty-guidelines-api` | U.S. Department of Health and Human Services (ASPE) | api | A | yearly | none (read by a person) | verified | 2026-12-25 |
+| [Fair Market Rents](https://www.huduser.gov/portal/datasets/fmr.html)<br>`hud.fair-market-rents` | U.S. Department of Housing and Urban Development (HUD User) | api | A | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Tax inflation adjustments (yearly news release and revenue procedure)](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill)<br>`irs.inflation-adjustments` | IRS | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Retirement plan contribution limits (yearly news release)](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500)<br>`irs.retirement-plan-limits` | IRS | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Required minimum distribution FAQs and Publication 590-B](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs)<br>`irs.rmd` | IRS | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Guyton-Klinger guardrails](https://www.kitces.com/blog/guyton-klinger-guardrails-retirement-income-rules-risk-based/)<br>`kitces.guardrails` | Kitces | web-page | D | ad-hoc | none (read by a person) | documented | — |
 | [The retirement spending smile](https://www.kitces.com/blog/estimating-changes-in-retirement-expenditures-and-the-retirement-spending-smile/)<br>`kitces.spending-smile` | Kitces | web-page | D | ad-hoc | none (read by a person) | documented | — |
+| [Internet TAXSIM](https://taxsim.nber.org/taxsim35)<br>`nber.taxsim` | National Bureau of Economic Research | manual | B | ad-hoc | none (read by a person) | documented | — |
+| [Cost of living data (licence terms)](https://www.numbeo.com/premium/commercial-license)<br>`numbeo.cost-of-living` | Numbeo | web-page | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
 | [Tier 6 overview](https://www.nystrs.org/getmedia/be2ff65e-2f8e-4e5d-8b66-cc14a4e3ac11/tier_6.pdf)<br>`nystrs.tier6` | NYSTRS | file | C | on-law-change | none (read by a person) | documented | — |
 | [FERS computation and eligibility](https://www.opm.gov/retirement-center/fers-information/computation/)<br>`opm.fers` | OPM | web-page | C | on-law-change | none (read by a person) | documented | — |
+| [PolicyEngine US (open-source tax and benefit model)](https://pypi.org/project/policyengine-us/)<br>`policyengine.us` | PolicyEngine | manual | B | ad-hoc | none (read by a person) | documented | — |
+| [Public Plans Database API](https://publicplansdata.org/public-plans-database/api/)<br>`ppd.public-plans-data` | Public Plans Data (Center for Retirement Research at Boston College and partners) | api | C | yearly | none (read by a person) | verified | 2026-12-25 |
+| [Mutual fund prospectus risk/return summary data sets](https://www.sec.gov/data-research/sec-markets-data/mutual-fund-prospectus-riskreturn-summary-data-sets)<br>`sec.mutual-fund-risk-return` | U.S. Securities and Exchange Commission | file | A | monthly | none (read by a person) | verified | 2026-12-25 |
+| [U.S. stock market data since 1871](https://datahub.io/core/s-and-p-500)<br>`shiller.stock-market-data` | Robert Shiller (Yale), as packaged by DataHub | file | C | ad-hoc | none (read by a person) | documented | — |
+| [Automatic determinations (COLA, wage base and bend points for the coming year)](https://www.ssa.gov/oact/cola/autoAdj.html)<br>`ssa.automatic-determinations` | SSA | web-page | B | yearly | none (read by a person) | documented | — |
 | [Benefit formula bend points](https://www.ssa.gov/oact/cola/bendpoints.html)<br>`ssa.bend-points` | SSA | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Income taxes on Social Security benefits](https://www.ssa.gov/policy/docs/research-summaries/income-taxes-on-benefits.html)<br>`ssa.benefit-taxation` | SSA | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [Social Security Detailed Calculator (AnyPIA)](https://www.ssa.gov/oact/anypia/anypia.html)<br>`ssa.detailed-calculator` | SSA, Office of the Chief Actuary | manual | B | twice-yearly | none (read by a person) | documented | — |
+| [Actuarial (period) life table](https://www.ssa.gov/oact/STATS/table4c6.html)<br>`ssa.period-life-table` | SSA, Office of the Chief Actuary | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Primary insurance amount formula](https://www.ssa.gov/oact/progdata/retirebenefit2.html)<br>`ssa.pia-formula` | SSA | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Retirement Benefits booklet](https://www.ssa.gov/pubs/EN-05-10035.pdf)<br>`ssa.retirement-age` | SSA | web-page | B | on-law-change | none (read by a person) | documented | — |
 | [Social Security Trustees report](https://www.ssa.gov/news/en/press/releases/2025-06-18.html)<br>`ssa.trustees-report` | SSA | web-page | B | yearly | none (read by a person) | documented | — |
 | [Contribution and benefit base](https://www.ssa.gov/oact/cola/cbb.html)<br>`ssa.wage-base` | SSA | web-page | B | yearly | none (read by a person) | documented | — |
 | [Eligibility requirements](https://www.strsoh.org/during-your-career/eligibility-requirements.html)<br>`strs-ohio.eligibility` | STRS Ohio | web-page | C | on-law-change | none (read by a person) | documented | — |
 | [Property taxes by state and county](https://taxfoundation.org/data/all/state/property-taxes-by-state-county/)<br>`taxfoundation.property-tax` | Tax Foundation | web-page | C | yearly | none (read by a person) | documented | — |
+| [Average Interest Rates on U.S. Treasury Securities (Fiscal Data API)](https://fiscaldata.treasury.gov/api-documentation/)<br>`treasury.fiscal-data-avg-interest-rates` | U.S. Treasury, Bureau of the Fiscal Service | api | A | monthly | none (read by a person) | verified | 2026-12-25 |
+| [Treasury Reporting Rates of Exchange (Fiscal Data API)](https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange)<br>`treasury.fiscal-data-fx` | U.S. Treasury, Bureau of the Fiscal Service | api | A | quarterly | `tools/refresh/jobs/treasury-fx.mjs` (fixture-tested) | verified | 2026-12-25 |
 | [International tax and treaties](https://home.treasury.gov/policy-issues/tax-policy/international-tax)<br>`treasury.tax-treaties` | US Treasury | web-page | C | on-law-change | none (read by a person) | documented | — |
 | [Retirement eligibility requirements](https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements)<br>`tx-trs.eligibility` | Texas TRS | web-page | C | on-law-change | none (read by a person) | documented | — |
 | [Administrative factors (early-retirement and survivor option tables)](https://www.drs.wa.gov/sitemap/adminfactors/)<br>`wa-drs.admin-factors` | Washington DRS | file | C | yearly | none (read by a person) | documented | 2026-07-09 |
 
 ## APIs and keys
 
-No API is called yet. Every source is read by a person.
+Keys are stored as GitHub Actions secrets under the names below. No key is ever sent to the browser.
+
+| API | Endpoint | Documentation | Key (secret name) | Renewal | Limits | Job proven by |
+| --- | --- | --- | --- | --- | --- | --- |
+| Regional Price Parities by state and metro area<br>`bea.regional-price-parities` | `https://apps.bea.gov/api/data` | [docs](https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf) | `BEA_API_KEY` | — | 100 requests a minute, 100 MB of data a minute, and 30 errors a minute. Going over returns HTTP 429 with a RETRY-AFTER header; the timeout is currently one minute. | no job |
+| BLS Public Data API (consumer price indexes)<br>`bls.public-data-api` | `https://api.bls.gov/publicAPI/v2/timeseries/data/` | [docs](https://www.bls.gov/developers/api_signature_v2.htm) | `BLS_API_KEY` | At least once a year (the FAQ says registration must be renewed yearly). | Version 2 (registered): 500 queries a day, 50 series per query, 20 years per query. Version 1 (unregistered): 25 queries a day, 25 series per query, 10 years per query. | no job |
+| Marketplace API (HealthCare.gov plans and premium estimates)<br>`cms.marketplace-api` | `https://marketplace.api.healthcare.gov/api/v1` | [docs](https://developer.cms.gov/marketplace-api/api-spec) | `CMS_MARKETPLACE_API_KEY` | Keys expire every 60 days. CMS emails a new key automatically when one expires. | Keys are rate limited and the limit is passed in the response headers. No number is given. | no job |
+| Price level indices (dataset prc_ppp_ind)<br>`eurostat.price-level-indices` | `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind` | [docs](https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api) | none needed | — | None stated on the pages read. | fixture-tested |
+| 10-year inflation-indexed Treasury yield (series DFII10)<br>`fred.dfii10` | `https://api.stlouisfed.org/fred/series/observations` | [docs](https://fred.stlouisfed.org/docs/api/fred/series_observations.html) | `FRED_API_KEY` | — | No number given. The API terms say the bank may impose or adjust limits. | no job |
+| Poverty Guidelines API<br>`hhs.poverty-guidelines-api` | `https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/api/` | [docs](https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api) | none needed | — | None stated on the page. | no job |
+| Fair Market Rents<br>`hud.fair-market-rents` | `https://www.huduser.gov/hudapi/public/fmr` | [docs](https://www.huduser.gov/portal/node/8148) | `HUD_API_TOKEN` | — | The terms of service say the limit is 60 queries a minute. | no job |
+| Public Plans Database API<br>`ppd.public-plans-data` | `https://publicplansdata.org/api/` | [docs](https://publicplansdata.org/public-plans-database/api/) | none needed | — | None stated on the page. | no job |
+| Average Interest Rates on U.S. Treasury Securities (Fiscal Data API)<br>`treasury.fiscal-data-avg-interest-rates` | `https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates` | [docs](https://fiscaldata.treasury.gov/api-documentation/) | none needed | — | No number given. The documentation lists HTTP 429 for rate limiting. | no job |
+| Treasury Reporting Rates of Exchange (Fiscal Data API)<br>`treasury.fiscal-data-fx` | `https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange` | [docs](https://fiscaldata.treasury.gov/api-documentation/) | none needed | — | No number given. The documentation lists HTTP 429 for rate limiting. | fixture-tested |
 
 ## Terms and required wording
 
 | Source | Terms | Required attribution |
 | --- | --- | --- |
 | `army.retired-pay` | US government work; no licence needed. | — |
+| `bea.regional-price-parities` | Users agree to BEA's published terms of service when registering. The terms text was not read. | — |
+| `bls.public-data-api` | Not stated on the FAQ page. It links to a Terms of Service page that was not read. | — |
 | `calpers.benefit-factors` | State agency publication. | — |
 | `calstrs.age-factor` | State agency publication. | — |
+| `carescout.cost-of-care` | Copyright CareScout Holdings, Inc. Cite by link. Reuse terms were not read. | — |
 | `cfa.60-40` | Cited by link only. | — |
+| `cms.marketplace-api` | The API is designed for live access by front-end applications. It is not designed to be scraped or used to extract the whole data set. | — |
+| `cms.nhe-projections` | US government work; no licence stated or needed on the pages read. | — |
+| `cms.part-b-premium` | US government work; no licence stated or needed on the pages read. | — |
+| `eurostat.price-level-indices` | Not stated on the pages read. Eurostat links to a separate copyright and re-use notice that was not read. | — |
 | `fidelity.catch-up` | Commercial site; cited by link only. | — |
+| `fred.dfii10` | FRED API Terms of Use (https://fred.stlouisfed.org/docs/api/terms_of_use.html). For third-party series, anything beyond personal use needs the data owner's permission. The series page asks for a citation to the Board of Governors, retrieved from FRED. | This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. |
+| `hhs.poverty-guidelines-api` | None stated on the page. | — |
+| `hud.fair-market-rents` | HUD User API Terms of Service (https://huduser.gov/portal/node/9108). | This product uses the HUD User Data API but is not endorsed or certified by HUD User. |
 | `irs.inflation-adjustments` | US government work; no licence needed. | — |
 | `irs.retirement-plan-limits` | US government work; no licence needed. | — |
 | `irs.rmd` | US government work; no licence needed. | — |
 | `kitces.guardrails` | Cited by link only. | — |
 | `kitces.spending-smile` | Cited by link only. | — |
+| `nber.taxsim` | Not read. Older TAXSIM pages ask that the paper and address be cited when results are published. | — |
+| `numbeo.cost-of-living` | Free for personal, academic and journalistic use with appropriate credit. The page says commercial use, including internal business applications, requires a paid subscription. Plans shown on 2026-12-25: 3,000 USD a year (single user) and 6,400 USD a year (multiple users), before VAT. The data API is a separate subscription. | — |
 | `nystrs.tier6` | State agency publication. | — |
 | `opm.fers` | US government work; no licence needed. | — |
+| `policyengine.us` | A package index listing seen in search results gives the licence as AGPL-3.0. Confirm on the project page before bundling any of its code or data. | — |
+| `ppd.public-plans-data` | Terms of Use are at https://publicplansdata.org/terms-of-use. They were not read. | — |
+| `sec.mutual-fund-risk-return` | No licence is stated on the page. The SEC says it does not guarantee the accuracy of the data. | — |
+| `shiller.stock-market-data` | Not read. | — |
+| `ssa.automatic-determinations` | US government work; no licence stated or needed on the pages read. | — |
 | `ssa.bend-points` | US government work; no licence needed. | — |
 | `ssa.benefit-taxation` | US government work; no licence needed. | — |
+| `ssa.detailed-calculator` | SSA's user guide says the source program is not copyrighted and asks for acknowledgment to the Office of the Chief Actuary (from a search-result snippet; the guide was not opened). | — |
+| `ssa.period-life-table` | US government work; no licence stated or needed on the pages read. | — |
 | `ssa.pia-formula` | US government work; no licence needed. | — |
 | `ssa.retirement-age` | US government work; no licence needed. | — |
 | `ssa.trustees-report` | US government work; no licence needed. | — |
 | `ssa.wage-base` | US government work; no licence needed. | — |
 | `strs-ohio.eligibility` | State agency publication. | — |
 | `taxfoundation.property-tax` | Cited by link; check the site's reuse terms before copying tables. | — |
+| `treasury.fiscal-data-avg-interest-rates` | The API documentation says the data is free and without restriction, for commercial or non-commercial use. | — |
+| `treasury.fiscal-data-fx` | The API documentation says the data is free and without restriction, for commercial or non-commercial use. | — |
 | `treasury.tax-treaties` | US government work; no licence needed. | — |
 | `tx-trs.eligibility` | State agency publication. | — |
 | `wa-drs.admin-factors` | State government publication. | — |
@@ -92,6 +147,58 @@ Rules:
 4. If the page has moved or a newer edition has replaced it, report the new address and stop.
 5. Say which year each value applies to.
 Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### Regional Price Parities by state and metro area
+
+- Id: `bea.regional-price-parities` (file `data/sources/bea.regional-price-parities.yaml`)
+- Publisher: U.S. Bureau of Economic Analysis
+- Address: <https://bea.gov/products/regional-price-parities-state-and-metro-area>
+- Published: December. The product page showed the current release as December 10, 2026 and the next as December 15, 2027.
+- Status: **verified**, checked 2026-12-25. Read the product page and the first part of the API user guide. The API was not called: it needs a 36-character UserID. The table names for price parities were not in the part of the guide that was read, so no job is written.
+- Notes: The key is called a UserID and is passed as the UserID query parameter. Regional requests need TableName, LineCode and GeoFips.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Regional Price Parities by state and metro area (U.S. Bureau of Economic Analysis)
+Open: https://bea.gov/products/regional-price-parities-state-and-metro-area (documentation: https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf; endpoint: https://apps.bea.gov/api/data)
+Find: the newest all-items regional price parity for each state in the registry, and the TableName and LineCode that return it from the Regional dataset
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### BLS Public Data API (consumer price indexes)
+
+- Id: `bls.public-data-api` (file `data/sources/bls.public-data-api.yaml`)
+- Publisher: U.S. Bureau of Labor Statistics
+- Address: <https://www.bls.gov/developers/api_faqs.htm>
+- Published: Monthly. The release calendar was not read in this check.
+- Status: **verified**, checked 2026-12-25. Read the API FAQ and the version 2 signature page. Two calls without a key, made through a shared browser address, were refused with a daily-threshold message, so no data response was obtained. No fetch job is written and no CPI value was entered.
+- Notes: Series ids for CPI-U, CPI-W and R-CPI-E were not confirmed in this check. Confirm them on bls.gov before writing a job.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: BLS Public Data API (consumer price indexes) (U.S. Bureau of Labor Statistics)
+Open: https://www.bls.gov/developers/api_faqs.htm (documentation: https://www.bls.gov/developers/api_signature_v2.htm; endpoint: https://api.bls.gov/publicAPI/v2/timeseries/data/)
+Find: the series ids for CPI-U, CPI-W and R-CPI-E (all items, U.S. city average, not seasonally adjusted) and the newest monthly index level for each; and the request fields the version 2 endpoint needs (seriesid, startyear, endyear, registrationkey)
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
 ### Benefit factor charts
@@ -142,6 +249,31 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
+### Cost of Care Survey
+
+- Id: `carescout.cost-of-care` (file `data/sources/carescout.cost-of-care.yaml`)
+- Publisher: CareScout
+- Address: <https://www.carescout.com/cost-of-care>
+- Published: Early March. Search results show the 2025 survey was released on March 2, 2026.
+- Status: **documented**. Not opened in this session. The release date and copyright line come from search-result snippets of CareScout's own methodology PDF and press release.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Cost of Care Survey (CareScout)
+Open: https://www.carescout.com/cost-of-care
+Find: the national median yearly cost of a private nursing-home room, a semi-private room, assisted living and a non-medical caregiver, and the survey year
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
 ### Performance of the 60/40 portfolio
 
 - Id: `cfa.60-40` (file `data/sources/cfa.60-40.yaml`)
@@ -166,6 +298,111 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
+### Marketplace API (HealthCare.gov plans and premium estimates)
+
+- Id: `cms.marketplace-api` (file `data/sources/cms.marketplace-api.yaml`)
+- Publisher: Centers for Medicare & Medicaid Services
+- Address: <https://developer.cms.gov/marketplace-api/>
+- Published: Plan data changes with each plan year. The timing is not stated on the pages read.
+- Status: **verified**, checked 2026-12-25. Read the overview page and the API specification. The API was not called: it needs a key. No job is written.
+- Notes: The key is passed as the apikey query parameter. Useful paths: POST /households/eligibility/estimates and POST /plans/search. Because the key changes every 60 days, a scheduled job needs the secret updated that often; see docs/data-operations.md.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Marketplace API (HealthCare.gov plans and premium estimates) (Centers for Medicare & Medicaid Services)
+Open: https://developer.cms.gov/marketplace-api/ (documentation: https://developer.cms.gov/marketplace-api/api-spec; endpoint: https://marketplace.api.healthcare.gov/api/v1)
+Find: the benchmark silver premium for a 62-year-old and a 64-year-old in the places the registry covers, and the plan year it applies to
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### National Health Expenditure projections
+
+- Id: `cms.nhe-projections` (file `data/sources/cms.nhe-projections.yaml`)
+- Publisher: Centers for Medicare & Medicaid Services, Office of the Actuary
+- Address: <https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/projected>
+- Published: Once a year. The page was last modified 06/24/2026 and covers projections through 2034.
+- Status: **verified**, checked 2026-12-25. Read the projections page and its list of downloads. No file was downloaded and no growth rate was entered. No job is written.
+- Notes: Tables: https://www.cms.gov/files/zip/nhe-projections-tables.zip. Historical and projected data: https://www.cms.gov/files/zip/nhe-historical-projections-data.zip.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: National Health Expenditure projections (Centers for Medicare & Medicaid Services, Office of the Actuary)
+Open: https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/projected
+Find: projected Medicare spending per enrollee for each year, and the yearly growth rate it implies
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Medicare Parts A and B premiums and deductibles (yearly fact sheet)
+
+- Id: `cms.part-b-premium` (file `data/sources/cms.part-b-premium.yaml`)
+- Publisher: Centers for Medicare & Medicaid Services
+- Address: <https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles>
+- Published: November, for the next year. The 2026 amounts were released November 14, 2025.
+- Status: **documented**. Not opened in this session. Search results on 2026-12-25 from several news sites say CMS announced the 2027 amounts on November 17, 2026: a standard Part B premium of $209.40 a month and a deductible of $292. The 2027 fact sheet itself could not be opened, so nothing was entered. A reviewer should open it and confirm.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Medicare Parts A and B premiums and deductibles (yearly fact sheet) (Centers for Medicare & Medicaid Services)
+Open: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
+Find: the standard monthly Part B premium and the yearly Part B deductible for the newest year, and the release date
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Price level indices (dataset prc_ppp_ind)
+
+- Id: `eurostat.price-level-indices` (file `data/sources/eurostat.price-level-indices.yaml`)
+- Publisher: Eurostat
+- Address: <https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data>
+- Published: Updates are incorporated in June and December.
+- Status: **verified**, checked 2026-12-25. Read the data page and the Statistics API guide, then called the API twice through a browser. The second response (nine countries, 2023 and 2024) is saved as tools/refresh/fixtures/eurostat-price-levels.response.json and every value was compared with the registry. The job's parser is tested against that recording; the job has not yet run against the live service.
+- Fetch job: `tools/refresh/jobs/eurostat-price-levels.mjs`, fixture-tested
+- Job settings (edit `job_config` in the source file): `{"na_item":"PLI_EU27_2020","ppp_cat":"A01","since_year":2023,"geos":[{"geo":"BG","param":"econ.eu.price_level.bg"},{"geo":"RO","param":"econ.eu.price_level.ro"},{"geo":"EL","param":"econ.eu.price_level.el"},{"geo":"PT","param":"econ.eu.price_level.pt"},{"geo":"ES","param":"econ.eu.price_level.es"},{"geo":"IT","param":"econ.eu.price_level.it"},{"geo":"FR","param":"econ.eu.price_level.fr"},{"geo":"AT","param":"econ.eu.price_level.at"},{"geo":"NL","param":"econ.eu.price_level.nl"}]}`
+- Notes: na_item PLI_EU27_2020 is the price level index with the EU average at 100; ppp_cat A01 is actual individual consumption (labels taken from the response). Eurostat's page calls prc_ppp_ind the earlier dataset and names a newer one, prc_ppp_ind_1; the response said this dataset was last updated 2025-07-10 with 2024 as the latest year. Before relying on this job, check whether the newer dataset should replace it.
+- Feeds 9 parameters: `econ.eu.price_level.at`, `econ.eu.price_level.bg`, `econ.eu.price_level.el`, `econ.eu.price_level.es`, `econ.eu.price_level.fr`, `econ.eu.price_level.it`, `econ.eu.price_level.nl`, `econ.eu.price_level.pt`, `econ.eu.price_level.ro`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Price level indices (dataset prc_ppp_ind) (Eurostat)
+Open: https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data (documentation: https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api; endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind)
+Find: the price level index (EU27_2020 = 100, actual individual consumption) for each country under job_config.geos, for the newest year
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
 ### Catch-up contributions for high earners (explainer)
 
 - Id: `fidelity.catch-up` (file `data/sources/fidelity.catch-up.yaml`)
@@ -188,6 +425,86 @@ Rules:
 4. If the page has moved or a newer edition has replaced it, report the new address and stop.
 5. Say which year each value applies to.
 Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### 10-year inflation-indexed Treasury yield (series DFII10)
+
+- Id: `fred.dfii10` (file `data/sources/fred.dfii10.yaml`)
+- Publisher: Federal Reserve Bank of St. Louis (FRED); data from the Federal Reserve Board
+- Address: <https://fred.stlouisfed.org/graph/?id=DFII10>
+- Published: Daily, from the H.15 Selected Interest Rates release.
+- Status: **verified**, checked 2026-12-25. Read the series page (latest value 2.86 percent for 2026-12-22, updated 2026-12-23), the API key page and the API terms of use. The API was not called: it needs a key. The value in the registry was typed from the series page, not fetched by a job.
+- Required wording: "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis."
+- Notes: The key is a 32-character string passed as api_key. The companion 10-year breakeven inflation series (T10YIE) was not read in this check. The attribution line is required only if the API is used.
+- Feeds 1 parameter: `econ.us.tips_10y_real_yield`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: 10-year inflation-indexed Treasury yield (series DFII10) (Federal Reserve Bank of St. Louis (FRED); data from the Federal Reserve Board)
+Open: https://fred.stlouisfed.org/graph/?id=DFII10 (documentation: https://fred.stlouisfed.org/docs/api/fred/series_observations.html; endpoint: https://api.stlouisfed.org/fred/series/observations)
+Find: the newest daily value of series DFII10 and its date; if using the API, the observations array (date, value) and how missing days are marked
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Poverty Guidelines API
+
+- Id: `hhs.poverty-guidelines-api` (file `data/sources/hhs.poverty-guidelines-api.yaml`)
+- Publisher: U.S. Department of Health and Human Services (ASPE)
+- Address: <https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api>
+- Published: Once a year. The page lists 2026 as the current year; the release month is not stated there.
+- Status: **verified**, checked 2026-12-25. Read the API page: requests are [YEAR]/[STATE]/[HOUSEHOLD_SIZE] added to the endpoint, with state us, hi or ak and household size 1 to 8. Two calls through a browser returned HTTP 403, so no response was obtained. No job is written and no guideline value was entered.
+- Notes: The page says an invalid year defaults to the current year and an invalid state to 'us', so a job must check the year and state echoed in the response before trusting the number.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Poverty Guidelines API (U.S. Department of Health and Human Services (ASPE))
+Open: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api (documentation: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api; endpoint: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/api/)
+Find: the poverty guideline for household sizes 1 and 2 in the 48 contiguous states for the newest year, and the year the response says it applies to
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Fair Market Rents
+
+- Id: `hud.fair-market-rents` (file `data/sources/hud.fair-market-rents.yaml`)
+- Publisher: U.S. Department of Housing and Urban Development (HUD User)
+- Address: <https://www.huduser.gov/portal/datasets/fmr.html>
+- Published: Each federal fiscal year. Rents take effect October 1 and must be posted at least 30 days earlier; some areas are revised mid-year.
+- Status: **verified**, checked 2026-12-25. Read the dataset page, the API page (endpoints and token use) and the terms of service. The API was not called: it needs a token. No job is written.
+- Required wording: "This product uses the HUD User Data API but is not endorsed or certified by HUD User."
+- Notes: The token is sent as 'Authorization: Bearer <token>'. Endpoints under the base address include fmr/listStates, fmr/statedata/{statecode} and fmr/data/{entityid}, with an optional year. The attribution line must be shown prominently in any product that uses the API.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Fair Market Rents (U.S. Department of Housing and Urban Development (HUD User))
+Open: https://www.huduser.gov/portal/datasets/fmr.html (documentation: https://www.huduser.gov/portal/node/8148; endpoint: https://www.huduser.gov/hudapi/public/fmr)
+Find: the newest fiscal year's fair market rent for a one-bedroom and a two-bedroom home in each US area the registry covers
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
 ### Tax inflation adjustments (yearly news release and revenue procedure)
@@ -310,6 +627,58 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
+### Internet TAXSIM
+
+- Id: `nber.taxsim` (file `data/sources/nber.taxsim.yaml`)
+- Publisher: National Bureau of Economic Research
+- Address: <https://taxsim.nber.org/taxsim35>
+- Published: Updated irregularly.
+- Status: **documented**. Not opened in this session. Search-result snippets of NBER's own pages say version 35 covers federal law through 2023 and state law through 2021, that a beta covers 2024 law, and that web uploads are limited to about 2,000 records.
+- Notes: By those snippets it cannot check 2026 law. Useful only for past tax years.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Internet TAXSIM (National Bureau of Economic Research)
+Open: https://taxsim.nber.org/taxsim35
+Find: the newest tax year covered for federal and for state law
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Cost of living data (licence terms)
+
+- Id: `numbeo.cost-of-living` (file `data/sources/numbeo.cost-of-living.yaml`)
+- Publisher: Numbeo
+- Address: <https://www.numbeo.com/premium/commercial-license>
+- Published: Crowd-sourced and updated continuously.
+- Status: **verified**, checked 2026-12-25. Read the licence page. The place cost baskets in the registry were not compared with Numbeo, and which baskets came from Numbeo is not recorded.
+- Notes: OPEN DECISION for the owner: the app credits Numbeo for cost figures. Either confirm the app's use fits the free terms, or buy a licence, or rebuild the baskets on official indices (see bea.regional-price-parities, hud.fair-market-rents and eurostat.price-level-indices). No job will be written for this source.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Cost of living data (licence terms) (Numbeo)
+Open: https://www.numbeo.com/premium/commercial-license
+Find: whether the project's use is covered by the free terms, and the current price of the plan that would cover it
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
 ### Tier 6 overview
 
 - Id: `nystrs.tier6` (file `data/sources/nystrs.tier6.yaml`)
@@ -358,6 +727,136 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
+### PolicyEngine US (open-source tax and benefit model)
+
+- Id: `policyengine.us` (file `data/sources/policyengine.us.yaml`)
+- Publisher: PolicyEngine
+- Address: <https://pypi.org/project/policyengine-us/>
+- Published: Released often; pin a version when generating test cases.
+- Status: **documented**. Not opened in this session. It is installed from the Python package index and run locally, so there is no service to call.
+- Notes: Used as an outside referee for tax formulas (see the formula workstream), not as a source of registry values.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: PolicyEngine US (open-source tax and benefit model) (PolicyEngine)
+Open: https://pypi.org/project/policyengine-us/
+Find: the version used, and for each test household the federal tax, standard deduction and taxable Social Security it computes
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Public Plans Database API
+
+- Id: `ppd.public-plans-data` (file `data/sources/ppd.public-plans-data.yaml`)
+- Publisher: Public Plans Data (Center for Retirement Research at Boston College and partners)
+- Address: <https://publicplansdata.org/public-plans-database/api/>
+- Published: Not stated. On 2026-12-25 the API reported most finance tables last updated 2026-09-02.
+- Status: **verified**, checked 2026-12-25. Read the API page and called q=LastUpdate through a browser. The reply listed 38 tables. The tables that hold benefit rules (COLA benefit, early retirement reduction, normal retirement benefit and eligibility, final average salary) were last updated in October 2017, and plan provisions in 2014. No job is written and no pension rule was taken from this source.
+- Notes: Queries are GET requests with q= (LastUpdate, ListVariables, ListDataSets, QVariables, QDataSet) and format=json, xml or csv. Because the benefit-rule tables are years old, treat this as a finance and funding source and as a pointer to plan documents, not as the current rule book.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Public Plans Database API (Public Plans Data (Center for Retirement Research at Boston College and partners))
+Open: https://publicplansdata.org/public-plans-database/api/ (documentation: https://publicplansdata.org/public-plans-database/api/; endpoint: https://publicplansdata.org/api/)
+Find: for each pension plan in the registry: the plan's id, and what the COLA and early-retirement tables say, with the table's last-update date beside each value
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Mutual fund prospectus risk/return summary data sets
+
+- Id: `sec.mutual-fund-risk-return` (file `data/sources/sec.mutual-fund-risk-return.yaml`)
+- Publisher: U.S. Securities and Exchange Commission
+- Address: <https://www.sec.gov/data-research/sec-markets-data/mutual-fund-prospectus-riskreturn-summary-data-sets>
+- Published: A November 2026 note on the page says the files will now be produced monthly and rolled into quarterly and annual files. Coverage ran to October 2026.
+- Status: **verified**, checked 2026-12-25. Read the data set page. No file was downloaded and no fund fee was compared with the registry. No job is written.
+- Notes: Files are ZIP archives under https://www.sec.gov/files/dera/data/mutual-fund-prospectus-risk/return-summary-data-sets/ (for example 2026-10_rr1.zip).
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Mutual fund prospectus risk/return summary data sets (U.S. Securities and Exchange Commission)
+Open: https://www.sec.gov/data-research/sec-markets-data/mutual-fund-prospectus-riskreturn-summary-data-sets
+Find: the net expense ratio for each fund in the registry, with the filing date it comes from
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### U.S. stock market data since 1871
+
+- Id: `shiller.stock-market-data` (file `data/sources/shiller.stock-market-data.yaml`)
+- Publisher: Robert Shiller (Yale), as packaged by DataHub
+- Address: <https://datahub.io/core/s-and-p-500>
+- Published: Not checked.
+- Status: **documented**. Not opened in this session. A search result described the DataHub copy as monthly price, dividend, earnings and CPI data from 1871, with Shiller's own file ending 2023-06 and later months filled from other price data.
+- Notes: Intended for replaying history as a cross-check on the what-if simulation. Read the terms and confirm how the later months are built before using it.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: U.S. stock market data since 1871 (Robert Shiller (Yale), as packaged by DataHub)
+Open: https://datahub.io/core/s-and-p-500
+Find: the monthly real total return series and the date range it covers, and who maintains the months after Shiller's own file ends
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Automatic determinations (COLA, wage base and bend points for the coming year)
+
+- Id: `ssa.automatic-determinations` (file `data/sources/ssa.automatic-determinations.yaml`)
+- Publisher: SSA
+- Address: <https://www.ssa.gov/oact/cola/autoAdj.html>
+- Published: October, for the next year. A notice follows in the Federal Register.
+- Status: **documented**. The summary table at this address was not opened. On 2026-12-25 the contribution and benefit base page was read and shows $192,300 for 2027, and search results quoting the Federal Register notice give 2027 bend points of $1,340 and $8,077. The registry still holds the 2026 values; these are for a reviewer to confirm and enter.
+- Notes: No job: the figures are on web pages, and a raw copy of those pages could not be captured from the build machine to test a parser against.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Automatic determinations (COLA, wage base and bend points for the coming year) (SSA)
+Open: https://www.ssa.gov/oact/cola/autoAdj.html
+Find: for the newest year: the cost-of-living adjustment, the contribution and benefit base, and the two benefit-formula bend points
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
 ### Benefit formula bend points
 
 - Id: `ssa.bend-points` (file `data/sources/ssa.bend-points.yaml`)
@@ -404,6 +903,57 @@ Rules:
 4. If the page has moved or a newer edition has replaced it, report the new address and stop.
 5. Say which year each value applies to.
 Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### Social Security Detailed Calculator (AnyPIA)
+
+- Id: `ssa.detailed-calculator` (file `data/sources/ssa.detailed-calculator.yaml`)
+- Publisher: SSA, Office of the Chief Actuary
+- Address: <https://www.ssa.gov/oact/anypia/anypia.html>
+- Published: A January release with the new year's figures; a later one with the Trustees report assumptions.
+- Status: **documented**. Not opened in this session. Search-result snippets of SSA's pages say version 2026.1 was released on January 2, 2026 and that source code and a batch version are offered.
+- Notes: Used as an outside referee for benefit formulas (see the formula workstream), not as a source of registry values.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Social Security Detailed Calculator (AnyPIA) (SSA, Office of the Chief Actuary)
+Open: https://www.ssa.gov/oact/anypia/anypia.html
+Find: the current version and release date, and the benefit it computes for each sample case
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Actuarial (period) life table
+
+- Id: `ssa.period-life-table` (file `data/sources/ssa.period-life-table.yaml`)
+- Publisher: SSA, Office of the Chief Actuary
+- Address: <https://www.ssa.gov/oact/STATS/table4c6.html>
+- Published: Reissued with each Trustees report. The table read is the 2023 period table as used in the 2026 report.
+- Status: **verified**, checked 2026-12-25. Read the table: for each exact age it gives death probability, number of lives and life expectancy, for males and females. Life expectancy at 65 is 18.12 years for males and 20.66 for females. No value was entered: the engine does not use a life table yet.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Actuarial (period) life table (SSA, Office of the Chief Actuary)
+Open: https://www.ssa.gov/oact/STATS/table4c6.html
+Find: life expectancy at ages 62, 65, 67 and 70 for males and females, and which period year and Trustees report the table is from
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
 ### Primary insurance amount formula
@@ -548,6 +1098,60 @@ Rules:
 4. If the page has moved or a newer edition has replaced it, report the new address and stop.
 5. Say which year each value applies to.
 Return a table: parameter id | value | effective date | quoted text | page address.
+```
+
+### Average Interest Rates on U.S. Treasury Securities (Fiscal Data API)
+
+- Id: `treasury.fiscal-data-avg-interest-rates` (file `data/sources/treasury.fiscal-data-avg-interest-rates.yaml`)
+- Publisher: U.S. Treasury, Bureau of the Fiscal Service
+- Address: <https://fiscaldata.treasury.gov/api-documentation/>
+- Published: Monthly, by the look of the records returned (month-end dates). The dataset's own page was not read.
+- Status: **verified**, checked 2026-12-25. Called the API once through a browser, filtered to 'Treasury Inflation-Protected Securities (TIPS)': it returned month-end records (1.243 percent for 2026-11-30). The dataset's own page was not read. No job is written and no value is entered, because this is the average rate on debt already issued, not a market yield.
+- Notes: Recorded so nobody mistakes it for a real-yield series. For today's market real yield use fred.dfii10.
+- Feeds no parameter yet (reference or cross-check only).
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Average Interest Rates on U.S. Treasury Securities (Fiscal Data API) (U.S. Treasury, Bureau of the Fiscal Service)
+Open: https://fiscaldata.treasury.gov/api-documentation/ (documentation: https://fiscaldata.treasury.gov/api-documentation/; endpoint: https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates)
+Find: the newest avg_interest_rate_amt and record_date for the security_desc you need
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
+```
+
+### Treasury Reporting Rates of Exchange (Fiscal Data API)
+
+- Id: `treasury.fiscal-data-fx` (file `data/sources/treasury.fiscal-data-fx.yaml`)
+- Publisher: U.S. Treasury, Bureau of the Fiscal Service
+- Address: <https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange>
+- Published: Quarterly. On 2026-12-25 the dataset page showed 'Last Updated 12/15/2026' and 'New Data Expected 01/11/2027'.
+- Status: **verified**, checked 2026-12-25. Read the dataset page and the API documentation, then called the API once through a browser. The response is saved, unedited, as tools/refresh/fixtures/treasury-fx.response.json and the three 2026 quarter-end values for each currency were compared with the registry. The job's parser is tested against that recording; the job has not yet run against the live service.
+- Fetch job: `tools/refresh/jobs/treasury-fx.mjs`, fixture-tested
+- Job settings (edit `job_config` in the source file): `{"lookback_days":400,"series":[{"match":"Euro Zone-Euro","param":"econ.fx.eur_per_usd"},{"match":"Mexico-Peso","param":"econ.fx.mxn_per_usd"}]}`
+- Notes: job_config.series maps the API's country_currency_desc text, exactly as printed, to a parameter id. To add a currency, add the parameter under data/params/econ/ first, then add a line here. Treasury issues an amended rate as a separate line with a new effective date when a rate moves 10 percent or more; the job uses effective_date for that reason. Treasury says these rates are for government reporting, not for valuing transactions.
+- Feeds 2 parameters: `econ.fx.eur_per_usd`, `econ.fx.mxn_per_usd`
+
+Review prompt:
+
+```text
+You are checking one source for the Nest & Next retirement calculator.
+Source: Treasury Reporting Rates of Exchange (Fiscal Data API) (U.S. Treasury, Bureau of the Fiscal Service)
+Open: https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange (documentation: https://fiscaldata.treasury.gov/api-documentation/; endpoint: https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange)
+Find: the newest exchange_rate and effective_date for each country_currency_desc listed under job_config.series
+Rules:
+1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+2. For each value give the sentence, table row or response field it came from, the address, and today's date.
+3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+5. Say which period each value applies to.
+Return a table: parameter id | value | effective date | quoted text | address.
 ```
 
 ### International tax and treaties

@@ -6,7 +6,24 @@ Each row is one parameter: what it is, the value in effect for the base year, ho
 
 Data version **2026.1**, base year **2026**, released 2026-12-25.
 
-146 parameters.
+158 parameters.
+
+## Economic series
+
+| Parameter | Value (2026) | In effect from | Tier | Confidence | Moves with | Source | Last verified | Review by |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Austria: consumer price level, EU average = 100<br>`econ.eu.price_level.at` | `119.7` | 2024-01-01 | A | official | n/a | [Eurostat](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data) | 2026-12-25 | 2027-09-30 |
+| Bulgaria: consumer price level, EU average = 100<br>`econ.eu.price_level.bg` | `56.9` | 2024-01-01 | A | official | n/a | [Eurostat](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data) | 2026-12-25 | 2027-09-30 |
+| Greece: consumer price level, EU average = 100<br>`econ.eu.price_level.el` | `83` | 2024-01-01 | A | official | n/a | [Eurostat](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data) | 2026-12-25 | 2027-09-30 |
+| Spain: consumer price level, EU average = 100<br>`econ.eu.price_level.es` | `90.7` | 2024-01-01 | A | official | n/a | [Eurostat](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data) | 2026-12-25 | 2027-09-30 |
+| France: consumer price level, EU average = 100<br>`econ.eu.price_level.fr` | `107.9` | 2024-01-01 | A | official | n/a | [Eurostat](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data) | 2026-12-25 | 2027-09-30 |
+| Italy: consumer price level, EU average = 100<br>`econ.eu.price_level.it` | `98.1` | 2024-01-01 | A | official | n/a | [Eurostat](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data) | 2026-12-25 | 2027-09-30 |
+| Netherlands: consumer price level, EU average = 100<br>`econ.eu.price_level.nl` | `121` | 2024-01-01 | A | official | n/a | [Eurostat](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data) | 2026-12-25 | 2027-09-30 |
+| Portugal: consumer price level, EU average = 100<br>`econ.eu.price_level.pt` | `85` | 2024-01-01 | A | official | n/a | [Eurostat](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data) | 2026-12-25 | 2027-09-30 |
+| Romania: consumer price level, EU average = 100<br>`econ.eu.price_level.ro` | `57.4` | 2024-01-01 | A | official | n/a | [Eurostat](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data) | 2026-12-25 | 2027-09-30 |
+| Euros per one US dollar (Treasury reporting rate)<br>`econ.fx.eur_per_usd` | `0.881` | 2026-09-30 | A | official | n/a | [U.S. Treasury, Bureau of the Fiscal Service](https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange) | 2026-12-25 | 2027-06-30 |
+| Mexican pesos per one US dollar (Treasury reporting rate)<br>`econ.fx.mxn_per_usd` | `18.134` | 2026-09-30 | A | official | n/a | [U.S. Treasury, Bureau of the Fiscal Service](https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange) | 2026-12-25 | 2027-06-30 |
+| Yield on a 10-year inflation-protected US Treasury bond<br>`econ.us.tips_10y_real_yield` | `2.86` | 2026-12-22 | A | official | n/a | [Federal Reserve Bank of St. Louis (FRED); data from the Federal Reserve Board](https://fred.stlouisfed.org/graph/?id=DFII10) | 2026-12-25 | 2027-03-31 |
 
 ## Investments
 

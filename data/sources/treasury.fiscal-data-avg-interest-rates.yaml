@@ -1,0 +1,57 @@
+# One source of numbers for the calculator. Field reference: data/README.md.
+# "status: verified" means a person or agent read this source on the "checked" date; checked_how says
+# exactly what was read and what was not. "documented" means the link is on file but was not read then.
+# The prompt is the instruction to give a research assistant (human or AI) when this source is reviewed.
+# Tune it freely: it is used by maintainers and by tools/refresh, and nothing else depends on its wording.
+
+id: treasury.fiscal-data-avg-interest-rates
+publisher: U.S. Treasury, Bureau of the Fiscal Service
+name: Average Interest Rates on U.S. Treasury Securities (Fiscal Data API)
+kind: api
+url: https://fiscaldata.treasury.gov/api-documentation/
+docs: https://fiscaldata.treasury.gov/api-documentation/
+endpoint: https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates
+auth:
+  type: none
+  env: null
+  renewal: null
+limits: No number given. The documentation lists HTTP 429 for rate limiting.
+terms: The API documentation says the data is free and without restriction, for commercial or non-commercial use.
+attribution: null
+tier: A
+cadence: monthly
+release_timing: Monthly, by the look of the records returned (month-end dates). The dataset's own page was not read.
+job: null
+status: verified
+checked: 2026-12-25
+checked_how: "Called the API once through a browser, filtered to 'Treasury Inflation-Protected Securities
+  (TIPS)': it returned month-end records (1.243 percent for 2026-11-30). The dataset's own page was not read.
+  No job is written and no value is entered, because this is the average rate on debt already issued, not a
+  market yield."
+notes: Recorded so nobody mistakes it for a real-yield series. For today's market real yield use fred.dfii10.
+prompt: >
+  You are checking one source for the Nest & Next retirement calculator.
+
+  Source: Average Interest Rates on U.S. Treasury Securities (Fiscal Data API) (U.S. Treasury, Bureau of the
+  Fiscal Service)
+
+  Open: https://fiscaldata.treasury.gov/api-documentation/ (documentation:
+  https://fiscaldata.treasury.gov/api-documentation/; endpoint:
+  https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates)
+
+  Find: the newest avg_interest_rate_amt and record_date for the security_desc you need
+
+  Rules:
+
+  1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
+
+  2. For each value give the sentence, table row or response field it came from, the address, and today's
+  date.
+
+  3. If a value is not there, write NOT FOUND. Never fill a gap from memory or from another site.
+
+  4. If the page or API has moved, changed shape or been replaced, report the new address and stop.
+
+  5. Say which period each value applies to.
+
+  Return a table: parameter id | value | effective date | quoted text | address.
