@@ -266,7 +266,13 @@ const show = (v) => {
   const s = typeof v === "object" ? JSON.stringify(v) : String(v);
   return `\`${s.length > 80 ? `${s.slice(0, 77)}...` : s}\``;
 };
-const cell = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ").trim();
+/**
+ * Text made safe for one cell of a markdown table: a backslash and a pipe are escaped (the
+ * backslash first, or an input ending in one would un-escape the pipe after it) and line
+ * breaks become spaces. Service error messages end up in these tables, so this matters.
+ */
+export const tableCell = (s) => String(s ?? "").replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ").trim();
+const cell = tableCell;
 
 /**
  * One change-log section for a data release.

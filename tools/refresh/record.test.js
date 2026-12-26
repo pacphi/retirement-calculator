@@ -9,6 +9,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
 import { loadSources } from "../registry/lib.mjs";
+import { tableCell } from "./lib.mjs";
 import { compareWithFile, LIVE_DIR, recordJob, recordReport } from "./record.mjs";
 
 const root = resolve(import.meta.dirname, "..", "..");
@@ -39,6 +40,19 @@ describe("compareWithFile: recorded figures against the values on file", () => {
     expect(out.different).toEqual([{ paramId: "a.rate", effective: "2026-07-01", recorded: 2.1, on_file: 2 }]);
     expect(out.not_on_file).toEqual([{ paramId: "a.rate", effective: "2027-01-01", recorded: 3 }]);
     expect(out.unknown_parameter).toEqual(["a.gone"]);
+  });
+});
+
+describe("the report's table survives whatever a service says", () => {
+  it("escapes a backslash before a pipe, so neither can break out of its cell", () => {
+    expect(tableCell("a|b")).toBe("a\\|b");
+    expect(tableCell("path C:\\dir")).toBe("path C:\\\\dir");
+    // An input that ends in a backslash must not un-escape the pipe that follows it.
+    expect(tableCell("x\\|y")).toBe("x\\\\\\|y");
+    expect(tableCell("two\nlines")).toBe("two lines");
+    const row = recordReport([{ sourceId: "s.one", status: "failed", message: "bad \\| reply | here", meta: null }], "2026-12-26").split("\n").find((l) => l.includes("s.one"));
+    // Seven cells: every unescaped pipe is a real column border.
+    expect(row.split(/(?<!\\)\|/).length - 2).toBe(7);
   });
 });
 

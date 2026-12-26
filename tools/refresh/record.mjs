@@ -22,7 +22,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { buildRegistry, loadSources } from "../registry/lib.mjs";
-import { envFor, recordingExt, redact } from "./lib.mjs";
+import { envFor, recordingExt, redact, tableCell } from "./lib.mjs";
 import { politeFetch } from "./net.mjs";
 import { DEFAULT_NETWORK, loadSettings, SETTINGS_FILE } from "./settings.mjs";
 
@@ -128,7 +128,7 @@ export function recordReport(results, today) {
   for (const r of results) {
     const c = r.meta?.compared_with_values_on_file;
     const result = r.status === "ok" ? "ok" : `${r.status}: ${r.message}`;
-    lines.push(`| \`${r.sourceId}\` | ${result.replace(/\|/g, "\\|")} | ${r.meta?.requests.length ?? 0} | ${r.meta?.figures_read ?? ""} | ${c?.equal ?? ""} | ${c?.different.length ?? ""} | ${c?.not_on_file.length ?? ""} |`);
+    lines.push(`| \`${r.sourceId}\` | ${tableCell(result)} | ${r.meta?.requests.length ?? 0} | ${r.meta?.figures_read ?? ""} | ${c?.equal ?? ""} | ${c?.different.length ?? ""} | ${c?.not_on_file.length ?? ""} |`);
   }
   const diffs = results.flatMap((r) => (r.meta?.compared_with_values_on_file?.different ?? []).map((d) => ({ ...d, sourceId: r.sourceId })));
   if (diffs.length) {
