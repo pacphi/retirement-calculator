@@ -2,7 +2,7 @@
   "source": "treasury.real-yield-curve",
   "job": "tools/refresh/jobs/treasury-real-yield.mjs",
   "retrieved": "2026-12-26",
-  "run": "https://github.com/pacphi/retirement-calculator/actions/runs/51973541774",
+  "run": "https://github.com/pacphi/retirement-calculator/actions/runs/51983557244",
   "recorded_by": "pnpm data:record (tools/refresh/record.mjs): the job's own requests, replies saved as received",
   "note": "This source needs no key.",
   "job_result": "ok",

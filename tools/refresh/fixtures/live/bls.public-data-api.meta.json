@@ -1,0 +1,49 @@
+{
+  "source": "bls.public-data-api",
+  "job": null,
+  "probes": [
+    "one-series",
+    "all-items-twenty-years",
+    "medical-care-trial"
+  ],
+  "retrieved": "2026-12-26",
+  "run": "https://github.com/pacphi/retirement-calculator/actions/runs/51983557244",
+  "recorded_by": "pnpm data:record (tools/refresh/record.mjs): the requests documented under `probes` in the source file, replies saved as received",
+  "note": "Any copy of the key was replaced with REDACTED before saving. No job exists yet, so no figure was read from these replies.",
+  "job_result": null,
+  "job_message": "",
+  "requests": [
+    {
+      "probe": "one-series",
+      "file": "bls.public-data-api.1.json",
+      "method": "POST",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 3293,
+      "sha256": "a02c1cec26a61413a5eb2e4441bf2a861689032a18a2ceee4ad3691cda7c285d"
+    },
+    {
+      "probe": "all-items-twenty-years",
+      "file": "bls.public-data-api.2.json",
+      "method": "POST",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 46799,
+      "sha256": "db73cc40c9aec45886ea3e409281a2cbadae71fa2a3900ae1bb3a1b71e48c494"
+    },
+    {
+      "probe": "medical-care-trial",
+      "file": "bls.public-data-api.3.json",
+      "method": "POST",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 46821,
+      "sha256": "6bff0bbbf37021355de7aa1efeeb8b8f2b674d40555f92331dc62c5f81a9b240"
+    }
+  ],
+  "figures_read": null,
+  "compared_with_values_on_file": null
+}
