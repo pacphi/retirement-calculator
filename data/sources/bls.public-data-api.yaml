@@ -51,6 +51,26 @@ probes:
     read_from: "Version 2 signature page: the multiple-series address, the seriesid and registrationkey fields,
       and the series id CUUR0000SA0, which appears in the page's own sample output. The page does not say what
       that series measures; the recording will."
+  - name: all-items-twenty-years
+    method: POST
+    url: https://api.bls.gov/publicAPI/v2/timeseries/data/
+    headers:
+      Content-Type: application/json
+    body: '{"seriesid":["CUUR0000SA0"],"startyear":"2007","endyear":"2026","catalog":true,"calculations":true,"annualaverage":true,"registrationkey":"{KEY}"}'
+    read_from: "Version 2 signature page: the startyear and endyear fields (four-digit years, up to 20 years with
+      a key) and the optional catalog, calculations and annualaverage fields, which the page says need a key
+      and default to false. The page does not show what they add to the reply; this recording will."
+  - name: medical-care-trial
+    method: POST
+    url: https://api.bls.gov/publicAPI/v2/timeseries/data/
+    headers:
+      Content-Type: application/json
+    body: '{"seriesid":["CUUR0000SAM"],"startyear":"2007","endyear":"2026","catalog":true,"calculations":true,"annualaverage":true,"registrationkey":"{KEY}"}'
+    read_from: "Version 2 signature page, for the request form only. A TRIAL, NOT A DOCUMENTED VALUE: the series
+      id CUUR0000SAM was not read on a BLS page (the BLS item code file could not be opened). It is the
+      documented id CUUR0000SA0 with the item code changed to SAM, a guess at the medical care index. The
+      catalog in the reply names the series. If it is not medical care, or BLS answers that the series does
+      not exist, this recording is thrown away."
 status: verified
 checked: 2026-12-25
 checked_how: Read the API FAQ and the version 2 signature page. Two calls without a key, made through a shared

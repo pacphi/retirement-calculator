@@ -9,8 +9,8 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
 import { loadSources } from "../registry/lib.mjs";
-import { tableCell } from "./lib.mjs";
-import { compareWithFile, LIVE_DIR, recordJob, recordReport } from "./record.mjs";
+import { redact, stillHoldsKey, tableCell } from "./lib.mjs";
+import { compareWithFile, LIVE_DIR, recordJob, recordProbes, recordReport } from "./record.mjs";
 
 const root = resolve(import.meta.dirname, "..", "..");
 const fixture = (name) => readFileSync(join(root, "tools", "refresh", "fixtures", name), "utf8");
@@ -147,6 +147,110 @@ describe("recordJob: the job's own requests, replies saved as received", () => {
   });
 });
 
+describe("taking a key out of text, and checking that it is gone", () => {
+  const KEY = "Ab12-Cd34+ef/56==";
+  it("removes the key as sent, URL-encoded, and in any letter case; a regular-expression character in the key is plain text", () => {
+    expect(redact(`a ${KEY} b`, KEY)).toBe("a REDACTED b");
+    expect(redact(`a ${KEY.toUpperCase()} b ${KEY.toLowerCase()}`, KEY)).toBe("a REDACTED b REDACTED");
+    expect(redact(`?k=${encodeURIComponent(KEY)}&x=1`, KEY)).toBe("?k=REDACTED&x=1");
+    expect(redact("nothing here", KEY)).toBe("nothing here");
+    expect(redact("left alone", "")).toBe("left alone");
+  });
+  it("the last check finds a copy that redaction would miss, and is quiet when there is none", () => {
+    expect(stillHoldsKey(redact(`x ${KEY} y`, KEY), KEY)).toBe(false);
+    expect(stillHoldsKey("x AB12CD34EF56 y", KEY)).toBe(true); // separators dropped, capitals
+    expect(stillHoldsKey("x nothing y", KEY)).toBe(false);
+    expect(stillHoldsKey("anything", "")).toBe(false);
+  });
+});
+
+describe("recordProbes: a source with no job yet has its documented requests recorded", () => {
+  const KEYED = "bea.regional-price-parities";
+  const KEY = "ABCDEF12-3456-7890-ABCD-EF1234567890"; // made up, in the shape of a 36-character id
+  const env = { BEA_API_KEY: KEY, OTHER_SECRET: "must-not-be-seen" };
+
+  it("sends each documented request with the key, saves every reply with the key taken out, and reads no figure", async () => {
+    const at = copyOfData();
+    const probes = loadSources(join(at, "data")).sources[KEYED].probes;
+    const asked = [];
+    // The service echoes the request back, as BEA does, and in capitals.
+    const fetchImpl = async (url, init) => { asked.push({ url, init }); return reply(JSON.stringify({ BEAAPI: { Request: { RequestParam: [{ ParameterName: "USERID", ParameterValue: KEY.toUpperCase() }] }, Results: { asked: asked.length } } })); };
+    const r = await recordProbes({ root: at, sourceId: KEYED, today: "2026-12-26", env, fetchImpl, runUrl: "https://example.org/run/2" });
+    expect(r.status).toBe("ok");
+    expect(asked).toHaveLength(probes.length);
+    for (const a of asked) expect(a.url).toContain(`UserID=${KEY}`); // the call itself carries the key
+    const meta = JSON.parse(readFileSync(join(at, LIVE_DIR, `${KEYED}.meta.json`), "utf8"));
+    expect(meta).toMatchObject({ source: KEYED, job: null, retrieved: "2026-12-26", run: "https://example.org/run/2", job_result: null, figures_read: null, compared_with_values_on_file: null });
+    expect(meta.probes).toEqual(probes.map((p) => p.name));
+    expect(meta.requests.map((q) => q.probe)).toEqual(probes.map((p) => p.name));
+    for (const f of readdirSync(join(at, LIVE_DIR))) {
+      const text = readFileSync(join(at, LIVE_DIR, f), "utf8");
+      expect(text.toLowerCase(), f).not.toContain(KEY.toLowerCase());
+      expect(text, f).not.toContain("must-not-be-seen");
+    }
+    expect(meta.requests[0].url).toContain("UserID=REDACTED");
+    expect(readFileSync(join(at, LIVE_DIR, meta.requests[0].file), "utf8")).toContain('"ParameterValue":"REDACTED"');
+    expect(recordReport([r], "2026-12-26")).toContain(`| \`${KEYED}\` | ok (documented requests only; no job yet) | ${probes.length} |`);
+  });
+
+  it("a key sent in a header or a request body is never written anywhere", async () => {
+    for (const [id, name] of [["hud.fair-market-rents", "HUD_API_TOKEN"], ["bls.public-data-api", "BLS_API_KEY"]]) {
+      const at = copyOfData();
+      const secret = "0123456789abcdef0123456789abcdef";
+      const sent = [];
+      const r = await recordProbes({ root: at, sourceId: id, today: "2026-12-26", env: { [name]: secret }, fetchImpl: async (url, init) => { sent.push(JSON.stringify(init)); return reply('{"ok":true}'); } });
+      expect(r.status, id).toBe("ok");
+      expect(sent.every((x) => x.includes(secret)), id).toBe(true); // it was really used
+      for (const f of readdirSync(join(at, LIVE_DIR))) expect(readFileSync(join(at, LIVE_DIR, f), "utf8"), `${id} ${f}`).not.toContain(secret);
+    }
+  });
+
+  it("a refusal or an error page is saved too, and the result says which request it was", async () => {
+    const at = copyOfData();
+    let n = 0;
+    const fetchImpl = async () => { n += 1; return n === 2 ? reply('{"error":"no such table"}', { status: 400 }) : reply("{}"); };
+    const r = await recordProbes({ root: at, sourceId: KEYED, today: "2026-12-26", env, fetchImpl });
+    const second = loadSources(join(at, "data")).sources[KEYED].probes[1].name;
+    expect(r.status).toBe("failed");
+    expect(r.message).toBe(`${second}: HTTP 400`);
+    const meta = JSON.parse(readFileSync(join(at, LIVE_DIR, `${KEYED}.meta.json`), "utf8"));
+    expect(meta.requests[1]).toMatchObject({ probe: second, status: 400 });
+    expect(readFileSync(join(at, LIVE_DIR, meta.requests[1].file), "utf8")).toBe('{"error":"no such table"}');
+  });
+
+  it("if a copy of the key survives in a reply, nothing at all is saved for that source", async () => {
+    const at = copyOfData();
+    // The service echoes the key with its dashes dropped: a form redact() does not know.
+    const fetchImpl = async () => reply(`{"you_are":"${KEY.replace(/-/g, "").toLowerCase()}"}`);
+    const r = await recordProbes({ root: at, sourceId: KEYED, today: "2026-12-26", env, fetchImpl });
+    expect(r).toMatchObject({ status: "failed", files: [], meta: null });
+    expect(r.message).toMatch(/still held the key/);
+    expect(existsSync(join(at, LIVE_DIR)) ? readdirSync(join(at, LIVE_DIR)).filter((f) => f.startsWith(KEYED)) : []).toEqual([]);
+  });
+
+  it("without the key the source is skipped; a source with a job is refused; nothing under data/ changes", async () => {
+    const at = copyOfData();
+    const before = readFileSync(join(at, "data", "sources", `${KEYED}.yaml`), "utf8");
+    let called = 0;
+    const fetchImpl = async () => { called += 1; return reply("{}"); };
+    expect(await recordProbes({ root: at, sourceId: KEYED, today: "2026-12-26", env: {}, fetchImpl })).toMatchObject({ status: "skipped", message: "no key configured (BEA_API_KEY)", files: [] });
+    expect(called).toBe(0);
+    await expect(recordProbes({ root: at, sourceId: FX, today: "2026-12-26", env, fetchImpl })).rejects.toThrow(/has a fetch job/);
+    await recordProbes({ root: at, sourceId: KEYED, today: "2026-12-26", env, fetchImpl });
+    expect(readFileSync(join(at, "data", "sources", `${KEYED}.yaml`), "utf8")).toBe(before);
+  });
+
+  it("a request marked as a trial says so in plain words, so a guess is never mistaken for a documented value", () => {
+    const { sources: all } = loadSources(join(root, "data"));
+    for (const [id, s] of Object.entries(all)) {
+      for (const p of s.probes ?? []) {
+        if (p.name.endsWith("-trial")) expect(p.read_from, `${id} ${p.name}`).toMatch(/A TRIAL.*guess.*thrown away|A TRIAL.*guess/s);
+        else expect(p.read_from, `${id} ${p.name}`).not.toMatch(/\bguess\b/i);
+      }
+    }
+  });
+});
+
 // Whatever real recordings are on file. True for zero files too: until the Data recordings
 // workflow has run, the folder does not exist.
 describe("raw recordings on file (tools/refresh/fixtures/live)", () => {
@@ -154,10 +258,10 @@ describe("raw recordings on file (tools/refresh/fixtures/live)", () => {
   const metas = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".meta.json")) : [];
   const { sources } = loadSources(join(root, "data"));
 
-  it("every recording names a source that has a job, a date and the run it came from", () => {
+  it("every recording names a source that has a job or documented requests, a date and the run it came from", () => {
     for (const f of metas) {
       const m = JSON.parse(readFileSync(join(dir, f), "utf8"));
-      expect(sources[m.source]?.job, f).toBeTruthy();
+      expect(sources[m.source]?.job || sources[m.source]?.probes?.length, f).toBeTruthy();
       expect(m.retrieved, f).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(m.requests.length, f).toBeGreaterThan(0);
     }

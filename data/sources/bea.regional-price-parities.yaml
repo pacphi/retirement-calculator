@@ -64,6 +64,39 @@ probes:
     read_from: "API user guide, Appendix N (Regional): table names SARPP, MARPP and PARPP, and the
       GetParameterValuesFiltered method for listing a table's line codes. The line codes themselves are not
       printed in the guide; this request asks the API for them."
+  - name: marpp-line-codes
+    method: GET
+    url: https://apps.bea.gov/api/data?UserID={KEY}&method=GetParameterValuesFiltered&datasetname=Regional&TargetParameter=LineCode&TableName=MARPP&ResultFormat=json
+    headers: {}
+    body: null
+    read_from: "API user guide, Appendix N (Regional): the same documented request as sarpp-line-codes, for the
+      table of regional price parities by metropolitan area (MARPP)."
+  - name: sarpp-years
+    method: GET
+    url: https://apps.bea.gov/api/data?UserID={KEY}&method=GetParameterValuesFiltered&datasetname=Regional&TargetParameter=Year&TableName=SARPP&ResultFormat=json
+    headers: {}
+    body: null
+    read_from: "API user guide, Appendix N (Regional): GetParameterValuesFiltered with TargetParameter=Year and
+      a TableName lists the years a table holds. The guide's example uses other tables; SARPP is the table
+      wanted here."
+  - name: sarpp-states-line-1-trial
+    method: GET
+    url: https://apps.bea.gov/api/data?UserID={KEY}&method=GetData&datasetname=Regional&TableName=SARPP&LineCode=1&GeoFips=STATE&Year=LAST5&ResultFormat=json
+    headers: {}
+    body: null
+    read_from: "API user guide, Appendix N (Regional): GetData with TableName, LineCode, GeoFips=STATE (all
+      states) and Year=LAST5. A TRIAL, NOT A DOCUMENTED VALUE: the guide does not print SARPP's line codes, so
+      LineCode=1 is a guess that the first line is the all-items parity. The sarpp-line-codes reply recorded
+      in the same run says what line 1 is. If it is something else, or the API answers with an error, this
+      recording is thrown away and the request is corrected from that list."
+  - name: marpp-metros-line-1-trial
+    method: GET
+    url: https://apps.bea.gov/api/data?UserID={KEY}&method=GetData&datasetname=Regional&TableName=MARPP&LineCode=1&GeoFips=MSA&Year=LAST5&ResultFormat=json
+    headers: {}
+    body: null
+    read_from: "API user guide, Appendix N (Regional): GetData with GeoFips=MSA (all metropolitan areas) and
+      Year=LAST5. A TRIAL in the same way as sarpp-states-line-1-trial: LineCode=1 is a guess, checked
+      against the marpp-line-codes reply from the same run."
 status: verified
 checked: 2026-12-25
 checked_how: "Read the product page, the sign-up page and the API user guide, including Appendix N for the

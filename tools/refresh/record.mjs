@@ -1,6 +1,8 @@
 // Save what each service really sent, exactly as the fetch job asked for it and received it.
 //
-//   pnpm data:record                       every source with a job whose key is available
+//   pnpm data:record                       every source with a job, and every source that has
+//                                          documented requests (probes) but no job yet,
+//                                          when its key is available
 //   pnpm data:record --source <id>         one source
 //   pnpm data:record --report <file>       also write the report (markdown) to a file
 //
@@ -11,8 +13,13 @@
 // the status, a checksum of each body, how many figures the job read from them, and how those
 // figures compare with the values on file at that moment.
 //
+// A source with no job yet (a parser is only written against a real reply) has its documented
+// requests sent instead: the `probes` in its source file. That is how the first real reply
+// from a keyed service gets on file.
+//
 // A key, where a source needs one, is used for the call and replaced with REDACTED in every
-// address and body before anything is saved or printed.
+// address and body before anything is saved or printed. If any copy of the key is still found
+// after that, nothing is saved for that source.
 //
 // The Data recordings workflow (.github/workflows/data-record.yml) runs this and opens a pull
 // request with the files. The build machine cannot reach the services, so this is the only way
@@ -22,7 +29,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { buildRegistry, loadSources } from "../registry/lib.mjs";
-import { envFor, recordingExt, redact, tableCell } from "./lib.mjs";
+import { envFor, fillProbe, recordingExt, redact, stillHoldsKey, tableCell } from "./lib.mjs";
 import { politeFetch } from "./net.mjs";
 import { DEFAULT_NETWORK, loadSettings, SETTINGS_FILE } from "./settings.mjs";
 
@@ -50,6 +57,84 @@ export function compareWithFile(proposals, params) {
     else out.different.push({ paramId: p.paramId, effective: p.effective, recorded: p.value, on_file: hit[1] });
   }
   return out;
+}
+
+const KEY_SURVIVED = "a reply still held the key after it was taken out; nothing was saved for this source";
+
+/**
+ * Write a source's replies under the live folder, key removed. Returns null, and writes
+ * nothing, if any copy of the key is still present after redaction.
+ */
+function saveReplies({ root, sourceId, replies, key }) {
+  const cleaned = replies.map((r) => ({ ...r, body: redact(r.text, key), shownUrl: redact(r.url, key) }));
+  if (cleaned.some((r) => stillHoldsKey(r.body, key) || stillHoldsKey(r.shownUrl, key))) return null;
+  const dir = join(root, LIVE_DIR);
+  mkdirSync(dir, { recursive: true });
+  // Replace this source's earlier recording as a whole: stale reply files must not linger.
+  for (const f of readdirSync(dir)) if (f.startsWith(`${sourceId}.`)) rmSync(join(dir, f));
+  const files = [];
+  const requests = cleaned.map((r, i) => {
+    const name = `${sourceId}.${i + 1}.${recordingExt(r.contentType, r.body)}`;
+    writeFileSync(join(dir, name), r.body);
+    files.push(join(LIVE_DIR, name));
+    return { ...(r.probe ? { probe: r.probe } : {}), file: name, method: r.method, url: r.shownUrl, status: r.status, content_type: r.contentType, characters: r.body.length, sha256: sha256(r.body) };
+  });
+  return { dir, files, requests };
+}
+
+/**
+ * For a source that has no job yet: send the requests documented in its source file (its
+ * `probes`) and save every reply that comes back, whatever its status. A reply that says
+ * "no" (a refusal, an error message) is evidence too. No figure is read and no data changes.
+ * @returns {Promise<{ sourceId: string, status: "ok"|"failed"|"skipped", message: string, files: string[], meta: object|null }>}
+ */
+export async function recordProbes({ root, sourceId, today, fetchImpl, env = {}, runUrl = null }) {
+  const { sources } = loadSources(join(root, "data"));
+  const src = sources[sourceId];
+  if (!src) throw new Error(`no source "${sourceId}" under data/sources`);
+  if (src.job) throw new Error(`source "${sourceId}" has a fetch job: record the job's own requests instead`);
+  if (!Array.isArray(src.probes) || !src.probes.length) throw new Error(`source "${sourceId}" has no job and no documented requests (probes), so there is nothing to record`);
+  const needsKey = src.auth?.type && src.auth.type !== "none";
+  const key = needsKey ? env[src.auth.env] : "";
+  if (needsKey && !key) return { sourceId, status: "skipped", message: `no key configured (${src.auth.env})`, files: [], meta: null };
+
+  const replies = [];
+  const problems = [];
+  for (const probe of src.probes) {
+    const req = fillProbe(probe, key);
+    try {
+      const res = await fetchImpl(req.url, { method: req.method, headers: req.headers, body: req.body });
+      const text = typeof res.text === "function" ? await res.text() : "";
+      replies.push({ probe: probe.name, url: req.url, method: req.method, status: res.status ?? null, contentType: res.headers?.get?.("content-type") ?? null, text });
+      if (!res.ok) problems.push(`${probe.name}: HTTP ${res.status}`);
+    } catch (e) {
+      problems.push(`${probe.name}: ${redact(e.message, key)}`);
+    }
+  }
+  const message = problems.join("; ");
+  if (!replies.length) return { sourceId, status: "failed", message: message || "no request was made", files: [], meta: null };
+
+  const saved = saveReplies({ root, sourceId, replies, key });
+  if (!saved) return { sourceId, status: "failed", message: KEY_SURVIVED, files: [], meta: null };
+  const { dir, files, requests } = saved;
+  const meta = {
+    source: sourceId,
+    job: null,
+    probes: src.probes.map((p) => p.name),
+    retrieved: today,
+    run: runUrl,
+    recorded_by: "pnpm data:record (tools/refresh/record.mjs): the requests documented under `probes` in the source file, replies saved as received",
+    note: `${needsKey ? "Any copy of the key was replaced with REDACTED before saving." : "This source needs no key."} No job exists yet, so no figure was read from these replies.`,
+    job_result: null,
+    job_message: message,
+    requests,
+    figures_read: null,
+    compared_with_values_on_file: null,
+  };
+  const metaName = `${sourceId}.meta.json`;
+  writeFileSync(join(dir, metaName), `${JSON.stringify(meta, null, 2)}\n`);
+  files.push(join(LIVE_DIR, metaName));
+  return { sourceId, status: problems.length ? "failed" : "ok", message, files, meta };
 }
 
 /**
@@ -91,18 +176,9 @@ export async function recordJob({ root, sourceId, today, fetchImpl, env = {}, lo
   // and an earlier recording of this source stays as it is.
   if (!replies.length) return { sourceId, status: "failed", message: message || "the job made no request", files: [], meta: null };
 
-  const dir = join(root, LIVE_DIR);
-  mkdirSync(dir, { recursive: true });
-  // Replace this source's earlier recording as a whole: stale reply files must not linger.
-  for (const f of readdirSync(dir)) if (f.startsWith(`${sourceId}.`)) rmSync(join(dir, f));
-  const files = [];
-  const requests = replies.map((r, i) => {
-    const body = redact(r.text, key);
-    const name = `${sourceId}.${i + 1}.${recordingExt(r.contentType, body)}`;
-    writeFileSync(join(dir, name), body);
-    files.push(join(LIVE_DIR, name));
-    return { file: name, method: r.method, url: redact(r.url, key), status: r.status, content_type: r.contentType, characters: body.length, sha256: sha256(body) };
-  });
+  const saved = saveReplies({ root, sourceId, replies, key });
+  if (!saved) return { sourceId, status: "failed", message: KEY_SURVIVED, files: [], meta: null };
+  const { dir, files, requests } = saved;
   const meta = {
     source: sourceId,
     job: src.job,
@@ -127,7 +203,8 @@ export function recordReport(results, today) {
   const lines = [`# Raw replies recorded ${today}`, "", "| Source | Result | Replies saved | Figures read | Equal to file | Different | Not on file |", "| --- | --- | --- | --- | --- | --- | --- |"];
   for (const r of results) {
     const c = r.meta?.compared_with_values_on_file;
-    const result = r.status === "ok" ? "ok" : `${r.status}: ${r.message}`;
+    const done = r.meta && !r.meta.job ? "ok (documented requests only; no job yet)" : "ok";
+    const result = r.status === "ok" ? done : `${r.status}: ${r.message}`;
     lines.push(`| \`${r.sourceId}\` | ${tableCell(result)} | ${r.meta?.requests.length ?? 0} | ${r.meta?.figures_read ?? ""} | ${c?.equal ?? ""} | ${c?.different.length ?? ""} | ${c?.not_on_file.length ?? ""} |`);
   }
   const diffs = results.flatMap((r) => (r.meta?.compared_with_values_on_file?.different ?? []).map((d) => ({ ...d, sourceId: r.sourceId })));
@@ -148,19 +225,19 @@ if (isMain) {
   const network = existsSync(join(root, SETTINGS_FILE)) ? loadSettings(root).network : DEFAULT_NETWORK;
   const { sources } = loadSources(join(root, "data"));
   const only = arg("--source");
-  const ids = Object.keys(sources).filter((id) => sources[id].job).filter((id) => !only || id === only).sort();
+  const recordable = (id) => sources[id].job || (Array.isArray(sources[id].probes) && sources[id].probes.length);
+  const ids = Object.keys(sources).filter(recordable).filter((id) => !only || id === only).sort();
   if (!ids.length) {
-    console.error(only ? `source "${only}" has no job (or does not exist)` : "no source has a job");
+    console.error(only ? `source "${only}" has no job and no documented requests (or does not exist)` : "no source has a job or documented requests");
     process.exit(1);
   }
   const runUrl = process.env.GITHUB_RUN_ID ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : null;
   const results = [];
   for (const id of ids) {
-    results.push(await recordJob({
-      root, sourceId: id, today, env: process.env, runUrl,
-      fetchImpl: politeFetch(globalThis.fetch, network),
-      loadJob: (path) => import(pathToFileURL(join(root, path)).href),
-    }));
+    const common = { root, sourceId: id, today, env: process.env, runUrl, fetchImpl: politeFetch(globalThis.fetch, network) };
+    results.push(sources[id].job
+      ? await recordJob({ ...common, loadJob: (path) => import(pathToFileURL(join(root, path)).href) })
+      : await recordProbes(common));
   }
   const report = recordReport(results, today);
   console.log(report);

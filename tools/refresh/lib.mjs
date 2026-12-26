@@ -420,13 +420,30 @@ export function fillProbe(probe, key) {
   return { method: probe.method, url: fill(probe.url), headers, body: probe.body == null ? undefined : fill(probe.body) };
 }
 
-/** Remove every copy of the key (plain and URL-encoded) from text before it is saved or printed. */
+/**
+ * Remove every copy of the key from text before it is saved or printed: as sent, URL-encoded,
+ * and in any letter case (a service may echo a request back in capitals).
+ */
 export function redact(text, key) {
   if (!key) return String(text);
-  let out = String(text).split(key).join(REDACTED);
+  const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  let out = String(text).replace(new RegExp(escape(key), "gi"), REDACTED);
   const enc = encodeURIComponent(key);
-  if (enc !== key) out = out.split(enc).join(REDACTED);
+  if (enc !== key) out = out.replace(new RegExp(escape(enc), "gi"), REDACTED);
   return out;
+}
+
+/**
+ * The last check before a reply is written to a file that will be public: is any copy of the
+ * key still in it? redact() should have removed every one; this refuses the save if not.
+ * Looks for the key as sent, URL-encoded and with its separators dropped, in any letter case.
+ */
+export function stillHoldsKey(text, key) {
+  if (!key) return false;
+  const hay = String(text).toLowerCase();
+  const forms = new Set([key, encodeURIComponent(key), key.replace(/[^a-z0-9]/gi, "")].map((k) => k.toLowerCase()).filter((k) => k.length >= 8));
+  for (const k of forms) if (hay.includes(k)) return true;
+  return false;
 }
 
 /** File extension for a recorded body. */

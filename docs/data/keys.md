@@ -49,7 +49,7 @@ No fetch job exists yet, because a job is only written against a real response. 
 pnpm data:refresh --source bea.regional-price-parities --record-fixture
 ```
 
-That reads `BEA_API_KEY` from your local `.env.data-keys`, sends 1 documented request (`sarpp-line-codes`), saves the response under `tools/refresh/fixtures/` with the key removed, and changes no data. The job's parser is then written and tested against that file.
+That reads `BEA_API_KEY` from your local `.env.data-keys`, sends 5 documented requests (`sarpp-line-codes`, `marpp-line-codes`, `sarpp-years`, `sarpp-states-line-1-trial`, `marpp-metros-line-1-trial`), saves the response under `tools/refresh/fixtures/` with the key removed, and changes no data. The job's parser is then written and tested against that file.
 
 ### U.S. Bureau of Labor Statistics: BLS Public Data API (consumer price indexes)
 
@@ -78,7 +78,7 @@ No fetch job exists yet, because a job is only written against a real response. 
 pnpm data:refresh --source bls.public-data-api --record-fixture
 ```
 
-That reads `BLS_API_KEY` from your local `.env.data-keys`, sends 1 documented request (`one-series`), saves the response under `tools/refresh/fixtures/` with the key removed, and changes no data. The job's parser is then written and tested against that file.
+That reads `BLS_API_KEY` from your local `.env.data-keys`, sends 3 documented requests (`one-series`, `all-items-twenty-years`, `medical-care-trial`), saves the response under `tools/refresh/fixtures/` with the key removed, and changes no data. The job's parser is then written and tested against that file.
 
 ### U.S. Department of Housing and Urban Development (HUD User): Fair Market Rents
 
@@ -108,7 +108,7 @@ No fetch job exists yet, because a job is only written against a real response. 
 pnpm data:refresh --source hud.fair-market-rents --record-fixture
 ```
 
-That reads `HUD_API_TOKEN` from your local `.env.data-keys`, sends 1 documented request (`list-states`), saves the response under `tools/refresh/fixtures/` with the key removed, and changes no data. The job's parser is then written and tested against that file.
+That reads `HUD_API_TOKEN` from your local `.env.data-keys`, sends 4 documented requests (`list-states`, `list-metro-areas`, `state-data-california`, `one-metro-area`), saves the response under `tools/refresh/fixtures/` with the key removed, and changes no data. The job's parser is then written and tested against that file.
 
 ## Optional, later
 

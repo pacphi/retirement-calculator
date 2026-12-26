@@ -51,6 +51,35 @@ probes:
       Accept: application/json
     body: null
     read_from: "HUD's Fair Market Rents API page: base address, the fmr/listStates endpoint and the header to send."
+  - name: list-metro-areas
+    method: GET
+    url: https://www.huduser.gov/hudapi/public/fmr/listMetroAreas
+    headers:
+      Authorization: Bearer {KEY}
+      Accept: application/json
+    body: null
+    read_from: "HUD's Fair Market Rents API page: the fmr/listMetroAreas endpoint, which returns every metropolitan
+      area with its code."
+  - name: state-data-california
+    method: GET
+    url: https://www.huduser.gov/hudapi/public/fmr/statedata/CA
+    headers:
+      Authorization: Bearer {KEY}
+      Accept: application/json
+    body: null
+    read_from: "HUD's Fair Market Rents API page: the fmr/statedata/{statecode} endpoint (the page's example is
+      MA), which returns the rents for every metropolitan area and county in a state; with no year it returns
+      the latest. CA is used because California is one of the app's places; the list-states reply recorded in
+      the same run shows the state codes."
+  - name: one-metro-area
+    method: GET
+    url: https://www.huduser.gov/hudapi/public/fmr/data/METRO47900M47900
+    headers:
+      Authorization: Bearer {KEY}
+      Accept: application/json
+    body: null
+    read_from: "HUD's Fair Market Rents API page: the fmr/data/{entityid} endpoint, with the metropolitan area id
+      the page itself prints as an example (METRO47900M47900, Washington-Arlington-Alexandria)."
 status: verified
 checked: 2026-12-25
 checked_how: "Read the dataset page, the API page (endpoints and token use) and the terms of service. The API
