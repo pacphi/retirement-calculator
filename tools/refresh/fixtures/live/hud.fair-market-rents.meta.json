@@ -1,0 +1,60 @@
+{
+  "source": "hud.fair-market-rents",
+  "job": null,
+  "probes": [
+    "list-states",
+    "list-metro-areas",
+    "state-data-california",
+    "one-metro-area"
+  ],
+  "retrieved": "2026-12-26",
+  "run": "https://github.com/pacphi/retirement-calculator/actions/runs/51983557244",
+  "recorded_by": "pnpm data:record (tools/refresh/record.mjs): the requests documented under `probes` in the source file, replies saved as received",
+  "note": "Any copy of the key was replaced with REDACTED before saving. No job exists yet, so no figure was read from these replies.",
+  "job_result": null,
+  "job_message": "",
+  "requests": [
+    {
+      "probe": "list-states",
+      "file": "hud.fair-market-rents.1.json",
+      "method": "GET",
+      "url": "https://www.huduser.gov/hudapi/public/fmr/listStates",
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 4643,
+      "sha256": "9a958a2b8070a8d104478ccccd9f6e2eab82fc149422d323949ebd195ee641e6"
+    },
+    {
+      "probe": "list-metro-areas",
+      "file": "hud.fair-market-rents.2.json",
+      "method": "GET",
+      "url": "https://www.huduser.gov/hudapi/public/fmr/listMetroAreas",
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 65356,
+      "sha256": "8f66e13060b78302a8c0454037e345ff896ac117bbfd0efd0efc316d20a27d0a"
+    },
+    {
+      "probe": "state-data-california",
+      "file": "hud.fair-market-rents.3.json",
+      "method": "GET",
+      "url": "https://www.huduser.gov/hudapi/public/fmr/statedata/CA",
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 25082,
+      "sha256": "44d612eaf7111f43cc76dcbe916e99b4443d76e9c4488997916867f65642b83a"
+    },
+    {
+      "probe": "one-metro-area",
+      "file": "hud.fair-market-rents.4.json",
+      "method": "GET",
+      "url": "https://www.huduser.gov/hudapi/public/fmr/data/METRO47900M47900",
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 58391,
+      "sha256": "4c223f72eb653c841427ae4e8a20f4ab74085efcb0c3fa1844c5ce32f2f0a024"
+    }
+  ],
+  "figures_read": null,
+  "compared_with_values_on_file": null
+}
