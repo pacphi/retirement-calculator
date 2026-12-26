@@ -1,0 +1,33 @@
+# Settings for the data refresh (tools/refresh). A maintainer may tune these; nothing else needs
+# to change. Every figure here is OUR CHOICE, not a sourced fact, and each says why it was chosen.
+# Read by tools/refresh/settings.mjs. Tests: tools/refresh/settings.test.js.
+
+# Automatic merging of refresh pull requests.
+#
+# The repository variable DATA_AUTO_MERGE is the switch (Settings, Secrets and variables,
+# Actions, Variables). Automatic merging happens ONLY when that variable holds one of the words
+# under `on_words`. Not set, empty, or any other word: every refresh pull request waits for a
+# person. The words are compared without regard to upper or lower case.
+auto_merge:
+  on_words: ["on", "true", "1", "yes"]
+  rationale: >
+    Off unless switched on. A new repository, a fork, or a variable deleted by mistake must never
+    merge data by itself. The owner switches it on after reading two clean runs done by hand
+    (docs/data-operations.md, "Automatic merging").
+
+# How many days a job-fed number may go without a successful refresh before the staleness report
+# lists it, by how often its publisher releases (the parameter's `cadence`).
+review_window_days:
+  daily: 75
+  monthly: 75
+  quarterly: 150
+  twice-yearly: 270
+  yearly: 400
+  on-law-change: 400
+  ad-hoc: 400
+  rationale: >
+    The refresh runs once a month. 75 days is two missed monthly runs plus two weeks. 150 days is
+    one missed quarterly release plus about two months. 270 days is one missed half-yearly release
+    plus about three months. 400 days is one yearly release plus about a month for a late
+    publication. These are judgment calls; shorten one if a stale value of that kind would matter
+    sooner.

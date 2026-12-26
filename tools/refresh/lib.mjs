@@ -22,7 +22,9 @@ export const addDays = (date, days) => {
 };
 
 // How long a job-fed number may go without a successful refresh before it is reported as
-// stale. Roughly two missed runs of a monthly job, or one missed release for slower series.
+// stale. These are the built-in values; the ones in force are in data/refresh-settings.yaml
+// (read by settings.mjs and passed in by run.mjs). A test keeps the two the same, so this
+// file needs no file access.
 export const REVIEW_WINDOW_DAYS = {
   daily: 75,
   monthly: 75,
@@ -38,9 +40,10 @@ export const REVIEW_WINDOW_DAYS = {
  * - last_verified becomes today.
  * - review_by moves to today + the window for the cadence, and never moves backwards.
  * - next_expected is cleared: a job-fed number is watched through review_by instead.
+ * `windows` is days by cadence (data/refresh-settings.yaml, review_window_days).
  */
-export function bumpDates(record, today) {
-  const window = REVIEW_WINDOW_DAYS[record.cadence] ?? 400;
+export function bumpDates(record, today, windows = REVIEW_WINDOW_DAYS) {
+  const window = windows[record.cadence] ?? windows.yearly ?? 400;
   const candidate = addDays(today, window);
   const reviewBy = record.review_by && record.review_by > candidate ? record.review_by : candidate;
   return { last_verified: today, review_by: reviewBy, next_expected: null };
@@ -142,7 +145,7 @@ const scalarish = (v) => v === null || ["number", "string", "boolean"].includes(
  * @param {Array<{ paramId: string, effective: string, value: any, action: "add"|"revise"|"confirm" }>} changes
  * @param {string} today
  */
-export function applyToYaml(text, changes, today) {
+export function applyToYaml(text, changes, today, { reviewWindowDays = REVIEW_WINDOW_DAYS } = {}) {
   const doc = YAML.parseDocument(text);
   if (doc.errors.length) throw new Error(`cannot parse YAML: ${doc.errors[0].message}`);
   for (const c of changes) {
@@ -164,7 +167,7 @@ export function applyToYaml(text, changes, today) {
       }
     }
     const plain = rec.toJSON();
-    const dates = bumpDates(plain, today);
+    const dates = bumpDates(plain, today, reviewWindowDays);
     for (const [k, v] of Object.entries(dates)) {
       // Only rewrite a field that exists or needs a value; do not add noise to a record.
       if (rec.has(k) || v !== null) rec.set(k, v);
@@ -289,23 +292,26 @@ export function isAutoMergeable(jobs) {
   return written.length > 0 && written.every((r) => r.decision.auto) && jobs.every((j) => j.status !== "failed");
 }
 
-const OFF = new Set(["off", "false", "0", "no"]);
+// The words that switch automatic merging on. The ones in force are in
+// data/refresh-settings.yaml (auto_merge.on_words); a test keeps the two the same.
+export const AUTO_MERGE_ON_WORDS = ["on", "true", "1", "yes"];
 
 /**
  * Decide what happens to the pull request a refresh run opens. Pure, so the rule is tested.
  *
- *   mode "auto"    merge by itself once checks pass: every touched number is a tier A series,
- *                  every new value is the newest for its series and passed every check, no job
- *                  failed and nothing was rejected.
+ *   mode "auto"    merge by itself once checks pass: automatic merging is switched on, every
+ *                  touched number is a tier A series, every new value is the newest for its
+ *                  series and passed every check, no job failed and nothing was rejected.
  *   mode "review"  a person must look. `reasons` says why, in plain words.
  *   mode "none"    nothing changed; no pull request.
  *
- * `switchValue` is the DATA_AUTO_MERGE repository variable: off / false / 0 / no turns
- * automatic merging off without touching the workflow.
+ * `switchValue` is the DATA_AUTO_MERGE repository variable. Automatic merging is OFF unless it
+ * holds one of `onWords` (on / true / 1 / yes). Not set, empty, or anything else means a person
+ * reviews: a new repository, a fork or a deleted variable never merges data by itself.
  * @param {Array<object>} jobs as returned by refresh(): each result has { decision, proposal, tier }
- * @param {{ switchValue?: string }} [opts]
+ * @param {{ switchValue?: string|null, onWords?: string[] }} [opts]
  */
-export function mergePlan(jobs, { switchValue = "" } = {}) {
+export function mergePlan(jobs, { switchValue = "", onWords = AUTO_MERGE_ON_WORDS } = {}) {
   const all = jobs.flatMap((j) => j.results);
   const written = all.filter((r) => ["add", "revise"].includes(r.decision.action));
   const confirmed = all.filter((r) => r.decision.action === "confirm");
@@ -323,16 +329,18 @@ export function mergePlan(jobs, { switchValue = "" } = {}) {
   if (backfill.length) reasons.push(`${backfill.length} new value${backfill.length === 1 ? " is" : "s are"} older than the newest on file`);
   if (rejected.length) reasons.push(`${rejected.length} proposed value${rejected.length === 1 ? "" : "s"} failed a check (bounds, size of move, shape or second source)`);
   if (failed.length) reasons.push(`${failed.length} fetch job${failed.length === 1 ? "" : "s"} failed`);
-  if (!reasons.length && OFF.has(String(switchValue ?? "").trim().toLowerCase())) {
-    reasons.push("automatic merging is switched off (repository variable DATA_AUTO_MERGE)");
-  }
+  const switchedOn = onWords.includes(String(switchValue ?? "").trim().toLowerCase());
   if (reasons.length) {
     return { mode: "review", label: "data:review", reasons, note: `**A person must review this.** ${reasons.map((r) => r[0].toUpperCase() + r.slice(1)).join(". ")}.` };
   }
   const what = written.length
     ? `Every change is the newest value of an official data series, inside its bounds.`
     : `No value changed; only verification dates moved on official data series.`;
-  return { mode: "auto", label: "data:auto", reasons: [], note: `${what} This pull request merges by itself once its checks pass. To stop that, set the repository variable DATA_AUTO_MERGE to off.` };
+  if (!switchedOn) {
+    const why = "automatic merging is not switched on (repository variable DATA_AUTO_MERGE)";
+    return { mode: "review", label: "data:review", reasons: [why], eligible: true, note: `**A person must review this.** ${what} It would qualify to merge by itself, but automatic merging is not switched on. To switch it on, set the repository variable DATA_AUTO_MERGE to on.` };
+  }
+  return { mode: "auto", label: "data:auto", reasons: [], note: `${what} This pull request merges by itself once its checks pass. To stop that, set the repository variable DATA_AUTO_MERGE to off, or remove it.` };
 }
 
 /** The environment a job may see: only the one secret its own source record names. */

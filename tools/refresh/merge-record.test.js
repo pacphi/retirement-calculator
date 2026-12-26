@@ -12,40 +12,55 @@ const result = (action, { tier = "A", auto = action !== "reject" } = {}) => ({ t
 const job = (results, status = "ok") => ({ sourceId: "synthetic.api", status, results });
 
 describe("mergePlan: when a refresh pull request may merge by itself", () => {
-  it("auto: only newest values of tier A series, every check passed", () => {
-    const plan = mergePlan([job([result("add"), result("confirm")])]);
+  const ON = { switchValue: "on" };
+  it("auto: switched on, only newest values of tier A series, every check passed", () => {
+    const plan = mergePlan([job([result("add"), result("confirm")])], ON);
     expect(plan).toMatchObject({ mode: "auto", label: "data:auto", reasons: [] });
     expect(plan.note).toMatch(/merges by itself once its checks pass/);
     expect(plan.note).toMatch(/DATA_AUTO_MERGE/);
   });
   it("auto: only verification dates moved on tier A series", () => {
-    expect(mergePlan([job([result("confirm")])]).note).toMatch(/^No value changed; only verification dates moved/);
+    expect(mergePlan([job([result("confirm")])], ON).note).toMatch(/^No value changed; only verification dates moved/);
   });
   it("review: anything in tier B, C or D, even an unchanged value whose dates moved", () => {
     for (const tier of ["B", "C", "D"]) {
-      expect(mergePlan([job([result("add", { tier, auto: false })])])).toMatchObject({ mode: "review", label: "data:review" });
-      expect(mergePlan([job([result("add"), result("confirm", { tier })])]).mode).toBe("review");
+      expect(mergePlan([job([result("add", { tier, auto: false })])], ON)).toMatchObject({ mode: "review", label: "data:review" });
+      expect(mergePlan([job([result("add"), result("confirm", { tier })])], ON).mode).toBe("review");
     }
   });
   it("review: a revision of a value on file, or a back-filled older date", () => {
-    expect(mergePlan([job([result("revise", { auto: false })])]).reasons.join()).toMatch(/already on file would be revised/);
-    expect(mergePlan([job([result("add", { auto: false })])]).reasons.join()).toMatch(/older than the newest on file/);
+    expect(mergePlan([job([result("revise", { auto: false })])], ON).reasons.join()).toMatch(/already on file would be revised/);
+    expect(mergePlan([job([result("add", { auto: false })])], ON).reasons.join()).toMatch(/older than the newest on file/);
   });
   it("review: a rejected value (bounds, size of move) or a failed job, even beside good changes", () => {
-    expect(mergePlan([job([result("add"), result("reject")])]).reasons.join()).toMatch(/failed a check/);
-    expect(mergePlan([job([result("add")]), job([], "failed")]).reasons.join()).toMatch(/1 fetch job failed/);
+    expect(mergePlan([job([result("add"), result("reject")])], ON).reasons.join()).toMatch(/failed a check/);
+    expect(mergePlan([job([result("add")]), job([], "failed")], ON).reasons.join()).toMatch(/1 fetch job failed/);
   });
-  it("review: the kill switch turns automatic merging off without touching the workflow", () => {
-    for (const v of ["off", "OFF", "false", "0", "no", " off "]) {
-      const plan = mergePlan([job([result("add")])], { switchValue: v });
-      expect(plan.mode, v).toBe("review");
-      expect(plan.note).toMatch(/DATA_AUTO_MERGE/);
+  it("review by default: automatic merging is off until the switch says on", () => {
+    // Not set, empty, misspelled, or an explicit off: a person reviews. This is the state of a
+    // new repository, a fork, and a repository whose variable was deleted.
+    for (const v of [undefined, null, "", "  ", "off", "OFF", "false", "0", "no", "maybe", "enabled", "onn"]) {
+      const plan = v === undefined ? mergePlan([job([result("add")])]) : mergePlan([job([result("add")])], { switchValue: v });
+      expect(plan.mode, String(v)).toBe("review");
+      expect(plan.label).toBe("data:review");
+      expect(plan.eligible).toBe(true);
+      expect(plan.reasons.join()).toMatch(/not switched on/);
+      expect(plan.note).toMatch(/set the repository variable DATA_AUTO_MERGE to on/);
     }
-    for (const v of ["", "on", "true", undefined, null]) expect(mergePlan([job([result("add")])], { switchValue: v }).mode).toBe("auto");
+  });
+  it("auto: only the listed words switch it on, in any letter case", () => {
+    for (const v of ["on", "ON", " On ", "true", "1", "yes"]) expect(mergePlan([job([result("add")])], { switchValue: v }).mode, v).toBe("auto");
+    expect(mergePlan([job([result("add")])], { switchValue: "go", onWords: ["go"] }).mode).toBe("auto");
+    expect(mergePlan([job([result("add")])], { switchValue: "on", onWords: ["go"] }).mode).toBe("review");
+  });
+  it("the switch never overrides a real reason: a held change is not called eligible", () => {
+    const plan = mergePlan([job([result("add"), result("reject")])], ON);
+    expect(plan.mode).toBe("review");
+    expect(plan.eligible).toBeUndefined();
   });
   it("none: nothing was touched", () => {
-    expect(mergePlan([job([]), job([], "skipped")])).toMatchObject({ mode: "none", label: null });
-    expect(mergePlan([job([result("reject")])]).mode).toBe("none");
+    expect(mergePlan([job([]), job([], "skipped")], ON)).toMatchObject({ mode: "none", label: null });
+    expect(mergePlan([job([result("reject")])], ON).mode).toBe("none");
   });
 });
 

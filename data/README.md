@@ -26,6 +26,7 @@ data/
   meta.yaml              data version and the base year
   params/                the numbers, grouped by topic (one YAML map per file)
   sources/               one file per source: where it is, its terms, and its review prompt
+  refresh-settings.yaml  the refresh's tunable choices: the automatic-merge switch words, review windows
   sample-households.yaml made-up households the impact report runs before and after a change
   CHANGELOG.md           every value change: was, now, date, source, evidence
   releases/              one small snapshot per data version; the delta report compares them
@@ -430,6 +431,22 @@ the same pull request.
    project answers "what changed since last time". The refresh runner writes
    them. After a hand change that bumps `data_version`, run `pnpm data:release`.
    Do not edit one by hand.
+
+## Refresh settings you can tune
+
+`data/refresh-settings.yaml` holds the choices the refresh makes that are not
+facts. Each has a `rationale`; change the figure and the reason together.
+
+| Setting                | What it does                                                                                                   |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `auto_merge.on_words`  | The words that switch automatic merging on in the repository variable `DATA_AUTO_MERGE`. Anything else is off. |
+| `review_window_days.*` | Days a job-fed number may go without a successful refresh before the staleness report lists it, by cadence.    |
+
+Bounds are set per parameter (`bounds` on the record), not here. A test
+(`tools/refresh/settings.test.js`) requires every tier A number to have a `min`
+and a `max`, every value on file to sit inside them, and no step on file to
+exceed `max_change_pct`. The bounds themselves are still judgment calls: they
+were set by hand, not derived from each series' history.
 
 ## Rolling to a new year
 

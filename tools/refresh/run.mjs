@@ -21,9 +21,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadParams, loadSources } from "../registry/lib.mjs";
 import {
-  applyToYaml, bumpMeta, changelogSection, envFor, evaluateProposal, fillProbe, isAutoMergeable, mergePlan, prependChangelog,
-  recordingExt, redact, runReport,
+  applyToYaml, AUTO_MERGE_ON_WORDS, bumpMeta, changelogSection, envFor, evaluateProposal, fillProbe, isAutoMergeable, mergePlan, prependChangelog,
+  recordingExt, redact, REVIEW_WINDOW_DAYS, runReport,
 } from "./lib.mjs";
+import { loadSettings, SETTINGS_FILE } from "./settings.mjs";
 import { writeRelease } from "./delta.mjs";
 import { DEFAULT_FILE, parseEnvFile } from "./secrets.mjs";
 
@@ -32,8 +33,11 @@ import { DEFAULT_FILE, parseEnvFile } from "./secrets.mjs";
  * passed in, so tests can drive it with clearly synthetic inputs.
  * @returns {Promise<{ jobs: object[], version: string|null, report: string, auto: boolean, changed: boolean }>}
  */
-export async function refresh({ root, today, only = null, dryRun = false, fetchImpl, env, loadJob, secondSource = null, autoMergeSwitch = "" }) {
+export async function refresh({ root, today, only = null, dryRun = false, fetchImpl, env, loadJob, secondSource = null, autoMergeSwitch = "", settings = null }) {
   const dataDir = join(root, "data");
+  // The maintainer's settings (review windows, the words that switch automatic merging on).
+  // A data folder without the file (a test's temporary copy) gets the built-in values.
+  const conf = settings ?? (existsSync(join(root, SETTINGS_FILE)) ? loadSettings(root) : { autoMergeOnWords: AUTO_MERGE_ON_WORDS, reviewWindowDays: REVIEW_WINDOW_DAYS });
   const { params, files } = loadParams(dataDir);
   const { sources } = loadSources(dataDir);
   const ids = Object.keys(sources).filter((id) => sources[id].job).filter((id) => !only || id === only).sort();
@@ -87,7 +91,7 @@ export async function refresh({ root, today, only = null, dryRun = false, fetchI
     for (const [file, changes] of byFile) {
       const path = join(dataDir, file);
       const before = readFileSync(path, "utf8");
-      const after = applyToYaml(before, changes, today);
+      const after = applyToYaml(before, changes, today, { reviewWindowDays: conf.reviewWindowDays });
       if (after !== before) writeFileSync(path, after);
     }
     if (written.length) {
@@ -108,7 +112,7 @@ export async function refresh({ root, today, only = null, dryRun = false, fetchI
       writeRelease(root); // the snapshot of the new release
     }
   }
-  const plan = mergePlan(jobs, { switchValue: autoMergeSwitch });
+  const plan = mergePlan(jobs, { switchValue: autoMergeSwitch, onWords: conf.autoMergeOnWords });
   return { jobs, version, report: runReport({ today, dryRun, jobs, version }), auto: isAutoMergeable(jobs), changed: written.length > 0, plan };
 }
 
@@ -198,8 +202,11 @@ if (isMain) {
     loadJob: (path) => import(pathToFileURL(join(root, path)).href),
     autoMergeSwitch: process.env.DATA_AUTO_MERGE ?? "",
   });
-  console.log(result.report);
-  if (arg("--report")) writeFileSync(arg("--report"), result.report);
+  // Say what would happen to the pull request, so a dry run answers "would this have merged?".
+  const decision = `## What happens to the pull request\n\n${result.plan.note}\n`;
+  const report = `${result.report.trimEnd()}\n\n${decision}`;
+  console.log(report);
+  if (arg("--report")) writeFileSync(arg("--report"), report);
   // For GitHub Actions: tell later steps whether anything changed and whether a person is needed.
   if (process.env.GITHUB_OUTPUT) {
     appendFileSync(process.env.GITHUB_OUTPUT, `changed=${result.changed}\nauto=${result.auto}\nversion=${result.version ?? ""}\nmerge=${result.plan.mode}\n`);
