@@ -219,10 +219,12 @@ describe("the two Eurostat jobs: replies that are not the recorded shape", () =>
 describe("each keyless job source can record a raw reply for the job's own request", () => {
   const jobs = { [treasury.source]: treasury, [realYield.source]: realYield, [worldBank.source]: worldBank, [eurostat.source]: eurostat, [pensioner.source]: pensioner };
 
-  it("covers all five jobs, none of which needs a key", () => {
-    const withJob = Object.entries(sources).filter(([, s]) => s.job).map(([id]) => id).sort();
-    expect(withJob).toEqual(Object.keys(jobs).sort());
-    for (const id of withJob) expect(sources[id].auth.type, id).toBe("none");
+  it("covers the five jobs that need no key; the three that need one have their own tests", () => {
+    const withJob = Object.entries(sources).filter(([, s]) => s.job);
+    const keyless = withJob.filter(([, s]) => s.auth.type === "none").map(([id]) => id).sort();
+    expect(keyless).toEqual(Object.keys(jobs).sort());
+    // BLS, BEA and HUD: keyed-jobs.test.js.
+    expect(withJob.filter(([, s]) => s.auth.type !== "none").map(([id]) => id).sort()).toEqual(["bea.regional-price-parities", "bls.public-data-api", "hud.fair-market-rents"]);
   });
   it("the probe is the request the job builds from the source record (for 25 December 2026)", () => {
     for (const [id, job] of Object.entries(jobs)) {

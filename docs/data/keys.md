@@ -6,7 +6,7 @@
 
 Keys are only for the maintainer. They let the scheduled refresh jobs read official data services, so the numbers in the registry stay current. Without a key, that service's numbers are simply kept up by hand, as they are today.
 
-Data version **2026.7**. 5 services need a key; 3 are marked to register first.
+Data version **2026.8**. 5 services need a key; 3 are marked to register first.
 
 ## Every key at a glance
 
@@ -43,13 +43,7 @@ Steps:
 
 These steps were read from: The sign-up page and the API user guide (PDF dated November 12, 2024), read on 2026-12-25 through a web fetch tool. The form was not submitted.
 
-No fetch job exists yet, because a job is only written against a real response. After the key is loaded, record one:
-
-```bash
-pnpm data:refresh --source bea.regional-price-parities --record-fixture
-```
-
-That reads `BEA_API_KEY` from your local `.env.data-keys`, sends 5 documented requests (`sarpp-line-codes`, `marpp-line-codes`, `sarpp-years`, `sarpp-states-line-1-trial`, `marpp-metros-line-1-trial`), saves the response under `tools/refresh/fixtures/` with the key removed, and changes no data. The job's parser is then written and tested against that file.
+Fetch job: `tools/refresh/jobs/bea-rpp.mjs` (fixture-tested).
 
 ### U.S. Bureau of Labor Statistics: BLS Public Data API (consumer price indexes)
 
@@ -72,13 +66,7 @@ Steps:
 
 These steps were read from: The BLS API FAQ and the version 2 signature page, read on 2026-12-25 through a web fetch tool (stored copies). The registration form itself was not opened.
 
-No fetch job exists yet, because a job is only written against a real response. After the key is loaded, record one:
-
-```bash
-pnpm data:refresh --source bls.public-data-api --record-fixture
-```
-
-That reads `BLS_API_KEY` from your local `.env.data-keys`, sends 3 documented requests (`one-series`, `all-items-twenty-years`, `medical-care-trial`), saves the response under `tools/refresh/fixtures/` with the key removed, and changes no data. The job's parser is then written and tested against that file.
+Fetch job: `tools/refresh/jobs/bls-cpi.mjs` (fixture-tested).
 
 ### U.S. Department of Housing and Urban Development (HUD User): Fair Market Rents
 
@@ -102,13 +90,7 @@ Steps:
 
 These steps were read from: HUD's Fair Market Rents API page, opened in a browser on 2026-12-25. The sign-up form was not submitted.
 
-No fetch job exists yet, because a job is only written against a real response. After the key is loaded, record one:
-
-```bash
-pnpm data:refresh --source hud.fair-market-rents --record-fixture
-```
-
-That reads `HUD_API_TOKEN` from your local `.env.data-keys`, sends 11 documented requests (`list-states`, `list-metro-areas`, `state-data-california`, `state-data-hawaii`, `state-data-new-york`, `state-data-texas`, `state-data-florida`, `state-data-west-virginia`, `state-data-oklahoma`, `state-data-mississippi`, `one-metro-area`), saves the response under `tools/refresh/fixtures/` with the key removed, and changes no data. The job's parser is then written and tested against that file.
+Fetch job: `tools/refresh/jobs/hud-fmr.mjs` (fixture-tested).
 
 ## Optional, later
 

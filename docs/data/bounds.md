@@ -8,6 +8,26 @@ The rule (`data/refresh-settings.yaml`, `bounds`): pool every series of one sour
 
 The history used is what is on file, not ten years from the publisher. A refresh adds values, so a row can turn to REVIEW by itself; a person then widens that bound. Nothing here fails a build.
 
+## `bea.regional-price-parities`
+
+20 series, 100 values on file, from 86.41 to 119.864. Largest move between two dated values: 3.14% (`econ.us.rpp.metro.san-diego`, 2022-01-01 to 2023-01-01).
+
+The rule gives: largest move 3.14% × 1.5 = 4.71%, rounded up to **5%**; lowest value at most 86.41 ÷ 2 = **43.2**; highest value at least 119.864 × 2 = **239.73**.
+
+| Bounds on file | Series | Status | Reason on the parameter |
+| --- | --- | --- | --- |
+| 40 to 250; largest move 5% | 20 (`econ.us.rpp.metro.charleston-wv` … `econ.us.rpp.state.wv`) | as the rule gives | Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together; docs/data/bounds.md shows the arithmetic. |
+
+## `bls.public-data-api`
+
+2 series, 38 values on file, from 207.342 to 580.102. Largest move between two dated values: 8% (`econ.us.cpi_u.all_items`, 2021-01-01 to 2022-01-01).
+
+The rule gives: largest move 8% × 1.5 = 12%, rounded up to **15%**; lowest value at most 207.342 ÷ 2 = **103.67**; highest value at least 580.102 × 2 = **1160.2**.
+
+| Bounds on file | Series | Status | Reason on the parameter |
+| --- | --- | --- | --- |
+| 100 to 1200; largest move 15% | 2 (`econ.us.cpi_u.all_items` … `econ.us.cpi_u.medical_care`) | as the rule gives | Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together; docs/data/bounds.md shows the arithmetic. |
+
 ## `eurostat.pensioner-correction-coefficients`
 
 18 series, 76 values on file, from 60.6 to 114.9. Largest move between two dated values: 10.49% (`econ.eu.pensioner_coefficient.it.total`, 2024-01-01 to 2024-07-01).
@@ -27,6 +47,16 @@ The rule gives: largest move 4.87% × 1.5 = 7.3%, rounded up to **10%**; lowest 
 | Bounds on file | Series | Status | Reason on the parameter |
 | --- | --- | --- | --- |
 | 20 to 250; largest move 10% | 9 (`econ.eu.price_level.at` … `econ.eu.price_level.ro`) | as the rule gives | Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together; docs/data/bounds.md shows the arithmetic. |
+
+## `hud.fair-market-rents`
+
+12 series, 12 values on file, from 1048 to 3697. No series has two values yet.
+
+Not derived: 12 values on file is fewer than 20.
+
+| Bounds on file | Series | Status | Reason on the parameter |
+| --- | --- | --- | --- |
+| 300 to 10000; largest move 30% | 12 (`econ.us.fmr_2br.charleston-wv` … `econ.us.fmr_2br.tampa`) | our judgment (too few values on file to derive) | Our judgment, not derived: this source has one value per area on file, too few to derive from. The range is wide enough for any US rent HUD publishes and would catch a figure in the wrong unit; 30% is more than a rent usually moves in a year, and HUD can also redraw an area. |
 
 ## `treasury.fiscal-data-fx`
 

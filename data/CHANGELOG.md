@@ -3,6 +3,24 @@
 Every change to a number in the registry, newest first. Sections are written by
 `pnpm data:refresh`; a hand edit should add its own section in the same form.
 
+## 2026.8 (2026-12-26)
+
+34 numbers added, none changed. They are the first values from the three
+sources that need a key, each read from a reply of the publisher's own API
+recorded that day on a GitHub runner (Data recordings run 51987681898), not
+typed from a page. Nothing in the engine uses them yet.
+
+| Numbers | What | Values | Source | Evidence |
+| --- | --- | --- | --- | --- |
+| `econ.us.cpi_u.all_items`, `econ.us.cpi_u.medical_care` | US consumer prices: yearly average of the index | 2007 to 2025 (19 each) | `bls.public-data-api` | `tools/refresh/fixtures/bls-cpi.response.*.json` |
+| `econ.us.rpp.state.*` (8) | Regional price parity, all items, by state | 2021 to 2025 (5 each) | `bea.regional-price-parities` | `tools/refresh/fixtures/bea-rpp.response.states.json` |
+| `econ.us.rpp.metro.*` (12) | Regional price parity, all items, by metropolitan area | 2021 to 2025 (5 each) | `bea.regional-price-parities` | `tools/refresh/fixtures/bea-rpp.response.metros.json` |
+| `econ.us.fmr_2br.*` (12) | HUD fair market rent, two bedrooms | fiscal year 2027 (1 each) | `hud.fair-market-rents` | `tools/refresh/fixtures/hud-fmr.response.*.json` |
+
+Our choices, labeled in each source record's `job_config`: which states (the
+ones the app's US places name), which metropolitan areas (the largest one or two
+in each), and the two-bedroom size for rents. Approval: needs review.
+
 ## 2026.7 (2026-12-26)
 
 Entered by hand after the first weekly link check and page watch found six dead

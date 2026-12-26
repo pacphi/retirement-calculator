@@ -119,3 +119,5 @@ Tests cover the high-risk logic: federal tax, senior deductions, Social Security
 ## 📄 License
 
 MIT © 2026 Chris Phillipson. See [LICENSE](LICENSE).
+
+**Data credit.** The project's data refresh reads rents from HUD. This product uses the HUD User Data API but is not endorsed or certified by HUD User.
