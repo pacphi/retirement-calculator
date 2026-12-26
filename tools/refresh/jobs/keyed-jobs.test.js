@@ -220,7 +220,13 @@ describe("the three jobs through the runner", () => {
       const n = r.jobs[0].results.length;
       expect(n).toBe({ [bls.source]: 38, [bea.source]: 100, [hud.source]: 12 }[id]);
       expect(r.report).toContain("| Source | Result | Figures read | Confirmed | New | Revised | Rejected |");
-      expect(r.report).toMatch(new RegExp(`\\| \`${id.replace(/\./g, "\\.")}\` \\| ok \\| ${n} \\| \\d+ \\| \\d+ \\| \\d+ \\| 0 \\|`));
+      // Find this source's row without building a pattern from its name.
+      const row = r.report.split("\n").find((l) => l.startsWith(`| \`${id}\` |`));
+      expect(row, id).toBeTruthy();
+      const cells = row.split("|").map((c) => c.trim());
+      expect(cells.slice(2, 4)).toEqual(["ok", String(n)]);
+      expect(cells[7]).toBe("0"); // rejected
+      expect(Number(cells[4]) + Number(cells[5]) + Number(cells[6])).toBe(n); // confirmed + new + revised
     }
     expect(sent).toHaveLength(2 + 2 + 8);
     // Each service got only its own key, in the place that service takes it.
