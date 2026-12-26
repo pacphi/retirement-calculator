@@ -39,6 +39,7 @@ import { smileMultiplier } from "./spending/smile.js";
 import { lifestyleStepDelta } from "./spending/lifestyle.js";
 import { housingCostForYear } from "./housing.js";
 import { netOfFee, resolveYearReturn } from "./returns.js";
+import { MEDICARE_ELIGIBILITY_AGE, STRESS_EARLY_YEARS, STRESS_LATER_HAIRCUT, STRESS_LATER_YEARS } from "./ruleConstants.js";
 
 /**
  * ctx shape accepted by spendingComponents:
@@ -128,7 +129,7 @@ export function spendingComponents(i, ageA, ageB, ctx = {}) {
 
     // Task 8: the pre-65 ACA figure (hcPre) applies to a person only when under 65 AND not
     // working; a still-working pre-65 person uses the post-65/Medicare figure (employer-insured).
-    const hcPer = (age, working) => ((age < 65 && !working) ? L.hcPre : L.hcPost) / 2; // couple figures ÷ 2
+    const hcPer = (age, working) => ((age < MEDICARE_ELIGIBILITY_AGE && !working) ? L.hcPre : L.hcPost) / 2; // couple figures ÷ 2
     const healthcare = (isSurvivor
       ? hcPer(survAge, false)
       : single ? hcPer(ageA, workingA) : hcPer(ageA, workingA) + hcPer(ageB, workingB)) * 12 * healthFactor;
@@ -148,13 +149,13 @@ export function spendingComponents(i, ageA, ageB, ctx = {}) {
   // Task 8: count a person in the pre-65 ACA bridge only if under 65 AND not working
   // (a still-working spouse carries employer insurance). A survivor is retired.
   const under65 = isSurvivor
-    ? (survAge < 65 ? 1 : 0)
-    : ((ageA < 65 && !workingA) ? 1 : 0) + ((ageB < 65 && !workingB) ? 1 : 0);
+    ? (survAge < MEDICARE_ELIGIBILITY_AGE ? 1 : 0)
+    : ((ageA < MEDICARE_ELIGIBILITY_AGE && !workingA) ? 1 : 0) + ((ageB < MEDICARE_ELIGIBILITY_AGE && !workingB) ? 1 : 0);
   // The income target already holds today's health costs. What is added on top is (a) the
   // before-65 insurance bridge, as before, and (b) the part of every health cost that outruns
   // prices: the household's health costs today times (growth factor - 1).
   const single = isSurvivor || i.status === "single";
-  const hcToday = (age, working) => ((age < 65 && !working) ? i.hcPre : i.hcPost) / 2; // couple figures / 2
+  const hcToday = (age, working) => ((age < MEDICARE_ELIGIBILITY_AGE && !working) ? i.hcPre : i.hcPost) / 2; // couple figures / 2
   const healthToday = (isSurvivor
     ? hcToday(survAge, false)
     : single ? hcToday(ageA, workingA) : hcToday(ageA, workingA) + hcToday(ageB, workingB)) * 12;
@@ -207,8 +208,8 @@ export function composeNeed(parts, liveSav = 0) {
  * @returns {number}
  */
 export function stressReturnForYear(realReturn, yearIndex) {
-  if (yearIndex <= 2) return STRESS_EARLY_DROP;
-  if (yearIndex <= 5) return realReturn - 0.02;
+  if (yearIndex < STRESS_EARLY_YEARS) return STRESS_EARLY_DROP;
+  if (yearIndex < STRESS_EARLY_YEARS + STRESS_LATER_YEARS) return realReturn - STRESS_LATER_HAIRCUT;
   return realReturn;
 }
 

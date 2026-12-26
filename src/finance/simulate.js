@@ -1,6 +1,7 @@
 import { TAX_YEAR, GUARDRAIL_DEFAULTS, DEFAULT_PENSION_TYPE } from "../retirementData.js";
 import { composeNeed, healthCostFactor, spendingComponents, yearReturn } from "./seams.js";
 import { netOfFee } from "./returns.js";
+import { drsMultiplier } from "./ruleConstants.js";
 import { nextSpendingMultiplier } from "./guardrails.js";
 import { housingCostForYear, resolveDwelling } from "./housing.js";
 import { calculateFederalTaxYear } from "./tax.js";
@@ -104,7 +105,7 @@ export function benefits(i) {
       default: {
         erf = pensionERF(i.pensionAge, i.pYears, i.plan);
         pensionNote = drsEligibilityNote(i.pensionAge, i.pYears, i.plan);
-        const multiplier = i.plan === 3 ? 0.01 : 0.02;
+        const multiplier = drsMultiplier(i.plan);
         const monthlyAfc = resolveAfc(i) / 12;
         pension = multiplier * i.pYears * monthlyAfc * erf * 12;
       }
@@ -321,7 +322,7 @@ export function simulate(i, ssOpt) {
       const erfEarly = pensionERF(earlyStartAge, i.pYears, i.plan);
       const startAgeB = erfEarly > 0 ? earlyStartAge : 65;
       const erfAtStart = erfEarly > 0 ? erfEarly : 1;
-      const mult = i.plan === 3 ? 0.01 : 0.02;
+      const mult = drsMultiplier(i.plan);
       preRetSurv = {
         startAgeB,
         startCal: TAX_YEAR + (startAgeB - i.ageB),

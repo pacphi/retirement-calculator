@@ -64,12 +64,15 @@ Most retirement calculators give you one number and a leap of faith. Nest & Next
 | 📦 [Release Process](docs/release.md) | How to cut a versioned `vX.Y.Z` release |
 | 🗃️ [Data maintainer guide](data/README.md) | How the numbers are stored, how to change one safely, and the rules that keep them honest |
 | 🌐 [Sources & APIs](docs/data/sources.md) | Every outside page and service the project reads, with terms and review prompts |
+| 🧾 [Formulas](docs/data/formulas.md) | Each calculation in plain words: what it does, what it leaves out, and what it was checked against |
+| 🔄 [Data operations](docs/data-operations.md) | The runbook: refreshing data, keys, the scheduled jobs, and rolling to a new year |
+| ⏱️ [Engine speed](docs/performance.md) | How speed is watched without a clock, and how to change the limits |
 
 ---
 
 ## 🚀 Run Locally
 
-Prerequisites: **Node ≥ 24** and **pnpm 11.5.2** (see `packageManager` in `package.json`).
+Prerequisites: **Node ≥ 24** and **pnpm 11.29.0** (the version named in `packageManager` in `package.json`).
 
 ```bash
 pnpm install
@@ -85,7 +88,7 @@ The live site at [pacphi.github.io/retirement-calculator](https://pacphi.github.
 pnpm test
 ```
 
-Tests cover the high-risk logic: federal tax, senior deductions, Social Security spousal rules, Washington DRS early-retirement factors, Social Security cuts by year, and how long savings last after the taxes the model counts. `pnpm test` runs against a frozen copy of the data; `pnpm test:data` checks the live data. Run the full quality gate (lint, types, links, markdown, tests) with `pnpm check`. Coverage (`pnpm test:coverage`) and mutation testing (`pnpm test:mutation`) are available too.
+Tests cover the high-risk logic: federal tax, senior deductions, Social Security spousal rules, Washington DRS early-retirement factors, Social Security cuts by year, and how long savings last after the taxes the model counts. `pnpm test` runs against a frozen copy of the data; `pnpm test:data` checks the live data. Run the full quality gate with `pnpm check`: lint, types, markdown, links, the data checks (`data:check`, `data:docs:check`, `data:state-tax:check`), then both test suites. Coverage (`pnpm test:coverage`), mutation testing (`pnpm test:mutation`), the outside-referee tests alone (`pnpm test:oracles`) and engine timings (`pnpm bench`, which prints and sets no limit) are available too.
 
 ## 🗂️ Project Layout
 
@@ -101,8 +104,14 @@ Tests cover the high-risk logic: federal tax, senior deductions, Social Security
 | `src/data/registry.js` | Reads the registry: `param(id, year)` for a value, `provenance(id)` for where it came from |
 | `src/retirementData.js` | The names the app imports; each sourced value is read from the registry |
 | `src/components/provenance/` | "Data as of" line, source popovers, estimate and assumption labels, stale-data notice |
+| `data/formulas/` | One record per calculation: its statement, the code behind it, what it simplifies, and its referee |
+| `src/profiles/` | The two built-in households, saved profiles on the device, and profile export and import |
 | `tools/registry/` | Validates the data, builds it for the app, and generates `docs/data/` |
+| `tools/refresh/` | The data refresh: fetch jobs, checks, the change report, the page watch, and loading keys into GitHub secrets |
+| `tools/oracles/` | Scripts that ask outside calculators for answers; the state tax tables are built from one of them |
+| `tools/bench/` | `pnpm bench`: engine timings for a person to read |
 | `*.test.js` / `*.test.jsx` | Co-located formula, simulation, UI, and accessibility tests |
+| `test/` | Test setup, the frozen data the logic tests read, the live-data checks, the referee test cases, and the work-budget speed guard |
 | `docs/` | Product, logic, sources, and release notes |
 
 ---
