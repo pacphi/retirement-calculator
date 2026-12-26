@@ -4,9 +4,9 @@
 
 Each row is one parameter: what it is, the value in effect for the base year, how far to trust it, where it came from, and when someone must look at it again. "Not verified" means nobody has compared the value with its source on a recorded date.
 
-Data version **2026.4**, base year **2026**, released 2026-12-25.
+Data version **2026.5**, base year **2026**, released 2026-12-25.
 
-275 parameters.
+276 parameters.
 
 ## Economic series
 
@@ -79,6 +79,7 @@ Data version **2026.4**, base year **2026**, released 2026-12-25.
 | Share of long-term care costs that families pay themselves<br>`us.health.ltc.family_paid_share` | `0.37` | 2022-08-01 | C | official | n/a | [HHS ASPE](https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf) | 2026-12-25 | 2027-12-31 |
 | Share of people turning 65 who will need serious help with daily living at some point<br>`us.health.ltc.share_needing_care` | `0.56` | 2022-08-01 | C | official | n/a | [HHS ASPE](https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf) | 2026-12-25 | 2027-12-31 |
 | Share of people turning 65 who will use paid long-term care at some point<br>`us.health.ltc.share_using_paid_care` | `0.453` | 2022-08-01 | C | official | n/a | [HHS ASPE](https://www.aspe.hhs.gov/sites/default/files/documents/08b8b7825f7bc12d2c79261fd7641c88/ltss-risks-financing-2022.pdf) | 2026-12-25 | 2027-12-31 |
+| Medicare Part B standard premium, per person per month<br>`us.health.medicare.part_b_premium` | `202.9` | 2026-01-01 | B | official | n/a | [Centers for Medicare & Medicaid Services](https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles) | 2026-12-25 | 2027-12-31 |
 
 ## Investments
 
@@ -239,49 +240,49 @@ Data version **2026.4**, base year **2026**, released 2026-12-25.
 
 | Parameter | Value (2026) | In effect from | Tier | Confidence | Moves with | Source | Last verified | Review by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Prior-year wages above which 401(k) catch-ups must be Roth<br>`us.ret.high_earner_roth_catchup_wage_floor` | `150000` | 2026-01-01 | B | law | cpi | [Fidelity](https://www.fidelity.com/learning-center/personal-finance/401k-catch-up-contributions-high-earners) | not verified | 2026-12-31 |
-| 401(k) yearly contribution limits<br>`us.ret.limits.401k` | `{"base":24500,"catchUp50":8000,"superCatchUp60to63":11250}` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500) | 2026-12-25 | 2026-12-31 |
-| HSA yearly limit (family coverage)<br>`us.ret.limits.hsa_family` | `{"base":8750,"catchUp55":1000}` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500) | not verified | 2026-12-31 |
-| HSA yearly limit (self-only coverage)<br>`us.ret.limits.hsa_self` | `{"base":4400,"catchUp55":1000}` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500) | not verified | 2026-12-31 |
-| IRA yearly contribution limits<br>`us.ret.limits.ira` | `{"base":7500,"catchUp50":1100,"superCatchUp60to63":0}` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500) | 2026-12-25 | 2026-12-31 |
+| Prior-year wages above which 401(k) catch-ups must be Roth<br>`us.ret.high_earner_roth_catchup_wage_floor` | `150000` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/pub/irs-drop/n-26-66.pdf) | 2026-12-25 | 2027-12-31 |
+| 401(k) yearly contribution limits<br>`us.ret.limits.401k` | `{"base":24500,"catchUp50":8000,"superCatchUp60to63":11250}` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/pub/irs-drop/n-26-66.pdf) | 2026-12-25 | 2027-12-31 |
+| HSA yearly limit (family coverage)<br>`us.ret.limits.hsa_family` | `{"base":8750,"catchUp55":1000}` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/irb/2026-25_irb) | not verified | 2027-12-31 |
+| HSA yearly limit (self-only coverage)<br>`us.ret.limits.hsa_self` | `{"base":4400,"catchUp55":1000}` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/irb/2026-25_irb) | not verified | 2027-12-31 |
+| IRA yearly contribution limits<br>`us.ret.limits.ira` | `{"base":7500,"catchUp50":1100,"superCatchUp60to63":0}` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/pub/irs-drop/n-26-66.pdf) | 2026-12-25 | 2027-12-31 |
 | Penalty on a missed required withdrawal<br>`us.ret.rmd.penalty` | `{"rate":0.25,"correctedRate":0.1}` | 2023-01-01 | B | law | n/a | [IRS](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs) | 2026-12-25 | 2027-12-31 |
 | Age required withdrawals begin, by birth year<br>`us.ret.rmd.start_age` | `{"bornBefore1960":73,"born1960OrLater":75}` | 2023-01-01 | B | law | statute | [IRS](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs) | 2026-12-25 | 2027-12-31 |
 | Required-withdrawal divisor by age (Uniform Lifetime Table)<br>`us.ret.rmd.uniform_lifetime` | table of 29 | 2022-01-01 | B | law | n/a | [IRS](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs) | 2026-12-25 | 2027-12-31 |
-| Income range where Roth IRA contributions phase out<br>`us.ret.roth_ira_phaseout` | table of 2 | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500) | 2026-12-25 | 2026-12-31 |
+| Income range where Roth IRA contributions phase out<br>`us.ret.roth_ira_phaseout` | table of 2 | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/pub/irs-drop/n-26-66.pdf) | 2026-12-25 | 2027-12-31 |
 
 ## Social Security
 
 | Parameter | Value (2026) | In effect from | Tier | Confidence | Moves with | Source | Last verified | Review by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Full retirement age for people born in 1960 or later<br>`us.ss.full_retirement_age` | `67` | 1983-01-01 | B | law | statute | [SSA](https://www.ssa.gov/pubs/EN-05-10035.pdf) | not verified | 2027-12-31 |
-| Benefit formula bend points (monthly earnings)<br>`us.ss.pia.bend_points` | `[1286,7749]` | 2026-01-01 | B | law | wage | [SSA](https://www.ssa.gov/oact/cola/bendpoints.html) | 2026-12-25 | 2026-12-31 |
+| Benefit formula bend points (monthly earnings)<br>`us.ss.pia.bend_points` | `[1286,7749]` | 2026-01-01 | B | law | wage | [SSA](https://www.ssa.gov/oact/cola/bendpoints.html) | 2026-12-25 | 2027-12-31 |
 | Benefit formula percentages for each earnings band<br>`us.ss.pia.factors` | `[0.9,0.32,0.15]` | 1979-01-01 | B | law | n/a | [SSA](https://www.ssa.gov/oact/progdata/retirebenefit2.html) | 2026-12-25 | 2027-12-31 |
 | Share of scheduled benefits payable after the retirement (OASI) fund alone runs short<br>`us.ss.trust_fund.oasi_payable_share` | `0.78` | 2026-06-09 | B | official | n/a | [SSA](https://www.ssa.gov/oact/TRSUM/) | 2026-12-25 | 2027-07-31 |
 | First full year of reduced benefits if the retirement (OASI) fund runs short<br>`us.ss.trust_fund.oasi_shortfall_year` | `2033` | 2026-06-09 | B | official | n/a | [SSA](https://www.ssa.gov/oact/TRSUM/) | 2026-12-25 | 2027-07-31 |
 | Share of scheduled benefits payable after the combined trust funds run short<br>`us.ss.trust_fund.payable_share` | `0.83` | 2026-06-09 | B | official | n/a | [SSA](https://www.ssa.gov/oact/TRSUM/) | 2026-12-25 | 2027-07-31 |
 | First year benefits are projected to be cut (combined trust funds)<br>`us.ss.trust_fund.shortfall_year` | `2034` | 2026-06-09 | B | official | n/a | [SSA](https://www.ssa.gov/oact/TRSUM/) | 2026-12-25 | 2027-07-31 |
-| Highest yearly earnings that count toward Social Security<br>`us.ss.wage_base` | `184500` | 2026-01-01 | B | law | wage | [SSA](https://www.ssa.gov/oact/cola/cbb.html) | not verified | 2026-12-31 |
+| Highest yearly earnings that count toward Social Security<br>`us.ss.wage_base` | `184500` | 2026-01-01 | B | law | wage | [SSA](https://www.ssa.gov/oact/cola/cbb.html) | 2026-12-25 | 2027-12-31 |
 
 ## US federal income tax
 
 | Parameter | Value (2026) | In effect from | Tier | Confidence | Moves with | Source | Last verified | Review by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Long-term capital gains tax rates<br>`us.fed.capital_gains.rates` | `[0,0.15,0.2]` | 2013-01-01 | B | law | n/a | [IRS](https://www.irs.gov/irb/2025-45_irb) | 2026-12-25 | 2027-12-31 |
-| Taxable income where the 0% and the 15% long-term capital gains rates end (married filing jointly)<br>`us.fed.capital_gains.thresholds.married` | `[98900,613700]` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/irb/2025-45_irb) | 2026-12-25 | 2026-12-31 |
-| Taxable income where the 0% and the 15% long-term capital gains rates end (single)<br>`us.fed.capital_gains.thresholds.single` | `[49450,545500]` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/irb/2025-45_irb) | 2026-12-25 | 2026-12-31 |
-| Federal income tax brackets (married filing jointly)<br>`us.fed.income_tax.brackets.married` | list of 7 | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) | 2026-12-25 | 2026-12-31 |
-| Federal income tax brackets (single)<br>`us.fed.income_tax.brackets.single` | list of 7 | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) | 2026-12-25 | 2026-12-31 |
-| Temporary senior deduction, per eligible person<br>`us.fed.senior_bonus.amount` | `6000` | 2025-01-01 | B | law | none | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) | 2026-12-25 | 2027-12-31 |
-| Senior deduction: last tax year it applies<br>`us.fed.senior_bonus.last_year` | `2028` | 2025-01-01 | B | law | statute | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) | 2026-12-25 | 2027-12-31 |
-| Senior deduction: reduction per dollar of income over the start<br>`us.fed.senior_bonus.phaseout_rate` | `0.06` | 2025-01-01 | B | law | n/a | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) | 2026-12-25 | 2027-12-31 |
-| Senior deduction: income where the phase-out starts (married)<br>`us.fed.senior_bonus.phaseout_start.married` | `150000` | 2025-01-01 | B | law | none | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) | 2026-12-25 | 2027-12-31 |
-| Senior deduction: income where the phase-out starts (single)<br>`us.fed.senior_bonus.phaseout_start.single` | `75000` | 2025-01-01 | B | law | none | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) | 2026-12-25 | 2027-12-31 |
+| Taxable income where the 0% and the 15% long-term capital gains rates end (married filing jointly)<br>`us.fed.capital_gains.thresholds.married` | `[98900,613700]` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf) | 2026-12-25 | 2027-12-31 |
+| Taxable income where the 0% and the 15% long-term capital gains rates end (single)<br>`us.fed.capital_gains.thresholds.single` | `[49450,545500]` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf) | 2026-12-25 | 2027-12-31 |
+| Federal income tax brackets (married filing jointly)<br>`us.fed.income_tax.brackets.married` | list of 7 | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf) | 2026-12-25 | 2027-12-31 |
+| Federal income tax brackets (single)<br>`us.fed.income_tax.brackets.single` | list of 7 | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf) | 2026-12-25 | 2027-12-31 |
+| Temporary senior deduction, per eligible person<br>`us.fed.senior_bonus.amount` | `6000` | 2025-01-01 | B | law | none | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts) | 2026-12-25 | 2027-12-31 |
+| Senior deduction: last tax year it applies<br>`us.fed.senior_bonus.last_year` | `2028` | 2025-01-01 | B | law | statute | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts) | 2026-12-25 | 2027-12-31 |
+| Senior deduction: reduction per dollar of income over the start<br>`us.fed.senior_bonus.phaseout_rate` | `0.06` | 2025-01-01 | B | law | n/a | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts) | 2026-12-25 | 2027-12-31 |
+| Senior deduction: income where the phase-out starts (married)<br>`us.fed.senior_bonus.phaseout_start.married` | `150000` | 2025-01-01 | B | law | none | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts) | 2026-12-25 | 2027-12-31 |
+| Senior deduction: income where the phase-out starts (single)<br>`us.fed.senior_bonus.phaseout_start.single` | `75000` | 2025-01-01 | B | law | none | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts) | 2026-12-25 | 2027-12-31 |
 | Income lines where Social Security starts being taxed (married)<br>`us.fed.ss_benefit_tax.thresholds.married` | `[32000,44000]` | 1994-01-01 | B | law | none | [SSA](https://www.ssa.gov/policy/docs/research-summaries/income-taxes-on-benefits.html) | 2026-12-25 | 2027-12-31 |
 | Income lines where Social Security starts being taxed (single)<br>`us.fed.ss_benefit_tax.thresholds.single` | `[25000,34000]` | 1994-01-01 | B | law | none | [SSA](https://www.ssa.gov/policy/docs/research-summaries/income-taxes-on-benefits.html) | 2026-12-25 | 2027-12-31 |
-| Standard deduction (married filing jointly)<br>`us.fed.std_deduction.married` | `32200` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) | 2026-12-25 | 2026-12-31 |
-| Extra standard deduction at 65 or older (married, per spouse)<br>`us.fed.std_deduction.senior_addon.married_per_person` | `1650` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) | 2026-12-25 | 2026-12-31 |
-| Extra standard deduction at 65 or older (single)<br>`us.fed.std_deduction.senior_addon.single` | `2050` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) | 2026-12-25 | 2026-12-31 |
-| Standard deduction (single)<br>`us.fed.std_deduction.single` | `16100` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) | 2026-12-25 | 2026-12-31 |
+| Standard deduction (married filing jointly)<br>`us.fed.std_deduction.married` | `32200` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf) | 2026-12-25 | 2027-12-31 |
+| Extra standard deduction at 65 or older (married, per spouse)<br>`us.fed.std_deduction.senior_addon.married_per_person` | `1650` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf) | 2026-12-25 | 2027-12-31 |
+| Extra standard deduction at 65 or older (single)<br>`us.fed.std_deduction.senior_addon.single` | `2050` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf) | 2026-12-25 | 2027-12-31 |
+| Standard deduction (single)<br>`us.fed.std_deduction.single` | `16100` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf) | 2026-12-25 | 2027-12-31 |
 
 ## US state tax profiles
 

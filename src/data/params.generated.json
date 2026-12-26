@@ -1,8 +1,8 @@
 {
- "dataVersion": "2026.4",
+ "dataVersion": "2026.5",
  "baseYear": 2026,
  "released": "2026-12-25",
- "contentHash": "b2501fa9f802",
+ "contentHash": "82bd3c7621be",
  "sources": {
   "247wallst.part-b-premium-growth": {
    "publisher": "24/7 Wall St",
@@ -184,11 +184,11 @@
    "publisher": "Centers for Medicare & Medicaid Services",
    "name": "Medicare Parts A and B premiums and deductibles (yearly fact sheet)",
    "kind": "web-page",
-   "url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+   "url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
    "tier": "B",
    "cadence": "yearly",
-   "status": "documented",
-   "checked": null,
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "co-dor.social-security-pensions": {
@@ -371,7 +371,7 @@
    "publisher": "IRS",
    "name": "Tax inflation adjustments (yearly news release and revenue procedure)",
    "kind": "web-page",
-   "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+   "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
    "tier": "B",
    "cadence": "yearly",
    "status": "verified",
@@ -382,7 +382,7 @@
    "publisher": "IRS",
    "name": "Retirement plan contribution limits (yearly news release)",
    "kind": "web-page",
-   "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+   "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
    "tier": "B",
    "cadence": "yearly",
    "status": "verified",
@@ -792,8 +792,8 @@
    "url": "https://www.ssa.gov/oact/cola/cbb.html",
    "tier": "B",
    "cadence": "yearly",
-   "status": "documented",
-   "checked": null,
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "state.foreign-per-diem": {
@@ -8178,23 +8178,27 @@
    "confidence": "law",
    "indexation": "cpi",
    "cadence": "yearly",
-   "nextExpected": "2026-11-15",
-   "reviewBy": "2026-12-31",
+   "nextExpected": "2027-11-15",
+   "reviewBy": "2027-12-31",
    "lastVerified": "2026-12-25",
    "source": {
     "id": "irs.inflation-adjustments",
     "publisher": "IRS",
-    "title": "Rev. Proc. 2025-32, section 4.03 (Internal Revenue Bulletin 2025-45)",
-    "url": "https://www.irs.gov/irb/2025-45_irb"
+    "title": "Rev. Proc. 2026-35 (IR-2026-133, November 5, 2026)",
+    "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
    },
    "rationale": null,
-   "notes": "Read on 2026-12-25 through a web fetch tool from a stored copy of the IRS bulletin page. The same figures are in PolicyEngine US's parameter file, which cites the revenue procedure.",
+   "notes": "Read on 2026-12-25 through a web fetch tool from a stored copy of the IRS bulletin page. The same figures are in PolicyEngine US's parameter file, which cites the revenue procedure. 2027: section 3.03 of Rev. Proc. 2026-35, joint returns: maximum zero rate amount $102,100, maximum 15% rate amount $633,600. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": null,
    "file": "params/us/federal-income-tax.yaml",
    "values": [
     [
      "2026-01-01",
      [98900, 613700]
+    ],
+    [
+     "2027-01-01",
+     [102100, 633600]
     ]
    ]
   },
@@ -8205,23 +8209,27 @@
    "confidence": "law",
    "indexation": "cpi",
    "cadence": "yearly",
-   "nextExpected": "2026-11-15",
-   "reviewBy": "2026-12-31",
+   "nextExpected": "2027-11-15",
+   "reviewBy": "2027-12-31",
    "lastVerified": "2026-12-25",
    "source": {
     "id": "irs.inflation-adjustments",
     "publisher": "IRS",
-    "title": "Rev. Proc. 2025-32, section 4.03 (Internal Revenue Bulletin 2025-45)",
-    "url": "https://www.irs.gov/irb/2025-45_irb"
+    "title": "Rev. Proc. 2026-35 (IR-2026-133, November 5, 2026)",
+    "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
    },
    "rationale": null,
-   "notes": "Read on 2026-12-25 through a web fetch tool from a stored copy of the IRS bulletin page. The same figures are in PolicyEngine US's parameter file, which cites the revenue procedure. First number is the \"maximum zero rate amount\", second the \"maximum 15 percent rate amount\".",
+   "notes": "Read on 2026-12-25 through a web fetch tool from a stored copy of the IRS bulletin page. The same figures are in PolicyEngine US's parameter file, which cites the revenue procedure. First number is the \"maximum zero rate amount\", second the \"maximum 15 percent rate amount\". 2027: section 3.03 of Rev. Proc. 2026-35, \"All Other Individuals\": maximum zero rate amount $51,050, maximum 15% rate amount $563,200. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": null,
    "file": "params/us/federal-income-tax.yaml",
    "values": [
     [
      "2026-01-01",
      [49450, 545500]
+    ],
+    [
+     "2027-01-01",
+     [51050, 563200]
     ]
    ]
   },
@@ -8232,17 +8240,17 @@
    "confidence": "law",
    "indexation": "cpi",
    "cadence": "yearly",
-   "nextExpected": "2026-11-15",
-   "reviewBy": "2026-12-31",
+   "nextExpected": "2027-11-15",
+   "reviewBy": "2027-12-31",
    "lastVerified": "2026-12-25",
    "source": {
     "id": "irs.inflation-adjustments",
     "publisher": "IRS",
-    "title": "Tax inflation adjustments for tax year 2026",
-    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    "title": "Rev. Proc. 2026-35 (IR-2026-133, November 5, 2026)",
+    "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "2027: section 3.01, Table 1 of Rev. Proc. 2026-35; the same thresholds are in the IRS news release IR-2026-133 and in PolicyEngine US 2.276.19's parameter file. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": null,
    "file": "params/us/federal-income-tax.yaml",
    "values": [
@@ -8257,6 +8265,18 @@
       [512450, 0.35],
       [768700, 0.37]
      ]
+    ],
+    [
+     "2027-01-01",
+     [
+      [0, 0.1],
+      [25600, 0.12],
+      [104050, 0.22],
+      [218250, 0.24],
+      [416650, 0.32],
+      [529100, 0.35],
+      [793650, 0.37]
+     ]
     ]
    ]
   },
@@ -8267,17 +8287,17 @@
    "confidence": "law",
    "indexation": "cpi",
    "cadence": "yearly",
-   "nextExpected": "2026-11-15",
-   "reviewBy": "2026-12-31",
+   "nextExpected": "2027-11-15",
+   "reviewBy": "2027-12-31",
    "lastVerified": "2026-12-25",
    "source": {
     "id": "irs.inflation-adjustments",
     "publisher": "IRS",
-    "title": "Tax inflation adjustments for tax year 2026",
-    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    "title": "Rev. Proc. 2026-35 (IR-2026-133, November 5, 2026)",
+    "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "2027: section 3.01, Table 3 of Rev. Proc. 2026-35; the same thresholds are in the IRS news release IR-2026-133 and in PolicyEngine US 2.276.19's parameter file. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": null,
    "file": "params/us/federal-income-tax.yaml",
    "values": [
@@ -8291,6 +8311,18 @@
       [201775, 0.32],
       [256225, 0.35],
       [640600, 0.37]
+     ]
+    ],
+    [
+     "2027-01-01",
+     [
+      [0, 0.1],
+      [12800, 0.12],
+      [52025, 0.22],
+      [109125, 0.24],
+      [208325, 0.32],
+      [264550, 0.35],
+      [661375, 0.37]
      ]
     ]
    ]
@@ -8309,7 +8341,7 @@
     "id": "irs.inflation-adjustments",
     "publisher": "IRS",
     "title": "Tax inflation adjustments for tax year 2026",
-    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
    },
    "rationale": null,
    "notes": "Set by the 2025 budget law (OBBBA) in fixed dollars for tax years 2025 to 2028. Not indexed to inflation.",
@@ -8336,7 +8368,7 @@
     "id": "irs.inflation-adjustments",
     "publisher": "IRS",
     "title": "Tax inflation adjustments for tax year 2026",
-    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
    },
    "rationale": null,
    "notes": "Set by the 2025 budget law (OBBBA) in fixed dollars for tax years 2025 to 2028. Not indexed to inflation.",
@@ -8363,7 +8395,7 @@
     "id": "irs.inflation-adjustments",
     "publisher": "IRS",
     "title": "Tax inflation adjustments for tax year 2026",
-    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
    },
    "rationale": null,
    "notes": "Set by the 2025 budget law (OBBBA) in fixed dollars for tax years 2025 to 2028. Not indexed to inflation.",
@@ -8390,7 +8422,7 @@
     "id": "irs.inflation-adjustments",
     "publisher": "IRS",
     "title": "Tax inflation adjustments for tax year 2026",
-    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
    },
    "rationale": null,
    "notes": "Set by the 2025 budget law (OBBBA) in fixed dollars for tax years 2025 to 2028. Not indexed to inflation.",
@@ -8417,7 +8449,7 @@
     "id": "irs.inflation-adjustments",
     "publisher": "IRS",
     "title": "Tax inflation adjustments for tax year 2026",
-    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
    },
    "rationale": null,
    "notes": "Set by the 2025 budget law (OBBBA) in fixed dollars for tax years 2025 to 2028. Not indexed to inflation.",
@@ -8491,17 +8523,17 @@
    "confidence": "law",
    "indexation": "cpi",
    "cadence": "yearly",
-   "nextExpected": "2026-11-15",
-   "reviewBy": "2026-12-31",
+   "nextExpected": "2027-11-15",
+   "reviewBy": "2027-12-31",
    "lastVerified": "2026-12-25",
    "source": {
     "id": "irs.inflation-adjustments",
     "publisher": "IRS",
-    "title": "Tax inflation adjustments for tax year 2026",
-    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    "title": "Rev. Proc. 2026-35 (IR-2026-133, November 5, 2026)",
+    "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "2027: section 3.15 of Rev. Proc. 2026-35 ($33,200); IR-2026-133 and PolicyEngine US 2.276.19 agree. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": {
     "min": 20000,
     "max": 60000,
@@ -8512,6 +8544,10 @@
     [
      "2026-01-01",
      32200
+    ],
+    [
+     "2027-01-01",
+     33200
     ]
    ]
   },
@@ -8522,17 +8558,17 @@
    "confidence": "law",
    "indexation": "cpi",
    "cadence": "yearly",
-   "nextExpected": "2026-11-15",
-   "reviewBy": "2026-12-31",
+   "nextExpected": "2027-11-15",
+   "reviewBy": "2027-12-31",
    "lastVerified": "2026-12-25",
    "source": {
     "id": "irs.inflation-adjustments",
     "publisher": "IRS",
-    "title": "Tax inflation adjustments for tax year 2026",
-    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    "title": "Rev. Proc. 2026-35 (IR-2026-133, November 5, 2026)",
+    "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "2027: section 3.15 of Rev. Proc. 2026-35: additional standard deduction for the aged or blind, $1,700. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": {
     "min": 1000,
     "max": 4000,
@@ -8543,6 +8579,10 @@
     [
      "2026-01-01",
      1650
+    ],
+    [
+     "2027-01-01",
+     1700
     ]
    ]
   },
@@ -8553,17 +8593,17 @@
    "confidence": "law",
    "indexation": "cpi",
    "cadence": "yearly",
-   "nextExpected": "2026-11-15",
-   "reviewBy": "2026-12-31",
+   "nextExpected": "2027-11-15",
+   "reviewBy": "2027-12-31",
    "lastVerified": "2026-12-25",
    "source": {
     "id": "irs.inflation-adjustments",
     "publisher": "IRS",
-    "title": "Tax inflation adjustments for tax year 2026",
-    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    "title": "Rev. Proc. 2026-35 (IR-2026-133, November 5, 2026)",
+    "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "2027: section 3.15 of Rev. Proc. 2026-35: the additional amount for the aged or blind \"is increased to $2,100 if the individual is also unmarried and not a surviving spouse\". Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": {
     "min": 1000,
     "max": 4000,
@@ -8574,6 +8614,10 @@
     [
      "2026-01-01",
      2050
+    ],
+    [
+     "2027-01-01",
+     2100
     ]
    ]
   },
@@ -8584,17 +8628,17 @@
    "confidence": "law",
    "indexation": "cpi",
    "cadence": "yearly",
-   "nextExpected": "2026-11-15",
-   "reviewBy": "2026-12-31",
+   "nextExpected": "2027-11-15",
+   "reviewBy": "2027-12-31",
    "lastVerified": "2026-12-25",
    "source": {
     "id": "irs.inflation-adjustments",
     "publisher": "IRS",
-    "title": "Tax inflation adjustments for tax year 2026",
-    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    "title": "Rev. Proc. 2026-35 (IR-2026-133, November 5, 2026)",
+    "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "2027: section 3.15 of Rev. Proc. 2026-35 ($16,600); IR-2026-133 and PolicyEngine US 2.276.19 agree. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": {
     "min": 10000,
     "max": 30000,
@@ -8605,6 +8649,10 @@
     [
      "2026-01-01",
      16100
+    ],
+    [
+     "2027-01-01",
+     16600
     ]
    ]
   },
@@ -8788,6 +8836,40 @@
     ]
    ]
   },
+  "us.health.medicare.part_b_premium": {
+   "label": "Medicare Part B standard premium, per person per month",
+   "unit": "USD per month",
+   "tier": "B",
+   "confidence": "official",
+   "indexation": "n/a",
+   "cadence": "yearly",
+   "nextExpected": "2027-11-20",
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
+   "source": {
+    "id": "cms.part-b-premium",
+    "publisher": "Centers for Medicare & Medicaid Services",
+    "title": "2027 Medicare Parts A & B Premiums and Deductibles (CMS fact sheet, November 17, 2026)",
+    "url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles"
+   },
+   "rationale": null,
+   "notes": "Quoted in the note under the place list. The engine does not calculate with it; health costs after 65 come from each place's cost profile. Read on 2026-12-25 through a web fetch tool from a stored copy of the CMS fact sheet, which gives $209.40 for 2027 and $202.90 for 2026. The Federal Register notice (document 2026-23601) states the same 2027 rate. People with higher incomes pay more; that surcharge is not in the registry.",
+   "bounds": {
+    "min": 100,
+    "max": 500
+   },
+   "file": "params/us/health-facts.yaml",
+   "values": [
+    [
+     "2026-01-01",
+     202.9
+    ],
+    [
+     "2027-01-01",
+     209.4
+    ]
+   ]
+  },
   "us.ret.high_earner_roth_catchup_wage_floor": {
    "label": "Prior-year wages above which 401(k) catch-ups must be Roth",
    "unit": "USD",
@@ -8795,23 +8877,27 @@
    "confidence": "law",
    "indexation": "cpi",
    "cadence": "yearly",
-   "nextExpected": "2026-11-15",
-   "reviewBy": "2026-12-31",
-   "lastVerified": null,
+   "nextExpected": "2027-11-15",
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
    "source": {
-    "id": "fidelity.catch-up",
-    "publisher": "Fidelity",
-    "title": "Catch-up contributions for high earners",
-    "url": "https://www.fidelity.com/learning-center/personal-finance/401k-catch-up-contributions-high-earners"
+    "id": "irs.retirement-plan-limits",
+    "publisher": "IRS",
+    "title": "Notice 2026-66 (IR-2026-136, November 12, 2026)",
+    "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "2027: Notice 2026-66: the section 414(v)(7)(A) threshold is \"increased from $150,000 to $155,000\"; it is measured on the prior year's wages. This also confirms the $150,000 figure on file for 2026 and replaces the earlier Fidelity citation. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": null,
    "file": "params/us/retirement-accounts.yaml",
    "values": [
     [
      "2026-01-01",
      150000
+    ],
+    [
+     "2027-01-01",
+     155000
     ]
    ]
   },
@@ -8822,17 +8908,17 @@
    "confidence": "law",
    "indexation": "cpi",
    "cadence": "yearly",
-   "nextExpected": "2026-11-15",
-   "reviewBy": "2026-12-31",
+   "nextExpected": "2027-11-15",
+   "reviewBy": "2027-12-31",
    "lastVerified": "2026-12-25",
    "source": {
     "id": "irs.retirement-plan-limits",
     "publisher": "IRS",
-    "title": "401(k) limit increases to $24,500 for 2026",
-    "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"
+    "title": "Notice 2026-66 (IR-2026-136, November 12, 2026)",
+    "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "2027: Notice 2026-66: elective deferrals \"increased from $24,500 to $25,500\"; catch-up at 50 \"from $8,000 to $8,500\"; ages 60 to 63 \"from $11,250 to $11,750\". The news release IR-2026-136 gives the same three figures. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": null,
    "file": "params/us/retirement-accounts.yaml",
    "values": [
@@ -8842,6 +8928,14 @@
       "base": 24500,
       "catchUp50": 8000,
       "superCatchUp60to63": 11250
+     }
+    ],
+    [
+     "2027-01-01",
+     {
+      "base": 25500,
+      "catchUp50": 8500,
+      "superCatchUp60to63": 11750
      }
     ]
    ]
@@ -8853,17 +8947,17 @@
    "confidence": "law",
    "indexation": "cpi",
    "cadence": "yearly",
-   "nextExpected": "2026-11-15",
-   "reviewBy": "2026-12-31",
+   "nextExpected": "2027-05-31",
+   "reviewBy": "2027-12-31",
    "lastVerified": null,
    "source": {
     "id": "irs.retirement-plan-limits",
     "publisher": "IRS",
-    "title": "401(k) limit increases to $24,500 for 2026",
-    "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"
+    "title": "Rev. Proc. 2026-24 (Internal Revenue Bulletin 2026-25, June 15, 2026)",
+    "url": "https://www.irs.gov/irb/2026-25_irb"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "2027: Rev. Proc. 2026-24: family coverage $9,000. The $1,000 catch-up at 55 is set in the statute and is not on that page; it was not re-read. The 2026 figure on file ($8,750) has still not been compared with its source. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": null,
    "file": "params/us/retirement-accounts.yaml",
    "values": [
@@ -8871,6 +8965,13 @@
      "2026-01-01",
      {
       "base": 8750,
+      "catchUp55": 1000
+     }
+    ],
+    [
+     "2027-01-01",
+     {
+      "base": 9000,
       "catchUp55": 1000
      }
     ]
@@ -8883,17 +8984,17 @@
    "confidence": "law",
    "indexation": "cpi",
    "cadence": "yearly",
-   "nextExpected": "2026-11-15",
-   "reviewBy": "2026-12-31",
+   "nextExpected": "2027-05-31",
+   "reviewBy": "2027-12-31",
    "lastVerified": null,
    "source": {
     "id": "irs.retirement-plan-limits",
     "publisher": "IRS",
-    "title": "401(k) limit increases to $24,500 for 2026",
-    "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"
+    "title": "Rev. Proc. 2026-24 (Internal Revenue Bulletin 2026-25, June 15, 2026)",
+    "url": "https://www.irs.gov/irb/2026-25_irb"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "2027: Rev. Proc. 2026-24: self-only coverage $4,500. The $1,000 catch-up at 55 is set in the statute and is not on that page; it was not re-read. The 2026 figure on file ($4,400) has still not been compared with its source. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": null,
    "file": "params/us/retirement-accounts.yaml",
    "values": [
@@ -8901,6 +9002,13 @@
      "2026-01-01",
      {
       "base": 4400,
+      "catchUp55": 1000
+     }
+    ],
+    [
+     "2027-01-01",
+     {
+      "base": 4500,
       "catchUp55": 1000
      }
     ]
@@ -8913,22 +9021,30 @@
    "confidence": "law",
    "indexation": "cpi",
    "cadence": "yearly",
-   "nextExpected": "2026-11-15",
-   "reviewBy": "2026-12-31",
+   "nextExpected": "2027-11-15",
+   "reviewBy": "2027-12-31",
    "lastVerified": "2026-12-25",
    "source": {
     "id": "irs.retirement-plan-limits",
     "publisher": "IRS",
-    "title": "401(k) limit increases to $24,500 for 2026",
-    "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"
+    "title": "Notice 2026-66 (IR-2026-136, November 12, 2026)",
+    "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "2027: Notice 2026-66: the IRA amount \"remains $7,500\" and the catch-up \"remains $1,100\". Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": null,
    "file": "params/us/retirement-accounts.yaml",
    "values": [
     [
      "2026-01-01",
+     {
+      "base": 7500,
+      "catchUp50": 1100,
+      "superCatchUp60to63": 0
+     }
+    ],
+    [
+     "2027-01-01",
      {
       "base": 7500,
       "catchUp50": 1100,
@@ -9061,17 +9177,17 @@
    "confidence": "law",
    "indexation": "cpi",
    "cadence": "yearly",
-   "nextExpected": "2026-11-15",
-   "reviewBy": "2026-12-31",
+   "nextExpected": "2027-11-15",
+   "reviewBy": "2027-12-31",
    "lastVerified": "2026-12-25",
    "source": {
     "id": "irs.retirement-plan-limits",
     "publisher": "IRS",
-    "title": "401(k) limit increases to $24,500 for 2026",
-    "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"
+    "title": "Notice 2026-66 (IR-2026-136, November 12, 2026)",
+    "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "2027: Notice 2026-66: \"between $158,000 and $173,000\" for single and head of household; \"between $250,000 and $260,000\" for married filing jointly. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": null,
    "file": "params/us/retirement-accounts.yaml",
    "values": [
@@ -9080,6 +9196,13 @@
      {
       "single": [153000, 168000],
       "married": [242000, 252000]
+     }
+    ],
+    [
+     "2027-01-01",
+     {
+      "single": [158000, 173000],
+      "married": [250000, 260000]
      }
     ]
    ]
@@ -9118,8 +9241,8 @@
    "confidence": "law",
    "indexation": "wage",
    "cadence": "yearly",
-   "nextExpected": "2026-10-15",
-   "reviewBy": "2026-12-31",
+   "nextExpected": "2027-10-15",
+   "reviewBy": "2027-12-31",
    "lastVerified": "2026-12-25",
    "source": {
     "id": "ssa.bend-points",
@@ -9128,13 +9251,17 @@
     "url": "https://www.ssa.gov/oact/cola/bendpoints.html"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "2027: SSA's primary insurance amount page: \"For 2027 these portions are the first $1,340, the amount between $1,340 and $8,077, and the amount over $8,077.\" SSA's bend-point table shows the same row. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": null,
    "file": "params/us/social-security.yaml",
    "values": [
     [
      "2026-01-01",
      [1286, 7749]
+    ],
+    [
+     "2027-01-01",
+     [1340, 8077]
     ]
    ]
   },
@@ -9300,9 +9427,9 @@
    "confidence": "law",
    "indexation": "wage",
    "cadence": "yearly",
-   "nextExpected": "2026-10-15",
-   "reviewBy": "2026-12-31",
-   "lastVerified": null,
+   "nextExpected": "2027-10-15",
+   "reviewBy": "2027-12-31",
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "ssa.wage-base",
     "publisher": "SSA",
@@ -9310,7 +9437,7 @@
     "url": "https://www.ssa.gov/oact/cola/cbb.html"
    },
    "rationale": null,
-   "notes": null,
+   "notes": "2027: SSA's contribution and benefit base page: \"For earnings in 2027, this base is $192,300.\" The same table lists 184,500 for 2026, which confirms the 2026 figure on file. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
    "bounds": {
     "min": 100000,
     "max": 400000,
@@ -9321,6 +9448,10 @@
     [
      "2026-01-01",
      184500
+    ],
+    [
+     "2027-01-01",
+     192300
     ]
    ]
   },

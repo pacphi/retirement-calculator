@@ -279,19 +279,21 @@ releases found.
 | November  | IRS tax adjustments and plan limits (13 Nov 2025); Medicare Part B premium (17 Nov 2026)              | `us.fed.*`, `us.ret.limits.*`; then roll the base year | By hand                   |
 | December  | BEA regional price parities (10 Dec 2026; next 15 Dec 2027); Eurostat                                 | `econ.eu.price_level.*`                                | Job for Eurostat          |
 
-As of 25 December 2026 the registry still holds 2026 values. The 2027 figures
-have been published; some were seen in this session but not entered, because the
-base year has not been rolled and the primary pages for some could not be
-opened:
+As of 25 December 2026 the registry holds the 2027 figures as dated lines next
+to the 2026 ones (data version 2026.5): federal brackets, standard deduction and
+age add-ons, capital-gains thresholds, 401(k), IRA and HSA limits, the Roth IRA
+income range, the Roth catch-up wage threshold, the Social Security bend points
+and wage base, and the Medicare Part B premium. Each was read on its publisher's
+page; the parameter's `notes` says which page and how.
 
-- Social Security wage base for 2027: $192,300 (read on SSA's contribution and
-  benefit base page).
-- Benefit formula bend points for 2027: $1,340 and $8,077 (from search results
-  quoting the Federal Register notice; the SSA page itself was not opened).
-- Medicare Part B standard premium for 2027: $209.40 (from news reports of the
-  CMS fact sheet; the fact sheet itself could not be opened).
+The base year is still 2026, so the app does not use them yet. Still open before
+the base year can move:
 
-Treat these as leads to confirm, not as verified values.
+- State income tax tables are computed for 2026. Re-run
+  `tools/oracles/policyengine_state.py` for 2027 once the model covers it.
+- Washington DRS early-retirement factors for 2027 have not been read.
+- The 2026 HSA limits on file were never compared with their source.
+- Referee test vectors (`test/oracles/`) are for tax year 2026.
 
 ## Rolling to a new year
 

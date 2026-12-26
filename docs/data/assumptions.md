@@ -4,9 +4,9 @@
 
 These numbers are not facts. An **assumption** is a choice this project made. An **estimate** is derived or approximated. A **placeholder** stands in where no source was found. Each one says why it has the value it has. The app labels them so a user can tell a rule from a judgment call.
 
-Data version **2026.4**, base year **2026**, released 2026-12-25.
+Data version **2026.5**, base year **2026**, released 2026-12-25.
 
-24 assumptions, 109 estimates, 0 placeholders, out of 275 parameters.
+24 assumptions, 109 estimates, 0 placeholders, out of 276 parameters.
 
 ## Assumptions: choices this project made
 

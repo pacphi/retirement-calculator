@@ -271,7 +271,8 @@ export function deltaMarkdown(delta, { impact = null, heading = "#" } = {}) {
     for (const s of d.sourcesAdded) lines.push(`- Added \`${s.id}\`: ${cell(s.name)} (${s.status}${s.key ? `; needs the key ${s.key}` : ""}${s.job ? `; job ${s.job_status}` : "; no fetch job"})`);
     for (const s of d.sourcesRemoved) lines.push(`- Removed \`${s.id}\`: ${cell(s.name)}`);
     if (d.sourcesChanged.length) {
-      lines.push("", "| Source | What changed | Was | Now |", "| --- | --- | --- | --- |");
+      if (d.sourcesAdded.length || d.sourcesRemoved.length) lines.push("");
+      lines.push("| Source | What changed | Was | Now |", "| --- | --- | --- | --- |");
       for (const s of d.sourcesChanged) for (const f of s.fields) lines.push(`| \`${s.id}\` | ${f.field} | ${show(f.was)} | ${show(f.now)} |`);
     }
     lines.push("");

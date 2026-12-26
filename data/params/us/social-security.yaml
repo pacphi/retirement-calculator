@@ -7,8 +7,8 @@ us.ss.pia.bend_points:
   tier: B
   confidence: law
   cadence: yearly
-  next_expected: 2026-10-15
-  review_by: 2026-12-31
+  next_expected: 2027-10-15
+  review_by: 2027-12-31
   indexation: wage
   last_verified: 2026-12-25
   source:
@@ -16,6 +16,10 @@ us.ss.pia.bend_points:
     title: Benefit formula bend points
   values:
     2026-01-01: [1286, 7749]
+    2027-01-01: [1340, 8077]
+  notes: "2027: SSA's primary insurance amount page: \"For 2027 these portions are the first $1,340, the amount between $1,340 and
+    $8,077, and the amount over $8,077.\" SSA's bend-point table shows the same row. Read on 2026-12-25 through a web fetch tool (a
+    summary with quotes from a stored copy, not the raw file)."
 
 us.ss.pia.factors:
   label: Benefit formula percentages for each earnings band
@@ -39,10 +43,10 @@ us.ss.wage_base:
   tier: B
   confidence: law
   cadence: yearly
-  next_expected: 2026-10-15
-  review_by: 2026-12-31
+  next_expected: 2027-10-15
+  review_by: 2027-12-31
   indexation: wage
-  last_verified: null
+  last_verified: 2026-12-25
   bounds:
     min: 100000
     max: 400000
@@ -52,6 +56,10 @@ us.ss.wage_base:
     title: Contribution and benefit base
   values:
     2026-01-01: 184500
+    2027-01-01: 192300
+  notes: "2027: SSA's contribution and benefit base page: \"For earnings in 2027, this base is $192,300.\" The same table lists 184,500
+    for 2026, which confirms the 2026 figure on file. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a
+    stored copy, not the raw file)."
 
 us.ss.full_retirement_age:
   label: Full retirement age for people born in 1960 or later

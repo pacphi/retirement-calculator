@@ -4,7 +4,7 @@
 
 This is the record of every outside page, file and service the project reads. It says how each one is reached, what terms apply, whether a job fetches it, and how far that job has been proven. A source marked **documented** has its link on file but was not re-read on a recorded date.
 
-Data version **2026.4**, base year **2026**, released 2026-12-25.
+Data version **2026.5**, base year **2026**, released 2026-12-25.
 
 98 sources, 15 of them APIs.
 
@@ -28,7 +28,7 @@ Data version **2026.4**, base year **2026**, released 2026-12-25.
 | [Performance of the 60/40 portfolio](https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio)<br>`cfa.60-40` | CFA Institute | web-page | D | ad-hoc | none (read by a person) | documented | — |
 | [Marketplace API (HealthCare.gov plans and premium estimates)](https://developer.cms.gov/marketplace-api/)<br>`cms.marketplace-api` | Centers for Medicare & Medicaid Services | api | A | yearly | none (read by a person) | verified | 2026-12-25 |
 | [National Health Expenditure projections](https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/projected)<br>`cms.nhe-projections` | Centers for Medicare & Medicaid Services, Office of the Actuary | file | B | yearly | none (read by a person) | verified | 2026-12-25 |
-| [Medicare Parts A and B premiums and deductibles (yearly fact sheet)](https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles)<br>`cms.part-b-premium` | Centers for Medicare & Medicaid Services | web-page | B | yearly | none (read by a person) | documented | — |
+| [Medicare Parts A and B premiums and deductibles (yearly fact sheet)](https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles)<br>`cms.part-b-premium` | Centers for Medicare & Medicaid Services | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Income Tax Topics: Social Security, Pensions and Annuities](https://tax.colorado.gov/sites/tax/files/documents/ITT_Social_Security_Pensions_and_Annuities_Jan_2025.pdf)<br>`co-dor.social-security-pensions` | Colorado Department of Revenue | file | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Overseas cost-of-living allowance index by location](https://www.travel.dod.mil/Allowances/Overseas-Cost-of-Living-Allowance/Overseas-COLA-Tables/)<br>`dod.overseas-cola` | U.S. Department of Defense, Defense Travel Management Office | web-page | C | monthly | none (read by a person) | verified | 2026-12-25 |
 | [Military retired pay and COLA](https://militarypay.defense.gov/pay/retirement)<br>`dod.retired-pay-cola` | US Department of Defense | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
@@ -45,8 +45,8 @@ Data version **2026.4**, base year **2026**, released 2026-12-25.
 | [Poverty Guidelines API](https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api)<br>`hhs.poverty-guidelines-api` | U.S. Department of Health and Human Services (ASPE) | api | A | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Fair Market Rents](https://www.huduser.gov/portal/datasets/fmr.html)<br>`hud.fair-market-rents` | U.S. Department of Housing and Urban Development (HUD User) | api | A | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Trends in the Expenses and Fees of Funds (ICI Research Perspective)](https://www.ici.org/system/files/2026-03/per32-01.pdf)<br>`ici.expense-trends` | Investment Company Institute | file | C | yearly | none (read by a person) | verified | 2026-12-25 |
-| [Tax inflation adjustments (yearly news release and revenue procedure)](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill)<br>`irs.inflation-adjustments` | IRS | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
-| [Retirement plan contribution limits (yearly news release)](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500)<br>`irs.retirement-plan-limits` | IRS | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
+| [Tax inflation adjustments (yearly news release and revenue procedure)](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts)<br>`irs.inflation-adjustments` | IRS | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
+| [Retirement plan contribution limits (yearly news release)](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500)<br>`irs.retirement-plan-limits` | IRS | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Required minimum distribution FAQs and Publication 590-B](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs)<br>`irs.rmd` | IRS | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Regional Difference Index of Consumer Prices (all Japan = 100)](https://www.stat.go.jp/english/data/kouri/kouzou/pdf/note_e_2025.pdf)<br>`japan.regional-difference-index` | Statistics Bureau of Japan | web-page | B | yearly | none (read by a person) | documented | — |
 | [What We Know So Far About 2026 ACA Marketplace Enrollment, Premiums, and Deductibles](https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/)<br>`kff.aca-2026` | KFF | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
@@ -83,7 +83,7 @@ Data version **2026.4**, base year **2026**, released 2026-12-25.
 | [Primary insurance amount formula](https://www.ssa.gov/oact/progdata/retirebenefit2.html)<br>`ssa.pia-formula` | SSA | web-page | B | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Retirement Benefits booklet](https://www.ssa.gov/pubs/EN-05-10035.pdf)<br>`ssa.retirement-age` | SSA | web-page | B | on-law-change | none (read by a person) | documented | — |
 | [Social Security Trustees report (summary of the annual reports)](https://www.ssa.gov/oact/TRSUM/)<br>`ssa.trustees-report` | SSA | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
-| [Contribution and benefit base](https://www.ssa.gov/oact/cola/cbb.html)<br>`ssa.wage-base` | SSA | web-page | B | yearly | none (read by a person) | documented | — |
+| [Contribution and benefit base](https://www.ssa.gov/oact/cola/cbb.html)<br>`ssa.wage-base` | SSA | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Foreign per diem rates by location (DSSR 925)](https://allowances.state.gov/web920/per_diem.asp)<br>`state.foreign-per-diem` | U.S. Department of State, Office of Allowances | file | C | monthly | none (read by a person) | verified | 2026-12-25 |
 | [Post (cost-of-living) allowance and living quarters allowance by post](https://allowances.state.gov/web920/cola.asp)<br>`state.post-allowance` | U.S. Department of State, Office of Allowances | web-page | B | monthly | none (read by a person) | verified | 2026-12-25 |
 | [Why there is no repeating COLA (newsroom update, 2024)](https://strsoh.org/newsroom/2024/strs-ohio-update-from-acting-executive-director-lynn-hoover-4.html)<br>`strs-ohio.cola` | STRS Ohio | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
@@ -640,17 +640,17 @@ Return a table: parameter id | value | effective date | quoted text | address.
 
 - Id: `cms.part-b-premium` (file `data/sources/cms.part-b-premium.yaml`)
 - Publisher: Centers for Medicare & Medicaid Services
-- Address: <https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles>
-- Published: November, for the next year. The 2026 amounts were released November 14, 2025.
-- Status: **documented**. Not opened in this session. Search results on 2026-12-25 from several news sites say CMS announced the 2027 amounts on November 17, 2026: a standard Part B premium of $209.40 a month and a deductible of $292. The 2027 fact sheet itself could not be opened, so nothing was entered. A reviewer should open it and confirm.
-- Feeds no parameter yet (reference or cross-check only).
+- Address: <https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles>
+- Published: November, for the next year. The 2027 amounts were released November 17, 2026.
+- Status: **verified**, checked 2026-12-25. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy of the 2027 fact sheet, dated November 17, 2026): standard Part B premium $209.40 a month for 2027, $202.90 for 2026; Part B deductible $292 for 2027, $283 for 2026. The Federal Register notice (document 2026-23601) states the same premium and deductible. The income-related surcharges were not read.
+- Feeds 1 parameter: `us.health.medicare.part_b_premium`
 
 Review prompt:
 
 ```text
 You are checking one source for the Nest & Next retirement calculator.
 Source: Medicare Parts A and B premiums and deductibles (yearly fact sheet) (Centers for Medicare & Medicaid Services)
-Open: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
+Open: https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles
 Find: the standard monthly Part B premium and the yearly Part B deductible for the newest year, and the release date
 Rules:
 1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
@@ -931,7 +931,7 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 - Address: <https://www.fidelity.com/learning-center/personal-finance/401k-catch-up-contributions-high-earners>
 - Published: Follows the IRS limits release
 - Status: **documented**. Secondary source carried over from the earlier source list. Replace with the IRS notice when next reviewed.
-- Feeds 1 parameter: `us.ret.high_earner_roth_catchup_wage_floor`
+- Feeds no parameter yet (reference or cross-check only).
 
 Review prompt:
 
@@ -1082,9 +1082,9 @@ Return a table: parameter id | value | effective date | quoted text | address.
 
 - Id: `irs.inflation-adjustments` (file `data/sources/irs.inflation-adjustments.yaml`)
 - Publisher: IRS
-- Address: <https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill>
+- Address: <https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts>
 - Published: October or November, for the next tax year
-- Status: **verified**, checked 2026-12-25. Read the release and compared every 2026 bracket threshold, the standard deduction and the senior deduction rules with the registry.
+- Status: **verified**, checked 2026-12-25. Read the release and compared every 2026 bracket threshold, the standard deduction and the senior deduction rules with the registry. 2027 release (IR-2026-133, November 5, 2026; Rev. Proc. 2026-35, https://www.irs.gov/pub/irs-drop/rp-26-35.pdf): read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw page). The news release and the revenue procedure give the same bracket thresholds and standard deduction; the revenue procedure's running tax amounts are consistent with its thresholds. The earlier release for tax year 2026 is https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill.
 - Feeds 14 parameters: `us.fed.capital_gains.rates`, `us.fed.capital_gains.thresholds.married`, `us.fed.capital_gains.thresholds.single`, `us.fed.income_tax.brackets.married`, `us.fed.income_tax.brackets.single`, `us.fed.senior_bonus.amount`, `us.fed.senior_bonus.last_year`, `us.fed.senior_bonus.phaseout_rate`, `us.fed.senior_bonus.phaseout_start.married`, `us.fed.senior_bonus.phaseout_start.single`, `us.fed.std_deduction.married`, `us.fed.std_deduction.senior_addon.married_per_person`, `us.fed.std_deduction.senior_addon.single`, `us.fed.std_deduction.single`
 
 Review prompt:
@@ -1106,10 +1106,10 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 
 - Id: `irs.retirement-plan-limits` (file `data/sources/irs.retirement-plan-limits.yaml`)
 - Publisher: IRS
-- Address: <https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500>
+- Address: <https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500>
 - Published: November, for the next year
-- Status: **verified**, checked 2026-12-25. Read the release and compared the 401(k), IRA and Roth IRA phase-out figures with the registry. HSA limits are published separately and were not checked.
-- Feeds 5 parameters: `us.ret.limits.401k`, `us.ret.limits.hsa_family`, `us.ret.limits.hsa_self`, `us.ret.limits.ira`, `us.ret.roth_ira_phaseout`
+- Status: **verified**, checked 2026-12-25. Read the release and compared the 401(k), IRA and Roth IRA phase-out figures with the registry. HSA limits are published separately and were not checked. 2027 release (IR-2026-136, November 12, 2026; Notice 2026-66, https://www.irs.gov/pub/irs-drop/n-26-66.pdf): read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw page). The release and the notice agree on the 401(k), catch-up, IRA and Roth phase-out figures; the notice also gives the Roth catch-up wage threshold. HSA limits come from a separate document (Rev. Proc. 2026-24); only its 2027 figures were read.
+- Feeds 6 parameters: `us.ret.high_earner_roth_catchup_wage_floor`, `us.ret.limits.401k`, `us.ret.limits.hsa_family`, `us.ret.limits.hsa_self`, `us.ret.limits.ira`, `us.ret.roth_ira_phaseout`
 
 Review prompt:
 
@@ -1864,7 +1864,7 @@ Return a table: parameter id | value | effective date | quoted text | address.
 - Publisher: SSA
 - Address: <https://www.ssa.gov/oact/cola/bendpoints.html>
 - Published: October, for the next year
-- Status: **verified**, checked 2026-12-25. Read the table and compared the 2026 bend points with the registry.
+- Status: **verified**, checked 2026-12-25. Read the table and compared the 2026 bend points with the registry. 2027: read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw page) on SSA's primary insurance amount page (https://www.ssa.gov/oact/cola/piaformula.html): $1,340 and $8,077; the bend-point table's 2027 row, seen in search results, shows the same.
 - Feeds 1 parameter: `us.ss.pia.bend_points`
 
 Review prompt:
@@ -2035,7 +2035,7 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 - Publisher: SSA
 - Address: <https://www.ssa.gov/oact/cola/cbb.html>
 - Published: October, for the next year
-- Status: **documented**. Link carried over from the earlier source list. Not re-read in the December 2026 audit.
+- Status: **verified**, checked 2026-12-25. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw page): "For earnings in 2027, this base is $192,300"; the table lists 176,100 for 2025, 184,500 for 2026 and 192,300 for 2027.
 - Feeds 1 parameter: `us.ss.wage_base`
 
 Review prompt:

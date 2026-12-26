@@ -4,7 +4,7 @@ import { lineItems, monthlyTotal } from "../../calculatorCore.js";
 import { usd0, usdK } from "../format.js";
 import { INTL_TAX, US_STATE_TAX } from "../../retirementData.js";
 import { residenceTaxForYear } from "../../finance/residenceTax.js";
-import { hasParam, param } from "../../data/registry.js";
+import { BASE_YEAR, hasParam, param } from "../../data/registry.js";
 import { TrustBadge, WhereFrom, placeProfileId, placeResidenceTaxId } from "../provenance/index.jsx";
 
 // Income, as a multiple of the poverty line, above which marketplace plans get no premium
@@ -12,6 +12,12 @@ import { TrustBadge, WhereFrom, placeProfileId, placeResidenceTaxId } from "../p
 const ACA_LIMIT_ID = "us.health.aca.credit_income_limit_fpl";
 const acaCliffSentence = () => (hasParam(ACA_LIMIT_ID)
   ? ` Help with premiums before 65 stops once income passes ${param(ACA_LIMIT_ID)} times the poverty line. One dollar over that line can cost the whole credit.`
+  : "");
+
+// Medicare's standard Part B premium for the data's base year, read from the registry.
+const PART_B_ID = "us.health.medicare.part_b_premium";
+const partBPhrase = () => (hasParam(PART_B_ID)
+  ? ` (${BASE_YEAR} Medicare: Part B $${param(PART_B_ID).toFixed(2)}/mo)`
   : "");
 
 const phaseNote = (l, f) => {
@@ -240,7 +246,7 @@ export function Places({
           );
         })}
       </div>
-      <p style={{ fontSize:10.5, color:C.mut, lineHeight:1.5, marginTop:12 }}>Cost figures aggregated from Numbeo, Wise, Expatistan, ERI, Eurostat, BLS CES, plus CMS (2026 Medicare: Part B $202.90/mo) and KFF (ACA). Rent = 2–3BR, quiet outside-centre area.</p>
+      <p style={{ fontSize:10.5, color:C.mut, lineHeight:1.5, marginTop:12 }}>Cost figures aggregated from Numbeo, Wise, Expatistan, ERI, Eurostat, BLS CES, plus CMS{partBPhrase()} and KFF (ACA). Rent = 2–3BR, quiet outside-centre area.</p>
     </div>
   );
 }
