@@ -5,10 +5,17 @@
     "list-states",
     "list-metro-areas",
     "state-data-california",
+    "state-data-hawaii",
+    "state-data-new-york",
+    "state-data-texas",
+    "state-data-florida",
+    "state-data-west-virginia",
+    "state-data-oklahoma",
+    "state-data-mississippi",
     "one-metro-area"
   ],
   "retrieved": "2026-12-26",
-  "run": "https://github.com/pacphi/retirement-calculator/actions/runs/51983557244",
+  "run": "https://github.com/pacphi/retirement-calculator/actions/runs/51987681898",
   "recorded_by": "pnpm data:record (tools/refresh/record.mjs): the requests documented under `probes` in the source file, replies saved as received",
   "note": "Any copy of the key was replaced with REDACTED before saving. No job exists yet, so no figure was read from these replies.",
   "job_result": null,
@@ -45,8 +52,78 @@
       "sha256": "44d612eaf7111f43cc76dcbe916e99b4443d76e9c4488997916867f65642b83a"
     },
     {
-      "probe": "one-metro-area",
+      "probe": "state-data-hawaii",
       "file": "hud.fair-market-rents.4.json",
+      "method": "GET",
+      "url": "https://www.huduser.gov/hudapi/public/fmr/statedata/HI",
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 2301,
+      "sha256": "c8043cc7b3c47dca73198995cbbb0359afed4548c26856a39bf690fa4afb8a3d"
+    },
+    {
+      "probe": "state-data-new-york",
+      "file": "hud.fair-market-rents.5.json",
+      "method": "GET",
+      "url": "https://www.huduser.gov/hudapi/public/fmr/statedata/NY",
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 21669,
+      "sha256": "3bf0516942e3d2b74b015e31a5e7d066fffc8ff8216757c545a4463050b71734"
+    },
+    {
+      "probe": "state-data-texas",
+      "file": "hud.fair-market-rents.6.json",
+      "method": "GET",
+      "url": "https://www.huduser.gov/hudapi/public/fmr/statedata/TX",
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 85347,
+      "sha256": "417ce2749cc83f0f3300aa99a492cd746d8556d293ddca20a9ef9233ad5f4f1f"
+    },
+    {
+      "probe": "state-data-florida",
+      "file": "hud.fair-market-rents.7.json",
+      "method": "GET",
+      "url": "https://www.huduser.gov/hudapi/public/fmr/statedata/FL",
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 27745,
+      "sha256": "d46551d92cef2a0e78bbbc1c7fb5209d0c02e96ef23d7bc0bcde3641c2159d5e"
+    },
+    {
+      "probe": "state-data-west-virginia",
+      "file": "hud.fair-market-rents.8.json",
+      "method": "GET",
+      "url": "https://www.huduser.gov/hudapi/public/fmr/statedata/WV",
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 19940,
+      "sha256": "a9c165aab6ca4395dae5c07e42987e409df9aff950efd9a8a55529cdc62e03eb"
+    },
+    {
+      "probe": "state-data-oklahoma",
+      "file": "hud.fair-market-rents.9.json",
+      "method": "GET",
+      "url": "https://www.huduser.gov/hudapi/public/fmr/statedata/OK",
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 24830,
+      "sha256": "95580e2e241b89fef0f93e0653068fddc54fddd3b0f7f82a3d09eb318f0b40ae"
+    },
+    {
+      "probe": "state-data-mississippi",
+      "file": "hud.fair-market-rents.10.json",
+      "method": "GET",
+      "url": "https://www.huduser.gov/hudapi/public/fmr/statedata/MS",
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 27728,
+      "sha256": "938676f10e7ece07ac15fb0852144eca7ebb01e1a16945a45355479e2bf71073"
+    },
+    {
+      "probe": "one-metro-area",
+      "file": "hud.fair-market-rents.11.json",
       "method": "GET",
       "url": "https://www.huduser.gov/hudapi/public/fmr/data/METRO47900M47900",
       "status": 200,

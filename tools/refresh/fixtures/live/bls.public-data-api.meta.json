@@ -7,7 +7,7 @@
     "medical-care-trial"
   ],
   "retrieved": "2026-12-26",
-  "run": "https://github.com/pacphi/retirement-calculator/actions/runs/51983557244",
+  "run": "https://github.com/pacphi/retirement-calculator/actions/runs/51987681898",
   "recorded_by": "pnpm data:record (tools/refresh/record.mjs): the requests documented under `probes` in the source file, replies saved as received",
   "note": "Any copy of the key was replaced with REDACTED before saving. No job exists yet, so no figure was read from these replies.",
   "job_result": null,
@@ -21,7 +21,7 @@
       "status": 200,
       "content_type": "application/json",
       "characters": 3293,
-      "sha256": "a02c1cec26a61413a5eb2e4441bf2a861689032a18a2ceee4ad3691cda7c285d"
+      "sha256": "a9aa43ac501aa3826813f93b86e6a4bd53b78104680ff37bd80bc3226462b44b"
     },
     {
       "probe": "all-items-twenty-years",
@@ -31,7 +31,7 @@
       "status": 200,
       "content_type": "application/json",
       "characters": 46799,
-      "sha256": "db73cc40c9aec45886ea3e409281a2cbadae71fa2a3900ae1bb3a1b71e48c494"
+      "sha256": "3a03103e981dbde1e7de57f6e9f642134356594100ad3f224f59083a1c690ae8"
     },
     {
       "probe": "medical-care-trial",
@@ -41,7 +41,7 @@
       "status": 200,
       "content_type": "application/json",
       "characters": 46821,
-      "sha256": "6bff0bbbf37021355de7aa1efeeb8b8f2b674d40555f92331dc62c5f81a9b240"
+      "sha256": "94ab2a83b3e3ac1e5fe129edf37ecdfb6b9f580115e134f3e1523e729c0ec6cf"
     }
   ],
   "figures_read": null,
