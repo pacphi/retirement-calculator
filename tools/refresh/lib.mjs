@@ -323,6 +323,14 @@ export function runReport({ today, dryRun, jobs, version }) {
   out.push(`- Values rejected: ${rejected.length}`);
   if (version) out.push(`- New data version: ${version}`);
   out.push("");
+  // One row per source, so a run is also the record of what each job read. Without it a run
+  // that only confirms says "382 confirmed" and nothing about which job read how many.
+  out.push("| Source | Result | Figures read | Confirmed | New | Revised | Rejected |", "| --- | --- | --- | --- | --- | --- | --- |");
+  for (const j of jobs) {
+    const n = (action) => j.results.filter((r) => r.decision.action === action).length;
+    out.push(`| \`${j.sourceId}\` | ${tableCell(j.status === "ok" ? "ok" : `${j.status}: ${j.message ?? ""}`)} | ${j.results.length} | ${n("confirm")} | ${n("add")} | ${n("revise")} | ${n("reject")} |`);
+  }
+  out.push("");
   if (written.length) {
     out.push("## Changes", "", "| Parameter | Change | Was | Now | In effect from | Source | Approval |", "| --- | --- | --- | --- | --- | --- | --- |");
     for (const r of written) {

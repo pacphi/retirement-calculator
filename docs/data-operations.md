@@ -163,7 +163,10 @@ file), so the run moved only the verification dates and kept the data version.
 It did not rewrite that version's release snapshot, a test saw that the snapshot
 no longer described the data on file, and the run stopped before opening a pull
 request. A run that moves only dates now rewrites the snapshot itself, as
-`pnpm data:release` does by hand.
+`pnpm data:release` does by hand. The next run finished green with all eight
+jobs, which is the run recorded on the BLS, BEA and HUD source records. The run
+report now has one row per source (figures read, confirmed, new, revised,
+rejected); the first runs gave a total only.
 
 Still not proven on GitHub: a merge by itself (the switch has never been on),
 and a page watch that reports a change (the first run had nothing to compare
@@ -301,9 +304,9 @@ job's tests run against.
 | World Bank price levels              | `worldbank-price-levels.mjs`          | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`).                                                                                                |
 | Treasury daily real yield curve      | `treasury-real-yield.mjs`             | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`).                                                                                                |
 | FRED 10-year real yield              | none                                  | Not used: the same figure now comes from Treasury, which needs no key.                                                                                                                         |
-| BLS consumer prices                  | `bls-cpi.mjs`                         | Written against replies recorded from GitHub on 26 December 2026 (`tools/refresh/fixtures/`). Not yet run as a job; run a dry-run refresh to prove it. Needs `BLS_API_KEY`.                    |
+| BLS consumer prices                  | `bls-cpi.mjs`                         | Written against replies recorded from GitHub on 26 December 2026 (`tools/refresh/fixtures/`), and ran live from GitHub the same day (run 52004997791). Needs `BLS_API_KEY`.                    |
 | HHS poverty guidelines               | none                                  | The API refused the browser used (HTTP 403). No value entered.                                                                                                                                 |
-| BEA regional prices, HUD rents       | `bea-rpp.mjs`, `hud-fmr.mjs`          | Written against replies recorded from GitHub on 26 December 2026 (`tools/refresh/fixtures/`). Not yet run as a job; run a dry-run refresh to prove it. Need `BEA_API_KEY` and `HUD_API_TOKEN`. |
+| BEA regional prices, HUD rents       | `bea-rpp.mjs`, `hud-fmr.mjs`          | Written against replies recorded from GitHub on 26 December 2026 (`tools/refresh/fixtures/`), and ran live from GitHub the same day (run 52004997791). Need `BEA_API_KEY` and `HUD_API_TOKEN`. |
 | CMS Marketplace                      | none                                  | Needs a key that expires every 60 days. Optional; nothing depends on it.                                                                                                                       |
 | IRS, SSA and CMS yearly releases     | none                                  | Published as web pages. Read by a person using the source's prompt. SSA refuses GitHub's runners, so no SSA job could run there.                                                               |
 | Pension plans, treaties, place costs | none                                  | Curated. Read by a person using the source's prompt.                                                                                                                                           |
