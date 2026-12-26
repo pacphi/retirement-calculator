@@ -14,7 +14,7 @@ econ.us.tips_10y_real_yield:
   cadence: daily
   next_expected: null
   review_by: 2027-03-31
-  last_verified: 2026-12-25
+  last_verified: 2026-12-26
   source:
     id: treasury.real-yield-curve
     title: Daily Treasury Par Real Yield Curve Rates, 10-year
@@ -37,7 +37,7 @@ econ.fx.eur_per_usd:
   cadence: quarterly
   next_expected: null
   review_by: 2027-06-30
-  last_verified: 2026-12-25
+  last_verified: 2026-12-26
   source:
     id: treasury.fiscal-data-fx
   bounds: {min: 0.5, max: 1.5, max_change_pct: 15}
@@ -45,6 +45,7 @@ econ.fx.eur_per_usd:
     a basket was priced. The dataset page does not say which way the rate runs; the peso figure (about 18) shows it is units of
     foreign currency per dollar.
   values:
+    2025-12-31: 0.851
     2026-03-31: 0.87
     2026-06-30: 0.877
     2026-09-30: 0.881
@@ -58,12 +59,13 @@ econ.fx.mxn_per_usd:
   cadence: quarterly
   next_expected: null
   review_by: 2027-06-30
-  last_verified: 2026-12-25
+  last_verified: 2026-12-26
   source:
     id: treasury.fiscal-data-fx
   bounds: {min: 5, max: 60, max_change_pct: 25}
   notes: Reference only; not yet used by the engine. Shows how far the peso has moved since the Mexico basket was priced.
   values:
+    2025-12-31: 17.956
     2026-03-31: 18.028
     2026-06-30: 17.454
     2026-09-30: 18.134
@@ -77,7 +79,7 @@ econ.eu.price_level.bg:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-25
+  last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
   bounds: {min: 20, max: 250, max_change_pct: 15}
@@ -85,8 +87,9 @@ econ.eu.price_level.bg:
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
   values:
-    2023-01-01: 55.8
-    2024-01-01: 56.9
+    2023-01-01: 55.7
+    2024-01-01: 57.5
+    2025-01-01: 60.3
 
 econ.eu.price_level.ro:
   label: "Romania: consumer price level, EU average = 100"
@@ -97,7 +100,7 @@ econ.eu.price_level.ro:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-25
+  last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
   bounds: {min: 20, max: 250, max_change_pct: 15}
@@ -105,8 +108,9 @@ econ.eu.price_level.ro:
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
   values:
-    2023-01-01: 54.7
-    2024-01-01: 57.4
+    2023-01-01: 55.5
+    2024-01-01: 57.2
+    2025-01-01: 58.4
 
 econ.eu.price_level.el:
   label: "Greece: consumer price level, EU average = 100"
@@ -117,7 +121,7 @@ econ.eu.price_level.el:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-25
+  last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
   bounds: {min: 20, max: 250, max_change_pct: 15}
@@ -125,8 +129,9 @@ econ.eu.price_level.el:
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
   values:
-    2023-01-01: 82.9
-    2024-01-01: 83.0
+    2023-01-01: 83.1
+    2024-01-01: 83.8
+    2025-01-01: 81.2
 
 econ.eu.price_level.pt:
   label: "Portugal: consumer price level, EU average = 100"
@@ -137,7 +142,7 @@ econ.eu.price_level.pt:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-25
+  last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
   bounds: {min: 20, max: 250, max_change_pct: 15}
@@ -145,8 +150,9 @@ econ.eu.price_level.pt:
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
   values:
-    2023-01-01: 84.6
-    2024-01-01: 85.0
+    2023-01-01: 83.4
+    2024-01-01: 83.6
+    2025-01-01: 83.9
 
 econ.eu.price_level.es:
   label: "Spain: consumer price level, EU average = 100"
@@ -157,7 +163,7 @@ econ.eu.price_level.es:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-25
+  last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
   bounds: {min: 20, max: 250, max_change_pct: 15}
@@ -165,8 +171,9 @@ econ.eu.price_level.es:
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
   values:
-    2023-01-01: 91.1
-    2024-01-01: 90.7
+    2023-01-01: 90.2
+    2024-01-01: 89.9
+    2025-01-01: 88.9
 
 econ.eu.price_level.it:
   label: "Italy: consumer price level, EU average = 100"
@@ -177,7 +184,7 @@ econ.eu.price_level.it:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-25
+  last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
   bounds: {min: 20, max: 250, max_change_pct: 15}
@@ -185,8 +192,9 @@ econ.eu.price_level.it:
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
   values:
-    2023-01-01: 98.4
-    2024-01-01: 98.1
+    2023-01-01: 98.2
+    2024-01-01: 97.7
+    2025-01-01: 97.9
 
 econ.eu.price_level.fr:
   label: "France: consumer price level, EU average = 100"
@@ -197,7 +205,7 @@ econ.eu.price_level.fr:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-25
+  last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
   bounds: {min: 20, max: 250, max_change_pct: 15}
@@ -205,8 +213,9 @@ econ.eu.price_level.fr:
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
   values:
-    2023-01-01: 109.1
-    2024-01-01: 107.9
+    2023-01-01: 109.2
+    2024-01-01: 109.2
+    2025-01-01: 108.2
 
 econ.eu.price_level.at:
   label: "Austria: consumer price level, EU average = 100"
@@ -217,7 +226,7 @@ econ.eu.price_level.at:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-25
+  last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
   bounds: {min: 20, max: 250, max_change_pct: 15}
@@ -225,8 +234,9 @@ econ.eu.price_level.at:
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
   values:
-    2023-01-01: 117.9
-    2024-01-01: 119.7
+    2023-01-01: 117.6
+    2024-01-01: 119.1
+    2025-01-01: 119.3
 
 econ.eu.price_level.nl:
   label: "Netherlands: consumer price level, EU average = 100"
@@ -237,7 +247,7 @@ econ.eu.price_level.nl:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-25
+  last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
   bounds: {min: 20, max: 250, max_change_pct: 15}
@@ -245,5 +255,6 @@ econ.eu.price_level.nl:
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
   values:
-    2023-01-01: 121.1
-    2024-01-01: 121.0
+    2023-01-01: 119.7
+    2024-01-01: 119.4
+    2025-01-01: 120.8

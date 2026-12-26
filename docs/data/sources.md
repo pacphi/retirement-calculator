@@ -4,7 +4,7 @@
 
 This is the record of every outside page, file and service the project reads. It says how each one is reached, what terms apply, whether a job fetches it, and how far that job has been proven. A source marked **documented** has its link on file but was not re-read on a recorded date.
 
-Data version **2026.5**, base year **2026**, released 2026-12-25.
+Data version **2026.6**, base year **2026**, released 2026-12-26.
 
 98 sources, 15 of them APIs.
 
