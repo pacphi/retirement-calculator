@@ -14,7 +14,13 @@ const fixture = (name) => JSON.parse(readFileSync(join(root, "tools", "refresh",
 const dataDir = join(root, "data");
 const { sources } = loadSources(dataDir);
 const registry = buildRegistry(dataDir);
-const onFile = (id) => Object.fromEntries(registry.params[id].values);
+// "On file" in these tests means the FROZEN data snapshot (test/fixtures/params.frozen.json),
+// not the live data folder. The refresh workflow writes new values into data/ and then runs
+// these tests in the same job; a test that compared a recording with the live folder failed
+// the first real run (26 Dec 2026) simply because the data had moved, as it is meant to.
+// A recording and the frozen snapshot are both fixed, so their relation cannot drift.
+const frozen = JSON.parse(readFileSync(join(root, "test", "fixtures", "params.frozen.json"), "utf8"));
+const onFile = (id) => Object.fromEntries(frozen.params[id].values);
 const ctx = { url: "https://example.org/recorded", retrieved: "2026-12-25" };
 
 describe("worldbank-price-levels job, against the recorded response", () => {
@@ -44,7 +50,7 @@ describe("worldbank-price-levels job, against the recorded response", () => {
     expect(get("econ.wb.price_level.us", 2023)).toBe(100);
     expect(proposals[0].evidence.excerpt).toContain("series last updated 2026-12-16");
   });
-  it("matches what the registry holds: every recorded value is on file", () => {
+  it("matches the frozen data snapshot: every recorded value was on file when the data was frozen", () => {
     for (const p of proposals) expect(onFile(p.paramId)[p.effective], `${p.paramId} ${p.effective}`).toBe(p.value);
   });
   it("every recorded value passes the registry's own checks as a confirmation", () => {
@@ -105,7 +111,7 @@ describe("eurostat-pensioner-coefficients job, against the recorded response", (
     expect(get("econ.eu.pensioner_coefficient.bg.excl_rent", "2026-01-01")).toBe(69);
     expect(get("econ.eu.pensioner_coefficient.el.total", "2026-01-01")).toBeUndefined();
   });
-  it("matches what the registry holds: every recorded value is on file", () => {
+  it("matches the frozen data snapshot: every recorded value was on file when the data was frozen", () => {
     for (const p of proposals) expect(onFile(p.paramId)[p.effective], `${p.paramId} ${p.effective}`).toBe(p.value);
   });
   it("stops on a different index, a missing series, a missing country, an odd period, or a non-dataset", () => {

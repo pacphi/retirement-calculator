@@ -16,7 +16,13 @@ const fixture = (name) => JSON.parse(readFileSync(join(root, "tools", "refresh",
 const dataDir = join(root, "data");
 const { sources } = loadSources(dataDir);
 const registry = buildRegistry(dataDir);
-const onFile = (id) => Object.fromEntries(registry.params[id].values);
+// "On file" in these tests means the FROZEN data snapshot (test/fixtures/params.frozen.json),
+// not the live data folder. The refresh workflow writes new values into data/ and then runs
+// these tests in the same job; a test that compared a recording with the live folder failed
+// the first real run (26 Dec 2026) simply because the data had moved, as it is meant to.
+// A recording and the frozen snapshot are both fixed, so their relation cannot drift.
+const frozen = JSON.parse(readFileSync(join(root, "test", "fixtures", "params.frozen.json"), "utf8"));
+const onFile = (id) => Object.fromEntries(frozen.params[id].values);
 const ctx = { url: "https://example.org/recorded", retrieved: "2026-12-25" };
 
 describe("treasury-fx job, against the recorded response", () => {
@@ -42,7 +48,7 @@ describe("treasury-fx job, against the recorded response", () => {
     expect(eur).toEqual([["2026-09-30", 0.881], ["2026-06-30", 0.877], ["2026-03-31", 0.87]]);
     expect(proposals[0].evidence.excerpt).toContain('"exchange_rate":"0.881"');
   });
-  it("matches what the registry holds: every recorded value is on file", () => {
+  it("matches the frozen data snapshot: every recorded value was on file when the data was frozen", () => {
     for (const p of proposals) expect(onFile(p.paramId)[p.effective], `${p.paramId} ${p.effective}`).toBe(p.value);
   });
   it("stops instead of guessing when a currency is missing or a row is unreadable", () => {
@@ -91,10 +97,10 @@ describe("eurostat-price-levels job, against the recorded response (dataset prc_
     expect(() => eurostat.parse(body, { ...src, job_config: { ...src.job_config, filters: undefined } }, ctx)).toThrow(/job_config.filters is missing/);
   });
 
-  // The values on file for 2023 and 2024 were read from the EARLIER dataset (prc_ppp_ind). They
-  // were not changed when the job moved to prc_ppp_ind_1: a revision is for a person to approve.
-  // This block is the record of what the first live run will propose.
-  describe("what is on file came from the earlier dataset", () => {
+  // The values first put on file for 2023 and 2024 were read from the EARLIER dataset
+  // (prc_ppp_ind). The job now reads prc_ppp_ind_1, which restates them. This block compares the
+  // two RECORDINGS with each other, so it stays true whichever of the two sets is on file.
+  describe("the earlier dataset against the current one", () => {
     const earlierSrc = {
       ...src,
       endpoint: src.endpoint.replace(/prc_ppp_ind_1$/, "prc_ppp_ind"),
@@ -102,13 +108,12 @@ describe("eurostat-price-levels job, against the recorded response (dataset prc_
     };
     const earlier = eurostat.parse(fixture("eurostat-price-levels.prc_ppp_ind.response.json"), earlierSrc, ctx);
 
-    it("the earlier recording still parses with the earlier settings, and every value in it is on file", () => {
+    it("the earlier recording still parses with the earlier settings", () => {
       expect(earlier).toHaveLength(18);
-      for (const p of earlier) expect(onFile(p.paramId)[p.effective], `${p.paramId} ${p.effective}`).toBe(p.value);
       expect(eurostat.requestUrl(earlierSrc)).toContain("/prc_ppp_ind?format=JSON&na_item=PLI_EU27_2020&ppp_cat=A01&geo=BG");
     });
-    it("the new dataset revises all 18 of those figures and adds 2025, which is not on file", () => {
-      // [country, year, on file (earlier dataset), new dataset]
+    it("the new dataset restates all 18 of those figures and adds 2025", () => {
+      // [country, year, earlier dataset, new dataset]
       const table = [
         ["bg", 2023, 55.8, 55.7], ["bg", 2024, 56.9, 57.5],
         ["el", 2023, 82.9, 83.1], ["el", 2024, 83.0, 83.8],
@@ -122,13 +127,25 @@ describe("eurostat-price-levels job, against the recorded response (dataset prc_
       ];
       for (const [cc, year, was, now] of table) {
         const id = `econ.eu.price_level.${cc}`;
-        expect(onFile(id)[`${year}-01-01`], `${id} ${year} on file`).toBe(was);
+        expect(get(earlier, id, year), `${id} ${year} earlier dataset`).toBe(was);
         expect(get(proposals, id, year), `${id} ${year} new dataset`).toBe(now);
         expect(now).not.toBe(was);
       }
       const largest = Math.max(...table.map(([, , was, now]) => Math.abs(now - was)));
       expect(Number(largest.toFixed(1))).toBe(1.6); // the Netherlands, 2024
-      for (const p of proposals.filter((x) => x.effective === "2025-01-01")) expect(onFile(p.paramId)[p.effective]).toBeUndefined();
+      expect(earlier.filter((x) => x.effective === "2025-01-01")).toEqual([]);
+      expect(proposals.filter((x) => x.effective === "2025-01-01")).toHaveLength(9);
+    });
+    it("whatever is on file today for these figures is one of the two recordings' values", () => {
+      // The live folder may hold the earlier figures (before a person approves the revision) or
+      // the new ones (after). Anything else means a value was typed in by hand.
+      const live = (id) => Object.fromEntries(registry.params[id].values);
+      for (const p of proposals) {
+        const have = live(p.paramId)[p.effective];
+        if (have === undefined) continue;
+        const was = earlier.find((e) => e.paramId === p.paramId && e.effective === p.effective)?.value;
+        expect([was, p.value], `${p.paramId} ${p.effective}: ${have}`).toContain(have);
+      }
     });
     it("every new figure is inside the parameter's bounds and its largest believable move", () => {
       for (const p of proposals) {
@@ -203,7 +220,7 @@ describe("treasury-real-yield job, against the recorded response", () => {
     expect(proposals[0]).toMatchObject({ paramId: "econ.us.tips_10y_real_yield", effective: "2026-12-24", value: 2.87 });
     expect(proposals[0].evidence.excerpt).toContain('<d:TC_10YEAR m:type="Edm.Double">2.87</d:TC_10YEAR>');
   });
-  it("matches what the registry holds: both dated values on file are in the recording", () => {
+  it("matches the frozen data snapshot: both dated values frozen on file are in the recording", () => {
     const file = onFile("econ.us.tips_10y_real_yield");
     const byDate = Object.fromEntries(realYield.readEntries(xml).map((e) => [e.date, Number(e.fields.TC_10YEAR)]));
     for (const [date, value] of Object.entries(file)) expect(byDate[date], date).toBe(value);

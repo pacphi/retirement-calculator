@@ -137,9 +137,15 @@ comment on the pull request and it waits for a person.
 What to expect if a setting is missing: the pull request is still opened and
 labeled. It simply does not merge, and the workflow run says why.
 
-Not yet proven: this workflow has not run on GitHub. The rule is tested; the
-`gh` commands and the settings above are not. Do the first run by hand and watch
-it.
+First runs, 26 December 2026 (UTC). A dry run by hand reached all five services
+with no failure: 203 values confirmed, 29 proposed (18 revised and 9 new
+Eurostat price levels, 2 older exchange-rate quarters), held for a person. The
+first run that wrote data then failed at "Run the logic tests": four tests
+compared recorded replies with the live `data/` folder, which the run had just
+changed. No pull request was opened and nothing was merged. Those tests now
+compare recordings with the frozen fixture, with each other, or with a pinned
+copy of `data/`. Still not proven on GitHub: opening the pull request, the
+labels, and a merge by itself.
 
 ### The delta report: what changed since last time
 
