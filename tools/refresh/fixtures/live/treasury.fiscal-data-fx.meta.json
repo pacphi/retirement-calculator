@@ -1,0 +1,28 @@
+{
+  "source": "treasury.fiscal-data-fx",
+  "job": "tools/refresh/jobs/treasury-fx.mjs",
+  "retrieved": "2026-12-26",
+  "run": "https://github.com/pacphi/retirement-calculator/actions/runs/51973541774",
+  "recorded_by": "pnpm data:record (tools/refresh/record.mjs): the job's own requests, replies saved as received",
+  "note": "This source needs no key.",
+  "job_result": "ok",
+  "job_message": "",
+  "requests": [
+    {
+      "file": "treasury.fiscal-data-fx.1.json",
+      "method": "GET",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?fields=record_date,country,currency,country_currency_desc,exchange_rate,effective_date&filter=country_currency_desc:in:(Euro%20Zone-Euro,Mexico-Peso),record_date:gte:2025-11-21&sort=-record_date&page[size]=200",
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 2059,
+      "sha256": "499582d5e45c6ed5a8b3bf1043b6b0ce623c7bca6f91a059e432c786072963c8"
+    }
+  ],
+  "figures_read": 8,
+  "compared_with_values_on_file": {
+    "equal": 8,
+    "different": [],
+    "not_on_file": [],
+    "unknown_parameter": []
+  }
+}
