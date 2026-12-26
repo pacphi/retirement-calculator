@@ -220,7 +220,9 @@ describe("the three jobs through the runner", () => {
     // Each service got only its own key, in the place that service takes it.
     for (const s of sent) {
       const all = JSON.stringify(s);
-      const mine = s.url.includes("bls.gov") ? env.BLS_API_KEY : s.url.includes("bea.gov") ? env.BEA_API_KEY : env.HUD_API_TOKEN;
+      const host = new URL(s.url).hostname;
+      const mine = { "api.bls.gov": env.BLS_API_KEY, "apps.bea.gov": env.BEA_API_KEY, "www.huduser.gov": env.HUD_API_TOKEN }[host];
+      expect(mine, host).toBeTruthy();
       expect(all).toContain(mine);
       for (const other of Object.values(env).filter((k) => k !== mine)) expect(all).not.toContain(other);
     }
