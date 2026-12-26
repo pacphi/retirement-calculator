@@ -30,7 +30,7 @@ describe("worldbank-price-levels job, against the recorded response", () => {
 
   it("is the job its source record names", () => {
     expect(src.job).toBe("tools/refresh/jobs/worldbank-price-levels.mjs");
-    expect(src.job_status).toBe("fixture-tested");
+    expect(src.job_status).toBe("live-tested");
   });
   it("builds the request from the source record, not from code", () => {
     const url = worldbank.requestUrl(src, "2026-12-25");
@@ -92,7 +92,7 @@ describe("eurostat-pensioner-coefficients job, against the recorded response", (
 
   it("is the job its source record names", () => {
     expect(src.job).toBe("tools/refresh/jobs/eurostat-pensioner-coefficients.mjs");
-    expect(src.job_status).toBe("fixture-tested");
+    expect(src.job_status).toBe("live-tested");
   });
   it("builds the request from the source record", () => {
     expect(pensioner.requestUrl(src)).toBe(`${src.endpoint}?format=JSON&geo=BG&geo=RO&geo=EL&geo=PT&geo=ES&geo=IT&geo=FR&geo=AT&geo=NL&sinceTimePeriod=2024`);

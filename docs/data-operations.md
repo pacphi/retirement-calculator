@@ -142,10 +142,33 @@ with no failure: 203 values confirmed, 29 proposed (18 revised and 9 new
 Eurostat price levels, 2 older exchange-rate quarters), held for a person. The
 first run that wrote data then failed at "Run the logic tests": four tests
 compared recorded replies with the live `data/` folder, which the run had just
-changed. No pull request was opened and nothing was merged. Those tests now
-compare recordings with the frozen fixture, with each other, or with a pinned
-copy of `data/`. Still not proven on GitHub: opening the pull request, the
-labels, and a merge by itself.
+changed. Those tests now compare recordings with the frozen fixture, with each
+other, or with a pinned copy of `data/`. The next run passed, opened a pull
+request labeled `data:review` as `github-actions[bot]`, and a person merged it.
+The five jobs are therefore marked `live-tested`, each with that run recorded on
+its source record (`job_live_run`).
+
+Still not proven on GitHub: a merge by itself (the switch has never been on),
+the weekly health report and the online link check.
+
+### Recording raw replies
+
+The **Data recordings** workflow runs by hand only. It runs each job's own
+requests against the live services, saves every reply unedited under
+`tools/refresh/fixtures/live/` with capture details beside it, and opens a pull
+request with those files. It writes nothing under `data/` and merges nothing.
+
+Run it:
+
+1. Actions, **Data recordings**, Run workflow. Leave "source" blank for all.
+2. Read the run summary: one row per source (replies saved, figures read, how
+   many equal the values on file, how many differ).
+3. Review and merge the pull request it opens. A figure that differs from the
+   file is listed; the next refresh will propose it as a revision.
+
+Run it again whenever a job fails with "the shape has changed", so the new reply
+is on file before the parser is touched. On a machine that can reach the
+services, `pnpm data:record` does the same without the pull request.
 
 ### The delta report: what changed since last time
 
@@ -584,19 +607,20 @@ wording is entered once, in the source file.
 
 ## Commands
 
-| Command                                            | What it does                                                                               |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `pnpm data:refresh -- --dry-run`                   | Run every job, check, report. Write nothing.                                               |
-| `pnpm data:refresh -- --source <id>`               | Run one job.                                                                               |
-| `pnpm data:refresh --source <id> --record-fixture` | Save a real response for a keyed source (key removed). Changes no data.                    |
-| `pnpm data:delta`                                  | What changed since the previous release.                                                   |
-| `pnpm data:release`                                | Save a snapshot of the current data version.                                               |
-| `pnpm data:secrets`                                | Load keys from `.env.data-keys` into GitHub secrets.                                       |
-| `pnpm data:secrets -- --check`                     | Compare declared keys with the secrets on GitHub.                                          |
-| `pnpm data:impact`                                 | Compare the last commit's data with your working copy.                                     |
-| `pnpm data:impact -- --base origin/main`           | Compare with another branch.                                                               |
-| `pnpm data:watch`                                  | Check source pages for changes.                                                            |
-| `pnpm data:links`                                  | List the pages the weekly link check opens (add `-- --map` to see which source uses each). |
-| `pnpm data:stale`                                  | List what needs a look.                                                                    |
-| `pnpm data:build` / `pnpm data:docs`               | Rebuild the registry file and the generated pages.                                         |
-| `pnpm test:data`                                   | Check the live data.                                                                       |
+| Command                                            | What it does                                                                                                |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `pnpm data:refresh -- --dry-run`                   | Run every job, check, report. Write nothing.                                                                |
+| `pnpm data:refresh -- --source <id>`               | Run one job.                                                                                                |
+| `pnpm data:refresh --source <id> --record-fixture` | Save a real response for a keyed source (key removed). Changes no data.                                     |
+| `pnpm data:record`                                 | Run each job's own requests and save every raw reply under `tools/refresh/fixtures/live/`. Changes no data. |
+| `pnpm data:delta`                                  | What changed since the previous release.                                                                    |
+| `pnpm data:release`                                | Save a snapshot of the current data version.                                                                |
+| `pnpm data:secrets`                                | Load keys from `.env.data-keys` into GitHub secrets.                                                        |
+| `pnpm data:secrets -- --check`                     | Compare declared keys with the secrets on GitHub.                                                           |
+| `pnpm data:impact`                                 | Compare the last commit's data with your working copy.                                                      |
+| `pnpm data:impact -- --base origin/main`           | Compare with another branch.                                                                                |
+| `pnpm data:watch`                                  | Check source pages for changes.                                                                             |
+| `pnpm data:links`                                  | List the pages the weekly link check opens (add `-- --map` to see which source uses each).                  |
+| `pnpm data:stale`                                  | List what needs a look.                                                                                     |
+| `pnpm data:build` / `pnpm data:docs`               | Rebuild the registry file and the generated pages.                                                          |
+| `pnpm test:data`                                   | Check the live data.                                                                                        |

@@ -22,7 +22,11 @@ tier: A
 cadence: twice-yearly
 release_timing: Updates are incorporated in June and December.
 job: tools/refresh/jobs/eurostat-price-levels.mjs
-job_status: fixture-tested
+job_status: live-tested
+job_live_run:
+  date: 2026-12-26
+  run: https://github.com/pacphi/retirement-calculator/actions/runs/51879465020
+  result: "Answered; 27 figures read: 18 restate 2023 and 2024 (the current dataset), 9 are new for 2025. Accepted in pull request 129."
 job_config:
   # Each line pins one dimension of the dataset to one code. Names and codes are Eurostat's own,
   # read from a real response on 2026-12-25:

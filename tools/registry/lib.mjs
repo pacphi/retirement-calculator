@@ -139,7 +139,19 @@ export function validateSource(id, rec) {
   if (rec.job != null) {
     if (typeof rec.job !== "string") err("job must be a path or null");
     if (!JOB_STATUS.includes(rec.job_status)) err(`a source with a job needs job_status: ${JOB_STATUS.join(" | ")}`);
-  }
+    // "live-tested" is a claim about something that happened, so it must say when and where:
+    // the date, the address of the run, and what the job did in it.
+    const run = rec.job_live_run;
+    if (rec.job_status === "live-tested") {
+      if (!run || typeof run !== "object") err("job_status: live-tested needs job_live_run: { date, run, result } (the run that proved it)");
+      else {
+        if (!isDate(run.date)) err("job_live_run.date must be a date (YYYY-MM-DD)");
+        if (typeof run.run !== "string" || !/^https:\/\//.test(run.run)) err("job_live_run.run must be the https address of the run");
+        if (typeof run.result !== "string" || run.result.trim().length < 10) err("job_live_run.result must say what the job did in that run");
+        for (const k of Object.keys(run)) if (!["date", "run", "result"].includes(k)) err(`job_live_run.${k} is not a known field`);
+      }
+    } else if (run != null) err("job_live_run is only for a source whose job_status is live-tested");
+  } else if (rec.job_live_run != null) err("job_live_run is only for a source with a job");
   // Page watch (tools/refresh/watch.mjs). `watch: manual` means a program cannot read the page
   // (the site refuses it) and a person does; it must say why and when that was seen.
   // `watch_url` is the address to watch when `url` is a dated page that will never change.

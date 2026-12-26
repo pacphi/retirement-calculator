@@ -27,7 +27,7 @@ describe("workflow files", () => {
     }
   });
   it("the data workflows default to read-only and grant write per job", () => {
-    for (const f of ["data-refresh.yml", "data-stale.yml", "links-online.yml"]) {
+    for (const f of ["data-refresh.yml", "data-stale.yml", "links-online.yml", "data-record.yml"]) {
       expect(load(f).permissions, f).toEqual({ contents: "read" });
     }
   });
@@ -85,9 +85,31 @@ describe("workflow files", () => {
   });
 });
 
+describe("the recording workflow", () => {
+  const w = load("data-record.yml");
+  it("runs by hand only, never on a schedule or a push", () => {
+    expect(Object.keys(w.on)).toEqual(["workflow_dispatch"]);
+  });
+  it("writes only recordings: it stages nothing outside tools/refresh/fixtures/live and never touches data", () => {
+    const runs = w.jobs.record.steps.map((s) => s.run ?? "").join("\n");
+    const adds = runs.split("\n").filter((l) => /\bgit add\b/.test(l));
+    expect(adds).toHaveLength(1);
+    expect(adds[0].trim()).toBe("git add -A tools/refresh/fixtures/live");
+    expect(runs).not.toMatch(/data:refresh|refresh\/run\.mjs|data:build|data:freeze/);
+  });
+  it("passes every key a source record names, and nothing prints a secret", () => {
+    const step = w.jobs.record.steps.find((s) => s.name === "Record the replies");
+    const { sources } = loadSources(join(root, "data"));
+    for (const s of Object.values(sources)) {
+      if (s.auth.type !== "none" && s.job) expect(Object.keys(step.env), s.auth.env).toContain(s.auth.env);
+    }
+    for (const s of w.jobs.record.steps) expect(s.run ?? "", s.name).not.toMatch(/secrets\./);
+  });
+});
+
 describe("first-run safety of the scheduled workflows", () => {
   it("every data workflow has a time limit, so a site that never answers cannot hold a run open", () => {
-    for (const f of ["data-refresh.yml", "data-stale.yml", "links-online.yml"]) {
+    for (const f of ["data-refresh.yml", "data-stale.yml", "links-online.yml", "data-record.yml"]) {
       for (const [name, job] of Object.entries(load(f).jobs)) {
         expect(Number.isInteger(job["timeout-minutes"]), `${f} ${name}`).toBe(true);
         expect(job["timeout-minutes"]).toBeLessThanOrEqual(60);

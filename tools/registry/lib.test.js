@@ -106,6 +106,19 @@ describe("validateSource", () => {
     expect(out).toMatch(/verified source needs a checked date/);
     expect(out).toMatch(/needs job_status/);
   });
+  it("will not call a job live-tested without the run that proved it", () => {
+    const run = { date: "2026-12-26", run: "https://github.com/o/r/actions/runs/1", result: "Answered; 6 figures read, all equal to the values on file." };
+    expect(validateSource("bls.cpi", { ...src(), job_status: "live-tested", job_live_run: run })).toEqual([]);
+    expect(validateSource("bls.cpi", { ...src(), job_status: "live-tested" }).join("\n")).toMatch(/live-tested needs job_live_run/);
+    const bad = validateSource("bls.cpi", { ...src(), job_status: "live-tested", job_live_run: { date: "yesterday", run: "run 1", result: "ok", by: "me" } }).join("\n");
+    expect(bad).toMatch(/job_live_run\.date must be a date/);
+    expect(bad).toMatch(/job_live_run\.run must be the https address/);
+    expect(bad).toMatch(/job_live_run\.result must say what the job did/);
+    expect(bad).toMatch(/job_live_run\.by is not a known field/);
+    // The evidence cannot be attached to a job that does not claim it, or to a source with no job.
+    expect(validateSource("bls.cpi", { ...src(), job_live_run: run }).join("\n")).toMatch(/only for a source whose job_status is live-tested/);
+    expect(validateSource("bls.cpi", { ...src(), job: null, job_live_run: run }).join("\n")).toMatch(/only for a source with a job/);
+  });
 });
 
 describe("validateSource: a keyed source must say how to get the key", () => {

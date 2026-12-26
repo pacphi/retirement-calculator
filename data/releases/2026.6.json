@@ -5922,7 +5922,7 @@
    "docs": "https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api",
    "key": null,
    "job": "tools/refresh/jobs/eurostat-pensioner-coefficients.mjs",
-   "job_status": "fixture-tested"
+   "job_status": "live-tested"
   },
   "eurostat.price-level-indices": {
    "publisher": "Eurostat",
@@ -5935,7 +5935,7 @@
    "docs": "https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api",
    "key": null,
    "job": "tools/refresh/jobs/eurostat-price-levels.mjs",
-   "job_status": "fixture-tested"
+   "job_status": "live-tested"
   },
   "eurostat.price-level-indices-2018": {
    "publisher": "Eurostat",
@@ -6663,7 +6663,7 @@
    "docs": "https://fiscaldata.treasury.gov/api-documentation/",
    "key": null,
    "job": "tools/refresh/jobs/treasury-fx.mjs",
-   "job_status": "fixture-tested"
+   "job_status": "live-tested"
   },
   "treasury.real-yield-curve": {
    "publisher": "U.S. Department of the Treasury",
@@ -6676,7 +6676,7 @@
    "docs": "https://home.treasury.gov/treasury-daily-interest-rate-xml-feed",
    "key": null,
    "job": "tools/refresh/jobs/treasury-real-yield.mjs",
-   "job_status": "fixture-tested"
+   "job_status": "live-tested"
   },
   "treasury.tax-treaties": {
    "publisher": "US Treasury",
@@ -6884,7 +6884,7 @@
    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
    "key": null,
    "job": "tools/refresh/jobs/worldbank-price-levels.mjs",
-   "job_status": "fixture-tested"
+   "job_status": "live-tested"
   },
   "zillow.research-data": {
    "publisher": "Zillow",

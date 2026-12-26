@@ -31,7 +31,7 @@ describe("treasury-fx job, against the recorded response", () => {
 
   it("is the job its source record names", () => {
     expect(src.job).toBe("tools/refresh/jobs/treasury-fx.mjs");
-    expect(src.job_status).toBe("fixture-tested");
+    expect(src.job_status).toBe("live-tested");
   });
   it("builds the request from the source record, not from code", () => {
     const url = treasury.requestUrl(src, "2026-12-25");
@@ -174,10 +174,10 @@ describe("every job named in a source record", () => {
       expect(["live-tested", "fixture-tested", "untested"]).toContain(s.job_status);
     }
   });
-  it("a fixture-tested job has a recording listed in the fixtures README", () => {
+  it("a job that has been tested at all has a recording listed in the fixtures README", () => {
     const readme = readFileSync(join(root, "tools", "refresh", "fixtures", "README.md"), "utf8");
     for (const s of Object.values(sources)) {
-      if (s.job_status !== "fixture-tested") continue;
+      if (!s.job || s.job_status === "untested") continue;
       // The recording may be JSON or XML; its name starts with the job's name.
       const name = s.job.split("/").pop().replace(".mjs", ".response.");
       expect(readme, `${name} missing from fixtures/README.md`).toContain(name);
@@ -199,7 +199,7 @@ describe("treasury-real-yield job, against the recorded response", () => {
 
   it("is the job its source record names, and that source needs no key", () => {
     expect(src.job).toBe("tools/refresh/jobs/treasury-real-yield.mjs");
-    expect(src.job_status).toBe("fixture-tested");
+    expect(src.job_status).toBe("live-tested");
     expect(src.auth.type).toBe("none");
   });
   it("builds the request from the source record: one month of the real yield curve", () => {

@@ -25,6 +25,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildRegistry, loadSources } from "../registry/lib.mjs";
+import { tableCell } from "./lib.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(here, "..", "..");
@@ -200,7 +201,7 @@ export function computeDelta(before, after) {
   return out;
 }
 
-const cell = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ").trim();
+const cell = tableCell;
 const show = (v) => {
   if (v === null || v === undefined) return "—";
   if (isDigest(v)) return `${v.kind} (fingerprint \`${v.digest}\`)`;
