@@ -24,7 +24,11 @@ cadence: daily
 release_timing: Each business day. Treasury's page says the real yields are derived from market quotations obtained
   at approximately 3:30 PM. The recorded feed entries carry update times between 19:47 and 20:56 UTC.
 job: tools/refresh/jobs/treasury-real-yield.mjs
-job_status: fixture-tested
+job_status: live-tested
+job_live_run:
+  date: 2026-12-26
+  run: https://github.com/pacphi/retirement-calculator/actions/runs/51879465020
+  result: "Answered; 1 figure read, equal to the value on file."
 job_config:
   data: daily_treasury_real_yield_curve
   # Which maturities to read, and the parameter each one feeds. Field names are the ones in the feed.

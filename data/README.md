@@ -260,6 +260,7 @@ touches.
 | `release_timing` | When in the year it is published.                                                                                                                                                                                                                                    |
 | `job`            | Path of the fetch job under `tools/refresh/`, or `null` when a person does the reading.                                                                                                                                                                              |
 | `job_status`     | `live-tested`, `fixture-tested` or `untested`. Required when `job` is set.                                                                                                                                                                                           |
+| `job_live_run`   | Required when `job_status` is `live-tested`: `date`, `run` (the address of the workflow run) and `result` (what the job did in it). Not allowed otherwise.                                                                                                           |
 | `job_config`     | Settings the job reads: which series or countries to fetch and the parameter each one feeds.                                                                                                                                                                         |
 | `cross_check`    | Optional, only with a `job`. A second place the same figures can be read: `what`, `url`, optionally `source` (a source id) and `tolerance_pct` with a `rationale`. The job file must then export `crossCheck()`. The runner refuses a value the two do not agree on. |
 | `watch`          | Optional. `content` (the default): the weekly page watch reads the page. `manual`: a program cannot read it; a person does.                                                                                                                                          |
@@ -283,7 +284,16 @@ touches.
 - `untested`: neither. Do not schedule it.
 
 `job_status` is about the job. It does not move to `live-tested` because the
-service was opened in a browser, or because a recording was refreshed.
+service was opened in a browser, or because a recording was refreshed. It moves
+only after a run of the Data refresh workflow in which the job answered, and the
+record must then carry that run as `job_live_run` (date, the run's address, what
+the job did). The build refuses `live-tested` without it.
+
+To put a service's raw replies on file, run the **Data recordings** workflow by
+hand (or `pnpm data:record` on a machine that can reach the services). It runs
+each job's own requests, saves every reply unedited under
+`tools/refresh/fixtures/live/` with a `.meta.json` beside it, and opens a pull
+request. It changes no data.
 
 To change what a job fetches, edit `job_config` in the source file, not the
 job's code. For example, to follow another currency, add its parameter under

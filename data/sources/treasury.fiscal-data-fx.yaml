@@ -23,7 +23,11 @@ cadence: quarterly
 release_timing: Quarterly. On 2026-12-25 the dataset page showed 'Last Updated 12/15/2026' and 'New Data
   Expected 01/11/2027'.
 job: tools/refresh/jobs/treasury-fx.mjs
-job_status: fixture-tested
+job_status: live-tested
+job_live_run:
+  date: 2026-12-26
+  run: https://github.com/pacphi/retirement-calculator/actions/runs/51879465020
+  result: "Answered; 8 figures read: 6 equal to the values on file, 2 new (31 Dec 2025, an older quarter)."
 job_config:
   lookback_days: 400
   series:

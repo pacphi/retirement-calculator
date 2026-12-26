@@ -38,6 +38,7 @@
     "data:delta": "node tools/refresh/delta.mjs",
     "data:release": "node tools/refresh/delta.mjs --write-release",
     "data:secrets": "node tools/refresh/secrets.mjs",
+    "data:record": "node tools/refresh/record.mjs",
     "bench": "node tools/bench/bench.mjs",
     "test": "vitest run",
     "test:data": "vitest run --config vitest.data.config.js",

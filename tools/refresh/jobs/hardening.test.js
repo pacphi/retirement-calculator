@@ -235,7 +235,13 @@ describe("each keyless job source can record a raw reply for the job's own reque
       expect(probe.url).not.toContain("{KEY}");
     }
   });
-  it("no job is called live-tested: none has run against its service", () => {
-    for (const id of Object.keys(jobs)) expect(sources[id].job_status, id).toBe("fixture-tested");
+  it("a job is called live-tested only with the run that proved it: a date, the run's address and what it did", () => {
+    for (const id of Object.keys(jobs)) {
+      const s = sources[id];
+      expect(s.job_status, id).toBe("live-tested");
+      expect(s.job_live_run.date, id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(s.job_live_run.run, id).toMatch(/^https:\/\/github\.com\/.+\/actions\/runs\/\d+$/);
+      expect(s.job_live_run.result.length, id).toBeGreaterThan(20);
+    }
   });
 });

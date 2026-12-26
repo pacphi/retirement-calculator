@@ -25,7 +25,11 @@ cadence: twice-yearly
 release_timing: The metadata page says figures are yearly with a 1 July reference date, published in autumn,
   with a possible intermediate update at 1 January.
 job: tools/refresh/jobs/eurostat-pensioner-coefficients.mjs
-job_status: fixture-tested
+job_status: live-tested
+job_live_run:
+  date: 2026-12-26
+  run: https://github.com/pacphi/retirement-calculator/actions/runs/51879465020
+  result: "Answered; 76 figures read, all equal to the values on file."
 job_config:
   since_year: 2024
   series: {TOTAL: total, TOT_X_CP041_042: excl_rent}

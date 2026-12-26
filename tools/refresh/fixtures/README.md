@@ -31,3 +31,24 @@ under `probes` in that source's file, using the key from your local
 beside it (address, status, date). Every copy of the key is replaced with
 `REDACTED` before anything is written. After recording, add a row to the table
 above, then write the job's parser and its test against the file.
+
+## Raw replies recorded by the jobs themselves (`live/`)
+
+The files above were captured through a browser and some were re-keyed, because
+the machine the jobs were written on could not call the services. The `live/`
+folder holds the real thing: the **Data recordings** workflow (or
+`pnpm data:record`) runs each job's own `fetchLatest()` against the live service
+and saves every reply exactly as received, as `<source id>.<n>.<json|xml|txt>`.
+
+Beside each source's replies is `<source id>.meta.json`: the date, the run, each
+address asked with its status and a checksum of the body, how many figures the
+job read, and how those figures compare with the values on file at that moment
+(equal, different, not on file). A reply the job refused is saved too, with the
+job's message. A key, where one is needed, is replaced with `REDACTED`.
+
+Recording changes no data. A newer recording replaces a source's older one as a
+whole. `../record.test.js` checks every file here against its checksum.
+
+The parser tests still run against the files in this folder's top level. Moving
+them onto the raw replies is a separate change, made by hand, because their
+expected values are written against these captures.

@@ -27,7 +27,11 @@ cadence: yearly
 release_timing: No schedule is stated on the pages read. The response captured on 2026-12-25 said it was last
   updated 2026-12-16 and held values through 2025.
 job: tools/refresh/jobs/worldbank-price-levels.mjs
-job_status: fixture-tested
+job_status: live-tested
+job_live_run:
+  date: 2026-12-26
+  run: https://github.com/pacphi/retirement-calculator/actions/runs/51879465020
+  result: "Answered; 120 figures read, all equal to the values on file."
 job_config:
   indicator: PA.NUS.PRVT.PLI
   since_year: 2021

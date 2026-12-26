@@ -127,7 +127,7 @@ function sourcesPage() {
   for (const sid of sids) {
     const s = sources[sid];
     out += `\n### ${esc(s.name)}\n\n- Id: \`${sid}\` (file \`data/${s.file}\`)\n- Publisher: ${esc(s.publisher)}\n- Address: <${s.url}>\n- Published: ${esc(s.release_timing)}\n- Status: **${s.status}**${s.checked ? `, checked ${s.checked}` : ""}. ${esc(s.checked_how)}\n`;
-    if (s.job) out += `- Fetch job: \`${s.job}\`, ${s.job_status}\n`;
+    if (s.job) out += `- Fetch job: \`${s.job}\`, ${s.job_status}${s.job_live_run ? ` (ran against the live service on ${s.job_live_run.date}: ${s.job_live_run.result} [The run](${s.job_live_run.run}))` : ""}\n`;
     if (s.job_config) out += `- Job settings (edit \`job_config\` in the source file): \`${esc(JSON.stringify(s.job_config))}\`\n`;
     if (s.attribution) out += `- Required wording: "${esc(s.attribution)}"\n`;
     if (s.notes) out += `- Notes: ${esc(s.notes)}\n`;

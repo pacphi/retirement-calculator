@@ -1,0 +1,109 @@
+name: Data recordings
+
+# By hand only. Runs each fetch job's own requests against the live services and saves every
+# reply, unedited, under tools/refresh/fixtures/live/ with capture details beside it, then
+# opens a pull request with the files. It changes NO data: nothing under data/ is written, and
+# nothing is merged. The build machine used to write the jobs cannot reach the services, so
+# this is how a raw reply gets on file. See docs/data-operations.md, "Recording raw replies".
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Record one source id only (blank = every source with a job)"
+        required: false
+        type: string
+
+concurrency:
+  group: data-record
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    # Each request has its own time limit (data/refresh-settings.yaml, network). Five jobs make
+    # a handful of requests; stop a run that hangs.
+    timeout-minutes: 20
+    permissions:
+      contents: write # push the branch that holds the recordings
+      pull-requests: write # open the pull request
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Exit code 2 means a job failed; its replies are still saved and reported, so the
+      # pull request is still opened and says which one failed.
+      - name: Record the replies
+        id: record
+        env:
+          SOURCE_ID: ${{ inputs.source }}
+          # Keys for sources that need one. A source whose key is not set is skipped.
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
+          HUD_API_TOKEN: ${{ secrets.HUD_API_TOKEN }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          CMS_MARKETPLACE_API_KEY: ${{ secrets.CMS_MARKETPLACE_API_KEY }}
+        run: |
+          set +e
+          if [ -n "$SOURCE_ID" ]; then
+            node tools/refresh/record.mjs --source "$SOURCE_ID" --report "$RUNNER_TEMP/record.md"
+          else
+            node tools/refresh/record.mjs --report "$RUNNER_TEMP/record.md"
+          fi
+          code=$?
+          set -e
+          cat "$RUNNER_TEMP/record.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      # The recordings must not break anything: the integrity test reads them.
+      - name: Check the recordings
+        run: pnpm vitest run tools/refresh/record.test.js
+
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ secrets.DATA_REFRESH_TOKEN || github.token }}
+        run: |
+          if [ -z "$(git status --porcelain tools/refresh/fixtures/live)" ]; then
+            echo "The replies are identical to the ones on file. No pull request." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          today="$(date -u +%Y-%m-%d)"
+          branch="data/recordings-$today-${GITHUB_RUN_ID}"
+          title="data: raw replies recorded $today (no data changed)"
+          {
+            cat "$RUNNER_TEMP/record.md"
+            echo
+            echo "Opened by the Data recordings workflow. It adds files under tools/refresh/fixtures/live/ only."
+          } > "$RUNNER_TEMP/body.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A tools/refresh/fixtures/live
+          git commit -m "$title"
+          git push origin "$branch"
+          gh label create "data:review" --color D93F0B --description "Data refresh: needs a person to check the source" --force
+          url="$(gh pr create --base "${GITHUB_REF_NAME}" --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/body.md" --label "data:review")"
+          echo "Opened $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Say so when a job failed
+        if: ${{ steps.record.outputs.code == '2' }}
+        run: |
+          echo "At least one job failed against its live service. See the table above." >> "$GITHUB_STEP_SUMMARY"
+          exit 1
