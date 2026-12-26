@@ -16,18 +16,19 @@ Everything below exists to make that rule easy to keep.
 
 ## The moving parts
 
-| Part             | Where                                                                      | What it does                                                                      |
-| ---------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Numbers          | `data/params/`                                                             | Every sourced value, with its dates, source and review date                       |
-| Sources and APIs | `data/sources/`                                                            | One file per source: address, key, limits, terms, and its review prompt           |
-| Fetch jobs       | `tools/refresh/jobs/`                                                      | One small program per source that has a usable API                                |
-| Runner           | `pnpm data:refresh`                                                        | Runs the jobs, checks what they propose, writes what passes                       |
-| Impact report    | `pnpm data:impact`                                                         | Shows what a data change does to the sample households                            |
-| Page watch       | `pnpm data:watch`                                                          | Notices when a source page changes, so a person re-reads it                       |
-| Staleness report | `pnpm data:stale`                                                          | Lists numbers past their review date or never verified                            |
-| Change log       | `data/CHANGELOG.md`                                                        | Every value change: was, now, date, source, evidence                              |
-| Generated pages  | `docs/data/`                                                               | Every number, every source and API, every assumption. Rebuilt by `pnpm data:docs` |
-| Scheduled runs   | `.github/workflows/data-refresh.yml`, `data-stale.yml`, `links-online.yml` | Monthly refresh, weekly health report, weekly link check                          |
+| Part             | Where                                                                      | What it does                                                                                              |
+| ---------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Numbers          | `data/params/`                                                             | Every sourced value, with its dates, source and review date                                               |
+| Sources and APIs | `data/sources/`                                                            | One file per source: address, key, limits, terms, and its review prompt                                   |
+| Fetch jobs       | `tools/refresh/jobs/`                                                      | One small program per source that has a usable API                                                        |
+| Runner           | `pnpm data:refresh`                                                        | Runs the jobs, checks what they propose, writes what passes                                               |
+| Impact report    | `pnpm data:impact`                                                         | Shows what a data change does to the sample households                                                    |
+| Bounds report    | `pnpm data:bounds`                                                         | Shows where each official series' bounds come from; flags any now tighter than the rule asks. Never fails |
+| Page watch       | `pnpm data:watch`                                                          | Notices when a source page changes, so a person re-reads it                                               |
+| Staleness report | `pnpm data:stale`                                                          | Lists numbers past their review date or never verified                                                    |
+| Change log       | `data/CHANGELOG.md`                                                        | Every value change: was, now, date, source, evidence                                                      |
+| Generated pages  | `docs/data/`                                                               | Every number, every source and API, every assumption. Rebuilt by `pnpm data:docs`                         |
+| Scheduled runs   | `.github/workflows/data-refresh.yml`, `data-stale.yml`, `links-online.yml` | Monthly refresh, weekly health report, weekly link check                                                  |
 
 ## How a refresh works
 

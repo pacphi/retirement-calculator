@@ -27,7 +27,7 @@ data/
   params/                the numbers, grouped by topic (one YAML map per file)
   sources/               one file per source: where it is, its terms, and its review prompt
   refresh-settings.yaml  the refresh's tunable choices: the automatic-merge switch words, review windows
-  sample-households.yaml made-up households the impact report runs before and after a change
+  sample-households.yaml the app's built-in households and named variations, run before and after a change
   CHANGELOG.md           every value change: was, now, date, source, evidence
   releases/              one small snapshot per data version; the delta report compares them
   .watch/                page hashes written by the page watch (not data; safe to delete)
@@ -40,16 +40,17 @@ fails is in [`docs/data-operations.md`](../docs/data-operations.md).
 
 Generated from these files (do not edit by hand):
 
-| File                             | Made by                                | What it is                               |
-| -------------------------------- | -------------------------------------- | ---------------------------------------- |
-| `src/data/params.generated.json` | `pnpm data:build`                      | The single file the app imports          |
-| `docs/data/parameters.md`        | `pnpm data:docs`                       | Every number, its source and review date |
-| `docs/data/sources.md`           | `pnpm data:docs`                       | Every source and API, with terms         |
-| `docs/data/assumptions.md`       | `pnpm data:docs`                       | Every assumption and estimate, with why  |
-| `docs/data/formulas.md`          | `pnpm data:docs`                       | "How we calculate": every formula        |
-| `docs/data/keys.md`              | `pnpm data:docs`                       | Every key: who gives it, how to get it   |
-| `docs/data/changes.md`           | `pnpm data:docs`                       | What changed since the previous release  |
-| `.env.data-keys.example`         | `pnpm data:secrets -- --write-example` | The key names to fill in, no values      |
+| File                             | Made by                                | What it is                                                        |
+| -------------------------------- | -------------------------------------- | ----------------------------------------------------------------- |
+| `src/data/params.generated.json` | `pnpm data:build`                      | The single file the app imports                                   |
+| `docs/data/parameters.md`        | `pnpm data:docs`                       | Every number, its source and review date                          |
+| `docs/data/sources.md`           | `pnpm data:docs`                       | Every source and API, with terms                                  |
+| `docs/data/assumptions.md`       | `pnpm data:docs`                       | Every assumption and estimate, with why                           |
+| `docs/data/formulas.md`          | `pnpm data:docs`                       | "How we calculate": every formula                                 |
+| `docs/data/keys.md`              | `pnpm data:docs`                       | Every key: who gives it, how to get it                            |
+| `docs/data/changes.md`           | `pnpm data:docs`                       | What changed since the previous release                           |
+| `docs/data/bounds.md`            | `pnpm data:docs`                       | Where each official series' bounds come from, with the arithmetic |
+| `.env.data-keys.example`         | `pnpm data:secrets -- --write-example` | The key names to fill in, no values                               |
 
 ## A parameter, field by field
 
@@ -72,24 +73,24 @@ us.fed.ss_benefit_tax.thresholds.married: # the id code uses to ask for this num
     1994-01-01: [32000, 44000] # effective date: value
 ```
 
-| Field           | Required | Meaning                                                                                                                                      |
-| --------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| id (the key)    | yes      | Lower-case words joined by dots. Never rename one without changing the code that reads it.                                                   |
-| `label`         | yes      | Plain words. This text is shown to users.                                                                                                    |
-| `unit`          | yes      | `USD`, `rate`, `share`, `age`, `year`, or a short description for tables.                                                                    |
-| `tier`          | yes      | `A`, `B`, `C` or `D`. Decides who must approve a change.                                                                                     |
-| `confidence`    | yes      | `law`, `official`, `plan-rule`, `estimate`, `assumption` or `placeholder`.                                                                   |
-| `indexation`    | yes      | `none`, `cpi`, `wage`, `statute` or `n/a`.                                                                                                   |
-| `cadence`       | yes      | `daily`, `monthly`, `quarterly`, `twice-yearly`, `yearly`, `on-law-change` or `ad-hoc`.                                                      |
-| `review_by`     | yes      | After this date the number is reported as stale.                                                                                             |
-| `values`        | yes      | A map of `YYYY-MM-DD: value`, oldest first. The app uses the last entry dated on or before the year it needs.                                |
-| `source`        | see note | `id` of a file in `data/sources/`. Optional `title` and `url` point at a more specific page.                                                 |
-| `rationale`     | see note | One or two sentences on why this value was chosen.                                                                                           |
-| `last_verified` | no       | Leave `null` if nobody has compared the value with its source. Do not guess a date.                                                          |
-| `next_expected` | no       | When the publisher is due to release the next value.                                                                                         |
-| `notes`         | no       | Anything a maintainer should know, such as what is not modeled.                                                                              |
-| `bounds`        | no       | `min`, `max`, `max_change_pct`. A value outside them fails the build or blocks an automatic refresh.                                         |
-| `second_source` | no       | The id of a second source that must confirm this number before a fetch job may write it. See "A second source" in `docs/data-operations.md`. |
+| Field           | Required | Meaning                                                                                                                                                                                                                    |
+| --------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| id (the key)    | yes      | Lower-case words joined by dots. Never rename one without changing the code that reads it.                                                                                                                                 |
+| `label`         | yes      | Plain words. This text is shown to users.                                                                                                                                                                                  |
+| `unit`          | yes      | `USD`, `rate`, `share`, `age`, `year`, or a short description for tables.                                                                                                                                                  |
+| `tier`          | yes      | `A`, `B`, `C` or `D`. Decides who must approve a change.                                                                                                                                                                   |
+| `confidence`    | yes      | `law`, `official`, `plan-rule`, `estimate`, `assumption` or `placeholder`.                                                                                                                                                 |
+| `indexation`    | yes      | `none`, `cpi`, `wage`, `statute` or `n/a`.                                                                                                                                                                                 |
+| `cadence`       | yes      | `daily`, `monthly`, `quarterly`, `twice-yearly`, `yearly`, `on-law-change` or `ad-hoc`.                                                                                                                                    |
+| `review_by`     | yes      | After this date the number is reported as stale.                                                                                                                                                                           |
+| `values`        | yes      | A map of `YYYY-MM-DD: value`, oldest first. The app uses the last entry dated on or before the year it needs.                                                                                                              |
+| `source`        | see note | `id` of a file in `data/sources/`. Optional `title` and `url` point at a more specific page.                                                                                                                               |
+| `rationale`     | see note | One or two sentences on why this value was chosen.                                                                                                                                                                         |
+| `last_verified` | no       | Leave `null` if nobody has compared the value with its source. Do not guess a date.                                                                                                                                        |
+| `next_expected` | no       | When the publisher is due to release the next value.                                                                                                                                                                       |
+| `notes`         | no       | Anything a maintainer should know, such as what is not modeled.                                                                                                                                                            |
+| `bounds`        | no       | `min`, `max`, `max_change_pct`. A value outside them fails the build or blocks an automatic refresh. For a tier A number also `basis` (`derived` or `judgment`) and `why`, one sentence saying where the bounds come from. |
+| `second_source` | no       | The id of a second source that must confirm this number before a fetch job may write it. See "A second source" in `docs/data-operations.md`.                                                                               |
 
 Note on `source` and `rationale`: a value marked `law`, `official` or
 `plan-rule` must have a `source`. A value marked `estimate`, `assumption` or
@@ -455,19 +456,51 @@ the same pull request.
 `data/refresh-settings.yaml` holds the choices the refresh makes that are not
 facts. Each has a `rationale`; change the figure and the reason together.
 
-| Setting                                                                                | What it does                                                                                                            |
-| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `auto_merge.on_words`                                                                  | The words that switch automatic merging on in the repository variable `DATA_AUTO_MERGE`. Anything else is off.          |
-| `review_window_days.*`                                                                 | Days a job-fed number may go without a successful refresh before the staleness report lists it, by cadence.             |
-| `network.timeout_seconds`, `network.user_agent`                                        | How long a request may take, and the name sent with every request by the jobs, the fixture recorder and the page watch. |
-| `watch.blocked_statuses`, `watch.blocked_markers`, `watch.blocked_marker_window_chars` | How the page watch tells "this site refuses a program" from "this page changed".                                        |
-| `watch.noisy_after_changes`                                                            | After this many changed checks in a row, the watch says the page probably changes on every visit.                       |
+| Setting                                                                                  | What it does                                                                                                            |
+| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `auto_merge.on_words`                                                                    | The words that switch automatic merging on in the repository variable `DATA_AUTO_MERGE`. Anything else is off.          |
+| `review_window_days.*`                                                                   | Days a job-fed number may go without a successful refresh before the staleness report lists it, by cadence.             |
+| `network.timeout_seconds`, `network.user_agent`                                          | How long a request may take, and the name sent with every request by the jobs, the fixture recorder and the page watch. |
+| `watch.blocked_statuses`, `watch.blocked_markers`, `watch.blocked_marker_window_chars`   | How the page watch tells "this site refuses a program" from "this page changed".                                        |
+| `watch.noisy_after_changes`                                                              | After this many changed checks in a row, the watch says the page probably changes on every visit.                       |
+| `bounds.step_margin`, `bounds.round_step_to`, `bounds.level_margin`, `bounds.min_points` | How the bounds of official series are worked out from the history on file. See "Bounds of the official series" below.   |
 
-Bounds are set per parameter (`bounds` on the record), not here. A test
-(`tools/refresh/settings.test.js`) requires every tier A number to have a `min`
-and a `max`, every value on file to sit inside them, and no step on file to
-exceed `max_change_pct`. The bounds themselves are still judgment calls: they
-were set by hand, not derived from each series' history.
+### Bounds of the official series
+
+A refresh may merge a new value by itself only inside the parameter's bounds, so
+the bounds of every tier A number say where they come from:
+
+- `basis: derived`: worked out by the rule under `bounds` in
+  `data/refresh-settings.yaml`. Every series of one source is pooled; the
+  largest believable move is the largest move on file times `step_margin`,
+  rounded up to a multiple of `round_step_to`; the lowest and highest believable
+  values sit `level_margin` times beyond the lowest and highest on file.
+- `basis: judgment`: the source has fewer than `min_points` values on file, so
+  the bounds are our choice, and `why` says what they are meant to catch.
+
+[`docs/data/bounds.md`](../docs/data/bounds.md) shows the arithmetic for each
+source and whether the bounds on file are as the rule gives, wider, or tighter
+(marked REVIEW). `pnpm data:bounds` prints the same. To change a derived bound,
+change the margin in the settings file, not the parameter.
+
+Two things to know. The history used is what is on file (two to five years per
+series), not ten years from the publisher. And a refresh adds values, so a row
+can turn to REVIEW by itself; nothing fails when it does. Widen the bound to
+what the page says the rule gives.
+
+A test (`tools/refresh/settings.test.js`) requires every tier A number to have a
+`min` and a `max`, every value on file to sit inside them, and no step on file
+to exceed `max_change_pct`.
+
+### Sample households
+
+`data/sample-households.yaml` lists the households the impact report runs. Each
+is one of the app's two built-in profiles (`profile: example` or
+`profile: sample-abroad`) or a named variation of one: `changes` lists the plan
+fields that differ, and a value written `"=field"` copies that field from the
+profile. `shows` says which kinds of data move it. Add a variation when a part
+of the calculator has no household that would show a change to it; the build
+(`tools/refresh/households.test.js`) refuses a field the plan does not have.
 
 ## Rolling to a new year
 
@@ -492,6 +525,7 @@ roll it:
 | `pnpm data:freeze`    | Copy today's data to the frozen test fixture. Do this on purpose only.    |
 | `pnpm data:refresh`   | Run the fetch jobs, check what they propose, write what passes.           |
 | `pnpm data:impact`    | Show what a data change does to the sample households.                    |
+| `pnpm data:bounds`    | Show where each official series' bounds come from, and which need review. |
 | `pnpm data:delta`     | Report what changed since the previous release (or `-- --since <ref>`).   |
 | `pnpm data:release`   | Save the snapshot of the current data version under `data/releases/`.     |
 | `pnpm data:secrets`   | Load keys from `.env.data-keys` into GitHub Actions secrets.              |

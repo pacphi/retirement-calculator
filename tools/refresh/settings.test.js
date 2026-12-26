@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import YAML from "yaml";
 import { AUTO_MERGE_ON_WORDS, REVIEW_WINDOW_DAYS, bumpDates, addDays } from "./lib.mjs";
 import { loadParams } from "../registry/lib.mjs";
-import { CADENCES, SETTINGS_FILE, loadSettings, validateSettings } from "./settings.mjs";
+import { CADENCES, DEFAULT_BOUNDS_RULE, SETTINGS_FILE, loadSettings, validateSettings } from "./settings.mjs";
 
 const root = resolve(import.meta.dirname, "..", "..");
 const raw = () => YAML.parse(readFileSync(resolve(root, SETTINGS_FILE), "utf8"));
@@ -22,6 +22,23 @@ describe("refresh settings file", () => {
     const s = loadSettings(root);
     expect(s.reviewWindowDays).toEqual(REVIEW_WINDOW_DAYS);
     expect(s.autoMergeOnWords).toEqual(AUTO_MERGE_ON_WORDS);
+    expect(s.boundsRule).toEqual(DEFAULT_BOUNDS_RULE);
+  });
+
+  it("the bounds rule says why, and a broken one is refused in plain words", () => {
+    expect(raw().bounds.rationale.length).toBeGreaterThan(40);
+    const bad = raw();
+    bad.bounds = { step_margin: 0.5, round_step_to: 0, level_margin: "two", min_points: 1 };
+    expect(validateSettings(bad)).toEqual([
+      "bounds.step_margin: must be a number, 1 or more",
+      "bounds.round_step_to: must be a whole number, 1 or more",
+      "bounds.level_margin: must be a number, 1 or more",
+      "bounds.min_points: must be a whole number, 2 or more",
+      "bounds.rationale: say why (this is a choice)",
+    ]);
+    const none = raw();
+    delete none.bounds;
+    expect(validateSettings(none).join()).toMatch(/bounds: must be a map/);
   });
 
   it("never lists a word that reads as off, or an empty word, as switching automatic merging on", () => {

@@ -25,6 +25,7 @@ export const SOURCE_KINDS = ["api", "web-page", "file", "manual"];
 // documented: the link and facts are recorded but were not re-read on a known date.
 // For a source with a fetch job, `job_status` says how far the job itself has been proven.
 export const SOURCE_STATUS = ["verified", "documented"];
+export const BOUNDS_BASIS = ["derived", "judgment"];
 export const JOB_STATUS = ["live-tested", "fixture-tested", "untested"];
 // content: the page watch reads the page and compares it with last time (the default).
 // manual:  a program cannot read it; a person does, by the source's review dates.
@@ -298,9 +299,16 @@ export function validateRecord(id, rec, sources = null) {
   if (rec.bounds != null) {
     const b = rec.bounds;
     for (const k of Object.keys(b)) {
+      if (["basis", "why"].includes(k)) continue;
       if (!["min", "max", "max_change_pct"].includes(k)) err(`bounds.${k} is not a known bound`);
       else if (typeof b[k] !== "number") err(`bounds.${k} must be a number`);
     }
+    // Where a bound comes from: worked out by the rule in data/refresh-settings.yaml (bounds),
+    // or our judgment. An official series (tier A) can merge by itself inside its bounds, so
+    // its bounds must say which, with a one-line reason.
+    if (b.basis != null && !BOUNDS_BASIS.includes(b.basis)) err(`bounds.basis must be one of ${BOUNDS_BASIS.join(", ")}`);
+    if (b.why != null && (typeof b.why !== "string" || b.why.trim().length < 20)) err("bounds.why must be a sentence saying where the bounds come from");
+    if (rec.tier === "A" && (b.basis == null || b.why == null)) err("a tier A parameter's bounds need basis (derived | judgment) and why");
   }
   return e;
 }

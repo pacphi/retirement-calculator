@@ -36,6 +36,17 @@ describe("validateRecord", () => {
     const o = { ...good(), values: { "2027-01-01": 1, "2026-01-01": 2 } };
     expect(validateRecord("us.x", o, sources).join()).toMatch(/oldest first/);
   });
+  it("an official series' bounds must say where they come from", () => {
+    const a = (bounds) => ({ ...good(), tier: "A", confidence: "official", values: { "2026-01-01": 100 }, bounds });
+    const why = "Worked out by the rule in the settings file.";
+    expect(validateRecord("econ.x", a({ min: 20, max: 250, max_change_pct: 10, basis: "derived", why }), sources)).toEqual([]);
+    expect(validateRecord("econ.x", a({ min: 20, max: 250 }), sources).join()).toMatch(/tier A parameter's bounds need basis \(derived \| judgment\) and why/);
+    expect(validateRecord("econ.x", a({ min: 20, max: 250, basis: "guess", why }), sources).join()).toMatch(/bounds\.basis must be one of derived, judgment/);
+    expect(validateRecord("econ.x", a({ min: 20, max: 250, basis: "judgment", why: "because" }), sources).join()).toMatch(/bounds\.why must be a sentence/);
+    expect(validateRecord("econ.x", a({ min: 20, max: 250, basis: "derived", why, wiggle: 3 }), sources).join()).toMatch(/bounds\.wiggle is not a known bound/);
+    // Other tiers may leave the basis out.
+    expect(validateRecord("us.x", { ...good(), bounds: { min: 1000 } }, sources)).toEqual([]);
+  });
   it("rejects unknown enum values and bad dates", () => {
     const r = { ...good(), tier: "Z", confidence: "vibes", review_by: "soon", values: { "2026-13-01": 1 } };
     const out = validateRecord("us.x", r, sources).join("\n");
