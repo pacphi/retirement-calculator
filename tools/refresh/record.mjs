@@ -107,6 +107,10 @@ export async function recordProbes({ root, sourceId, today, fetchImpl, env = {},
       const text = typeof res.text === "function" ? await res.text() : "";
       replies.push({ probe: probe.name, url: req.url, method: req.method, status: res.status ?? null, contentType: res.headers?.get?.("content-type") ?? null, text });
       if (!res.ok) problems.push(`${probe.name}: HTTP ${res.status}`);
+      // HTTP 200 with an error message inside (BEA does this for a key that is not active).
+      else if (probe.error_when_contains && text.includes(probe.error_when_contains)) {
+        problems.push(`${probe.name}: the service answered with an error message (${redact(text, key).replace(/\s+/g, " ").slice(-160)})`);
+      }
     } catch (e) {
       problems.push(`${probe.name}: ${redact(e.message, key)}`);
     }

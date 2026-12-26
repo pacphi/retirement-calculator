@@ -209,6 +209,11 @@ export function validateSource(id, rec) {
         if (!["GET", "POST"].includes(p.method)) err(`probes[${i}].method must be GET or POST`);
         if (!/^https:\/\//.test(p.url || "")) err(`probes[${i}].url must be an https URL`);
         if (!p.read_from || typeof p.read_from !== "string") err(`probes[${i}].read_from must say where this request is documented`);
+        // Some services answer HTTP 200 with an error message inside. `error_when_contains` is the
+        // text that marks such an answer, as the service's own documentation shows it.
+        if (p.error_when_contains != null && (typeof p.error_when_contains !== "string" || p.error_when_contains.trim().length < 4)) {
+          err(`probes[${i}].error_when_contains must be the text that marks an error answer (4 characters or more), or left out`);
+        }
       });
     }
   }

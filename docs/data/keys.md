@@ -108,7 +108,7 @@ No fetch job exists yet, because a job is only written against a real response. 
 pnpm data:refresh --source hud.fair-market-rents --record-fixture
 ```
 
-That reads `HUD_API_TOKEN` from your local `.env.data-keys`, sends 4 documented requests (`list-states`, `list-metro-areas`, `state-data-california`, `one-metro-area`), saves the response under `tools/refresh/fixtures/` with the key removed, and changes no data. The job's parser is then written and tested against that file.
+That reads `HUD_API_TOKEN` from your local `.env.data-keys`, sends 11 documented requests (`list-states`, `list-metro-areas`, `state-data-california`, `state-data-hawaii`, `state-data-new-york`, `state-data-texas`, `state-data-florida`, `state-data-west-virginia`, `state-data-oklahoma`, `state-data-mississippi`, `one-metro-area`), saves the response under `tools/refresh/fixtures/` with the key removed, and changes no data. The job's parser is then written and tested against that file.
 
 ## Optional, later
 
