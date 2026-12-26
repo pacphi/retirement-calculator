@@ -19,3 +19,7 @@ overrides:
   # @stryker-mutator/core > mutation-server-protocol 0.4.1, which pins zod 4.4.3 exactly. Same major.
   # Exit: drop once mutation-server-protocol requires zod >= 4.6.6.
   mutation-server-protocol>zod: ^4.6.6
+  # GHSA-rfgr-cjwv-66j6: semver < 7.8.6 has a ReDoS in range parsing. Dev only, via
+  # @stryker-mutator/instrumenter 9.6.1, which requires semver ~7.7.0. Same major.
+  # Exit: drop once @stryker-mutator/instrumenter allows semver >= 7.8.6.
+  "@stryker-mutator/instrumenter>semver": ^7.8.6
