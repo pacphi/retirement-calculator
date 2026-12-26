@@ -6665,7 +6665,7 @@
    "docs": "https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf",
    "key": "BEA_API_KEY",
    "job": "tools/refresh/jobs/bea-rpp.mjs",
-   "job_status": "fixture-tested"
+   "job_status": "live-tested"
   },
   "bls.average-prices": {
    "publisher": "U.S. Bureau of Labor Statistics",
@@ -6691,7 +6691,7 @@
    "docs": "https://www.bls.gov/developers/api_signature_v2.htm",
    "key": "BLS_API_KEY",
    "job": "tools/refresh/jobs/bls-cpi.mjs",
-   "job_status": "fixture-tested"
+   "job_status": "live-tested"
   },
   "calpers.benefit-factors": {
    "publisher": "CalPERS",
@@ -7029,7 +7029,7 @@
    "docs": "https://www.huduser.gov/portal/dataset/fmr-api.html",
    "key": "HUD_API_TOKEN",
    "job": "tools/refresh/jobs/hud-fmr.mjs",
-   "job_status": "fixture-tested"
+   "job_status": "live-tested"
   },
   "ici.expense-trends": {
    "publisher": "Investment Company Institute",

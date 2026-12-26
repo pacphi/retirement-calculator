@@ -216,6 +216,11 @@ describe("the three jobs through the runner", () => {
       expect(r.jobs[0].status).not.toBe("skipped");
       counts[id] = r.jobs[0];
       for (const k of Object.values(env)) expect(r.report, id).not.toContain(k);
+      // The report says what this job read, source by source (the first runs gave only a total).
+      const n = r.jobs[0].results.length;
+      expect(n).toBe({ [bls.source]: 38, [bea.source]: 100, [hud.source]: 12 }[id]);
+      expect(r.report).toContain("| Source | Result | Figures read | Confirmed | New | Revised | Rejected |");
+      expect(r.report).toMatch(new RegExp(`\\| \`${id.replace(/\./g, "\\.")}\` \\| ok \\| ${n} \\| \\d+ \\| \\d+ \\| \\d+ \\| 0 \\|`));
     }
     expect(sent).toHaveLength(2 + 2 + 8);
     // Each service got only its own key, in the place that service takes it.

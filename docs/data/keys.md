@@ -43,7 +43,7 @@ Steps:
 
 These steps were read from: The sign-up page and the API user guide (PDF dated November 12, 2024), read on 2026-12-25 through a web fetch tool. The form was not submitted.
 
-Fetch job: `tools/refresh/jobs/bea-rpp.mjs` (fixture-tested).
+Fetch job: `tools/refresh/jobs/bea-rpp.mjs` (live-tested).
 
 ### U.S. Bureau of Labor Statistics: BLS Public Data API (consumer price indexes)
 
@@ -66,7 +66,7 @@ Steps:
 
 These steps were read from: The BLS API FAQ and the version 2 signature page, read on 2026-12-25 through a web fetch tool (stored copies). The registration form itself was not opened.
 
-Fetch job: `tools/refresh/jobs/bls-cpi.mjs` (fixture-tested).
+Fetch job: `tools/refresh/jobs/bls-cpi.mjs` (live-tested).
 
 ### U.S. Department of Housing and Urban Development (HUD User): Fair Market Rents
 
@@ -90,7 +90,7 @@ Steps:
 
 These steps were read from: HUD's Fair Market Rents API page, opened in a browser on 2026-12-25. The sign-up form was not submitted.
 
-Fetch job: `tools/refresh/jobs/hud-fmr.mjs` (fixture-tested).
+Fetch job: `tools/refresh/jobs/hud-fmr.mjs` (live-tested).
 
 ## Optional, later
 

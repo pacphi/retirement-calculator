@@ -60,10 +60,10 @@ From the release of 2026-12-26 (data version 2026.7) to the data of 2026-12-26 (
 | --- | --- | --- | --- |
 | `bea.regional-price-parities` | checked | `2026-12-25` | `2026-12-26` |
 | `bea.regional-price-parities` | job | — | `tools/refresh/jobs/bea-rpp.mjs` |
-| `bea.regional-price-parities` | job_status | — | `fixture-tested` |
+| `bea.regional-price-parities` | job_status | — | `live-tested` |
 | `bls.public-data-api` | checked | `2026-12-25` | `2026-12-26` |
 | `bls.public-data-api` | job | — | `tools/refresh/jobs/bls-cpi.mjs` |
-| `bls.public-data-api` | job_status | — | `fixture-tested` |
+| `bls.public-data-api` | job_status | — | `live-tested` |
 | `hud.fair-market-rents` | checked | `2026-12-25` | `2026-12-26` |
 | `hud.fair-market-rents` | job | — | `tools/refresh/jobs/hud-fmr.mjs` |
-| `hud.fair-market-rents` | job_status | — | `fixture-tested` |
+| `hud.fair-market-rents` | job_status | — | `live-tested` |
