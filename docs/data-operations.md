@@ -157,6 +157,14 @@ Social Security pages), and found 2 gone and 3 unreachable. **Source links**
 found 6 dead addresses and 2 timeouts among 123. What was done about each is in
 "Sources a program cannot read" and in the source records' `checked_how`.
 
+Later that day the first real run that changed no value failed at the same step
+for a different reason. All eight jobs answered (382 figures, all equal to the
+file), so the run moved only the verification dates and kept the data version.
+It did not rewrite that version's release snapshot, a test saw that the snapshot
+no longer described the data on file, and the run stopped before opening a pull
+request. A run that moves only dates now rewrites the snapshot itself, as
+`pnpm data:release` does by hand.
+
 Still not proven on GitHub: a merge by itself (the switch has never been on),
 and a page watch that reports a change (the first run had nothing to compare
 with).

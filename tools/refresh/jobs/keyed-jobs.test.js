@@ -13,6 +13,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
 import { loadSources } from "../../registry/lib.mjs";
+import { currentSnapshot, loadReleases } from "../delta.mjs";
 import { refresh } from "../run.mjs";
 import * as bls from "./bls-cpi.mjs";
 import * as bea from "./bea-rpp.mjs";
@@ -228,6 +229,26 @@ describe("the three jobs through the runner", () => {
     }
     expect(readFileSync(join(at, "data", "params", "econ", "us-prices.yaml"), "utf8")).toBe(before);
   });
+  // The first real run that only confirmed values (run 51994897335, 26 December 2026) moved
+  // the verification dates, kept the version, and left that version's release snapshot as it
+  // was. The snapshot no longer described the data on file, and the run's own tests stopped it.
+  it("a real run that only confirms values leaves the release snapshot describing the data on file", async () => {
+    const at = mkdtempSync(join(tmpdir(), "keyed-jobs-"));
+    made.push(at);
+    cpSync(join(root, "data"), join(at, "data"), { recursive: true });
+    const versionBefore = currentSnapshot(at).dataVersion;
+    const fetchImpl = async (url) => ({ ok: true, status: 200, headers: { get: () => "application/json" }, text: async () => text(String(url).includes("TableName=SARPP") ? "bea-rpp.response.states.json" : "bea-rpp.response.metros.json") });
+    // A later day, so the dates have somewhere to move to.
+    const r = await refresh({ root: at, today: "2027-02-01", only: bea.source, dryRun: false, fetchImpl, env: { BEA_API_KEY: "BEA0MADE-UP00-0000-0000-000000000000" }, loadJob: (path) => import(pathToFileURL(join(root, path)).href) });
+    expect(r.jobs[0].status).toBe("ok");
+    const now = currentSnapshot(at);
+    const onFile = loadReleases(at).find((x) => x.dataVersion === now.dataVersion);
+    expect(onFile, "the current version has a snapshot").toBeTruthy();
+    expect(onFile).toEqual(now);
+    // True whichever way the run went: dates only (same version) or new values (next version).
+    if (!r.changed) expect(now.dataVersion).toBe(versionBefore);
+  });
+
   it("without its key a job is skipped, not failed", async () => {
     const at = mkdtempSync(join(tmpdir(), "keyed-jobs-"));
     made.push(at);
