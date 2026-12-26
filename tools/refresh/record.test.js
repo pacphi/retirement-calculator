@@ -218,6 +218,23 @@ describe("recordProbes: a source with no job yet has its documented requests rec
     expect(readFileSync(join(at, LIVE_DIR, meta.requests[1].file), "utf8")).toBe('{"error":"no such table"}');
   });
 
+  it("an error message inside an HTTP 200 reply is reported as a failure, and still saved (BEA, 26 December 2026)", async () => {
+    const at = copyOfData();
+    // What BEA really sent for a key that had not been activated, HTTP 200 (run 51983948101).
+    const notActive = '{"BEAAPI":{"Request":{"RequestParam":[{"ParameterName":"USERID","ParameterValue":"' + KEY + '"}]},"Results":{"Error":{"APIErrorCode":"4","APIErrorDescription":"This UserId is not active. Please activate it and try again."}}}}';
+    const r = await recordProbes({ root: at, sourceId: KEYED, today: "2026-12-26", env, fetchImpl: async () => reply(notActive) });
+    expect(r.status).toBe("failed");
+    expect(r.message).toContain("sarpp-line-codes: the service answered with an error message");
+    expect(r.message).toContain("This UserId is not active");
+    expect(r.message).not.toContain(KEY);
+    const meta = JSON.parse(readFileSync(join(at, LIVE_DIR, `${KEYED}.meta.json`), "utf8"));
+    expect(meta.requests).toHaveLength(loadSources(join(at, "data")).sources[KEYED].probes.length); // every reply is still on file
+    expect(recordReport([r], "2026-12-26")).toMatch(/failed: sarpp-line-codes: the service answered with an error message/);
+    // A good reply that does not carry the marker is not a failure.
+    const good = await recordProbes({ root: at, sourceId: KEYED, today: "2026-12-26", env, fetchImpl: async () => reply('{"BEAAPI":{"Results":{"ParamValue":[]}}}') });
+    expect(good.status).toBe("ok");
+  });
+
   it("if a copy of the key survives in a reply, nothing at all is saved for that source", async () => {
     const at = copyOfData();
     // The service echoes the key with its dashes dropped: a form redact() does not know.

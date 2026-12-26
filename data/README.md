@@ -330,7 +330,9 @@ Write only what the publisher's own pages say. Where a page is silent, write
 A `probes` entry is one documented request: `name` (lower-case, used in the file
 name), `method` (`GET` or `POST`), `url` (`https://`), optional `headers` and
 `body`, and `read_from` (where the request shape was read). Write `{KEY}` where
-the key goes. `pnpm data:refresh --source <id> --record-fixture` sends each
+the key goes. Optional `error_when_contains`: the text that marks an error
+answer for a service that replies HTTP 200 with an error message inside (BEA's
+`APIErrorCode`); the recording is then reported as failed, and still saved. `pnpm data:refresh --source <id> --record-fixture` sends each
 probe with your local key and saves the reply under `tools/refresh/fixtures/`
 with the key replaced by `REDACTED`. It changes no data.
 

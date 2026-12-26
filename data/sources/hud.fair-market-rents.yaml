@@ -71,6 +71,69 @@ probes:
       MA), which returns the rents for every metropolitan area and county in a state; with no year it returns
       the latest. CA is used because California is one of the app's places; the list-states reply recorded in
       the same run shows the state codes."
+  - name: state-data-hawaii
+    method: GET
+    url: https://www.huduser.gov/hudapi/public/fmr/statedata/HI
+    headers:
+      Authorization: Bearer {KEY}
+      Accept: application/json
+    body: null
+    read_from: "HUD's Fair Market Rents API page: the fmr/statedata/{statecode} endpoint. HI is a state code in the
+      list-states reply recorded on 2026-12-26, and one of the states the app's US places name."
+  - name: state-data-new-york
+    method: GET
+    url: https://www.huduser.gov/hudapi/public/fmr/statedata/NY
+    headers:
+      Authorization: Bearer {KEY}
+      Accept: application/json
+    body: null
+    read_from: "HUD's Fair Market Rents API page: the fmr/statedata/{statecode} endpoint. NY is a state code in the
+      list-states reply recorded on 2026-12-26, and one of the states the app's US places name."
+  - name: state-data-texas
+    method: GET
+    url: https://www.huduser.gov/hudapi/public/fmr/statedata/TX
+    headers:
+      Authorization: Bearer {KEY}
+      Accept: application/json
+    body: null
+    read_from: "HUD's Fair Market Rents API page: the fmr/statedata/{statecode} endpoint. TX is a state code in the
+      list-states reply recorded on 2026-12-26, and one of the states the app's US places name."
+  - name: state-data-florida
+    method: GET
+    url: https://www.huduser.gov/hudapi/public/fmr/statedata/FL
+    headers:
+      Authorization: Bearer {KEY}
+      Accept: application/json
+    body: null
+    read_from: "HUD's Fair Market Rents API page: the fmr/statedata/{statecode} endpoint. FL is a state code in the
+      list-states reply recorded on 2026-12-26, and one of the states the app's US places name."
+  - name: state-data-west-virginia
+    method: GET
+    url: https://www.huduser.gov/hudapi/public/fmr/statedata/WV
+    headers:
+      Authorization: Bearer {KEY}
+      Accept: application/json
+    body: null
+    read_from: "HUD's Fair Market Rents API page: the fmr/statedata/{statecode} endpoint. WV is a state code in the
+      list-states reply recorded on 2026-12-26, and one of the states the app's US places name."
+  - name: state-data-oklahoma
+    method: GET
+    url: https://www.huduser.gov/hudapi/public/fmr/statedata/OK
+    headers:
+      Authorization: Bearer {KEY}
+      Accept: application/json
+    body: null
+    read_from: "HUD's Fair Market Rents API page: the fmr/statedata/{statecode} endpoint. OK is a state code in the
+      list-states reply recorded on 2026-12-26, and one of the states the app's US places name."
+  - name: state-data-mississippi
+    method: GET
+    url: https://www.huduser.gov/hudapi/public/fmr/statedata/MS
+    headers:
+      Authorization: Bearer {KEY}
+      Accept: application/json
+    body: null
+    read_from: "HUD's Fair Market Rents API page: the fmr/statedata/{statecode} endpoint. MS is a state code in the
+      list-states reply recorded on 2026-12-26, and one of the states the app's US places name."
   - name: one-metro-area
     method: GET
     url: https://www.huduser.gov/hudapi/public/fmr/data/METRO47900M47900
