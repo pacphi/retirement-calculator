@@ -21,8 +21,9 @@ export function vehicleLimit(vehicle, age) {
 }
 
 // Roth IRA MAGI phase-out: returns allowed flag + the linear allowed fraction in the band.
-export function rothIraAllowed(magi, status) {
-  const band = L.rothIraPhaseOut[status === "married" ? "married" : "single"];
+// `band` is [start, end] of the phase-out; it defaults to the registry's range for the base
+// year. A caller (the IRS worksheet referee test) may pass another year's range.
+export function rothIraAllowed(magi, status, band = L.rothIraPhaseOut[status === "married" ? "married" : "single"]) {
   const [lo, hi] = band;
   if (magi <= lo) return { allowed: true, phaseFrac: 1 };
   if (magi >= hi) return { allowed: false, phaseFrac: 0 };

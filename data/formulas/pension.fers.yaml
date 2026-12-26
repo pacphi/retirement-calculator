@@ -27,11 +27,16 @@ simplifications:
   - The age and service tests for eligibility (62 with 5, 60 with 20) are written in the code, not in the registry.
 tests: [src/calculatorCore.test.js, test/oracles/pensions.test.js]
 referee:
-  name: null
-  status: none-exists
-  note: OPM prints the formula in words; no worked dollar example was found on its computation page. The rule as printed
-    is checked as a rule.
+  name: Worked examples printed by OPM
+  status: run
+  vectors: test/oracles/pensions/published.json
+  test: test/oracles/pensions.test.js
+  note: "Three printed examples reproduce: $16,200 a year (62, 18 years, $90,000), $19,800 (62, 20 years, $90,000) and
+    $22,500 (57, 30 years, $75,000). The first two are in OPM's disability retirement section, where OPM applies the
+    general formula at 62 or older. The reduced 10-year path, and service credited differently for eligibility and
+    for the amount, are not refereed because the app does not model them."
 last_verified: 2026-12-25
 verified_how: The two formula rows and the minimum retirement age table were read on OPM's FERS Computation and FERS
-  Eligibility pages on 2026-12-25. OPM prints no worked dollar example.
+  Eligibility pages on 2026-12-25. The same day three worked dollar examples were read on OPM's Types of Retirement
+  page and in Benefits Administration Letter 21-102, and the code reproduces all three.
 known_issues: []

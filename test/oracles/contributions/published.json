@@ -1,0 +1,29 @@
+{
+ "kind": "published",
+ "about": "The IRS's own illustrated worksheet for a Roth IRA contribution limit reduced by income, transcribed so the app's phase-out can be compared with it. Not generated: change a value only by re-reading the publication.",
+ "readOn": "2026-12-25",
+ "readHow": "Web fetch of the publication's web page on the date above, read in parts (the fetch tool returns a summary of a stored copy, not the raw page). The worksheet lines below are as the tool reported them.",
+ "source": "IRS Publication 590-A (2025), chapter 2, 'Worksheet 2-2. Example—Illustrated'",
+ "url": "https://www.irs.gov/publications/p590a",
+ "taxYear": 2025,
+ "phaseOutSingle": {
+  "quote": "at least $150,000 ... $165,000 or more",
+  "from": 150000,
+  "to": 165000
+ },
+ "worksheet": {
+  "line1_modifiedAgi": 151000,
+  "line2_threshold": 150000,
+  "line3_excess": 1000,
+  "line4_range": 15000,
+  "line5_ratio": 0.067,
+  "line6_limitBeforeReduction": 7000,
+  "line7_reduction": 469,
+  "line8_beforeRounding": 6531,
+  "line8_roundedUpToNext10": 6540,
+  "line11_reducedLimit": 6540
+ },
+ "rounding": "The worksheet rounds the ratio to at least three decimal places, rounds line 8 up to the nearest $10, and enters $200 if the result is under $200.",
+ "conflictInTheSource": "The example paragraph above the worksheet says the modified AGI is $150,000 and the reduced contribution is $6,530. The illustrated worksheet shows $151,000 on line 1 and $6,540 on line 11. The worksheet's own lines are consistent with each other (1,000 / 15,000 = 0.067; 7,000 x 0.067 = 469; 7,000 - 469 = 6,531; up to the next $10 = 6,540), so the worksheet is used and the paragraph is not.",
+ "notUsed": "A draft of the 2026 edition was seen in search results (modified AGI $154,000, reduced limit $7,000). It is a draft and was not opened, so it is not used."
+}

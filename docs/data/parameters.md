@@ -178,7 +178,7 @@ Data version **2026.5**, base year **2026**, released 2026-12-25.
 | Texas TRS: Age for an unreduced pension with five years of service<br>`pension.tx-trs.unreduced_age` | `65` | 2026-01-01 | C | plan-rule | n/a | [Texas TRS](https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf) | 2026-12-25 | 2027-12-31 |
 | Washington DRS (Plans 2 and 3): yearly cost-of-living adjustment after retirement<br>`pension.wa-drs.cola` | `{"type":"compound","cap":0.03,"firstYear":1,"summary":"Rises with Seattle-area prices each July, up to 3% a year, once you have been retired a full year."}` | 2026-01-01 | C | plan-rule | n/a | [Washington DRS](https://www.drs.wa.gov/life/retired/cola/) | 2026-12-25 | 2027-12-31 |
 | Washington DRS: Early-retirement factor by age, 30 or more years of service<br>`pension.wa-drs.erf_30_plus` | table of 11 | 2026-01-01 | C | plan-rule | n/a | [Washington DRS](https://www.drs.wa.gov/plan/trs2/) | 2026-12-25 | 2027-06-30 |
-| Washington DRS: Early-retirement factor by age, under 30 years of service<br>`pension.wa-drs.erf_under_30` | table of 11 | 2026-01-01 | C | plan-rule | n/a | [Washington DRS](https://www.drs.wa.gov/sitemap/adminfactors/) | not verified | 2027-06-30 |
+| Washington DRS: Early-retirement factor by age, under 30 years of service<br>`pension.wa-drs.erf_under_30` | table of 11 | 2026-01-01 | C | plan-rule | n/a | [Washington DRS](https://www.drs.wa.gov/wp-content/uploads/2022/06/TRS-2-3-ERF.pdf) | 2026-12-25 | 2027-06-30 |
 | Washington DRS: Joint-and-survivor option factors by age difference<br>`pension.wa-drs.survivor_factors` | table of 5 | 2026-01-01 | C | plan-rule | n/a | [Washington DRS](https://www.drs.wa.gov/sitemap/adminfactors/) | 2026-07-09 | 2027-06-30 |
 
 ## Places
@@ -242,8 +242,8 @@ Data version **2026.5**, base year **2026**, released 2026-12-25.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Prior-year wages above which 401(k) catch-ups must be Roth<br>`us.ret.high_earner_roth_catchup_wage_floor` | `150000` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/pub/irs-drop/n-26-66.pdf) | 2026-12-25 | 2027-12-31 |
 | 401(k) yearly contribution limits<br>`us.ret.limits.401k` | `{"base":24500,"catchUp50":8000,"superCatchUp60to63":11250}` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/pub/irs-drop/n-26-66.pdf) | 2026-12-25 | 2027-12-31 |
-| HSA yearly limit (family coverage)<br>`us.ret.limits.hsa_family` | `{"base":8750,"catchUp55":1000}` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/irb/2026-25_irb) | not verified | 2027-12-31 |
-| HSA yearly limit (self-only coverage)<br>`us.ret.limits.hsa_self` | `{"base":4400,"catchUp55":1000}` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/irb/2026-25_irb) | not verified | 2027-12-31 |
+| HSA yearly limit (family coverage)<br>`us.ret.limits.hsa_family` | `{"base":8750,"catchUp55":1000}` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/irb/2026-25_irb) | 2026-12-25 | 2027-12-31 |
+| HSA yearly limit (self-only coverage)<br>`us.ret.limits.hsa_self` | `{"base":4400,"catchUp55":1000}` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/irb/2026-25_irb) | 2026-12-25 | 2027-12-31 |
 | IRA yearly contribution limits<br>`us.ret.limits.ira` | `{"base":7500,"catchUp50":1100,"superCatchUp60to63":0}` | 2026-01-01 | B | law | cpi | [IRS](https://www.irs.gov/pub/irs-drop/n-26-66.pdf) | 2026-12-25 | 2027-12-31 |
 | Penalty on a missed required withdrawal<br>`us.ret.rmd.penalty` | `{"rate":0.25,"correctedRate":0.1}` | 2023-01-01 | B | law | n/a | [IRS](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs) | 2026-12-25 | 2027-12-31 |
 | Age required withdrawals begin, by birth year<br>`us.ret.rmd.start_age` | `{"bornBefore1960":73,"born1960OrLater":75}` | 2023-01-01 | B | law | statute | [IRS](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs) | 2026-12-25 | 2027-12-31 |
@@ -254,7 +254,7 @@ Data version **2026.5**, base year **2026**, released 2026-12-25.
 
 | Parameter | Value (2026) | In effect from | Tier | Confidence | Moves with | Source | Last verified | Review by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Full retirement age for people born in 1960 or later<br>`us.ss.full_retirement_age` | `67` | 1983-01-01 | B | law | statute | [SSA](https://www.ssa.gov/pubs/EN-05-10035.pdf) | not verified | 2027-12-31 |
+| Full retirement age for people born in 1960 or later<br>`us.ss.full_retirement_age` | `67` | 1983-01-01 | B | law | statute | [SSA](https://www.ssa.gov/oact/progdata/nra.html) | 2026-12-25 | 2027-12-31 |
 | Benefit formula bend points (monthly earnings)<br>`us.ss.pia.bend_points` | `[1286,7749]` | 2026-01-01 | B | law | wage | [SSA](https://www.ssa.gov/oact/cola/bendpoints.html) | 2026-12-25 | 2027-12-31 |
 | Benefit formula percentages for each earnings band<br>`us.ss.pia.factors` | `[0.9,0.32,0.15]` | 1979-01-01 | B | law | n/a | [SSA](https://www.ssa.gov/oact/progdata/retirebenefit2.html) | 2026-12-25 | 2027-12-31 |
 | Share of scheduled benefits payable after the retirement (OASI) fund alone runs short<br>`us.ss.trust_fund.oasi_payable_share` | `0.78` | 2026-06-09 | B | official | n/a | [SSA](https://www.ssa.gov/oact/TRSUM/) | 2026-12-25 | 2027-07-31 |

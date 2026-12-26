@@ -6,20 +6,20 @@ Each entry is one calculation the app performs: what it does in plain words, whe
 
 Data version **2026.5**, base year **2026**, released 2026-12-25.
 
-33 calculations. Referee run: 12. Partly run: 4. Not run: 1. No referee exists: 16. Verified on a recorded date: 18. Known issues still open: 2.
+33 calculations. Referee run: 13. Partly run: 6. Not run: 1. No referee exists: 13. Verified on a recorded date: 18. Known issues still open: 2.
 
 ## At a glance
 
 | Calculation | Based on | Referee | Referee status | Last verified | Open issues |
 | --- | --- | --- | --- | --- | --- |
-| Saving while working, and the yearly limits<br>`contributions.limits` | An outside rule | — | None exists | not verified | none |
+| Saving while working, and the yearly limits<br>`contributions.limits` | An outside rule | IRS Publication 590-A (2025), Worksheet 2-2 illustrated | Partly run | not verified | none |
 | The headline income number<br>`headline.steady-state` | Our own arithmetic | — | None exists | not verified | none |
-| Housing: rent, mortgage and owning<br>`housing.costs` | Our own arithmetic | — | None exists | 2026-12-25 | none |
+| Housing: rent, mortgage and owning<br>`housing.costs` | Our own arithmetic | CFPB sample Loan Estimate, form H-24(B) | Partly run | 2026-12-25 | none |
 | An inherited home: sell it, rent it out, or live in it<br>`inheritance.property` | Our assumption | — | None exists | not verified | 1 |
 | California public employees' pension (CalPERS)<br>`pension.calpers` | An outside rule | CalPERS benefit factor charts and a worked example in CalPERS PERSpective | Run | 2026-12-25 | none |
 | California teachers' pension (CalSTRS)<br>`pension.calstrs` | An outside rule | Examples printed in CalSTRS's "The Age Factor" and presentation slides | Run | 2026-12-25 | none |
 | What a pension buys as prices rise (cost-of-living rules)<br>`pension.cola` | An outside rule | — | None exists | 2026-12-25 | none |
-| Federal employee pension (FERS)<br>`pension.fers` | An outside rule | — | None exists | 2026-12-25 | none |
+| Federal employee pension (FERS)<br>`pension.fers` | An outside rule | Worked examples printed by OPM | Run | 2026-12-25 | none |
 | Any other pension (amount entered by the user)<br>`pension.generic` | Our own arithmetic | — | None exists | not verified | none |
 | Military retired pay<br>`pension.military` | An outside rule | Examples printed by the US Army and the Department of Defense | Run | 2026-12-25 | none |
 | New York teachers' pension (NYSTRS Tier 6)<br>`pension.nystrs` | An outside rule | Age factor table and examples on NYSTRS's Tier 6 page | Run | 2026-12-25 | none |
@@ -57,8 +57,9 @@ Money saved each year goes into the buckets. In simple mode the yearly amount fo
 - Based on: an outside rule. [IRS, Retirement plan contribution limits (yearly news release)](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500) (source `irs.retirement-plan-limits`)
 - Inputs: yearly savings, or a list of accounts; each saver's age and pay; employer match terms; whether savings keep pace with prices or stay the same dollar amount
 - Reads 6 registry values: `us.ret.limits.401k`, `us.ret.limits.ira`, `us.ret.limits.hsa_self`, `us.ret.limits.hsa_family`, `us.ret.roth_ira_phaseout`, `us.ret.high_earner_roth_catchup_wage_floor`
-- Referee: **None exists**. The limits are data, compared with the IRS release in the December 2026 audit. No outside calculator applies them the same way.
-- Tests: `src/finance/contributions.test.js`, `src/finance/audit-regressions.test.js`
+- Referee: **Partly run** (IRS Publication 590-A (2025), Worksheet 2-2 illustrated). The Roth IRA income phase-out only: for a single filer at $151,000 in 2025 the worksheet allows $6,540 and the app $6,533.33, inside the worksheet's $10 rounding step. The yearly limits are data, compared with the IRS releases. How savings are split between accounts and spouses is this project's choice; nothing outside referees it.
+- Referee answers: `test/oracles/contributions/published.json`, checked by `test/oracles/contributions.test.js`
+- Tests: `src/finance/contributions.test.js`, `src/finance/audit-regressions.test.js`, `test/oracles/contributions.test.js`
 - Not verified against its rule source on a recorded date.
 
 What it leaves out:
@@ -70,6 +71,7 @@ What it leaves out:
 - The base year's limits are used for every future year.
 - Savings keep pace with prices by default (flat in today's dollars). The user can choose the same dollar amount every year instead, which shrinks with inflation.
 - The rule that high earners' 401(k) catch-up contributions must be Roth is shown as a flag, not enforced.
+- The Roth IRA income phase-out is a straight line with no rounding. The IRS worksheet rounds the ratio to three decimals, rounds the allowed amount up to the next $10 and never goes below $200, so the app can allow up to $10 less than the worksheet, and less than $200 near the top of the range.
 
 ### The headline income number
 
@@ -101,9 +103,10 @@ Renters pay rent. Owners pay property tax, insurance and upkeep. A mortgage adds
 - Based on: our own arithmetic. The monthly payment is standard loan arithmetic (a level payment that clears the loan over its term). No outside source is recorded for it; the other housing figures are user inputs or labeled assumptions.
 - Inputs: rent or home value; mortgage amount, rate, term and start year; inflation; property tax rate of the state
 - Reads 2 registry values: `model.housing.home_sell_net`, `model.housing.home_rent_yield`
-- Referee: **None exists**. Standard loan arithmetic. Checked by reading the code in the audit, not against an outside calculator.
-- Tests: `src/finance/housing.test.js`
-- Verified 2026-12-25: Read line by line and run directly in the December 2026 audit.
+- Referee: **Partly run** (CFPB sample Loan Estimate, form H-24(B)). The loan arithmetic only: a $162,000 loan for 30 years at 3.875% pays $761.78 a month on the form and in the app, and $15,773 of principal is paid off after five years in both. Rent, property tax, insurance, upkeep and the sale of a home are the user's entries or this project's choices; nothing outside referees them.
+- Referee answers: `test/oracles/loans/published.json`, checked by `test/oracles/loans.test.js`
+- Tests: `src/finance/housing.test.js`, `test/oracles/loans.test.js`
+- Verified 2026-12-25: Read line by line and run directly in the December 2026 audit. On 2026-12-25 the payment and remaining-balance formulas were also compared with the CFPB's sample Loan Estimate.
 
 What it leaves out:
 
@@ -216,9 +219,10 @@ Pension = 1% of your highest three-year average pay for each year of service, or
 - Based on: an outside rule. [OPM, FERS computation and eligibility](https://www.opm.gov/retirement-center/fers-information/computation/) (source `opm.fers`)
 - Inputs: age at retirement; years of service; highest three-year average pay
 - Reads 3 registry values: `pension.fers.mra`, `pension.fers.standard_multiplier`, `pension.fers.enhanced_multiplier`
-- Referee: **None exists**. OPM prints the formula in words; no worked dollar example was found on its computation page. The rule as printed is checked as a rule.
+- Referee: **Run** (Worked examples printed by OPM). Three printed examples reproduce: $16,200 a year (62, 18 years, $90,000), $19,800 (62, 20 years, $90,000) and $22,500 (57, 30 years, $75,000). The first two are in OPM's disability retirement section, where OPM applies the general formula at 62 or older. The reduced 10-year path, and service credited differently for eligibility and for the amount, are not refereed because the app does not model them.
+- Referee answers: `test/oracles/pensions/published.json`, checked by `test/oracles/pensions.test.js`
 - Tests: `src/calculatorCore.test.js`, `test/oracles/pensions.test.js`
-- Verified 2026-12-25: The two formula rows and the minimum retirement age table were read on OPM's FERS Computation and FERS Eligibility pages on 2026-12-25. OPM prints no worked dollar example.
+- Verified 2026-12-25: The two formula rows and the minimum retirement age table were read on OPM's FERS Computation and FERS Eligibility pages on 2026-12-25. The same day three worked dollar examples were read on OPM's Types of Retirement page and in Benefits Administration Letter 21-102, and the code reproduces all three.
 
 What it leaves out:
 
@@ -606,7 +610,7 @@ Claiming before 67 cuts the monthly benefit for life: 5/9 of 1% for each of the 
 
 - Id: `us.ss.claiming-age` (file `data/formulas/us.ss.claiming-age.yaml`)
 - Code: `src/finance/socialSecurity.js` (`ownBenefitAtClaimMonthly`)
-- Based on: an outside rule. [SSA, Retirement Benefits booklet](https://www.ssa.gov/benefits/retirement/planner/1960.html) (source `ssa.retirement-age`)
+- Based on: an outside rule. [SSA, Normal retirement age table (Office of the Chief Actuary); also the Retirement Benefits booklet](https://www.ssa.gov/benefits/retirement/planner/1960.html) (source `ssa.retirement-age`)
 - Inputs: full benefit; claiming age
 - Reads 1 registry value: `us.ss.full_retirement_age`
 - Referee: **Run** (SSA published table (born 1960 or later)). All 61 monthly ages from 62 to 67 match SSA's printed percentages. Late claiming is checked against SSA's published rate by hand-derived cases, labeled as such.
@@ -652,7 +656,7 @@ A lower-earning spouse gets the larger of their own benefit or a spouse's benefi
 
 - Id: `us.ss.spousal-benefit` (file `data/formulas/us.ss.spousal-benefit.yaml`)
 - Code: `src/finance/socialSecurity.js` (`spousalBenefitAtClaimMonthly`); `src/finance/simulate.js` (`benefits`)
-- Based on: an outside rule. [SSA, Retirement Benefits booklet](https://www.ssa.gov/OACT/quickcalc/earlyretire.html) (source `ssa.retirement-age`)
+- Based on: an outside rule. [SSA, Normal retirement age table (Office of the Chief Actuary); also the Retirement Benefits booklet](https://www.ssa.gov/OACT/quickcalc/earlyretire.html) (source `ssa.retirement-age`)
 - Inputs: each spouse's full benefit; each spouse's claiming age
 - Reads 1 registry value: `us.ss.full_retirement_age`
 - Referee: **Run** (SSA published table (born 1960 or later)). The spouse column matches SSA's printed percentages at all 61 monthly ages. The start-date rule has no referee case.

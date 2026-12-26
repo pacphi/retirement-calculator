@@ -79,7 +79,12 @@ pension.ohio-strs.unreduced_long_service_years:
     Ohio Retirement Study Council's site, source orsc.strs-ohio-reports) gives the schedule before that extension: 32 years from
     June 1, 2025 through May 1, 2030; 33 through May 1, 2032; 34 from June 1, 2032. The two schedules agree for every retirement
     through May 1, 2030. Only retirements from June 2030 on rest on the unverified extension. A newspaper report of the board's
-    vote gives the same 2035 and 2037 dates as the search excerpts."
+    vote gives the same 2035 and 2037 dates as the search excerpts. SECOND TRY, 2026-12-25: the Ohio Retirement Study Council's
+    site was searched for any document carrying the 2035 extension. None was found. The newest STRS documents there, the
+    actuarial valuation as of June 30, 2025 (https://www.orsc.org/Assets/Reports/1698.pdf) and the retiree health care valuation
+    (https://orsc.org/Assets/EventFiles/1544.pdf), both state the earlier schedule (32 years through 5/1/2030, 33 through
+    5/1/2032, then 34). Ohio Revised Code 3307.58 lets the board adjust the requirement but does not print the board's schedule.
+    The plan's own site was not tried again: the owner will pass its human check himself. So this stays unverified."
   values:
     2025-06-01: 32
     2035-06-01: 33

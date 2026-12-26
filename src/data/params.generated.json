@@ -2,7 +2,7 @@
  "dataVersion": "2026.5",
  "baseYear": 2026,
  "released": "2026-12-25",
- "contentHash": "4f04e849eea3",
+ "contentHash": "f94461f296ef",
  "sources": {
   "247wallst.part-b-premium-growth": {
    "publisher": "24/7 Wall St",
@@ -765,13 +765,13 @@
   },
   "ssa.retirement-age": {
    "publisher": "SSA",
-   "name": "Retirement Benefits booklet",
+   "name": "Normal retirement age table (Office of the Chief Actuary); also the Retirement Benefits booklet",
    "kind": "web-page",
-   "url": "https://www.ssa.gov/pubs/EN-05-10035.pdf",
+   "url": "https://www.ssa.gov/oact/progdata/nra.html",
    "tier": "B",
    "cadence": "on-law-change",
-   "status": "documented",
-   "checked": null,
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "ssa.trustees-report": {
@@ -1001,8 +1001,8 @@
    "url": "https://www.drs.wa.gov/sitemap/adminfactors/",
    "tier": "C",
    "cadence": "yearly",
-   "status": "documented",
-   "checked": "2026-07-09",
+   "status": "verified",
+   "checked": "2026-12-25",
    "attribution": null
   },
   "wa-drs.cola": {
@@ -5551,7 +5551,7 @@
     "url": "https://www.strsoh.org/newsroom/2026/32-year-unreduced-retirement-eligibility-extended-to-2035.html"
    },
    "rationale": null,
-   "notes": "NOT verified at the live page. The schedule here (32 years for retirements June 1, 2025 to May 1, 2035; 33 from June 1, 2035; 34 from June 1, 2037) was read on 2026-12-25 in search-engine excerpts of STRS Ohio's own pages: the newsroom item '32-Year Unreduced Retirement Eligibility Extended to 2035' (March 2026), the plan summary and the 'Benefit changes' page. The live site sits behind a human check that an automated reader may not pass, and the stored copies that could be opened were older editions that still say 34 years. The board has changed this rule four times since 2022 and says it wants 32 years to become permanent: re-read it every year. The app looks the rule up by calendar year, so it applies 33 years to all of 2035 and 34 to all of 2037, a few months early. WHAT IS VERIFIED: STRS Ohio's own 2025 annual report (dated December 11, 2025, read on 2026-12-25 on the Ohio Retirement Study Council's site, source orsc.strs-ohio-reports) gives the schedule before that extension: 32 years from June 1, 2025 through May 1, 2030; 33 through May 1, 2032; 34 from June 1, 2032. The two schedules agree for every retirement through May 1, 2030. Only retirements from June 2030 on rest on the unverified extension. A newspaper report of the board's vote gives the same 2035 and 2037 dates as the search excerpts.",
+   "notes": "NOT verified at the live page. The schedule here (32 years for retirements June 1, 2025 to May 1, 2035; 33 from June 1, 2035; 34 from June 1, 2037) was read on 2026-12-25 in search-engine excerpts of STRS Ohio's own pages: the newsroom item '32-Year Unreduced Retirement Eligibility Extended to 2035' (March 2026), the plan summary and the 'Benefit changes' page. The live site sits behind a human check that an automated reader may not pass, and the stored copies that could be opened were older editions that still say 34 years. The board has changed this rule four times since 2022 and says it wants 32 years to become permanent: re-read it every year. The app looks the rule up by calendar year, so it applies 33 years to all of 2035 and 34 to all of 2037, a few months early. WHAT IS VERIFIED: STRS Ohio's own 2025 annual report (dated December 11, 2025, read on 2026-12-25 on the Ohio Retirement Study Council's site, source orsc.strs-ohio-reports) gives the schedule before that extension: 32 years from June 1, 2025 through May 1, 2030; 33 through May 1, 2032; 34 from June 1, 2032. The two schedules agree for every retirement through May 1, 2030. Only retirements from June 2030 on rest on the unverified extension. A newspaper report of the board's vote gives the same 2035 and 2037 dates as the search excerpts. SECOND TRY, 2026-12-25: the Ohio Retirement Study Council's site was searched for any document carrying the 2035 extension. None was found. The newest STRS documents there, the actuarial valuation as of June 30, 2025 (https://www.orsc.org/Assets/Reports/1698.pdf) and the retiree health care valuation (https://orsc.org/Assets/EventFiles/1544.pdf), both state the earlier schedule (32 years through 5/1/2030, 33 through 5/1/2032, then 34). Ohio Revised Code 3307.58 lets the board adjust the requirement but does not print the board's schedule. The plan's own site was not tried again: the owner will pass its human check himself. So this stays unverified.",
    "bounds": null,
    "file": "params/pensions/ohio-strs.yaml",
    "values": [
@@ -5987,15 +5987,15 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "wa-drs.admin-factors",
     "publisher": "Washington DRS",
-    "title": "Administrative factors",
-    "url": "https://www.drs.wa.gov/sitemap/adminfactors/"
+    "title": "Early retirement factors for members of TRS Plans 2 and 3 (DRS table, factors effective Dec. 1, 2022)",
+    "url": "https://www.drs.wa.gov/wp-content/uploads/2022/06/TRS-2-3-ERF.pdf"
    },
    "rationale": null,
-   "notes": "Partly checked on 2026-12-25. The age-55 factor (40.92%) matches the worked example on DRS's TRS Plan 2 and Plan 3 pages. Those pages print the other ages in whole percents (40, 44, 48, 52, 57, 62, 68, 75, 82, 91), which agree with these values to within one point. The four-decimal factors live in the DRS Administrative Factors workbook, which could not be opened in this check, so this table is not marked verified. DRS has posted a 2027 workbook: compare it at the yearly roll.",
+   "notes": "Read on 2026-12-25 through a web fetch tool (a summary with the figures from a stored copy, not the raw file) in DRS's own table 'Early retirement factors for members of TRS Plans 2 and 3', which says 'Factors effective Dec. 1, 2022' and cites WAC 415-02-320. Its column for zero months gives, for 1 to 10 whole years early: 0.9085, 0.8269, 0.7538, 0.6882, 0.6292, 0.5760, 0.5280, 0.4844, 0.4450, 0.4092. With normal retirement at 65 those are ages 64 down to 55 and equal the ten values here. STILL IN FORCE? A search-engine excerpt of DRS's current Administrative Factors page (page modified 2026-11-17) shows the same ten four-decimal factors by age, and the worked example on DRS's TRS Plan 2 and Plan 3 pages uses 40.92% at 55. The fetch tool returned that page with empty tables, and the 2026 and 2027 workbooks came through as unreadable binary, so the workbooks themselves were not read. WHAT THE APP LEAVES OUT: the table also has a factor for each month between whole years; the app uses whole ages only. Compare the 2027 workbook at the yearly roll.",
    "bounds": null,
    "file": "params/pensions/wa-drs.yaml",
    "values": [
@@ -8949,7 +8949,7 @@
    "cadence": "yearly",
    "nextExpected": "2027-05-31",
    "reviewBy": "2027-12-31",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "irs.retirement-plan-limits",
     "publisher": "IRS",
@@ -8957,7 +8957,7 @@
     "url": "https://www.irs.gov/irb/2026-25_irb"
    },
    "rationale": null,
-   "notes": "2027: Rev. Proc. 2026-24: family coverage $9,000. The $1,000 catch-up at 55 is set in the statute and is not on that page; it was not re-read. The 2026 figure on file ($8,750) has still not been compared with its source. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
+   "notes": "2026: Rev. Proc. 2025-19, section 2.01(1) (Internal Revenue Bulletin 2025-21, May 19, 2025, https://www.irs.gov/irb/2025-21_IRB) sets the family limit at $8,750; the IRS Instructions for Form 8889 (2026) print the same figure and say a person 55 or older 'can make an additional contribution of $1,000'. 2027: Rev. Proc. 2026-24 sets the family limit at $9,000. The $1,000 catch-up is fixed in the statute, not indexed; it was read for 2026 only (the 2027 form instructions are not out). All read on 2026-12-25 through a web fetch tool (summaries with quotes from stored copies, not the raw files).",
    "bounds": null,
    "file": "params/us/retirement-accounts.yaml",
    "values": [
@@ -8986,7 +8986,7 @@
    "cadence": "yearly",
    "nextExpected": "2027-05-31",
    "reviewBy": "2027-12-31",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "irs.retirement-plan-limits",
     "publisher": "IRS",
@@ -8994,7 +8994,7 @@
     "url": "https://www.irs.gov/irb/2026-25_irb"
    },
    "rationale": null,
-   "notes": "2027: Rev. Proc. 2026-24: self-only coverage $4,500. The $1,000 catch-up at 55 is set in the statute and is not on that page; it was not re-read. The 2026 figure on file ($4,400) has still not been compared with its source. Read on 2026-12-25 through a web fetch tool (a summary with quotes from a stored copy, not the raw file).",
+   "notes": "2026: Rev. Proc. 2025-19, section 2.01(1) (Internal Revenue Bulletin 2025-21, May 19, 2025, https://www.irs.gov/irb/2025-21_IRB) sets the self-only limit at $4,400; the IRS Instructions for Form 8889 (2026) print the same figure and say a person 55 or older 'can make an additional contribution of $1,000'. 2027: Rev. Proc. 2026-24 sets the self-only limit at $4,500. The $1,000 catch-up is fixed in the statute, not indexed; it was read for 2026 only (the 2027 form instructions are not out). All read on 2026-12-25 through a web fetch tool (summaries with quotes from stored copies, not the raw files).",
    "bounds": null,
    "file": "params/us/retirement-accounts.yaml",
    "values": [
@@ -9216,15 +9216,15 @@
    "cadence": "on-law-change",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": null,
+   "lastVerified": "2026-12-25",
    "source": {
     "id": "ssa.retirement-age",
     "publisher": "SSA",
-    "title": "Retirement benefits",
-    "url": "https://www.ssa.gov/pubs/EN-05-10035.pdf"
+    "title": "Normal retirement age (SSA, Office of the Chief Actuary)",
+    "url": "https://www.ssa.gov/oact/progdata/nra.html"
    },
    "rationale": null,
-   "notes": "People born before 1960 have a lower full retirement age. The app has no birth-year input, so it uses 67 for everyone.",
+   "notes": "People born before 1960 have a lower full retirement age. The app has no birth-year input, so it uses 67 for everyone. Read on 2026-12-25 through a web fetch tool (a summary of a stored copy of SSA's normal retirement age table, not the raw page) - the row for people born in \"1960 and later\" gives 67; earlier years run from 65 up in two-month steps. SSA's Retirement Benefits booklet (EN-05-10035) could not be opened by the fetch tool that day; a search-engine excerpt of it shows the same row.",
    "bounds": null,
    "file": "params/us/social-security.yaml",
    "values": [
