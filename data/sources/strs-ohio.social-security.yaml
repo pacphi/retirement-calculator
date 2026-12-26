@@ -22,6 +22,12 @@ tier: C
 cadence: on-law-change
 release_timing: Changes only with legislation
 job: null
+# The page watch does not call this page: the site refuses programs (HTTP 403).
+watch: manual
+watch_reason: "On 2026-12-26 a GitHub runner got HTTP 403 from this page (Data health run 51973571049). On
+  2026-12-25 the same site showed a 'verify you are human' check on its eligibility page (see
+  strs-ohio.eligibility). Do not try to get around it. A person opens the page in their own browser, by the
+  steps in docs/data-operations.md, 'Sources a program cannot read'."
 status: verified
 checked: 2026-12-25
 checked_how: "Read as an excerpt returned by a web search of the page: Ohio public employees do not contribute

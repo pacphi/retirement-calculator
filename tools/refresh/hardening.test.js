@@ -12,7 +12,7 @@ import { conflictingProposals, secondSourceCheck } from "./lib.mjs";
 import { politeFetch } from "./net.mjs";
 import { refresh } from "./run.mjs";
 import { DEFAULT_NETWORK, DEFAULT_WATCH, loadSettings, validateSettings, SETTINGS_FILE } from "./settings.mjs";
-import { looksBlocked, readPage, watch, watchReport } from "./watch.mjs";
+import { looksBlocked, movedTo, readPage, watch, watchReport } from "./watch.mjs";
 
 const repo = resolve(import.meta.dirname, "..", "..");
 const TODAY = "2027-02-01";
@@ -258,6 +258,32 @@ describe("page watch: first run, refused pages, pages that are gone", () => {
     expect(r.report).not.toMatch(/## Changed|## Not found/);
   });
 
+  it("a page answered from another address is still read, and the report asks for the address on file to be updated", async () => {
+    const forwarded = async () => ({ ...(await page("Synthetic page")()), url: "https://example.org/new-home/rmd" });
+    const r = await one(forwarded);
+    expect(r.rows[0]).toMatchObject({ state: "first-seen", movedTo: "https://example.org/new-home/rmd" });
+    expect(existsSync(file("irs.rmd"))).toBe(true);
+    expect(r.report).toContain("## Answered from another address: update the address on file");
+    expect(r.report).toContain("now answers from <https://example.org/new-home/rmd>. Update `data/sources/irs.rmd.yaml`.");
+    // The same page a week later, still forwarding: unchanged, and still listed until the record is updated.
+    const again = await one(forwarded, "2027-01-11");
+    expect(again.rows[0]).toMatchObject({ state: "unchanged", movedTo: "https://example.org/new-home/rmd" });
+    // Answered where it was asked: nothing to say.
+    const plain = await one(page("Synthetic page"), "2027-01-18");
+    expect(plain.rows[0].movedTo).toBeNull();
+    expect(plain.report).not.toContain("## Answered from another address");
+  });
+
+  it("a forward that only changes http to https, www, a trailing slash or the host's letter case is not a move", () => {
+    const asked = "https://www.example.org/a/page/";
+    for (const same of [asked, "http://www.example.org/a/page/", "https://example.org/a/page", "https://WWW.Example.org/a/page/", "", null, undefined]) {
+      expect(movedTo(asked, same), String(same)).toBeNull();
+    }
+    expect(movedTo(asked, "https://www.example.org/b/page/")).toBe("https://www.example.org/b/page/");
+    expect(movedTo(asked, "https://other.example.org/a/page/")).toBe("https://other.example.org/a/page/");
+    expect(movedTo("https://example.org/a?x=1", "https://example.org/a?x=2")).toBe("https://example.org/a?x=2");
+  });
+
   it("a \"prove you are human\" page that arrives with HTTP 200 is not stored and not compared", async () => {
     await one(page("The real synthetic source text, version one"));
     const before = readFileSync(file("irs.rmd"), "utf8");
@@ -378,8 +404,24 @@ describe("yearly federal releases are noticed, and read by a person", () => {
       const dated = /20\d\d/.test(s.url);
       if (dated) expect(s.watch_url, `${id} needs a watch_url: its url is a dated page`).toMatch(/^https:\/\//);
       if (s.watch_url) expect(/20\d\d/.test(s.watch_url), `${id} watch_url must not be a dated page`).toBe(false);
-      expect(s.watch ?? "content", id).toBe("content");
+      // Off the watch only with a recorded reason: what the site answered, and on which date.
+      if (s.watch === "manual") expect(s.watch_reason, id).toMatch(/20\d\d-\d\d-\d\d.*HTTP 403/);
+      else expect(s.watch ?? "content", id).toBe("content");
     }
     expect(sources["ssa.bend-points"].watch_url ?? null).toBeNull(); // SSA edits these pages in place
+  });
+  it("Social Security pages refuse GitHub's runners, so for them the calendar is the only reminder, and the record says so", async () => {
+    // First Data health run, 26 December 2026: HTTP 403 from every SSA page. The IRS and CMS pages were read.
+    for (const id of ["ssa.bend-points", "ssa.wage-base"]) expect(sources[id].watch, id).toBe("manual");
+    for (const id of ["irs.inflation-adjustments", "irs.retirement-plan-limits", "cms.part-b-premium"]) expect(sources[id].watch ?? "content", id).toBe("content");
+    const { loadParams } = await import("../registry/lib.mjs");
+    const { params } = loadParams(dataDir);
+    const ssaYearly = Object.entries(params).filter(([, p]) => ["ssa.bend-points", "ssa.wage-base"].includes(p.source?.id) && p.cadence === "yearly");
+    expect(ssaYearly.length).toBeGreaterThanOrEqual(2);
+    for (const [id, p] of ssaYearly) expect(String(p.next_expected), `${id}: with no page watch, the date is the only reminder`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    // The runbook section the reasons point to exists.
+    const runbook = readFileSync(join(repo, "docs", "data-operations.md"), "utf8");
+    expect(runbook).toContain("## Sources a program cannot read");
+    expect(sources["ssa.bend-points"].watch_reason).toContain("Sources a program cannot read");
   });
 });

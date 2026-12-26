@@ -3,6 +3,24 @@
 Every change to a number in the registry, newest first. Sections are written by
 `pnpm data:refresh`; a hand edit should add its own section in the same form.
 
+## 2026.7 (2026-12-26)
+
+Entered by hand after the first weekly link check and page watch found six dead
+source addresses. One value is new: the address on file for the Washington DRS
+early-retirement factors was gone, and DRS's current page shows a 2027 table
+that differs from the 2026 line. The base year is still 2026, so the app does
+not use the 2027 line yet.
+
+No value changed in the rest: five source records point to where their page
+moved (CalSTRS, two Texas TRS, Eurostat's duty-station overview, Washington
+DRS), and eleven more sources are marked as read by a person only (eight Social
+Security pages, two STRS Ohio pages, the Texas TRS early-age factors). Each
+record's `checked_how` says what was read, how, and what was not.
+
+| Parameter | Change | Was | Now | In effect from | Source | Evidence | Approval |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Washington DRS: Early-retirement factor by age, under 30 years of service<br>`pension.wa-drs.erf_under_30` | new value | `{"55":0.4092,"56":0.445,"57":0.4844,"58":0.528,"59":0.576,"60":0.6292,"61":0.6882,"62":0.7538,"63":0.8269,"64":0.9085,"65":1}` | `{"55":0.4018,"56":0.4378,"57":0.4775,"58":0.5213,"59":0.5698,"60":0.6236,"61":0.6833,"62":0.7497,"63":0.8239,"64":0.9069,"65":1}` | 2027-01-01 | `wa-drs.admin-factors` | <https://www.drs.wa.gov/sitemap/adminfactors/af-erf-pers-trs-and-sers-2-3/> (read in a browser, 2026-12-26) | needs review |
+
 ## 2026.6 (2026-12-26)
 
 Later the same day, with no new version because no value changed: the five fetch

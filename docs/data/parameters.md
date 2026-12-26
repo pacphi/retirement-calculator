@@ -4,7 +4,7 @@
 
 Each row is one parameter: what it is, the value in effect for the base year, how far to trust it, where it came from, and when someone must look at it again. "Not verified" means nobody has compared the value with its source on a recorded date.
 
-Data version **2026.6**, base year **2026**, released 2026-12-26.
+Data version **2026.7**, base year **2026**, released 2026-12-26.
 
 276 parameters.
 
@@ -139,7 +139,7 @@ Data version **2026.6**, base year **2026**, released 2026-12-26.
 | CalSTRS: Highest age factor with the career bonus<br>`pension.calstrs.age_factor_cap` | `0.024` | 2026-01-01 | C | plan-rule | n/a | [CalSTRS](https://www.calstrs.com/files/27c793b44/theagefactor.pdf) | 2026-12-25 | 2027-06-30 |
 | CalSTRS: Career factor added at 30 or more years (2% at 60)<br>`pension.calstrs.career_factor_bonus` | `0.002` | 2026-01-01 | C | plan-rule | n/a | [CalSTRS](https://www.calstrs.com/files/27c793b44/theagefactor.pdf) | 2026-12-25 | 2027-06-30 |
 | CalSTRS: yearly cost-of-living adjustment after retirement<br>`pension.calstrs.cola` | table of 5 | 2026-01-01 | C | plan-rule | n/a | [CalSTRS](https://calstrs.com/inflation-protection) | 2026-12-25 | 2027-12-31 |
-| CalSTRS: does this job pay into Social Security?<br>`pension.calstrs.social_security_covered` | `false` | 2026-01-01 | C | plan-rule | n/a | [CalSTRS](https://www.calstrs.com/social-security-what-you-need-to-know) | 2026-12-25 | 2027-12-31 |
+| CalSTRS: does this job pay into Social Security?<br>`pension.calstrs.social_security_covered` | `false` | 2026-01-01 | C | plan-rule | n/a | [CalSTRS](https://www.calstrs.com/social-security) | 2026-12-25 | 2027-12-31 |
 | FERS: yearly cost-of-living adjustment after retirement<br>`pension.fers.cola` | table of 7 | 2026-01-01 | C | plan-rule | n/a | [OPM](https://opm.gov/frequently-asked-questions/retire-faq/post-retirement/how-is-the-cost-of-living-adjustment-cola-determined) | 2026-12-25 | 2027-12-31 |
 | FERS: Pension earned per year at 62 or older with 20 or more years<br>`pension.fers.enhanced_multiplier` | `0.011` | 2026-01-01 | C | plan-rule | n/a | [OPM](https://www.opm.gov/retirement-center/fers-information/computation/) | 2026-12-25 | 2027-06-30 |
 | FERS: Minimum retirement age (born 1970 or later)<br>`pension.fers.mra` | `57` | 2026-01-01 | C | plan-rule | n/a | [OPM](https://www.opm.gov/retirement-center/fers-information/eligibility/) | 2026-12-25 | 2027-06-30 |
@@ -165,8 +165,8 @@ Data version **2026.6**, base year **2026**, released 2026-12-26.
 | STRS Ohio: Age for an unreduced pension<br>`pension.ohio-strs.unreduced_age` | `65` | 2026-01-01 | C | plan-rule | n/a | [STRS Ohio](https://www.strsoh.org/during-your-career/eligibility-requirements.html) | 2026-12-25 | 2027-06-30 |
 | STRS Ohio: Service that allows an unreduced pension at any age<br>`pension.ohio-strs.unreduced_long_service_years` | `32` | 2025-06-01 | C | plan-rule | n/a | [STRS Ohio](https://www.strsoh.org/newsroom/2026/32-year-unreduced-retirement-eligibility-extended-to-2035.html) | not verified | 2027-06-30 |
 | STRS Ohio: Service needed at the unreduced age<br>`pension.ohio-strs.unreduced_min_years` | `5` | 2026-01-01 | C | plan-rule | n/a | [STRS Ohio](https://www.strsoh.org/during-your-career/eligibility-requirements.html) | 2026-12-25 | 2027-06-30 |
-| Texas TRS: yearly cost-of-living adjustment after retirement<br>`pension.tx-trs.cola` | `{"type":"none","summary":"No automatic increase. A raise needs a new state law."}` | 2026-01-01 | C | plan-rule | n/a | [Texas TRS](https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx) | 2026-12-25 | 2027-12-31 |
-| Texas TRS: Share of the standard pension paid at early retirement, by age (55 to 64, no Rule of 80)<br>`pension.tx-trs.early_age_table` | table of 10 | 2023-09-01 | C | plan-rule | n/a | [Texas Secretary of State (Texas Register), for Texas TRS](https://texreg.sos.state.tx.us/fids/202302757-1.pdf) | 2026-12-25 | 2027-12-31 |
+| Texas TRS: yearly cost-of-living adjustment after retirement<br>`pension.tx-trs.cola` | `{"type":"none","summary":"No automatic increase. A raise needs a new state law."}` | 2026-01-01 | C | plan-rule | n/a | [Texas TRS](https://trs.texas.gov/learning-resources/life-and-job-changes/job-changes/retired) | 2026-12-25 | 2027-12-31 |
+| Texas TRS: Share of the standard pension paid at early retirement, by age (55 to 64, no Rule of 80)<br>`pension.tx-trs.early_age_table` | table of 10 | 2023-09-01 | C | plan-rule | n/a | [Texas Secretary of State (Texas Register), for Texas TRS](https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-29-11) | 2026-12-25 | 2027-12-31 |
 | Texas TRS: Service that allows retirement at any age<br>`pension.tx-trs.long_service_years` | `30` | 2026-01-01 | C | plan-rule | n/a | [Texas TRS](https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf) | 2026-12-25 | 2027-06-30 |
 | Texas TRS: Earliest age for a reduced pension<br>`pension.tx-trs.min_early_age` | `55` | 2026-01-01 | C | plan-rule | n/a | [Texas TRS](https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf) | 2026-12-25 | 2027-06-30 |
 | Texas TRS: Years of service needed to vest<br>`pension.tx-trs.min_years` | `5` | 2026-01-01 | C | plan-rule | n/a | [Texas TRS](https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf) | 2026-12-25 | 2027-06-30 |
@@ -178,7 +178,7 @@ Data version **2026.6**, base year **2026**, released 2026-12-26.
 | Texas TRS: Age for an unreduced pension with five years of service<br>`pension.tx-trs.unreduced_age` | `65` | 2026-01-01 | C | plan-rule | n/a | [Texas TRS](https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf) | 2026-12-25 | 2027-12-31 |
 | Washington DRS (Plans 2 and 3): yearly cost-of-living adjustment after retirement<br>`pension.wa-drs.cola` | `{"type":"compound","cap":0.03,"firstYear":1,"summary":"Rises with Seattle-area prices each July, up to 3% a year, once you have been retired a full year."}` | 2026-01-01 | C | plan-rule | n/a | [Washington DRS](https://www.drs.wa.gov/life/retired/cola/) | 2026-12-25 | 2027-12-31 |
 | Washington DRS: Early-retirement factor by age, 30 or more years of service<br>`pension.wa-drs.erf_30_plus` | table of 11 | 2026-01-01 | C | plan-rule | n/a | [Washington DRS](https://www.drs.wa.gov/plan/trs2/) | 2026-12-25 | 2027-06-30 |
-| Washington DRS: Early-retirement factor by age, under 30 years of service<br>`pension.wa-drs.erf_under_30` | table of 11 | 2026-01-01 | C | plan-rule | n/a | [Washington DRS](https://www.drs.wa.gov/wp-content/uploads/2022/06/TRS-2-3-ERF.pdf) | 2026-12-25 | 2027-06-30 |
+| Washington DRS: Early-retirement factor by age, under 30 years of service<br>`pension.wa-drs.erf_under_30` | table of 11 | 2026-01-01 | C | plan-rule | n/a | [Washington DRS](https://www.drs.wa.gov/sitemap/adminfactors/af-erf-pers-trs-and-sers-2-3/) | 2026-12-26<br>read at the page | 2027-06-30 |
 | Washington DRS: Joint-and-survivor option factors by age difference<br>`pension.wa-drs.survivor_factors` | table of 5 | 2026-01-01 | C | plan-rule | n/a | [Washington DRS](https://www.drs.wa.gov/sitemap/adminfactors/) | 2026-07-09 | 2027-06-30 |
 
 ## Places

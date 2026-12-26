@@ -26,10 +26,15 @@ release_timing: The page showed rates effective 12/13/2026 with earlier effectiv
 job: null
 status: verified
 checked: 2026-12-25
-checked_how: Read the post allowance page and the allowances menu page through a fetch tool (stored copies from
-  November and December 2026). The table has columns Country Name, Post Name and Post Allowance (a percentage of
-  spendable income). No rate was copied. The FAQ page could not be opened, so the definitions below come from
-  the Department's own archived quarterly reports as shown in search results.
+checked_how: "Read the post allowance page and the allowances menu page through a fetch tool (stored copies
+  from November and December 2026). The table has columns Country Name, Post Name and Post Allowance (a
+  percentage of spendable income). No rate was copied. The FAQ page could not be opened, so the definitions
+  below come from the Department's own archived quarterly reports as shown in search results. On 2026-12-26
+  this address timed out for the weekly link check and for the page watch, both on a GitHub runner, and a
+  fetch tool could not reach the site either. Whether the page moved was not established. A stored copy of
+  the post allowance page under the Department's other host name (aoprals.state.gov, same path) still shows
+  the page, with rates effective 04/21/2024. The address is left unchanged: look again if the next weekly
+  reports list it."
 notes: A coarse city signal, not a price index. The allowance is a percentage paid on top of spendable income
   where living costs exceed Washington, D.C.; a post at or below Washington's cost shows no allowance, so it
   cannot rank cheaper places, which is most of the app's destinations. The Department's archived reports say the

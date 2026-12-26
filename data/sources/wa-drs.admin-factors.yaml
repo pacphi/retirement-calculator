@@ -23,15 +23,21 @@ cadence: yearly
 release_timing: Workbook reissued each year
 job: null
 status: verified
-checked: 2026-12-25
+checked: 2026-12-26
 checked_how: "The survivor-option table was checked against the 2026 workbook on 2026-07-09 (recorded in the
-  repo). On 2026-12-25 the page listing was read (2026 and 2027 workbooks are posted). The under-30-years
-  early-retirement factors were read that day through a web fetch tool in DRS's own table
-  https://www.drs.wa.gov/wp-content/uploads/2022/06/TRS-2-3-ERF.pdf, which says 'Factors effective Dec. 1,
-  2022'. Its ten whole-year factors equal the registry's. The fetch tool returned the Administrative
-  Factors page with empty tables and the two workbooks as unreadable binary, so the 2026 and 2027 workbooks
-  remain unread; a search-engine excerpt of the page shows the same ten factors. See
-  wa-drs.trs-plan-pages for what was checked on DRS's plan pages."
+  repo). On 2026-12-26 two DRS pages were read in a browser. (1) This Administrative Factors page says the
+  2026 workbook is 'effective through Dec. 31, 2026' and links a 2027 workbook. Its TRS Plans 2 and 3
+  section shows, for less than 30 years of service, whole percentages by age (40, 44, 48, 52, 57, 62, 68,
+  75, 82, 91 for ages 55 to 64), marked 'for illustrative purposes only', and for 30 or more years the two
+  tables recorded under wa-drs.trs-plan-pages (0.80 rising to 1.00 at 62, and 0.50 rising to 0.95). (2) The
+  complete table it links, https://www.drs.wa.gov/sitemap/adminfactors/af-erf-pers-trs-and-sers-2-3/, is
+  titled '2027 Early Retirement Factors PERS, SERS and TRS Plans 2 and 3'. Its zero-month column for 1 to 10
+  years early reads 0.9069, 0.8239, 0.7497, 0.6833, 0.6236, 0.5698, 0.5213, 0.4775, 0.4378, 0.4018. Those
+  are the 2027 line of pension.wa-drs.erf_under_30, and they round to the percentages on this page. The 2026
+  line of that parameter (0.9085 down to 0.4092) was read on 2026-12-25 in a DRS PDF marked 'Factors
+  effective Dec. 1, 2022' (wp-content/uploads/2022/06/TRS-2-3-ERF.pdf on the same site), which answered 'not
+  found' on 2026-12-26. Neither workbook was opened (macro-enabled Excel files), so the 2026 line was not
+  compared with the 2026 workbook."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 

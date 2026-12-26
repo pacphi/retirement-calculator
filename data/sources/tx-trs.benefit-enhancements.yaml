@@ -6,10 +6,10 @@
 
 id: tx-trs.benefit-enhancements
 publisher: Texas TRS
-name: Benefit enhancements FAQs
+name: Retired members page (cost-of-living question), with the 2023 one-time increase FAQs
 kind: web-page
-url: https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx
-docs: null
+url: https://trs.texas.gov/learning-resources/life-and-job-changes/job-changes/retired
+docs: https://trs.texas.gov/about/legislative/legislation/2023-legislation/retiree-benefit-enhancements/stipend-faqs
 endpoint: null
 auth:
   type: none
@@ -23,14 +23,20 @@ cadence: on-law-change
 release_timing: Changes only when the law or plan rules change
 job: null
 status: verified
-checked: 2026-12-25
-checked_how: "Read a stored copy of the page: the plan does not currently provide an ongoing or automatic
-  COLA; one needs legislation."
+checked: 2026-12-26
+checked_how: "The address on file until 2026-12-26 (www.trs.texas.gov, page benefit-enhancements-faqs.aspx)
+  answered 'not found' that day: TRS rebuilt its site. Read on 2026-12-26 through a web fetch tool (stored
+  copies dated 2026-12-17 and 2026-11-04, not the live pages). The Retired page says the plan 'does not
+  provide for regular COLAs'. The FAQ page under 'docs' (last updated September 8, 2026) calls the January
+  2024 increase 'a one-time cost-of-living adjustment' for people retired on or before Aug. 31, 2020, and
+  says reports that voters will decide on a TRS increase in November 2026 are not accurate. That a raise
+  needs a new state law was read on 2026-12-25 in a stored copy of the old page; that sentence was not found
+  on the two pages read on 2026-12-26."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 
-  Source: Benefit enhancements FAQs (Texas TRS),
-  https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx
+  Source: Retired members page (cost-of-living question), with the 2023 one-time increase FAQs (Texas TRS),
+  https://trs.texas.gov/learning-resources/life-and-job-changes/job-changes/retired
 
   Find: whether the plan provides an automatic cost-of-living adjustment and what is needed to grant one
 

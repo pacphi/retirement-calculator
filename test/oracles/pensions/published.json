@@ -153,6 +153,7 @@
   "earlyAgeTable": {
    "source": "Texas Register, figure for 34 TAC 29.11(b): TRS early-age reduction factors based on 7.00% interest, effective September 1, 2023",
    "url": "https://texreg.sos.state.tx.us/fids/202302757-1.pdf",
+   "urlNote": "This is the address the figure was read at (a stored copy). The host stopped answering in December 2026; no new official address was found. See data/sources/tx-trs.early-age-factors.yaml.",
    "meaning": "Percentage of the standard service retirement benefit payable at early retirement, table for 5 to 15 years of service (reduction based on retirement age 65). The figure says the tables for 5 to 19 years also apply to non-grandfathered members 55 or older with 20 or more years who are under 65 and below the Rule of 80.",
    "percentByAge": {
     "55": 47,

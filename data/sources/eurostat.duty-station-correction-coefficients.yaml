@@ -12,7 +12,7 @@ id: eurostat.duty-station-correction-coefficients
 publisher: Eurostat
 name: Correction coefficients for EU staff by city (datasets prc_colc_tot and prc_colc_ext, Brussels = 100)
 kind: api
-url: https://ec.europa.eu/eurostat/web/civil-servants-remuneration/correction-coefficients
+url: https://ec.europa.eu/eurostat/web/civil-servants-remuneration/information-data
 docs: https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_ext_esms.htm
 endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_ext
 auth: {type: none, env: null, renewal: null}
@@ -27,10 +27,14 @@ cadence: twice-yearly
 release_timing: Yearly at 1 July, published in autumn; intermediate updates when a place moves past a threshold.
 job: null
 status: verified
-checked: 2026-12-25
-checked_how: Read the overview page and the metadata pages for the intra-EU (prc_colc_tot) and extra-EU
-  (prc_colc_ext) datasets, through a fetch tool. Neither dataset was called through the API, so the city codes
-  are unknown and no value was read. No job is written.
+checked: 2026-12-26
+checked_how: "The overview address on file until 2026-12-26 (the same section, page correction-coefficients)
+  answered 'not found' to the link check that day. Read on 2026-12-26 through a web fetch tool (stored copy
+  dated 2026-09-28): Eurostat's 'Information on data' page for civil servants' remuneration, which lists
+  correction coefficients against Brussels for intra-EU and for extra-EU duty stations. It names no dataset
+  codes; those come from the metadata pages for the intra-EU (prc_colc_tot) and extra-EU (prc_colc_ext)
+  datasets, read on 2026-12-25 through a fetch tool. Neither dataset was called through the API, so the city
+  codes are unknown and no value was read. No job is written."
 notes: "City-level and official. Intra-EU (prc_colc_tot): EU capitals plus a few other cities (the page names
   Bonn, Karlsruhe, Munich and Varese; The Hague stands in for Amsterdam); rent IS included, and tables are shown
   with and without rents. Extra-EU (prc_colc_ext): 'the duty station cities, which are generally the capital
@@ -54,7 +58,7 @@ prompt: >
   Source: Correction coefficients for EU staff by city (datasets prc_colc_tot and prc_colc_ext, Brussels = 100)
   (Eurostat)
 
-  Open: https://ec.europa.eu/eurostat/web/civil-servants-remuneration/correction-coefficients (documentation:
+  Open: https://ec.europa.eu/eurostat/web/civil-servants-remuneration/information-data (documentation:
   https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_ext_esms.htm; endpoint:
   https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_ext)
 

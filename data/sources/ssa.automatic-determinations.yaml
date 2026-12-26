@@ -22,6 +22,12 @@ tier: B
 cadence: yearly
 release_timing: October, for the next year. A notice follows in the Federal Register.
 job: null
+# The page watch does not call this page: SSA refuses GitHub's runners (HTTP 403).
+watch: manual
+watch_reason: "On 2026-12-26 a GitHub runner got HTTP 403 from this page and from the seven other SSA pages
+  on file (Data health run 51973571049). SSA pages were read through a web fetch tool on 2026-12-25, so the
+  pages are up and it is the reader that is refused. Do not try to get around it. A person reads the page by
+  the steps in docs/data-operations.md, 'Sources a program cannot read'."
 status: documented
 checked: null
 checked_how: The summary table at this address was not opened. On 2026-12-25 the contribution and benefit base

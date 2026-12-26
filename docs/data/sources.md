@@ -4,7 +4,7 @@
 
 This is the record of every outside page, file and service the project reads. It says how each one is reached, what terms apply, whether a job fetches it, and how far that job has been proven. A source marked **documented** has its link on file but was not re-read on a recorded date.
 
-Data version **2026.6**, base year **2026**, released 2026-12-26.
+Data version **2026.7**, base year **2026**, released 2026-12-26.
 
 98 sources, 15 of them APIs.
 
@@ -22,7 +22,7 @@ Data version **2026.6**, base year **2026**, released 2026-12-26.
 | [Cost-of-living adjustment (COLA)](https://calpers.ca.gov/retirees/cost-of-living/cola)<br>`calpers.cola` | CalPERS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [The Age Factor](https://www.calstrs.com/files/27c793b44/theagefactor.pdf)<br>`calstrs.age-factor` | CalSTRS | file | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Inflation protection](https://calstrs.com/inflation-protection)<br>`calstrs.inflation-protection` | CalSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
-| [Social Security: what you need to know](https://www.calstrs.com/social-security-what-you-need-to-know)<br>`calstrs.social-security` | CalSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [Social Security](https://www.calstrs.com/social-security)<br>`calstrs.social-security` | CalSTRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-26 |
 | [Cost of Care Survey](https://www.carescout.com/cost-of-care)<br>`carescout.cost-of-care` | CareScout | web-page | B | yearly | none (read by a person) | documented | — |
 | [Income in the United States (yearly report, P60 series)](https://www.census.gov/library/publications/2026/demo/p60-289.html)<br>`census.income-report` | U.S. Census Bureau | web-page | B | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Performance of the 60/40 portfolio](https://rpc.cfainstitute.org/research/reports/2025/performance-of-the-60-40-portfolio)<br>`cfa.60-40` | CFA Institute | web-page | D | ad-hoc | none (read by a person) | documented | — |
@@ -33,7 +33,7 @@ Data version **2026.6**, base year **2026**, released 2026-12-26.
 | [Overseas cost-of-living allowance index by location](https://www.travel.dod.mil/Allowances/Overseas-Cost-of-Living-Allowance/Overseas-COLA-Tables/)<br>`dod.overseas-cola` | U.S. Department of Defense, Defense Travel Management Office | web-page | C | monthly | none (read by a person) | verified | 2026-12-25 |
 | [Military retired pay and COLA](https://militarypay.defense.gov/pay/retirement)<br>`dod.retired-pay-cola` | US Department of Defense | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [EIU Worldwide Cost of Living (commercial)](https://www.eiu.com)<br>`eiu.worldwide-cost-of-living` | Economist Intelligence Unit | web-page | C | yearly | none (read by a person) | documented | — |
-| [Correction coefficients for EU staff by city (datasets prc_colc_tot and prc_colc_ext, Brussels = 100)](https://ec.europa.eu/eurostat/web/civil-servants-remuneration/correction-coefficients)<br>`eurostat.duty-station-correction-coefficients` | Eurostat | api | B | twice-yearly | none (read by a person) | verified | 2026-12-25 |
+| [Correction coefficients for EU staff by city (datasets prc_colc_tot and prc_colc_ext, Brussels = 100)](https://ec.europa.eu/eurostat/web/civil-servants-remuneration/information-data)<br>`eurostat.duty-station-correction-coefficients` | Eurostat | api | B | twice-yearly | none (read by a person) | verified | 2026-12-26 |
 | [Correction coefficients for pensioners by country (dataset prc_colc_nat, Belgium = 100)](https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_nat_esms.htm)<br>`eurostat.pensioner-correction-coefficients` | Eurostat | api | A | twice-yearly | `tools/refresh/jobs/eurostat-pensioner-coefficients.mjs` (live-tested) | verified | 2026-12-25 |
 | [Price level indices (dataset prc_ppp_ind_1)](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data)<br>`eurostat.price-level-indices` | Eurostat | api | A | twice-yearly | `tools/refresh/jobs/eurostat-price-levels.mjs` (live-tested) | verified | 2026-12-25 |
 | [Price level indices by spending category (dataset prc_ppp_ind_1, COICOP 2018)](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data)<br>`eurostat.price-level-indices-2018` | Eurostat | api | A | twice-yearly | none (read by a person) | verified | 2026-12-25 |
@@ -94,15 +94,15 @@ Data version **2026.6**, base year **2026**, released 2026-12-26.
 | [Treasury Reporting Rates of Exchange (Fiscal Data API)](https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange)<br>`treasury.fiscal-data-fx` | U.S. Treasury, Bureau of the Fiscal Service | api | A | quarterly | `tools/refresh/jobs/treasury-fx.mjs` (live-tested) | verified | 2026-12-25 |
 | [Daily Treasury Par Real Yield Curve Rates (interest rate XML feed)](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics)<br>`treasury.real-yield-curve` | U.S. Department of the Treasury | api | A | daily | `tools/refresh/jobs/treasury-real-yield.mjs` (live-tested) | verified | 2026-12-25 |
 | [International tax and treaties](https://home.treasury.gov/policy-issues/tax-policy/international-tax)<br>`treasury.tax-treaties` | US Treasury | web-page | C | on-law-change | none (read by a person) | documented | — |
-| [Benefit enhancements FAQs](https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx)<br>`tx-trs.benefit-enhancements` | Texas TRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [Retired members page (cost-of-living question), with the 2023 one-time increase FAQs](https://trs.texas.gov/learning-resources/life-and-job-changes/job-changes/retired)<br>`tx-trs.benefit-enhancements` | Texas TRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-26 |
 | [TRS Benefits Handbook](https://trs.texas.gov/TRS%20Documents/benefits_handbook.pdf)<br>`tx-trs.benefits-handbook` | Texas TRS | file | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
-| [TRS early-age reduction factors, figure for 34 TAC 29.11(b)](https://texreg.sos.state.tx.us/fids/202302757-1.pdf)<br>`tx-trs.early-age-factors` | Texas Secretary of State (Texas Register), for Texas TRS | file | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
+| [TRS early-age reduction factors, figure for 34 TAC 29.11(b)](https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-29-11)<br>`tx-trs.early-age-factors` | Texas Secretary of State (Texas Register), for Texas TRS | file | C | on-law-change | none (read by a person) | verified | 2026-12-26 |
 | [Retirement eligibility requirements](https://trs.texas.gov/pension-benefits/active-member-resources/plan-retirement/retirement-eligibility-requirements)<br>`tx-trs.eligibility` | Texas TRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [New hire information (Social Security participation)](https://www.trs.texas.gov/learning-resources/life-and-job-changes/job-changes/new-hire)<br>`tx-trs.social-security` | Texas TRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [TRS Benefits Tier Guide](https://www.trs.texas.gov/TRS%20Documents/benefits-tier-guide.pdf)<br>`tx-trs.tier-guide` | Texas TRS | file | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [Global Investment Returns Yearbook, summary edition](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf)<br>`ubs.global-investment-returns-yearbook` | UBS (Dimson, Marsh and Staunton) | file | C | yearly | none (read by a person) | verified | 2026-12-25 |
 | [Retail price indices by duty station (New York = 100)](https://icsc.un.org/Home/DataRPI)<br>`un.icsc-retail-price-indices` | United Nations International Civil Service Commission (ICSC) | web-page | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
-| [Administrative factors (early-retirement and survivor option tables)](https://www.drs.wa.gov/sitemap/adminfactors/)<br>`wa-drs.admin-factors` | Washington DRS | file | C | yearly | none (read by a person) | verified | 2026-12-25 |
+| [Administrative factors (early-retirement and survivor option tables)](https://www.drs.wa.gov/sitemap/adminfactors/)<br>`wa-drs.admin-factors` | Washington DRS | file | C | yearly | none (read by a person) | verified | 2026-12-26 |
 | [Cost-of-living adjustments (COLA)](https://www.drs.wa.gov/life/retired/cola/)<br>`wa-drs.cola` | Washington DRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [TRS Plan 2 and Plan 3 member pages](https://www.drs.wa.gov/plan/trs2/)<br>`wa-drs.trs-plan-pages` | Washington DRS | web-page | C | on-law-change | none (read by a person) | verified | 2026-12-25 |
 | [WhereNext open data (compiled country cost-of-living datasets)](https://getwherenext.com/data)<br>`wherenext.open-data` | WhereNext | file | C | ad-hoc | none (read by a person) | verified | 2026-12-25 |
@@ -487,20 +487,20 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
-### Social Security: what you need to know
+### Social Security
 
 - Id: `calstrs.social-security` (file `data/sources/calstrs.social-security.yaml`)
 - Publisher: CalSTRS
-- Address: <https://www.calstrs.com/social-security-what-you-need-to-know>
+- Address: <https://www.calstrs.com/social-security>
 - Published: Changes only with legislation
-- Status: **verified**, checked 2026-12-25. Read a stored copy of the page: California teachers and administrators in a CalSTRS-covered position do not pay into Social Security for that work.
+- Status: **verified**, checked 2026-12-26. The address on file until 2026-12-26 (the same site, page social-security-what-you-need-to-know) answered 'not found' to the link check and the page watch that day. The current page was read in a browser on 2026-12-26. It says: 'As a California public school educator, you do not pay into Social Security'. It adds that no Social Security benefit is earned for the CalSTRS-covered position, and that the January 2025 law ending the two federal offsets (H.R. 82) does not change CalSTRS benefits.
 - Feeds 1 parameter: `pension.calstrs.social_security_covered`
 
 Review prompt:
 
 ```text
 You are checking one source for the Nest & Next retirement calculator.
-Source: Social Security: what you need to know (CalSTRS), https://www.calstrs.com/social-security-what-you-need-to-know
+Source: Social Security (CalSTRS), https://www.calstrs.com/social-security
 Find: whether members pay into Social Security for CalSTRS-covered work
 Rules:
 1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
@@ -767,9 +767,9 @@ Return a table: parameter id | value | effective date | quoted text | address.
 
 - Id: `eurostat.duty-station-correction-coefficients` (file `data/sources/eurostat.duty-station-correction-coefficients.yaml`)
 - Publisher: Eurostat
-- Address: <https://ec.europa.eu/eurostat/web/civil-servants-remuneration/correction-coefficients>
+- Address: <https://ec.europa.eu/eurostat/web/civil-servants-remuneration/information-data>
 - Published: Yearly at 1 July, published in autumn; intermediate updates when a place moves past a threshold.
-- Status: **verified**, checked 2026-12-25. Read the overview page and the metadata pages for the intra-EU (prc_colc_tot) and extra-EU (prc_colc_ext) datasets, through a fetch tool. Neither dataset was called through the API, so the city codes are unknown and no value was read. No job is written.
+- Status: **verified**, checked 2026-12-26. The overview address on file until 2026-12-26 (the same section, page correction-coefficients) answered 'not found' to the link check that day. Read on 2026-12-26 through a web fetch tool (stored copy dated 2026-09-28): Eurostat's 'Information on data' page for civil servants' remuneration, which lists correction coefficients against Brussels for intra-EU and for extra-EU duty stations. It names no dataset codes; those come from the metadata pages for the intra-EU (prc_colc_tot) and extra-EU (prc_colc_ext) datasets, read on 2026-12-25 through a fetch tool. Neither dataset was called through the API, so the city codes are unknown and no value was read. No job is written.
 - Required wording: "Source: [DOI number of the Eurostat dataset], [access date]"
 - Notes: City-level and official. Intra-EU (prc_colc_tot): EU capitals plus a few other cities (the page names Bonn, Karlsruhe, Munich and Varese; The Hague stands in for Amsterdam); rent IS included, and tables are shown with and without rents. Extra-EU (prc_colc_ext): 'the duty station cities, which are generally the capital cities', about 146 in a 2020 report seen in search results; 'Housing costs are excluded' in these. Prices for many extra-EU cities come from the UN's ICSC surveys. Both describe international officials, not local residents or retirees, and the metadata says detailed results below the total are generally not published. A related dataset, prc_colc_rents, holds average rents for the intra-EU cities; it was seen in search results and not opened.
 - Feeds no parameter yet (reference or cross-check only).
@@ -779,7 +779,7 @@ Review prompt:
 ```text
 You are checking one source for the Nest & Next retirement calculator.
 Source: Correction coefficients for EU staff by city (datasets prc_colc_tot and prc_colc_ext, Brussels = 100) (Eurostat)
-Open: https://ec.europa.eu/eurostat/web/civil-servants-remuneration/correction-coefficients (documentation: https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_ext_esms.htm; endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_ext)
+Open: https://ec.europa.eu/eurostat/web/civil-servants-remuneration/information-data (documentation: https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_ext_esms.htm; endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_ext)
 Find: the city code and newest coefficient for each capital or listed city in a country the app covers, saying for each whether rent is included
 Rules:
 1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
@@ -1356,7 +1356,7 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 - Publisher: National Bureau of Economic Research
 - Address: <https://taxsim.nber.org/taxsim35>
 - Published: Updated irregularly.
-- Status: **documented**. Not opened in this session. Search-result snippets of NBER's own pages say version 35 covers federal law through 2023 and state law through 2021, that a beta covers 2024 law, and that web uploads are limited to about 2,000 records.
+- Status: **documented**. Read on 2026-12-26 through a web fetch tool (stored copy dated 2026-10-25, not the live page): the page is titled 'Internet TAXSIM Version 35', says federal law is covered through 2023 and state law from 1977 through 2021 (later years use the 2021 state law), and was last modified May 20, 2022. Nothing in the registry comes from it, so there was nothing to compare. The weekly link check got HTTP 503 from this address on 2026-12-26: a server error, not a moved page, so the address is unchanged. Earlier search-result snippets also said a beta covers 2024 law and that web uploads are limited to about 2,000 records; neither was on the page read.
 - Notes: By those snippets it cannot check 2026 law. Useful only for past tax years.
 - Feeds no parameter yet (reference or cross-check only).
 
@@ -2060,7 +2060,7 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 - Publisher: U.S. Department of State, Office of Allowances
 - Address: <https://allowances.state.gov/web920/per_diem.asp>
 - Published: Not stated on the page read.
-- Status: **verified**, checked 2026-12-25. Read the per diem lookup page through a fetch tool (stored copy dated 2026-12-14). It offers a lookup by country and post and a link labelled 'Excel Versions of Foreign Per Diem'. The file was not downloaded; no rate was read; what the rate covers was not stated on that page.
+- Status: **verified**, checked 2026-12-25. Read the per diem lookup page through a fetch tool (stored copy dated 2026-12-14). It offers a lookup by country and post and a link labelled 'Excel Versions of Foreign Per Diem'. The file was not downloaded; no rate was read; what the rate covers was not stated on that page. On 2026-12-26 this address timed out for the weekly link check and for the page watch, both on a GitHub runner, and a fetch tool could not reach the site either. Whether the page moved was not established. A stored copy of the post allowance page under the Department's other host name (aoprals.state.gov, same path) still shows the page, with rates effective 04/21/2024. The address is left unchanged: look again if the next weekly reports list it.
 - Notes: Per diem is a travel allowance (hotel plus meals), so it describes a short business trip, not a household's month. It covers many more cities per country than any other official source found, which makes it a possible signal of how cities WITHIN a country differ. That use is untested: hotel prices can swing with tourism in ways rents do not.
 - Feeds no parameter yet (reference or cross-check only).
 
@@ -2086,7 +2086,7 @@ Return a table: parameter id | value | effective date | quoted text | address.
 - Publisher: U.S. Department of State, Office of Allowances
 - Address: <https://allowances.state.gov/web920/cola.asp>
 - Published: The page showed rates effective 12/13/2026 with earlier effective dates about two weeks apart; the site has a 'Biweekly Allowance Updates' link.
-- Status: **verified**, checked 2026-12-25. Read the post allowance page and the allowances menu page through a fetch tool (stored copies from November and December 2026). The table has columns Country Name, Post Name and Post Allowance (a percentage of spendable income). No rate was copied. The FAQ page could not be opened, so the definitions below come from the Department's own archived quarterly reports as shown in search results.
+- Status: **verified**, checked 2026-12-25. Read the post allowance page and the allowances menu page through a fetch tool (stored copies from November and December 2026). The table has columns Country Name, Post Name and Post Allowance (a percentage of spendable income). No rate was copied. The FAQ page could not be opened, so the definitions below come from the Department's own archived quarterly reports as shown in search results. On 2026-12-26 this address timed out for the weekly link check and for the page watch, both on a GitHub runner, and a fetch tool could not reach the site either. Whether the page moved was not established. A stored copy of the post allowance page under the Department's other host name (aoprals.state.gov, same path) still shows the page, with rates effective 04/21/2024. The address is left unchanged: look again if the next weekly reports list it.
 - Notes: A coarse city signal, not a price index. The allowance is a percentage paid on top of spendable income where living costs exceed Washington, D.C.; a post at or below Washington's cost shows no allowance, so it cannot rank cheaper places, which is most of the app's destinations. The Department's archived reports say the underlying index compared 'representative goods and services (excluding housing and education)' with Washington, and that a separate 'local index' measured costs for private Americans. The Department's reports page says the quarterly 'Indexes of Living Costs Abroad' stopped after October 2019. Living quarters allowances (maximum rent paid for employees) are listed by post on the same site and were not opened.
 - Feeds no parameter yet (reference or cross-check only).
 
@@ -2308,20 +2308,20 @@ Rules:
 Return a table: parameter id | value | effective date | quoted text | page address.
 ```
 
-### Benefit enhancements FAQs
+### Retired members page (cost-of-living question), with the 2023 one-time increase FAQs
 
 - Id: `tx-trs.benefit-enhancements` (file `data/sources/tx-trs.benefit-enhancements.yaml`)
 - Publisher: Texas TRS
-- Address: <https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx>
+- Address: <https://trs.texas.gov/learning-resources/life-and-job-changes/job-changes/retired>
 - Published: Changes only when the law or plan rules change
-- Status: **verified**, checked 2026-12-25. Read a stored copy of the page: the plan does not currently provide an ongoing or automatic COLA; one needs legislation.
+- Status: **verified**, checked 2026-12-26. The address on file until 2026-12-26 (www.trs.texas.gov, page benefit-enhancements-faqs.aspx) answered 'not found' that day: TRS rebuilt its site. Read on 2026-12-26 through a web fetch tool (stored copies dated 2026-12-17 and 2026-11-04, not the live pages). The Retired page says the plan 'does not provide for regular COLAs'. The FAQ page under 'docs' (last updated September 8, 2026) calls the January 2024 increase 'a one-time cost-of-living adjustment' for people retired on or before Aug. 31, 2020, and says reports that voters will decide on a TRS increase in November 2026 are not accurate. That a raise needs a new state law was read on 2026-12-25 in a stored copy of the old page; that sentence was not found on the two pages read on 2026-12-26.
 - Feeds 1 parameter: `pension.tx-trs.cola`
 
 Review prompt:
 
 ```text
 You are checking one source for the Nest & Next retirement calculator.
-Source: Benefit enhancements FAQs (Texas TRS), https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx
+Source: Retired members page (cost-of-living question), with the 2023 one-time increase FAQs (Texas TRS), https://trs.texas.gov/learning-resources/life-and-job-changes/job-changes/retired
 Find: whether the plan provides an automatic cost-of-living adjustment and what is needed to grant one
 Rules:
 1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
@@ -2361,9 +2361,9 @@ Return a table: parameter id | value | effective date | quoted text | page addre
 
 - Id: `tx-trs.early-age-factors` (file `data/sources/tx-trs.early-age-factors.yaml`)
 - Publisher: Texas Secretary of State (Texas Register), for Texas TRS
-- Address: <https://texreg.sos.state.tx.us/fids/202302757-1.pdf>
+- Address: <https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-29-11>
 - Published: Reissued when TRS adopts new actuarial tables; this edition is effective September 1, 2023
-- Status: **verified**, checked 2026-12-25. Read through a web fetch tool on 2026-12-25 from a stored copy (fetch date not given); the page would not open in a browser that day. Read: the title (factors based on 7.00% interest, effective September 1, 2023), which members each table covers, the whole-age values 55 to 64 for the 5 to 15 years table and the 16 to 19 years tables, the monthly rows for ages 55, 60 and 64, and the 5% a year rules for 30 or more years. Not read: the other monthly rows and the tables for grandfathered members with 20 or more years.
+- Status: **verified**, checked 2026-12-26. The official figure was at texreg.sos.state.tx.us/fids/202302757-1.pdf (https). That host did not open in a browser on 2026-12-25 and could not be found by a GitHub runner on 2026-12-26. Texas Secretary of State pages carried a notice that a new website would launch on Wednesday, December 2. No new official address for the figure was found on 2026-12-26. The address now on file is Cornell Legal Information Institute's copy of the rule, a republisher: it lists the rule's history (last amended 48 TexReg 4520, effective 9/1/2023) and links a graphic for subsection (b); that graphic was not opened. WHAT WAS READ: on 2026-12-25 and again on 2026-12-26, a stored copy of the official figure through a web fetch tool: the title (factors based on 7.00% interest, effective September 1, 2023) and the whole-age values 55 to 64 for the 5 to 15 years table (47, 51, 55, 59, 63, 67, 73, 80, 87, 93), equal to the registry. On 2026-12-25 also: which members each table covers, the 16 to 19 years tables, the monthly rows for ages 55, 60 and 64, and the 5% a year rules for 30 or more years. A search excerpt of Texas Government Code section 824.202 on a legal publisher's site shows the same whole-age percentages in the statute; the statute was not opened on the state's own site (statutes.capitol.texas.gov). Not read: the other monthly rows and the tables for grandfathered members with 20 or more years.
 - Feeds 1 parameter: `pension.tx-trs.early_age_table`
 
 Review prompt:
@@ -2371,7 +2371,8 @@ Review prompt:
 ```text
 You are checking one source for the Nest & Next retirement calculator.
 Source: TRS early-age reduction factors, figure for 34 TAC 29.11(b) (Texas Secretary of State (Texas Register), for Texas TRS)
-Open: https://texreg.sos.state.tx.us/fids/202302757-1.pdf
+Open: https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-29-11
+This address is a republisher's copy of the rule (Cornell Legal Information Institute). Open the 'Attached Graphic' for subsection (b). The official figure was at texreg.sos.state.tx.us/fids/202302757-1.pdf, which stopped answering in December 2026. If you find the official figure at a new Texas Secretary of State address, report that address.
 Find: for the 5 to 15 years of service table, the percentage at each age from 55 to 64 (and the monthly steps); which members each table applies to; and the reduction rules for members with 30 or more years or the Rule of 80
 Rules:
 1. Copy each value exactly as the source prints it. Do not round, convert or estimate.
@@ -2513,7 +2514,7 @@ Return a table: parameter id | value | effective date | quoted text | address.
 - Publisher: Washington DRS
 - Address: <https://www.drs.wa.gov/sitemap/adminfactors/>
 - Published: Workbook reissued each year
-- Status: **verified**, checked 2026-12-25. The survivor-option table was checked against the 2026 workbook on 2026-07-09 (recorded in the repo). On 2026-12-25 the page listing was read (2026 and 2027 workbooks are posted). The under-30-years early-retirement factors were read that day through a web fetch tool in DRS's own table https://www.drs.wa.gov/wp-content/uploads/2022/06/TRS-2-3-ERF.pdf, which says 'Factors effective Dec. 1, 2022'. Its ten whole-year factors equal the registry's. The fetch tool returned the Administrative Factors page with empty tables and the two workbooks as unreadable binary, so the 2026 and 2027 workbooks remain unread; a search-engine excerpt of the page shows the same ten factors. See wa-drs.trs-plan-pages for what was checked on DRS's plan pages.
+- Status: **verified**, checked 2026-12-26. The survivor-option table was checked against the 2026 workbook on 2026-07-09 (recorded in the repo). On 2026-12-26 two DRS pages were read in a browser. (1) This Administrative Factors page says the 2026 workbook is 'effective through Dec. 31, 2026' and links a 2027 workbook. Its TRS Plans 2 and 3 section shows, for less than 30 years of service, whole percentages by age (40, 44, 48, 52, 57, 62, 68, 75, 82, 91 for ages 55 to 64), marked 'for illustrative purposes only', and for 30 or more years the two tables recorded under wa-drs.trs-plan-pages (0.80 rising to 1.00 at 62, and 0.50 rising to 0.95). (2) The complete table it links, https://www.drs.wa.gov/sitemap/adminfactors/af-erf-pers-trs-and-sers-2-3/, is titled '2027 Early Retirement Factors PERS, SERS and TRS Plans 2 and 3'. Its zero-month column for 1 to 10 years early reads 0.9069, 0.8239, 0.7497, 0.6833, 0.6236, 0.5698, 0.5213, 0.4775, 0.4378, 0.4018. Those are the 2027 line of pension.wa-drs.erf_under_30, and they round to the percentages on this page. The 2026 line of that parameter (0.9085 down to 0.4092) was read on 2026-12-25 in a DRS PDF marked 'Factors effective Dec. 1, 2022' (wp-content/uploads/2022/06/TRS-2-3-ERF.pdf on the same site), which answered 'not found' on 2026-12-26. Neither workbook was opened (macro-enabled Excel files), so the 2026 line was not compared with the 2026 workbook.
 - Feeds 2 parameters: `pension.wa-drs.erf_under_30`, `pension.wa-drs.survivor_factors`
 
 Review prompt:
