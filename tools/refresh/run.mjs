@@ -119,12 +119,20 @@ export async function refresh({ root, today, only = null, dryRun = false, fetchI
     // Keep a snapshot of the release being replaced, so "what changed since last time" never
     // depends on git history. Written before anything changes, and only if it is missing.
     if (written.length) writeRelease(root, { onlyIfMissing: true });
+    let filesChanged = false;
     for (const [file, changes] of byFile) {
       const path = join(dataDir, file);
       const before = readFileSync(path, "utf8");
       const after = applyToYaml(before, changes, today, { reviewWindowDays: conf.reviewWindowDays });
-      if (after !== before) writeFileSync(path, after);
+      if (after !== before) {
+        writeFileSync(path, after);
+        filesChanged = true;
+      }
     }
+    // Only verification dates moved: no value changed, so the version stays. The snapshot of
+    // this version is rewritten so that it still describes the data on file (what
+    // `pnpm data:release` does by hand). Without this the run's own tests stop it.
+    if (!written.length && filesChanged) writeRelease(root);
     if (written.length) {
       const metaPath = join(dataDir, "meta.yaml");
       const bumped = bumpMeta(readFileSync(metaPath, "utf8"), today);
