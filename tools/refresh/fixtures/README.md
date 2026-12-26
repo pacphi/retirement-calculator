@@ -32,6 +32,31 @@ beside it (address, status, date). Every copy of the key is replaced with
 `REDACTED` before anything is written. After recording, add a row to the table
 above, then write the job's parser and its test against the file.
 
+## Replies recorded with a key by the workflow (BLS, BEA, HUD)
+
+The three jobs that need a key are tested against the files below. Each is a
+byte-for-byte copy of a reply the **Data recordings** workflow saved on 26
+December 2026 (run 51987681898, on a GitHub runner, with the owner's keys). They
+are copied out of `live/` because that folder is replaced by every later
+recording, and a parser test must not move when it is. The key was removed
+before saving; BEA's echo of the request shows `REDACTED`.
+`../jobs/keyed-jobs.test.js` checks each file's checksum.
+
+| File                                 | Service and request                                                          | Copied from                               |
+| ------------------------------------ | ---------------------------------------------------------------------------- | ----------------------------------------- |
+| `bls-cpi.response.all-items.json`    | BLS Public Data API, series `CUUR0000SA0`, 2007 to 2026 with yearly averages | `live/bls.public-data-api.2.json`         |
+| `bls-cpi.response.medical-care.json` | BLS Public Data API, series `CUUR0000SAM`, 2007 to 2026 with yearly averages | `live/bls.public-data-api.3.json`         |
+| `bea-rpp.response.states.json`       | BEA API, table `SARPP` line 1, every state, last five years                  | `live/bea.regional-price-parities.4.json` |
+| `bea-rpp.response.metros.json`       | BEA API, table `MARPP` line 1, every metropolitan area, last five years      | `live/bea.regional-price-parities.5.json` |
+| `hud-fmr.response.ca.json`           | HUD Fair Market Rents API, `statedata`, California                           | `live/hud.fair-market-rents.3.json`       |
+| `hud-fmr.response.hi.json`           | HUD Fair Market Rents API, `statedata`, Hawaii                               | `live/hud.fair-market-rents.4.json`       |
+| `hud-fmr.response.ny.json`           | HUD Fair Market Rents API, `statedata`, New York                             | `live/hud.fair-market-rents.5.json`       |
+| `hud-fmr.response.tx.json`           | HUD Fair Market Rents API, `statedata`, Texas                                | `live/hud.fair-market-rents.6.json`       |
+| `hud-fmr.response.fl.json`           | HUD Fair Market Rents API, `statedata`, Florida                              | `live/hud.fair-market-rents.7.json`       |
+| `hud-fmr.response.wv.json`           | HUD Fair Market Rents API, `statedata`, West Virginia                        | `live/hud.fair-market-rents.8.json`       |
+| `hud-fmr.response.ok.json`           | HUD Fair Market Rents API, `statedata`, Oklahoma                             | `live/hud.fair-market-rents.9.json`       |
+| `hud-fmr.response.ms.json`           | HUD Fair Market Rents API, `statedata`, Mississippi                          | `live/hud.fair-market-rents.10.json`      |
+
 ## Raw replies recorded by the jobs themselves (`live/`)
 
 The files above were captured through a browser and some were re-keyed, because

@@ -42,19 +42,52 @@ attribution: null
 tier: A
 cadence: yearly
 release_timing: December. The product page showed the current release as December 10, 2026 and the next as December 15, 2027.
-job: null
+# Tested against real replies recorded on 2026-12-26. Not yet run as a job from GitHub.
+job: tools/refresh/jobs/bea-rpp.mjs
+job_status: fixture-tested
+# What the job reads. One request per table (every state, or every metropolitan area, for the
+# last five years); the job keeps the areas listed here. `public_table`, `statistic` and each
+# area's `name` are what BEA's reply calls them: if a reply says otherwise, the job stops.
+# Line 1 is "RPPs: All items" in both tables (BEA's own list of line codes, recorded 2026-12-26).
+# OUR CHOICE, not BEA's: which areas. The states are the ones the app's US places name; the
+# metropolitan areas are the largest one or two in each, so a state figure can be set beside
+# its main cities. Add or remove an area here and add its parameter under data/params.
 job_config:
-  draft: true
   dataset: Regional
+  year: LAST5
   tables:
     - name: SARPP
-      what: Regional Price Parities by state
+      public_table: SARPP Regional price parities by state
+      line_code: 1
+      statistic: "RPPs: All items"
+      geo_fips: STATE
+      areas:
+        - {geo_fips: "06000", name: California, param: econ.us.rpp.state.ca}
+        - {geo_fips: "15000", name: Hawaii, param: econ.us.rpp.state.hi}
+        - {geo_fips: "36000", name: New York, param: econ.us.rpp.state.ny}
+        - {geo_fips: "48000", name: Texas, param: econ.us.rpp.state.tx}
+        - {geo_fips: "12000", name: Florida, param: econ.us.rpp.state.fl}
+        - {geo_fips: "54000", name: West Virginia, param: econ.us.rpp.state.wv}
+        - {geo_fips: "40000", name: Oklahoma, param: econ.us.rpp.state.ok}
+        - {geo_fips: "28000", name: Mississippi, param: econ.us.rpp.state.ms}
     - name: MARPP
-      what: Regional Price Parities by MSA
-    - name: PARPP
-      what: Regional Price Parities by portion
-  line_codes: null
-  geo_fips: null
+      public_table: MARPP Regional price parities by MSA
+      line_code: 1
+      statistic: "RPPs: All items"
+      geo_fips: MSA
+      areas:
+        - {geo_fips: "31080", name: "Los Angeles-Long Beach-Anaheim, CA (Metropolitan Statistical Area)", param: econ.us.rpp.metro.los-angeles}
+        - {geo_fips: "41860", name: "San Francisco-Oakland-Fremont, CA (Metropolitan Statistical Area)", param: econ.us.rpp.metro.san-francisco}
+        - {geo_fips: "41740", name: "San Diego-Chula Vista-Carlsbad, CA (Metropolitan Statistical Area)", param: econ.us.rpp.metro.san-diego}
+        - {geo_fips: "46520", name: "Urban Honolulu, HI (Metropolitan Statistical Area)", param: econ.us.rpp.metro.honolulu}
+        - {geo_fips: "35620", name: "New York-Newark-Jersey City, NY-NJ (Metropolitan Statistical Area)", param: econ.us.rpp.metro.new-york}
+        - {geo_fips: "26420", name: "Houston-Pasadena-The Woodlands, TX (Metropolitan Statistical Area)", param: econ.us.rpp.metro.houston}
+        - {geo_fips: "19100", name: "Dallas-Fort Worth-Arlington, TX (Metropolitan Statistical Area)", param: econ.us.rpp.metro.dallas}
+        - {geo_fips: "33100", name: "Miami-Fort Lauderdale-West Palm Beach, FL (Metropolitan Statistical Area)", param: econ.us.rpp.metro.miami}
+        - {geo_fips: "45300", name: "Tampa-St. Petersburg-Clearwater, FL (Metropolitan Statistical Area)", param: econ.us.rpp.metro.tampa}
+        - {geo_fips: "16620", name: "Charleston, WV (Metropolitan Statistical Area)", param: econ.us.rpp.metro.charleston-wv}
+        - {geo_fips: "36420", name: "Oklahoma City, OK (Metropolitan Statistical Area)", param: econ.us.rpp.metro.oklahoma-city}
+        - {geo_fips: "27140", name: "Jackson, MS (Metropolitan Statistical Area)", param: econ.us.rpp.metro.jackson-ms}
 probes:
   - name: sarpp-line-codes
     method: GET
@@ -103,10 +136,18 @@ probes:
       Year=LAST5. A TRIAL in the same way as sarpp-states-line-1-trial: LineCode=1 is a guess, checked
       against the marpp-line-codes reply from the same run."
 status: verified
-checked: 2026-12-25
+checked: 2026-12-26
 checked_how: "Read the product page, the sign-up page and the API user guide, including Appendix N for the
   Regional dataset. The API was not called: it needs a 36-character UserID. The line codes for the
-  price-parity tables are not printed in the guide, so no job is written."
+  price-parity tables are not printed in the guide, so no job is written. CALLED on 2026-12-26 with a key,
+  from a GitHub runner (Data recordings,
+  https://github.com/pacphi/retirement-calculator/actions/runs/51987681898), after the key was activated
+  (two earlier runs that day were answered 'This UserId is not active'). BEA's list of line codes for both
+  tables gives 1 'RPPs: All items', 2 Goods, 3 'Services: Rents', 4 'Services: Utilities', 5 'Services:
+  Other'. The years on file at BEA run from 2008. The two data replies (line 1, every state and every
+  metropolitan area, last five years) say the unit is 'Index', give the United States as 100.000, and carry
+  the note 'Last updated: December 10, 2026-- new statistics for 2025; revised statistics for 2021-2024.'
+  The fetch job is written against these replies. Lines 2 to 5 were not requested."
 notes: "The key is called a UserID and is passed as the UserID query parameter. Regional requests need
   TableName, LineCode and GeoFips; Year is optional and defaults to the last five years. job_config is a
   DRAFT: the table names were read in the user guide (Appendix N), but the line codes and area codes were not,

@@ -1,0 +1,1267 @@
+# US price series kept current by the three fetch jobs that need a key (BLS, BEA, HUD).
+# Field reference: data/README.md. Edit here, then run: pnpm data:build
+#
+# NOTHING in this file is used by the engine yet. These are official figures to set beside the
+# app's own assumptions: how fast prices have risen, how a state or a city compares with the
+# country, and what a home rents for. Every value was read from a reply of the publisher's own
+# API recorded on 2026-12-26 (tools/refresh/fixtures/), not typed from a page.
+#
+# OUR CHOICES, labeled as such in each source record's job_config: which states and which
+# metropolitan areas, and the two-bedroom size for rents. The figures themselves are official.
+
+econ.us.cpi_u.all_items:
+  label: "US consumer prices, all items: yearly average of the index (CPI-U, U.S. city average, not seasonally adjusted)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://api.bls.gov/publicAPI/v2/timeseries/data/
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"seriesID\":\"CUUR0000SA0\",\"year\":\"2025\",\"period\":\"M13\",\"periodName\":\"Annual\",\"value\":\"321.943\"}"
+  source:
+    id: bls.public-data-api
+    title: "Series CUUR0000SA0: All items in U.S. city average, all urban consumers, not seasonally adjusted"
+    url: https://www.bls.gov/developers/api_faqs.htm
+  bounds:
+    min: 100
+    max: 1200
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. The yearly average of BLS's all-items consumer price index, the row
+    BLS marks period M13, 'Annual'. One year's value divided by the year before gives that year's rise in prices. The
+    reply does not state the index's base period, so none is given here. The newest year appears once BLS has published
+    December; that date was not read."
+  values:
+    2007-01-01: 207.342
+    2008-01-01: 215.303
+    2009-01-01: 214.537
+    2010-01-01: 218.056
+    2011-01-01: 224.939
+    2012-01-01: 229.594
+    2013-01-01: 232.957
+    2014-01-01: 236.736
+    2015-01-01: 237.017
+    2016-01-01: 240.007
+    2017-01-01: 245.12
+    2018-01-01: 251.107
+    2019-01-01: 255.657
+    2020-01-01: 258.811
+    2021-01-01: 270.97
+    2022-01-01: 292.655
+    2023-01-01: 304.702
+    2024-01-01: 313.689
+    2025-01-01: 321.943
+
+econ.us.cpi_u.medical_care:
+  label: "US consumer prices, medical care: yearly average of the index (CPI-U, U.S. city average, not seasonally
+    adjusted)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://api.bls.gov/publicAPI/v2/timeseries/data/
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"seriesID\":\"CUUR0000SAM\",\"year\":\"2025\",\"period\":\"M13\",\"periodName\":\"Annual\",\"value\":\"580.102\"}"
+  source:
+    id: bls.public-data-api
+    title: "Series CUUR0000SAM: Medical care in U.S. city average, all urban consumers, not seasonally adjusted"
+    url: https://www.bls.gov/developers/api_faqs.htm
+  bounds:
+    min: 100
+    max: 1200
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. The yearly average of BLS's medical care price index, the row BLS
+    marks period M13, 'Annual'. One year's value divided by the year before gives that year's rise in prices. The reply
+    does not state the index's base period, so none is given here. The newest year appears once BLS has published
+    December; that date was not read. It is here to set beside the app's assumption that health costs rise faster than
+    prices (model.health.extra_cost_growth); it does not set that assumption."
+  values:
+    2007-01-01: 351.054
+    2008-01-01: 364.065
+    2009-01-01: 375.613
+    2010-01-01: 388.436
+    2011-01-01: 400.258
+    2012-01-01: 414.924
+    2013-01-01: 425.134
+    2014-01-01: 435.292
+    2015-01-01: 446.752
+    2016-01-01: 463.675
+    2017-01-01: 475.322
+    2018-01-01: 484.707
+    2019-01-01: 498.413
+    2020-01-01: 518.876
+    2021-01-01: 525.276
+    2022-01-01: 546.554
+    2023-01-01: 549.084
+    2024-01-01: 563.841
+    2025-01-01: 580.102
+
+econ.us.rpp.state.ca:
+  label: "California: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"SARPP-1\",\"GeoFips\":\"06000\",\"GeoName\":\"California\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"111.341\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the state against the whole
+    country, which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits
+    for a person."
+  values:
+    2021-01-01: 112.106
+    2022-01-01: 112.409
+    2023-01-01: 112.217
+    2024-01-01: 110.912
+    2025-01-01: 111.341
+
+econ.us.rpp.state.hi:
+  label: "Hawaii: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"SARPP-1\",\"GeoFips\":\"15000\",\"GeoName\":\"Hawaii\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"109.812\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the state against the whole
+    country, which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits
+    for a person."
+  values:
+    2021-01-01: 112.495
+    2022-01-01: 111.049
+    2023-01-01: 109.405
+    2024-01-01: 109.657
+    2025-01-01: 109.812
+
+econ.us.rpp.state.ny:
+  label: "New York: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"SARPP-1\",\"GeoFips\":\"36000\",\"GeoName\":\"New York\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"108.843\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the state against the whole
+    country, which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits
+    for a person."
+  values:
+    2021-01-01: 109.493
+    2022-01-01: 107.508
+    2023-01-01: 107.456
+    2024-01-01: 107.916
+    2025-01-01: 108.843
+
+econ.us.rpp.state.tx:
+  label: "Texas: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"SARPP-1\",\"GeoFips\":\"48000\",\"GeoName\":\"Texas\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"96.748\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the state against the whole
+    country, which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits
+    for a person."
+  values:
+    2021-01-01: 98.222
+    2022-01-01: 97.65
+    2023-01-01: 97.17
+    2024-01-01: 97.051
+    2025-01-01: 96.748
+
+econ.us.rpp.state.fl:
+  label: "Florida: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"SARPP-1\",\"GeoFips\":\"12000\",\"GeoName\":\"Florida\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"102.074\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the state against the whole
+    country, which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits
+    for a person."
+  values:
+    2021-01-01: 101.287
+    2022-01-01: 102.181
+    2023-01-01: 103.821
+    2024-01-01: 103.353
+    2025-01-01: 102.074
+
+econ.us.rpp.state.wv:
+  label: "West Virginia: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"SARPP-1\",\"GeoFips\":\"54000\",\"GeoName\":\"West Virginia\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"87.371\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the state against the whole
+    country, which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits
+    for a person."
+  values:
+    2021-01-01: 90.67
+    2022-01-01: 88.884
+    2023-01-01: 90.124
+    2024-01-01: 89.492
+    2025-01-01: 87.371
+
+econ.us.rpp.state.ok:
+  label: "Oklahoma: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"SARPP-1\",\"GeoFips\":\"40000\",\"GeoName\":\"Oklahoma\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"87.234\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the state against the whole
+    country, which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits
+    for a person."
+  values:
+    2021-01-01: 89.546
+    2022-01-01: 88.751
+    2023-01-01: 88.755
+    2024-01-01: 87.975
+    2025-01-01: 87.234
+
+econ.us.rpp.state.ms:
+  label: "Mississippi: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"SARPP-1\",\"GeoFips\":\"28000\",\"GeoName\":\"Mississippi\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"88.000\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the state against the whole
+    country, which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits
+    for a person."
+  values:
+    2021-01-01: 86.41
+    2022-01-01: 87.398
+    2023-01-01: 86.816
+    2024-01-01: 87.215
+    2025-01-01: 88
+
+econ.us.rpp.metro.los-angeles:
+  label: "Los Angeles-Long Beach-Anaheim, CA metropolitan area: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"MARPP-1\",\"GeoFips\":\"31080\",\"GeoName\":\"Los Angeles-Long Beach-Anaheim, CA (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"111.431\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the metropolitan area against
+    the whole country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the
+    reply says areas follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 113.356
+    2022-01-01: 113.109
+    2023-01-01: 114.785
+    2024-01-01: 113.754
+    2025-01-01: 111.431
+
+econ.us.rpp.metro.san-francisco:
+  label: "San Francisco-Oakland-Fremont, CA metropolitan area: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"MARPP-1\",\"GeoFips\":\"41860\",\"GeoName\":\"San Francisco-Oakland-Fremont, CA (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"116.511\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the metropolitan area against
+    the whole country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the
+    reply says areas follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 119.864
+    2022-01-01: 117.756
+    2023-01-01: 117.379
+    2024-01-01: 115.846
+    2025-01-01: 116.511
+
+econ.us.rpp.metro.san-diego:
+  label: "San Diego-Chula Vista-Carlsbad, CA metropolitan area: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"MARPP-1\",\"GeoFips\":\"41740\",\"GeoName\":\"San Diego-Chula Vista-Carlsbad, CA (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"113.288\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the metropolitan area against
+    the whole country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the
+    reply says areas follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 114.98
+    2022-01-01: 114.271
+    2023-01-01: 110.68
+    2024-01-01: 111.998
+    2025-01-01: 113.288
+
+econ.us.rpp.metro.honolulu:
+  label: "Urban Honolulu, HI metropolitan area: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"MARPP-1\",\"GeoFips\":\"46520\",\"GeoName\":\"Urban Honolulu, HI (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"110.757\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the metropolitan area against
+    the whole country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the
+    reply says areas follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 113.996
+    2022-01-01: 112.991
+    2023-01-01: 111.12
+    2024-01-01: 110.636
+    2025-01-01: 110.757
+
+econ.us.rpp.metro.new-york:
+  label: "New York-Newark-Jersey City, NY-NJ metropolitan area: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"MARPP-1\",\"GeoFips\":\"35620\",\"GeoName\":\"New York-Newark-Jersey City, NY-NJ (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"113.750\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the metropolitan area against
+    the whole country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the
+    reply says areas follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 114.565
+    2022-01-01: 112.708
+    2023-01-01: 112.092
+    2024-01-01: 112.282
+    2025-01-01: 113.75
+
+econ.us.rpp.metro.houston:
+  label: "Houston-Pasadena-The Woodlands, TX metropolitan area: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"MARPP-1\",\"GeoFips\":\"26420\",\"GeoName\":\"Houston-Pasadena-The Woodlands, TX (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"98.942\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the metropolitan area against
+    the whole country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the
+    reply says areas follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 100.059
+    2022-01-01: 99.701
+    2023-01-01: 99.967
+    2024-01-01: 98.609
+    2025-01-01: 98.942
+
+econ.us.rpp.metro.dallas:
+  label: "Dallas-Fort Worth-Arlington, TX metropolitan area: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"MARPP-1\",\"GeoFips\":\"19100\",\"GeoName\":\"Dallas-Fort Worth-Arlington, TX (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"102.690\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the metropolitan area against
+    the whole country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the
+    reply says areas follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 103.686
+    2022-01-01: 103.61
+    2023-01-01: 102.208
+    2024-01-01: 102.879
+    2025-01-01: 102.69
+
+econ.us.rpp.metro.miami:
+  label: "Miami-Fort Lauderdale-West Palm Beach, FL metropolitan area: regional price parity, all items (United States =
+    100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"MARPP-1\",\"GeoFips\":\"33100\",\"GeoName\":\"Miami-Fort Lauderdale-West Palm Beach, FL (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"112.317\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the metropolitan area against
+    the whole country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the
+    reply says areas follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 110.029
+    2022-01-01: 111.912
+    2023-01-01: 112.135
+    2024-01-01: 114.192
+    2025-01-01: 112.317
+
+econ.us.rpp.metro.tampa:
+  label: "Tampa-St. Petersburg-Clearwater, FL metropolitan area: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"MARPP-1\",\"GeoFips\":\"45300\",\"GeoName\":\"Tampa-St. Petersburg-Clearwater, FL (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"103.428\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the metropolitan area against
+    the whole country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the
+    reply says areas follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 98.833
+    2022-01-01: 99.971
+    2023-01-01: 102.555
+    2024-01-01: 100.903
+    2025-01-01: 103.428
+
+econ.us.rpp.metro.charleston-wv:
+  label: "Charleston, WV metropolitan area: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"MARPP-1\",\"GeoFips\":\"16620\",\"GeoName\":\"Charleston, WV (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"86.916\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the metropolitan area against
+    the whole country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the
+    reply says areas follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 90.994
+    2022-01-01: 89.552
+    2023-01-01: 89.57
+    2024-01-01: 88.729
+    2025-01-01: 86.916
+
+econ.us.rpp.metro.oklahoma-city:
+  label: "Oklahoma City, OK metropolitan area: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"MARPP-1\",\"GeoFips\":\"36420\",\"GeoName\":\"Oklahoma City, OK (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"89.772\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the metropolitan area against
+    the whole country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the
+    reply says areas follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 92.094
+    2022-01-01: 91.294
+    2023-01-01: 91.533
+    2024-01-01: 90.553
+    2025-01-01: 89.772
+
+econ.us.rpp.metro.jackson-ms:
+  label: "Jackson, MS metropolitan area: regional price parity, all items (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-12-15
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"Code\":\"MARPP-1\",\"GeoFips\":\"27140\",\"GeoName\":\"Jackson, MS (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"90.183\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 40
+    max: 250
+    max_change_pct: 5
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the price level in the metropolitan area against
+    the whole country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the
+    reply says areas follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 88.681
+    2022-01-01: 90.239
+    2023-01-01: 89.87
+    2024-01-01: 89.351
+    2025-01-01: 90.183
+
+econ.us.fmr_2br.los-angeles:
+  label: "Los Angeles-Long Beach-Glendale, CA HUD Metro FMR Area: HUD fair market rent, two bedrooms"
+  unit: dollars
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-09-01
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://www.huduser.gov/hudapi/public/fmr
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"year\":\"2027\",\"code\":\"METRO31080MM4480\",\"metro_name\":\"Los Angeles-Long Beach-Glendale, CA HUD Metro FMR Area\",\"Two-Bedroom\":2964,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+  source:
+    id: hud.fair-market-rents
+    title: "Fair Market Rents, fiscal year 2027, area METRO31080MM4480"
+    url: https://www.huduser.gov/portal/datasets/fmr.html
+  bounds:
+    min: 300
+    max: 10000
+    max_change_pct: 30
+    basis: judgment
+    why: "Our judgment, not derived: this source has one value per area on file, too few to derive from. The range is wide
+      enough for any US rent HUD publishes and would catch a figure in the wrong unit; 30% is more than a rent usually
+      moves in a year, and HUD can also redraw an area."
+  notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th
+    percentile gross rent, so it includes utilities and sits below the middle of the market; the page does not say the
+    period, which is taken to be a month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's
+    page says a fiscal year's rents take effect October 1. next_expected is 30 days before the next October 1, the latest
+    HUD may post them. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the
+    metropolitan area of the same name."
+  values:
+    2026-10-01: 2964
+
+econ.us.fmr_2br.san-francisco:
+  label: "San Francisco, CA HUD Metro FMR Area: HUD fair market rent, two bedrooms"
+  unit: dollars
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-09-01
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://www.huduser.gov/hudapi/public/fmr
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"year\":\"2027\",\"code\":\"METRO41860MM7360\",\"metro_name\":\"San Francisco, CA HUD Metro FMR Area\",\"Two-Bedroom\":3697,\"FMR Percentile\":40,\"smallarea_status\":\"0\"}"
+  source:
+    id: hud.fair-market-rents
+    title: "Fair Market Rents, fiscal year 2027, area METRO41860MM7360"
+    url: https://www.huduser.gov/portal/datasets/fmr.html
+  bounds:
+    min: 300
+    max: 10000
+    max_change_pct: 30
+    basis: judgment
+    why: "Our judgment, not derived: this source has one value per area on file, too few to derive from. The range is wide
+      enough for any US rent HUD publishes and would catch a figure in the wrong unit; 30% is more than a rent usually
+      moves in a year, and HUD can also redraw an area."
+  notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th
+    percentile gross rent, so it includes utilities and sits below the middle of the market; the page does not say the
+    period, which is taken to be a month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's
+    page says a fiscal year's rents take effect October 1. next_expected is 30 days before the next October 1, the latest
+    HUD may post them. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the
+    metropolitan area of the same name."
+  values:
+    2026-10-01: 3697
+
+econ.us.fmr_2br.san-diego:
+  label: "San Diego-Chula Vista-Carlsbad, CA MSA: HUD fair market rent, two bedrooms"
+  unit: dollars
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-09-01
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://www.huduser.gov/hudapi/public/fmr
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"year\":\"2027\",\"code\":\"METRO41740M41740\",\"metro_name\":\"San Diego-Chula Vista-Carlsbad, CA MSA\",\"Two-Bedroom\":2823,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+  source:
+    id: hud.fair-market-rents
+    title: "Fair Market Rents, fiscal year 2027, area METRO41740M41740"
+    url: https://www.huduser.gov/portal/datasets/fmr.html
+  bounds:
+    min: 300
+    max: 10000
+    max_change_pct: 30
+    basis: judgment
+    why: "Our judgment, not derived: this source has one value per area on file, too few to derive from. The range is wide
+      enough for any US rent HUD publishes and would catch a figure in the wrong unit; 30% is more than a rent usually
+      moves in a year, and HUD can also redraw an area."
+  notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th
+    percentile gross rent, so it includes utilities and sits below the middle of the market; the page does not say the
+    period, which is taken to be a month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's
+    page says a fiscal year's rents take effect October 1. next_expected is 30 days before the next October 1, the latest
+    HUD may post them. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the
+    metropolitan area of the same name."
+  values:
+    2026-10-01: 2823
+
+econ.us.fmr_2br.honolulu:
+  label: "Urban Honolulu, HI MSA: HUD fair market rent, two bedrooms"
+  unit: dollars
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-09-01
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://www.huduser.gov/hudapi/public/fmr
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"year\":\"2027\",\"code\":\"METRO46520M46520\",\"metro_name\":\"Urban Honolulu, HI MSA\",\"Two-Bedroom\":2542,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+  source:
+    id: hud.fair-market-rents
+    title: "Fair Market Rents, fiscal year 2027, area METRO46520M46520"
+    url: https://www.huduser.gov/portal/datasets/fmr.html
+  bounds:
+    min: 300
+    max: 10000
+    max_change_pct: 30
+    basis: judgment
+    why: "Our judgment, not derived: this source has one value per area on file, too few to derive from. The range is wide
+      enough for any US rent HUD publishes and would catch a figure in the wrong unit; 30% is more than a rent usually
+      moves in a year, and HUD can also redraw an area."
+  notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th
+    percentile gross rent, so it includes utilities and sits below the middle of the market; the page does not say the
+    period, which is taken to be a month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's
+    page says a fiscal year's rents take effect October 1. next_expected is 30 days before the next October 1, the latest
+    HUD may post them. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the
+    metropolitan area of the same name."
+  values:
+    2026-10-01: 2542
+
+econ.us.fmr_2br.new-york:
+  label: "New York, NY HUD Metro FMR Area: HUD fair market rent, two bedrooms"
+  unit: dollars
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-09-01
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://www.huduser.gov/hudapi/public/fmr
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"year\":\"2027\",\"code\":\"METRO35620MM5600\",\"metro_name\":\"New York, NY HUD Metro FMR Area\",\"Two-Bedroom\":2971,\"FMR Percentile\":40,\"smallarea_status\":\"0\"}"
+  source:
+    id: hud.fair-market-rents
+    title: "Fair Market Rents, fiscal year 2027, area METRO35620MM5600"
+    url: https://www.huduser.gov/portal/datasets/fmr.html
+  bounds:
+    min: 300
+    max: 10000
+    max_change_pct: 30
+    basis: judgment
+    why: "Our judgment, not derived: this source has one value per area on file, too few to derive from. The range is wide
+      enough for any US rent HUD publishes and would catch a figure in the wrong unit; 30% is more than a rent usually
+      moves in a year, and HUD can also redraw an area."
+  notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th
+    percentile gross rent, so it includes utilities and sits below the middle of the market; the page does not say the
+    period, which is taken to be a month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's
+    page says a fiscal year's rents take effect October 1. next_expected is 30 days before the next October 1, the latest
+    HUD may post them. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the
+    metropolitan area of the same name."
+  values:
+    2026-10-01: 2971
+
+econ.us.fmr_2br.houston:
+  label: "Houston-The Woodlands-Sugar Land, TX HUD Metro FMR Area: HUD fair market rent, two bedrooms"
+  unit: dollars
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-09-01
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://www.huduser.gov/hudapi/public/fmr
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"year\":\"2027\",\"code\":\"METRO26420M26420\",\"metro_name\":\"Houston-The Woodlands-Sugar Land, TX HUD Metro FMR Area\",\"Two-Bedroom\":1497,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+  source:
+    id: hud.fair-market-rents
+    title: "Fair Market Rents, fiscal year 2027, area METRO26420M26420"
+    url: https://www.huduser.gov/portal/datasets/fmr.html
+  bounds:
+    min: 300
+    max: 10000
+    max_change_pct: 30
+    basis: judgment
+    why: "Our judgment, not derived: this source has one value per area on file, too few to derive from. The range is wide
+      enough for any US rent HUD publishes and would catch a figure in the wrong unit; 30% is more than a rent usually
+      moves in a year, and HUD can also redraw an area."
+  notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th
+    percentile gross rent, so it includes utilities and sits below the middle of the market; the page does not say the
+    period, which is taken to be a month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's
+    page says a fiscal year's rents take effect October 1. next_expected is 30 days before the next October 1, the latest
+    HUD may post them. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the
+    metropolitan area of the same name."
+  values:
+    2026-10-01: 1497
+
+econ.us.fmr_2br.dallas:
+  label: "Dallas, TX HUD Metro FMR Area: HUD fair market rent, two bedrooms"
+  unit: dollars
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-09-01
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://www.huduser.gov/hudapi/public/fmr
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"year\":\"2027\",\"code\":\"METRO19100M19100\",\"metro_name\":\"Dallas, TX HUD Metro FMR Area\",\"Two-Bedroom\":1807,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+  source:
+    id: hud.fair-market-rents
+    title: "Fair Market Rents, fiscal year 2027, area METRO19100M19100"
+    url: https://www.huduser.gov/portal/datasets/fmr.html
+  bounds:
+    min: 300
+    max: 10000
+    max_change_pct: 30
+    basis: judgment
+    why: "Our judgment, not derived: this source has one value per area on file, too few to derive from. The range is wide
+      enough for any US rent HUD publishes and would catch a figure in the wrong unit; 30% is more than a rent usually
+      moves in a year, and HUD can also redraw an area."
+  notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th
+    percentile gross rent, so it includes utilities and sits below the middle of the market; the page does not say the
+    period, which is taken to be a month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's
+    page says a fiscal year's rents take effect October 1. next_expected is 30 days before the next October 1, the latest
+    HUD may post them. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the
+    metropolitan area of the same name."
+  values:
+    2026-10-01: 1807
+
+econ.us.fmr_2br.miami:
+  label: "Miami-Miami Beach-Kendall, FL HUD Metro FMR Area: HUD fair market rent, two bedrooms"
+  unit: dollars
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-09-01
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://www.huduser.gov/hudapi/public/fmr
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"year\":\"2027\",\"code\":\"METRO33100MM5000\",\"metro_name\":\"Miami-Miami Beach-Kendall, FL HUD Metro FMR Area\",\"Two-Bedroom\":2564,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+  source:
+    id: hud.fair-market-rents
+    title: "Fair Market Rents, fiscal year 2027, area METRO33100MM5000"
+    url: https://www.huduser.gov/portal/datasets/fmr.html
+  bounds:
+    min: 300
+    max: 10000
+    max_change_pct: 30
+    basis: judgment
+    why: "Our judgment, not derived: this source has one value per area on file, too few to derive from. The range is wide
+      enough for any US rent HUD publishes and would catch a figure in the wrong unit; 30% is more than a rent usually
+      moves in a year, and HUD can also redraw an area."
+  notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th
+    percentile gross rent, so it includes utilities and sits below the middle of the market; the page does not say the
+    period, which is taken to be a month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's
+    page says a fiscal year's rents take effect October 1. next_expected is 30 days before the next October 1, the latest
+    HUD may post them. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the
+    metropolitan area of the same name."
+  values:
+    2026-10-01: 2564
+
+econ.us.fmr_2br.tampa:
+  label: "Tampa-St. Petersburg-Clearwater, FL MSA: HUD fair market rent, two bedrooms"
+  unit: dollars
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-09-01
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://www.huduser.gov/hudapi/public/fmr
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"year\":\"2027\",\"code\":\"METRO45300M45300\",\"metro_name\":\"Tampa-St. Petersburg-Clearwater, FL MSA\",\"Two-Bedroom\":1917,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+  source:
+    id: hud.fair-market-rents
+    title: "Fair Market Rents, fiscal year 2027, area METRO45300M45300"
+    url: https://www.huduser.gov/portal/datasets/fmr.html
+  bounds:
+    min: 300
+    max: 10000
+    max_change_pct: 30
+    basis: judgment
+    why: "Our judgment, not derived: this source has one value per area on file, too few to derive from. The range is wide
+      enough for any US rent HUD publishes and would catch a figure in the wrong unit; 30% is more than a rent usually
+      moves in a year, and HUD can also redraw an area."
+  notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th
+    percentile gross rent, so it includes utilities and sits below the middle of the market; the page does not say the
+    period, which is taken to be a month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's
+    page says a fiscal year's rents take effect October 1. next_expected is 30 days before the next October 1, the latest
+    HUD may post them. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the
+    metropolitan area of the same name."
+  values:
+    2026-10-01: 1917
+
+econ.us.fmr_2br.charleston-wv:
+  label: "Charleston, WV HUD Metro FMR Area: HUD fair market rent, two bedrooms"
+  unit: dollars
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-09-01
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://www.huduser.gov/hudapi/public/fmr
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"year\":\"2027\",\"code\":\"METRO16620M16620\",\"metro_name\":\"Charleston, WV HUD Metro FMR Area\",\"Two-Bedroom\":1048,\"FMR Percentile\":40,\"smallarea_status\":\"0\"}"
+  source:
+    id: hud.fair-market-rents
+    title: "Fair Market Rents, fiscal year 2027, area METRO16620M16620"
+    url: https://www.huduser.gov/portal/datasets/fmr.html
+  bounds:
+    min: 300
+    max: 10000
+    max_change_pct: 30
+    basis: judgment
+    why: "Our judgment, not derived: this source has one value per area on file, too few to derive from. The range is wide
+      enough for any US rent HUD publishes and would catch a figure in the wrong unit; 30% is more than a rent usually
+      moves in a year, and HUD can also redraw an area."
+  notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th
+    percentile gross rent, so it includes utilities and sits below the middle of the market; the page does not say the
+    period, which is taken to be a month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's
+    page says a fiscal year's rents take effect October 1. next_expected is 30 days before the next October 1, the latest
+    HUD may post them. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the
+    metropolitan area of the same name."
+  values:
+    2026-10-01: 1048
+
+econ.us.fmr_2br.oklahoma-city:
+  label: "Oklahoma City, OK HUD Metro FMR Area: HUD fair market rent, two bedrooms"
+  unit: dollars
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-09-01
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://www.huduser.gov/hudapi/public/fmr
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"year\":\"2027\",\"code\":\"METRO36420M36420\",\"metro_name\":\"Oklahoma City, OK HUD Metro FMR Area\",\"Two-Bedroom\":1264,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+  source:
+    id: hud.fair-market-rents
+    title: "Fair Market Rents, fiscal year 2027, area METRO36420M36420"
+    url: https://www.huduser.gov/portal/datasets/fmr.html
+  bounds:
+    min: 300
+    max: 10000
+    max_change_pct: 30
+    basis: judgment
+    why: "Our judgment, not derived: this source has one value per area on file, too few to derive from. The range is wide
+      enough for any US rent HUD publishes and would catch a figure in the wrong unit; 30% is more than a rent usually
+      moves in a year, and HUD can also redraw an area."
+  notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th
+    percentile gross rent, so it includes utilities and sits below the middle of the market; the page does not say the
+    period, which is taken to be a month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's
+    page says a fiscal year's rents take effect October 1. next_expected is 30 days before the next October 1, the latest
+    HUD may post them. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the
+    metropolitan area of the same name."
+  values:
+    2026-10-01: 1264
+
+econ.us.fmr_2br.jackson-ms:
+  label: "Jackson, MS HUD Metro FMR Area: HUD fair market rent, two bedrooms"
+  unit: dollars
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: 2027-09-01
+  review_by: 2028-01-31
+  last_verified: 2026-12-26
+  evidence:
+    url: https://www.huduser.gov/hudapi/public/fmr
+    captured: 2026-12-26
+    method: api-response
+    quote: "{\"year\":\"2027\",\"code\":\"METRO27140M27140\",\"metro_name\":\"Jackson, MS HUD Metro FMR Area\",\"Two-Bedroom\":1289,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+  source:
+    id: hud.fair-market-rents
+    title: "Fair Market Rents, fiscal year 2027, area METRO27140M27140"
+    url: https://www.huduser.gov/portal/datasets/fmr.html
+  bounds:
+    min: 300
+    max: 10000
+    max_change_pct: 30
+    basis: judgment
+    why: "Our judgment, not derived: this source has one value per area on file, too few to derive from. The range is wide
+      enough for any US rent HUD publishes and would catch a figure in the wrong unit; 30% is more than a rent usually
+      moves in a year, and HUD can also redraw an area."
+  notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th
+    percentile gross rent, so it includes utilities and sits below the middle of the market; the page does not say the
+    period, which is taken to be a month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's
+    page says a fiscal year's rents take effect October 1. next_expected is 30 days before the next October 1, the latest
+    HUD may post them. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the
+    metropolitan area of the same name."
+  values:
+    2026-10-01: 1289

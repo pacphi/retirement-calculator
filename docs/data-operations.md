@@ -285,20 +285,20 @@ This table is the honest state on 26 December 2026. "Recorded response" means a
 real reply from the service, saved under `tools/refresh/fixtures/`, that the
 job's tests run against.
 
-| Source                               | Job                                   | How far it is proven                                                                                                                                             |
-| ------------------------------------ | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Treasury reporting rates of exchange | `treasury-fx.mjs`                     | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`).                                                                  |
-| Eurostat price level indices         | `eurostat-price-levels.mjs`           | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`). Reads the current dataset (`prc_ppp_ind_1`); see the note below. |
-| Eurostat pensioner coefficients      | `eurostat-pensioner-coefficients.mjs` | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`).                                                                  |
-| World Bank price levels              | `worldbank-price-levels.mjs`          | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`).                                                                  |
-| Treasury daily real yield curve      | `treasury-real-yield.mjs`             | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`).                                                                  |
-| FRED 10-year real yield              | none                                  | Not used: the same figure now comes from Treasury, which needs no key.                                                                                           |
-| BLS consumer prices                  | none                                  | Needs a key. Sign-up steps and one request to record are on file.                                                                                                |
-| HHS poverty guidelines               | none                                  | The API refused the browser used (HTTP 403). No value entered.                                                                                                   |
-| BEA regional prices, HUD rents       | none                                  | Need keys. Sign-up steps and one request to record each are on file.                                                                                             |
-| CMS Marketplace                      | none                                  | Needs a key that expires every 60 days. Optional; nothing depends on it.                                                                                         |
-| IRS, SSA and CMS yearly releases     | none                                  | Published as web pages. Read by a person using the source's prompt. SSA refuses GitHub's runners, so no SSA job could run there.                                 |
-| Pension plans, treaties, place costs | none                                  | Curated. Read by a person using the source's prompt.                                                                                                             |
+| Source                               | Job                                   | How far it is proven                                                                                                                                                                           |
+| ------------------------------------ | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Treasury reporting rates of exchange | `treasury-fx.mjs`                     | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`).                                                                                                |
+| Eurostat price level indices         | `eurostat-price-levels.mjs`           | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`). Reads the current dataset (`prc_ppp_ind_1`); see the note below.                               |
+| Eurostat pensioner coefficients      | `eurostat-pensioner-coefficients.mjs` | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`).                                                                                                |
+| World Bank price levels              | `worldbank-price-levels.mjs`          | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`).                                                                                                |
+| Treasury daily real yield curve      | `treasury-real-yield.mjs`             | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`).                                                                                                |
+| FRED 10-year real yield              | none                                  | Not used: the same figure now comes from Treasury, which needs no key.                                                                                                                         |
+| BLS consumer prices                  | `bls-cpi.mjs`                         | Written against replies recorded from GitHub on 26 December 2026 (`tools/refresh/fixtures/`). Not yet run as a job; run a dry-run refresh to prove it. Needs `BLS_API_KEY`.                    |
+| HHS poverty guidelines               | none                                  | The API refused the browser used (HTTP 403). No value entered.                                                                                                                                 |
+| BEA regional prices, HUD rents       | `bea-rpp.mjs`, `hud-fmr.mjs`          | Written against replies recorded from GitHub on 26 December 2026 (`tools/refresh/fixtures/`). Not yet run as a job; run a dry-run refresh to prove it. Need `BEA_API_KEY` and `HUD_API_TOKEN`. |
+| CMS Marketplace                      | none                                  | Needs a key that expires every 60 days. Optional; nothing depends on it.                                                                                                                       |
+| IRS, SSA and CMS yearly releases     | none                                  | Published as web pages. Read by a person using the source's prompt. SSA refuses GitHub's runners, so no SSA job could run there.                                                               |
+| Pension plans, treaties, place costs | none                                  | Curated. Read by a person using the source's prompt.                                                                                                                                           |
 
 The full list, with terms and keys, is generated at
 [`docs/data/sources.md`](data/sources.md).
@@ -394,17 +394,17 @@ a skipped or failed job, not as wrong data.
 When each publisher puts out new figures. Dates in brackets are the last
 releases found.
 
-| When      | Release                                                                                               | What to update                                         | How                       |
-| --------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------- |
-| Daily     | 10-year real Treasury yield (US Treasury feed)                                                        | `econ.us.tips_10y_real_yield`                          | Job (newest day only)     |
-| Monthly   | Consumer prices (BLS); SEC fund data sets                                                             | Nothing yet                                            | No job yet                |
-| Quarterly | Treasury rates of exchange (next data expected 11 Jan 2027)                                           | `econ.fx.*`                                            | Job                       |
-| January   | SSA Detailed Calculator update (2 Jan 2026); HHS poverty guidelines                                   | Test cases; nothing in the registry yet                | By hand                   |
-| March     | CareScout cost of care (2 Mar 2026)                                                                   | Long-term care costs in the US places                  | By hand                   |
-| June      | Social Security Trustees report (9 Jun 2026); CMS health spending projections (24 Jun 2026); Eurostat | `us.ss.trust_fund.*`; `econ.eu.price_level.*`          | By hand; job for Eurostat |
-| October   | SSA cost-of-living adjustment, wage base and bend points (14 Oct 2026); HUD rents take effect 1 Oct   | `us.ss.pia.bend_points`, `us.ss.wage_base`             | By hand                   |
-| November  | IRS tax adjustments and plan limits (13 Nov 2025); Medicare Part B premium (17 Nov 2026)              | `us.fed.*`, `us.ret.limits.*`; then roll the base year | By hand                   |
-| December  | BEA regional price parities (10 Dec 2026; next 15 Dec 2027); Eurostat                                 | `econ.eu.price_level.*`                                | Job for Eurostat          |
+| When      | Release                                                                                               | What to update                                                  | How                                         |
+| --------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------- |
+| Daily     | 10-year real Treasury yield (US Treasury feed)                                                        | `econ.us.tips_10y_real_yield`                                   | Job (newest day only)                       |
+| Monthly   | Consumer prices (BLS); SEC fund data sets                                                             | `econ.us.cpi_u.*` (the yearly average only)                     | Job for BLS (needs a key)                   |
+| Quarterly | Treasury rates of exchange (next data expected 11 Jan 2027)                                           | `econ.fx.*`                                                     | Job                                         |
+| January   | SSA Detailed Calculator update (2 Jan 2026); HHS poverty guidelines                                   | Test cases; nothing in the registry yet                         | By hand                                     |
+| March     | CareScout cost of care (2 Mar 2026)                                                                   | Long-term care costs in the US places                           | By hand                                     |
+| June      | Social Security Trustees report (9 Jun 2026); CMS health spending projections (24 Jun 2026); Eurostat | `us.ss.trust_fund.*`; `econ.eu.price_level.*`                   | By hand; job for Eurostat                   |
+| October   | SSA cost-of-living adjustment, wage base and bend points (14 Oct 2026); HUD rents take effect 1 Oct   | `us.ss.pia.bend_points`, `us.ss.wage_base`; `econ.us.fmr_2br.*` | By hand for SSA; job for HUD (needs a key)  |
+| November  | IRS tax adjustments and plan limits (13 Nov 2025); Medicare Part B premium (17 Nov 2026)              | `us.fed.*`, `us.ret.limits.*`; then roll the base year          | By hand                                     |
+| December  | BEA regional price parities (10 Dec 2026; next 15 Dec 2027); Eurostat                                 | `econ.eu.price_level.*`; `econ.us.rpp.*`                        | Jobs for Eurostat and BEA (BEA needs a key) |
 
 As of 25 December 2026 the registry holds the 2027 figures as dated lines next
 to the 2026 ones (data version 2026.5): federal brackets, standard deduction and
@@ -688,7 +688,11 @@ Three need attention:
   owner must either confirm the use fits the free terms, buy a licence, or
   rebuild the place baskets on official indices.
 - **HUD User.** Any product that uses the API must show: "This product uses the
-  HUD User Data API but is not endorsed or certified by HUD User."
+  HUD User Data API but is not endorsed or certified by HUD User." The refresh
+  has used the API since 26 December 2026, so the sentence is in the README and
+  on the generated sources page. The app shows a source's wording in a plan's
+  "Sources" list when that plan uses one of its numbers; no plan uses a HUD
+  number yet, so the app does not show it yet.
 - **FRED.** Not used. For third-party series its terms say anything beyond
   personal use needs the data owner's permission, so the real yield is read from
   the US Treasury's own feed instead. If a FRED series is ever added, any

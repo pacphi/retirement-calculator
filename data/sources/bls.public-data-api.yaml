@@ -40,7 +40,21 @@ attribution: null
 tier: A
 cadence: monthly
 release_timing: Monthly. The release calendar was not read in this check.
-job: null
+# Tested against real replies recorded on 2026-12-26. Not yet run as a job from GitHub.
+job: tools/refresh/jobs/bls-cpi.mjs
+job_status: fixture-tested
+# What the job reads. One request per series, for the newest 20 years (the most BLS gives in one
+# request with a key). It keeps the yearly average only. `title` is what BLS's own catalog calls
+# the series: if BLS ever answers with another title for the same id, the job stops.
+job_config:
+  years_back: 19
+  series:
+    - id: CUUR0000SA0
+      title: "All items in U.S. city average, all urban consumers, not seasonally adjusted"
+      param: econ.us.cpi_u.all_items
+    - id: CUUR0000SAM
+      title: "Medical care in U.S. city average, all urban consumers, not seasonally adjusted"
+      param: econ.us.cpi_u.medical_care
 probes:
   - name: one-series
     method: POST
@@ -72,10 +86,17 @@ probes:
       catalog in the reply names the series. If it is not medical care, or BLS answers that the series does
       not exist, this recording is thrown away."
 status: verified
-checked: 2026-12-25
-checked_how: Read the API FAQ and the version 2 signature page. Two calls without a key, made through a shared
-  browser address, were refused with a daily-threshold message, so no data response was obtained. No fetch job
-  is written and no CPI value was entered.
+checked: 2026-12-26
+checked_how: "Read the API FAQ and the version 2 signature page. Two calls without a key, made through a
+  shared browser address, were refused with a daily-threshold message, so no data response was obtained. No
+  fetch job is written and no CPI value was entered. CALLED on 2026-12-26 with a key, from a GitHub runner
+  (Data recordings, https://github.com/pacphi/retirement-calculator/actions/runs/51987681898): three
+  requests, all answered REQUEST_SUCCEEDED. The reply's catalog names series CUUR0000SA0 'All items in U.S.
+  city average, all urban consumers, not seasonally adjusted' and series CUUR0000SAM 'Medical care in U.S.
+  city average, all urban consumers, not seasonally adjusted'; the second id had been a guess and the
+  catalog confirmed it. With annualaverage the reply carries one row a year marked period M13, 'Annual'. The
+  reply does not state the index's base period. For the medical care series BLS added the message that it
+  does not produce net change calculations for it. The fetch job is written against these replies."
 notes: Series ids for CPI-U, CPI-W and R-CPI-E were not confirmed in this check. Confirm them on bls.gov
   before writing a job.
 prompt: >

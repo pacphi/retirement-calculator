@@ -47,17 +47,23 @@ const total = (job) => job.results.length;
 describe("rehearsal against the live data folder: true whatever values are on file", () => {
   it("all five jobs read their recording, propose the expected number of figures, and none is rejected", async () => {
     const r = await rehearse("on");
-    const byId = Object.fromEntries(r.jobs.map((j) => [j.sourceId, j]));
+    // The rehearsal has no keys, so the three jobs that need one are skipped, not failed.
+    // They have their own tests against their own recordings (keyed-jobs.test.js).
+    const skipped = r.jobs.filter((j) => j.status === "skipped");
+    expect(skipped.map((j) => j.sourceId).sort()).toEqual(["bea.regional-price-parities", "bls.public-data-api", "hud.fair-market-rents"]);
+    for (const j of skipped) expect(j.message, j.sourceId).toMatch(/^no key configured/);
+    const ran = r.jobs.filter((j) => j.status !== "skipped");
+    const byId = Object.fromEntries(ran.map((j) => [j.sourceId, j]));
     expect(Object.keys(byId).sort()).toEqual([
       "eurostat.pensioner-correction-coefficients", "eurostat.price-level-indices", "treasury.fiscal-data-fx", "treasury.real-yield-curve", "worldbank.price-level-index",
     ]);
-    for (const j of r.jobs) expect(j, j.sourceId).toMatchObject({ status: "ok", message: "" });
+    for (const j of ran) expect(j, j.sourceId).toMatchObject({ status: "ok", message: "" });
     expect(total(byId["treasury.fiscal-data-fx"])).toBe(6);
     expect(total(byId["treasury.real-yield-curve"])).toBe(1);
     expect(total(byId["worldbank.price-level-index"])).toBe(120);
     expect(total(byId["eurostat.pensioner-correction-coefficients"])).toBe(76);
     expect(total(byId["eurostat.price-level-indices"])).toBe(27);
-    const actions = new Set(r.jobs.flatMap((j) => j.results).map((x) => x.decision.action));
+    const actions = new Set(ran.flatMap((j) => j.results).map((x) => x.decision.action));
     for (const a of actions) expect(["confirm", "add", "revise"]).toContain(a);
     expect(r.version).toBeNull(); // a dry run writes nothing
   });

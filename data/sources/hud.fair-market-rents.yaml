@@ -41,7 +41,32 @@ tier: A
 cadence: yearly
 release_timing: Each federal fiscal year. Rents take effect October 1 and must be posted at least 30 days
   earlier; some areas are revised mid-year.
-job: null
+# Tested against real replies recorded on 2026-12-26. Not yet run as a job from GitHub.
+job: tools/refresh/jobs/hud-fmr.mjs
+job_status: fixture-tested
+# What the job reads. One request per state; the job keeps the areas listed here. `code` and
+# `name` are what HUD's reply calls each area: if a reply says otherwise, the job stops.
+# `fiscal_year_starts`: HUD's reply gives the fiscal year only; HUD's page says rents take effect
+# October 1 (see release_timing), so fiscal year 2027 is dated 2026-10-01.
+# OUR CHOICES, not HUD's: the two-bedroom rent, and which areas (the same cities as the BEA
+# metropolitan areas on file). A HUD area is often smaller than the metropolitan area of the
+# same name. Add or remove an area here and add its parameter under data/params.
+job_config:
+  bedrooms: Two-Bedroom
+  fiscal_year_starts: "10-01"
+  areas:
+    - {state: CA, code: METRO31080MM4480, name: "Los Angeles-Long Beach-Glendale, CA HUD Metro FMR Area", param: econ.us.fmr_2br.los-angeles}
+    - {state: CA, code: METRO41860MM7360, name: "San Francisco, CA HUD Metro FMR Area", param: econ.us.fmr_2br.san-francisco}
+    - {state: CA, code: METRO41740M41740, name: "San Diego-Chula Vista-Carlsbad, CA MSA", param: econ.us.fmr_2br.san-diego}
+    - {state: HI, code: METRO46520M46520, name: "Urban Honolulu, HI MSA", param: econ.us.fmr_2br.honolulu}
+    - {state: NY, code: METRO35620MM5600, name: "New York, NY HUD Metro FMR Area", param: econ.us.fmr_2br.new-york}
+    - {state: TX, code: METRO26420M26420, name: "Houston-The Woodlands-Sugar Land, TX HUD Metro FMR Area", param: econ.us.fmr_2br.houston}
+    - {state: TX, code: METRO19100M19100, name: "Dallas, TX HUD Metro FMR Area", param: econ.us.fmr_2br.dallas}
+    - {state: FL, code: METRO33100MM5000, name: "Miami-Miami Beach-Kendall, FL HUD Metro FMR Area", param: econ.us.fmr_2br.miami}
+    - {state: FL, code: METRO45300M45300, name: "Tampa-St. Petersburg-Clearwater, FL MSA", param: econ.us.fmr_2br.tampa}
+    - {state: WV, code: METRO16620M16620, name: "Charleston, WV HUD Metro FMR Area", param: econ.us.fmr_2br.charleston-wv}
+    - {state: OK, code: METRO36420M36420, name: "Oklahoma City, OK HUD Metro FMR Area", param: econ.us.fmr_2br.oklahoma-city}
+    - {state: MS, code: METRO27140M27140, name: "Jackson, MS HUD Metro FMR Area", param: econ.us.fmr_2br.jackson-ms}
 probes:
   - name: list-states
     method: GET
@@ -144,9 +169,14 @@ probes:
     read_from: "HUD's Fair Market Rents API page: the fmr/data/{entityid} endpoint, with the metropolitan area id
       the page itself prints as an example (METRO47900M47900, Washington-Arlington-Alexandria)."
 status: verified
-checked: 2026-12-25
-checked_how: "Read the dataset page, the API page (endpoints and token use) and the terms of service. The API
-  was not called: it needs a token. No job is written."
+checked: 2026-12-26
+checked_how: "Read the dataset page, the API page (endpoints and token use) and the terms of service. The
+  API was not called: it needs a token. No job is written. CALLED on 2026-12-26 with a token, from a GitHub
+  runner (Data recordings, https://github.com/pacphi/retirement-calculator/actions/runs/51987681898): eleven
+  requests, all answered. The list of states has 56 entries and the list of metropolitan areas 639. Each
+  state reply says year '2027' and lists every metropolitan area and county with five rents in whole dollars
+  (Efficiency to Four-Bedroom), 'FMR Percentile' (40 for every area read) and smallarea_status. The fetch
+  job is written against the eight state replies."
 notes: "The token is sent as 'Authorization: Bearer <token>'. Endpoints under the base address include
   fmr/listStates, fmr/statedata/{statecode} and fmr/data/{entityid}, with an optional year. The attribution
   line must be shown prominently in any product that uses the API."

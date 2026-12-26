@@ -16,12 +16,13 @@ const root = resolve(import.meta.dirname, "..", "..");
 const fixture = (name) => readFileSync(join(root, "tools", "refresh", "fixtures", name), "utf8");
 const loadJob = (path) => import(pathToFileURL(join(root, path)).href);
 const made = [];
-const copyOfData = () => {
+const copyOfDataWithJobs = () => {
   const dir = mkdtempSync(join(tmpdir(), "record-"));
   made.push(dir);
   cpSync(join(root, "data"), join(dir, "data"), { recursive: true });
   return dir;
 };
+const copyOfData = copyOfDataWithJobs;
 afterAll(() => { for (const dir of made) rmSync(dir, { recursive: true, force: true }); });
 const reply = (text, { status = 200, type = "application/json" } = {}) => ({ ok: status >= 200 && status < 300, status, headers: { get: (h) => (h.toLowerCase() === "content-type" ? type : null) }, text: async () => text });
 const FX = "treasury.fiscal-data-fx";
@@ -166,6 +167,16 @@ describe("taking a key out of text, and checking that it is gone", () => {
 
 describe("recordProbes: a source with no job yet has its documented requests recorded", () => {
   const KEYED = "bea.regional-price-parities";
+  // BEA, BLS and HUD have jobs now. These tests are about a keyed source that does not, so the
+  // copy of the data folder they run in has the jobs taken off those three again.
+  const copyOfData = () => {
+    const at = copyOfDataWithJobs();
+    for (const id of [KEYED, "hud.fair-market-rents", "bls.public-data-api"]) {
+      const file = join(at, "data", "sources", `${id}.yaml`);
+      writeFileSync(file, readFileSync(file, "utf8").replace(/^job: .*$/m, "job: null").replace(/^job_status: .*\n/m, ""));
+    }
+    return at;
+  };
   const KEY = "ABCDEF12-3456-7890-ABCD-EF1234567890"; // made up, in the shape of a 36-character id
   const env = { BEA_API_KEY: KEY, OTHER_SECRET: "must-not-be-seen" };
 
