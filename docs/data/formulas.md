@@ -4,7 +4,7 @@
 
 Each entry is one calculation the app performs: what it does in plain words, where the rule comes from, what it leaves out, and whether an outside referee has checked it. A **referee** is an independent calculator or a published worked example. "Not verified" means nobody has compared the code with its rule source on a recorded date.
 
-Data version **2026.6**, base year **2026**, released 2026-12-26.
+Data version **2026.7**, base year **2026**, released 2026-12-26.
 
 33 calculations. Referee run: 13. Partly run: 6. Not run: 1. No referee exists: 13. Verified on a recorded date: 18. Known issues still open: 2.
 

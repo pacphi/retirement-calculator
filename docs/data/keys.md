@@ -6,7 +6,7 @@
 
 Keys are only for the maintainer. They let the scheduled refresh jobs read official data services, so the numbers in the registry stay current. Without a key, that service's numbers are simply kept up by hand, as they are today.
 
-Data version **2026.6**. 5 services need a key; 3 are marked to register first.
+Data version **2026.7**. 5 services need a key; 3 are marked to register first.
 
 ## Every key at a glance
 

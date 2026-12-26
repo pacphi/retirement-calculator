@@ -1,8 +1,8 @@
 {
- "dataVersion": "2026.6",
+ "dataVersion": "2026.7",
  "baseYear": 2026,
  "released": "2026-12-26",
- "contentHash": "68f0ef8b151c",
+ "contentHash": "b1a13fa47d4e",
  "sources": {
   "247wallst.part-b-premium-growth": {
    "publisher": "24/7 Wall St",
@@ -116,13 +116,13 @@
   },
   "calstrs.social-security": {
    "publisher": "CalSTRS",
-   "name": "Social Security: what you need to know",
+   "name": "Social Security",
    "kind": "web-page",
-   "url": "https://www.calstrs.com/social-security-what-you-need-to-know",
+   "url": "https://www.calstrs.com/social-security",
    "tier": "C",
    "cadence": "on-law-change",
    "status": "verified",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "attribution": null
   },
   "carescout.cost-of-care": {
@@ -239,11 +239,11 @@
    "publisher": "Eurostat",
    "name": "Correction coefficients for EU staff by city (datasets prc_colc_tot and prc_colc_ext, Brussels = 100)",
    "kind": "api",
-   "url": "https://ec.europa.eu/eurostat/web/civil-servants-remuneration/correction-coefficients",
+   "url": "https://ec.europa.eu/eurostat/web/civil-servants-remuneration/information-data",
    "tier": "B",
    "cadence": "twice-yearly",
    "status": "verified",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "attribution": "Source: [DOI number of the Eurostat dataset], [access date]"
   },
   "eurostat.pensioner-correction-coefficients": {
@@ -908,13 +908,13 @@
   },
   "tx-trs.benefit-enhancements": {
    "publisher": "Texas TRS",
-   "name": "Benefit enhancements FAQs",
+   "name": "Retired members page (cost-of-living question), with the 2023 one-time increase FAQs",
    "kind": "web-page",
-   "url": "https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx",
+   "url": "https://trs.texas.gov/learning-resources/life-and-job-changes/job-changes/retired",
    "tier": "C",
    "cadence": "on-law-change",
    "status": "verified",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "attribution": null
   },
   "tx-trs.benefits-handbook": {
@@ -932,11 +932,11 @@
    "publisher": "Texas Secretary of State (Texas Register), for Texas TRS",
    "name": "TRS early-age reduction factors, figure for 34 TAC 29.11(b)",
    "kind": "file",
-   "url": "https://texreg.sos.state.tx.us/fids/202302757-1.pdf",
+   "url": "https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-29-11",
    "tier": "C",
    "cadence": "on-law-change",
    "status": "verified",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "attribution": null
   },
   "tx-trs.eligibility": {
@@ -1002,7 +1002,7 @@
    "tier": "C",
    "cadence": "yearly",
    "status": "verified",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "attribution": null
   },
   "wa-drs.cola": {
@@ -5019,8 +5019,8 @@
    "source": {
     "id": "calstrs.social-security",
     "publisher": "CalSTRS",
-    "title": "Social Security: what you need to know",
-    "url": "https://www.calstrs.com/social-security-what-you-need-to-know"
+    "title": "Social Security",
+    "url": "https://www.calstrs.com/social-security"
    },
    "rationale": null,
    "notes": "Used as the starting answer to the question in the app; the user can change it. Earnings from other jobs that did pay in still count, which is why an SSA statement figure is asked for.",
@@ -5761,8 +5761,8 @@
    "source": {
     "id": "tx-trs.benefit-enhancements",
     "publisher": "Texas TRS",
-    "title": "Benefit enhancements FAQs",
-    "url": "https://www.trs.texas.gov/Pages/benefit-enhancements-faqs.aspx"
+    "title": "Retired members page (cost-of-living question), with the 2023 one-time increase FAQs",
+    "url": "https://trs.texas.gov/learning-resources/life-and-job-changes/job-changes/retired"
    },
    "rationale": null,
    "notes": "One-time increases passed by the legislature are not modeled.",
@@ -5792,7 +5792,7 @@
     "id": "tx-trs.early-age-factors",
     "publisher": "Texas Secretary of State (Texas Register), for Texas TRS",
     "title": "Early-age reduction factors, 34 TAC 29.11(b), effective September 1, 2023",
-    "url": "https://texreg.sos.state.tx.us/fids/202302757-1.pdf"
+    "url": "https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-29-11"
    },
    "rationale": null,
    "notes": "Whole-age values from the table for 5 to 15 years of service (reduction measured from age 65) in the Texas Register figure for TRS Rule 29.11(b), read 2026-12-25 through a web fetch tool from a stored copy. The same figure says its tables for 5 to 19 years also apply to non-grandfathered members 55 or older with 20 or more years who are under 65 and below the Rule of 80, which is the Tier 5 case the app models. The figure steps by month; the rows read for ages 55, 60 and 64 rise in equal monthly steps to the next age, so the app fills months in a straight line. This replaces a flat 5% a year cut the app used before, which overstated early pensions (it paid 50% at 55 where TRS pays 47%, and 95% at 64 where TRS pays 93%). The grandfathered tiers have gentler tables for 20 to 24 years of service; not modeled.",
@@ -6139,16 +6139,22 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-26",
    "source": {
     "id": "wa-drs.admin-factors",
     "publisher": "Washington DRS",
-    "title": "Early retirement factors for members of TRS Plans 2 and 3 (DRS table, factors effective Dec. 1, 2022)",
-    "url": "https://www.drs.wa.gov/wp-content/uploads/2022/06/TRS-2-3-ERF.pdf"
+    "title": "2027 Early Retirement Factors PERS, SERS and TRS Plans 2 and 3 (DRS complete table)",
+    "url": "https://www.drs.wa.gov/sitemap/adminfactors/af-erf-pers-trs-and-sers-2-3/"
    },
    "rationale": null,
-   "notes": "Read on 2026-12-25 through a web fetch tool (a summary with the figures from a stored copy, not the raw file) in DRS's own table 'Early retirement factors for members of TRS Plans 2 and 3', which says 'Factors effective Dec. 1, 2022' and cites WAC 415-02-320. Its column for zero months gives, for 1 to 10 whole years early: 0.9085, 0.8269, 0.7538, 0.6882, 0.6292, 0.5760, 0.5280, 0.4844, 0.4450, 0.4092. With normal retirement at 65 those are ages 64 down to 55 and equal the ten values here. STILL IN FORCE? A search-engine excerpt of DRS's current Administrative Factors page (page modified 2026-11-17) shows the same ten four-decimal factors by age, and the worked example on DRS's TRS Plan 2 and Plan 3 pages uses 40.92% at 55. The fetch tool returned that page with empty tables, and the 2026 and 2027 workbooks came through as unreadable binary, so the workbooks themselves were not read. WHAT THE APP LEAVES OUT: the table also has a factor for each month between whole years; the app uses whole ages only. Compare the 2027 workbook at the yearly roll.",
+   "notes": "2027 LINE: read on 2026-12-26 in a browser on DRS's own page, the complete table titled '2027 Early Retirement Factors PERS, SERS and TRS Plans 2 and 3'. Its Month 0 column for 1 to 10 years early gives 0.9069, 0.8239, 0.7497, 0.6833, 0.6236, 0.5698, 0.5213, 0.4775, 0.4378, 0.4018. With normal retirement at 65 those are ages 64 down to 55. DRS's Administrative Factors page shows the same factors as whole percentages for TRS Plans 2 and 3 members with less than 30 years of service (40% at 55 up to 91% at 64) and says its 2026 workbook is 'effective through Dec. 31, 2026'; the page does not print the date the 2027 table starts, so 2027-01-01 follows from that sentence. 2026 LINE: read on 2026-12-25 through a web fetch tool (a summary from a stored copy) in a DRS PDF marked 'Factors effective Dec. 1, 2022', citing WAC 415-02-320: 0.9085, 0.8269, 0.7538, 0.6882, 0.6292, 0.5760, 0.5280, 0.4844, 0.4450, 0.4092. That PDF answered 'not found' on 2026-12-26 and the 2026 workbook was not opened, so the 2026 line was not compared with the 2026 workbook. WHAT THE APP LEAVES OUT: the table also has a factor for each month between whole years; the app uses whole ages only.",
    "bounds": null,
+   "evidence": {
+    "url": "https://www.drs.wa.gov/sitemap/adminfactors/af-erf-pers-trs-and-sers-2-3/",
+    "captured": "2026-12-26",
+    "method": "raw-page",
+    "quote": "2027 Early Retirement Factors PERS, SERS and TRS Plans 2 and 3. Years early 1, Month 0: 0.9069. Years early 10, Month 0: 0.4018."
+   },
    "file": "params/pensions/wa-drs.yaml",
    "values": [
     [
@@ -6164,6 +6170,22 @@
       "62": 0.7538,
       "63": 0.8269,
       "64": 0.9085,
+      "65": 1
+     }
+    ],
+    [
+     "2027-01-01",
+     {
+      "55": 0.4018,
+      "56": 0.4378,
+      "57": 0.4775,
+      "58": 0.5213,
+      "59": 0.5698,
+      "60": 0.6236,
+      "61": 0.6833,
+      "62": 0.7497,
+      "63": 0.8239,
+      "64": 0.9069,
       "65": 1
      }
     ]

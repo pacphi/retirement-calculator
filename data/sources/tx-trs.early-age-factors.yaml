@@ -8,7 +8,7 @@ id: tx-trs.early-age-factors
 publisher: Texas Secretary of State (Texas Register), for Texas TRS
 name: TRS early-age reduction factors, figure for 34 TAC 29.11(b)
 kind: file
-url: https://texreg.sos.state.tx.us/fids/202302757-1.pdf
+url: https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-29-11
 docs: null
 endpoint: null
 auth:
@@ -22,20 +22,40 @@ tier: C
 cadence: on-law-change
 release_timing: Reissued when TRS adopts new actuarial tables; this edition is effective September 1, 2023
 job: null
+# The page watch does not call this address: it is a republisher's page, and the official file cannot be reached.
+watch: manual
+watch_reason: "The official file's host (texreg.sos.state.tx.us) did not open in a browser on 2026-12-25 and
+  could not be found by a GitHub runner on 2026-12-26. The address on file is a republisher's page about the
+  rule, which changes for reasons other than the factors. Re-read when TRS adopts new actuarial tables,
+  which shows as an amendment to 34 TAC 29.11."
 status: verified
-checked: 2026-12-25
-checked_how: "Read through a web fetch tool on 2026-12-25 from a stored copy (fetch date not given); the page
-  would not open in a browser that day. Read: the title (factors based on 7.00% interest, effective September
-  1, 2023), which members each table covers, the whole-age values 55 to 64 for the 5 to 15 years table and the
-  16 to 19 years tables, the monthly rows for ages 55, 60 and 64, and the 5% a year rules for 30 or more
-  years. Not read: the other monthly rows and the tables for grandfathered members with 20 or more years."
+checked: 2026-12-26
+checked_how: "The official figure was at texreg.sos.state.tx.us/fids/202302757-1.pdf (https). That host did
+  not open in a browser on 2026-12-25 and could not be found by a GitHub runner on 2026-12-26. Texas
+  Secretary of State pages carried a notice that a new website would launch on Wednesday, December 2. No new
+  official address for the figure was found on 2026-12-26. The address now on file is Cornell Legal
+  Information Institute's copy of the rule, a republisher: it lists the rule's history (last amended 48
+  TexReg 4520, effective 9/1/2023) and links a graphic for subsection (b); that graphic was not opened. WHAT
+  WAS READ: on 2026-12-25 and again on 2026-12-26, a stored copy of the official figure through a web fetch
+  tool: the title (factors based on 7.00% interest, effective September 1, 2023) and the whole-age values 55
+  to 64 for the 5 to 15 years table (47, 51, 55, 59, 63, 67, 73, 80, 87, 93), equal to the registry. On
+  2026-12-25 also: which members each table covers, the 16 to 19 years tables, the monthly rows for ages 55,
+  60 and 64, and the 5% a year rules for 30 or more years. A search excerpt of Texas Government Code section
+  824.202 on a legal publisher's site shows the same whole-age percentages in the statute; the statute was
+  not opened on the state's own site (statutes.capitol.texas.gov). Not read: the other monthly rows and the
+  tables for grandfathered members with 20 or more years."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 
   Source: TRS early-age reduction factors, figure for 34 TAC 29.11(b) (Texas Secretary of State (Texas
   Register), for Texas TRS)
 
-  Open: https://texreg.sos.state.tx.us/fids/202302757-1.pdf
+  Open: https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-29-11
+
+  This address is a republisher's copy of the rule (Cornell Legal Information Institute). Open the 'Attached
+  Graphic' for subsection (b). The official figure was at
+  texreg.sos.state.tx.us/fids/202302757-1.pdf, which stopped answering in December 2026. If you find the
+  official figure at a new Texas Secretary of State address, report that address.
 
   Find: for the 5 to 15 years of service table, the percentage at each age from 55 to 64 (and the monthly
   steps); which members each table applies to; and the reduction rules for members with 30 or more years or

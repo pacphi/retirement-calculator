@@ -82,18 +82,18 @@ read, what was not, and a review prompt. The generated catalog is
 
 ### City and region level
 
-| Source                                                                                                                      | What it measures, for whom                                                    | Reuse                                 | Key         | Role                          |
-| --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------- | ----------- | ----------------------------- |
-| BEA Regional Price Parities (on file)                                                                                       | US metro and state price levels, with a rent component                        | US government                         | Yes         | Primary. Waiting for the key. |
-| HUD Fair Market Rents (on file)                                                                                             | US rents by metro and county                                                  | US government; notice required        | Yes         | Primary. Waiting for the key. |
-| [Eurostat duty-station coefficients](https://ec.europa.eu/eurostat/web/civil-servants-remuneration/correction-coefficients) | An official's basket: EU capitals with rent; about 146 other capitals without | Allowed with source named; see record | No          | Primary. Not captured.        |
-| [Japan regional difference index](https://www.stat.go.jp/english/data/kouri/kouzou/pdf/note_e_2025.pdf)                     | Prefectures and cities by ten spending groups, Japan = 100                    | Not read                              | No          | Primary. Not captured.        |
-| [BLS average prices](https://www.bls.gov/cpi/factsheets/average-prices.htm)                                                 | Shelf prices of food, power and fuel; US and regions                          | US government                         | Not checked | Primary for US item checks.   |
-| [State Department post allowance](https://allowances.state.gov/web920/cola.asp)                                             | Extra pay where a post costs more than Washington; no housing                 | US government                         | No          | Cross-check only.             |
-| [State Department per diem](https://allowances.state.gov/web920/per_diem.asp)                                               | Hotel and meal allowance for travellers; many cities                          | US government                         | No          | Cross-check only; untested.   |
-| [DoD overseas COLA](https://www.travel.dod.mil/Allowances/Overseas-Cost-of-Living-Allowance/Overseas-COLA-Tables/)          | Non-housing prices where troops are stationed                                 | US government                         | No          | Cross-check only.             |
-| [UN ICSC retail price indices](https://icsc.un.org/Home/DataRPI)                                                            | UN staff costs by duty station, New York = 100                                | Personal use only; no redistribution  | Login       | **Not usable.**               |
-| [Zillow rent index](https://www.zillow.com/research/data/)                                                                  | US asking rents by metro, city, ZIP                                           | Terms not found                       | No          | Cross-check until terms read. |
+| Source                                                                                                               | What it measures, for whom                                                    | Reuse                                 | Key         | Role                          |
+| -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------- | ----------- | ----------------------------- |
+| BEA Regional Price Parities (on file)                                                                                | US metro and state price levels, with a rent component                        | US government                         | Yes         | Primary. Waiting for the key. |
+| HUD Fair Market Rents (on file)                                                                                      | US rents by metro and county                                                  | US government; notice required        | Yes         | Primary. Waiting for the key. |
+| [Eurostat duty-station coefficients](https://ec.europa.eu/eurostat/web/civil-servants-remuneration/information-data) | An official's basket: EU capitals with rent; about 146 other capitals without | Allowed with source named; see record | No          | Primary. Not captured.        |
+| [Japan regional difference index](https://www.stat.go.jp/english/data/kouri/kouzou/pdf/note_e_2025.pdf)              | Prefectures and cities by ten spending groups, Japan = 100                    | Not read                              | No          | Primary. Not captured.        |
+| [BLS average prices](https://www.bls.gov/cpi/factsheets/average-prices.htm)                                          | Shelf prices of food, power and fuel; US and regions                          | US government                         | Not checked | Primary for US item checks.   |
+| [State Department post allowance](https://allowances.state.gov/web920/cola.asp)                                      | Extra pay where a post costs more than Washington; no housing                 | US government                         | No          | Cross-check only.             |
+| [State Department per diem](https://allowances.state.gov/web920/per_diem.asp)                                        | Hotel and meal allowance for travellers; many cities                          | US government                         | No          | Cross-check only; untested.   |
+| [DoD overseas COLA](https://www.travel.dod.mil/Allowances/Overseas-Cost-of-Living-Allowance/Overseas-COLA-Tables/)   | Non-housing prices where troops are stationed                                 | US government                         | No          | Cross-check only.             |
+| [UN ICSC retail price indices](https://icsc.un.org/Home/DataRPI)                                                     | UN staff costs by duty station, New York = 100                                | Personal use only; no redistribution  | Login       | **Not usable.**               |
+| [Zillow rent index](https://www.zillow.com/research/data/)                                                           | US asking rents by metro, city, ZIP                                           | Terms not found                       | No          | Cross-check until terms read. |
 
 ### Health and long-term care
 
@@ -485,7 +485,7 @@ was not.
 - Eurostat:
   [purchasing power parities data](https://ec.europa.eu/eurostat/web/purchasing-power-parities/information-data),
   [copyright notice](https://ec.europa.eu/eurostat/web/main/help/copyright-notice),
-  [correction coefficients](https://ec.europa.eu/eurostat/web/civil-servants-remuneration/correction-coefficients),
+  [correction coefficients](https://ec.europa.eu/eurostat/web/civil-servants-remuneration/information-data),
   metadata for
   [pensioners](https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_nat_esms.htm),
   [EU cities](https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_tot_esms.htm)

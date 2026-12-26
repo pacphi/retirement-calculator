@@ -6,9 +6,9 @@
 
 id: calstrs.social-security
 publisher: CalSTRS
-name: "Social Security: what you need to know"
+name: Social Security
 kind: web-page
-url: https://www.calstrs.com/social-security-what-you-need-to-know
+url: https://www.calstrs.com/social-security
 docs: null
 endpoint: null
 auth:
@@ -23,14 +23,18 @@ cadence: on-law-change
 release_timing: Changes only with legislation
 job: null
 status: verified
-checked: 2026-12-25
-checked_how: "Read a stored copy of the page: California teachers and administrators in a CalSTRS-covered
-  position do not pay into Social Security for that work."
+checked: 2026-12-26
+checked_how: "The address on file until 2026-12-26 (the same site, page
+  social-security-what-you-need-to-know) answered 'not found' to the link check and the page watch that day.
+  The current page was read in a browser on 2026-12-26. It says: 'As a California public school educator,
+  you do not pay into Social Security'. It adds that no Social Security benefit is earned for the
+  CalSTRS-covered position, and that the January 2025 law ending the two federal offsets (H.R. 82) does not
+  change CalSTRS benefits."
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
 
-  Source: Social Security: what you need to know (CalSTRS),
-  https://www.calstrs.com/social-security-what-you-need-to-know
+  Source: Social Security (CalSTRS),
+  https://www.calstrs.com/social-security
 
   Find: whether members pay into Social Security for CalSTRS-covered work
 

@@ -22,6 +22,12 @@ tier: B
 cadence: on-law-change
 release_timing: Set in law
 job: null
+# The page watch does not call this page: SSA refuses GitHub's runners (HTTP 403).
+watch: manual
+watch_reason: "On 2026-12-26 a GitHub runner got HTTP 403 from this page and from the seven other SSA pages
+  on file (Data health run 51973571049). SSA pages were read through a web fetch tool on 2026-12-25, so the
+  pages are up and it is the reader that is refused. Do not try to get around it. A person reads the page by
+  the steps in docs/data-operations.md, 'Sources a program cannot read'."
 status: verified
 checked: 2026-12-25
 checked_how: "Read on 2026-12-25 through a web fetch tool (a summary of a stored copy retrieved 2026-10-25, not the raw

@@ -44,6 +44,26 @@ export function looksBlocked(text, { blockedMarkers, blockedMarkerWindowChars })
 const TEXTUAL = /^(text\/|application\/(json|xml|xhtml\+xml|atom\+xml|rss\+xml))/i;
 
 /**
+ * The address a page was finally answered from, when the site sent the reader on to another
+ * one. Null when it answered where it was asked, or when only the things that do not make an
+ * address stale differ: http against https, "www.", a trailing slash, letter case of the host.
+ * A source whose address forwards still works today, but forwards are how a page moves before
+ * the old address is switched off, so the report lists them for a person to update.
+ */
+export function movedTo(asked, answered) {
+  if (!answered || typeof answered !== "string") return null;
+  const norm = (u) => {
+    try {
+      const x = new URL(u);
+      return `${x.hostname.toLowerCase().replace(/^www\./, "")}${x.pathname.replace(/\/+$/, "")}${x.search}`;
+    } catch {
+      return u;
+    }
+  };
+  return norm(asked) === norm(answered) ? null : answered;
+}
+
+/**
  * Read one address and return what the watch should conclude from it.
  * @returns {Promise<{ outcome: "read", hash: string } | { outcome: "could-not-read"|"not-found"|"unreachable", detail: string }>}
  */
@@ -63,13 +83,13 @@ export async function readPage(url, fetchImpl, conf) {
     const type = res.headers?.get?.("content-type") ?? "";
     // A PDF or a spreadsheet is compared byte for byte; a page is compared by its text.
     if (type && !TEXTUAL.test(type) && typeof res.arrayBuffer === "function") {
-      return { outcome: "read", hash: hashBytes(Buffer.from(await res.arrayBuffer())) };
+      return { outcome: "read", hash: hashBytes(Buffer.from(await res.arrayBuffer())), movedTo: movedTo(url, res.url) };
     }
     const text = await res.text();
     const marker = looksBlocked(text, conf);
     if (marker) return { outcome: "could-not-read", detail: `the site showed a check page ("${marker}") instead of the source` };
     if (!pageText(text)) return { outcome: "could-not-read", detail: "the page came back with no text (it may need a browser to show its content)" };
-    return { outcome: "read", hash: hashOf(text) };
+    return { outcome: "read", hash: hashOf(text), movedTo: movedTo(url, res.url) };
   } catch (e) {
     return { outcome: "unreachable", detail: `the answer could not be read: ${e.message}` };
   }
@@ -105,7 +125,7 @@ export async function watch({ root, today, only = null, fetchImpl, write = true,
     const streak = state === "changed" ? (prev.streak ?? 0) + 1 : 0;
     const noisy = streak >= conf.noisyAfterChanges;
     rows.push({
-      id, url, state, noisy,
+      id, url, state, noisy, movedTo: got.movedTo ?? null,
       detail: state === "changed" ? `last seen unchanged on ${prev.checked}${noisy ? `; changed at each of the last ${streak} checks` : ""}` : undefined,
     });
     if (write) {
@@ -137,6 +157,13 @@ export function watchReport(rows, today) {
     if (list("changed").some((r) => r.noisy)) {
       out.push("A page that changes at every check is probably changing for reasons other than its numbers (a date stamp, a rotating banner). If a re-read finds nothing new, set `watch: manual` with a `watch_reason` in its source file so it stops raising the alarm, and rely on its `review_by` date.", "");
     }
+  }
+  const moved = rows.filter((r) => r.movedTo);
+  if (moved.length) {
+    out.push("## Answered from another address: update the address on file", "");
+    out.push("These pages were read, but the site sent the reader on to a different address first. A forward is how a page moves before the old address is switched off. Open the new address, check it is the same source, and put it in the source record.", "");
+    for (const r of moved) out.push(`- \`${r.id}\` <${r.url}> now answers from <${r.movedTo}>. Update \`data/sources/${r.id}.yaml\`.`);
+    out.push("");
   }
   if (n("not-found")) {
     out.push("## Not found: the page moved or was removed", "");

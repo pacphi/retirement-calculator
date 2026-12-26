@@ -1,5 +1,5 @@
 # Data release. Bump data_version on every merged data change (the refresh job does this).
 # base_year is the tax year the app treats as "today" (TAX_YEAR in code).
-data_version: "2026.6"
+data_version: "2026.7"
 base_year: 2026
 released: "2026-12-26"

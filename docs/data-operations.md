@@ -149,8 +149,17 @@ request labeled `data:review` as `github-actions[bot]`, and a person merged it.
 The five jobs are therefore marked `live-tested`, each with that run recorded on
 its source record (`job_live_run`).
 
+The same day the three other workflows ran once by hand, all without failure.
+**Data recordings** opened a pull request with the five sources' raw replies
+(232 figures, all equal to the file). **Data health** stored a first fingerprint
+for 52 of 80 source pages, was refused by 22 (HTTP 403, among them all eight
+Social Security pages), and found 2 gone and 3 unreachable. **Source links**
+found 6 dead addresses and 2 timeouts among 123. What was done about each is in
+"Sources a program cannot read" and in the source records' `checked_how`.
+
 Still not proven on GitHub: a merge by itself (the switch has never been on),
-the weekly health report and the online link check.
+and a page watch that reports a change (the first run had nothing to compare
+with).
 
 ### Recording raw replies
 
@@ -259,60 +268,44 @@ still read by a person (see "The release calendar").
 
 ## What is automated today, and what is not
 
-This table is the honest state on 25 December 2026. "Recorded response" means a
+This table is the honest state on 26 December 2026. "Recorded response" means a
 real reply from the service, saved under `tools/refresh/fixtures/`, that the
 job's tests run against.
 
-| Source                               | Job                                   | How far it is proven                                                                                                                                      |
-| ------------------------------------ | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Treasury reporting rates of exchange | `treasury-fx.mjs`                     | Tested against a recorded response. Not yet run live from GitHub.                                                                                         |
-| Eurostat price level indices         | `eurostat-price-levels.mjs`           | Tested against a recorded response. Not yet run live from GitHub. Reads the current dataset (`prc_ppp_ind_1`) since 25 December 2026; see the note below. |
-| Eurostat pensioner coefficients      | `eurostat-pensioner-coefficients.mjs` | Tested against a recorded response. Not yet run live from GitHub.                                                                                         |
-| World Bank price levels              | `worldbank-price-levels.mjs`          | Tested against a recorded response. Not yet run live from GitHub.                                                                                         |
-| Treasury daily real yield curve      | `treasury-real-yield.mjs`             | Tested against a recorded response. Not yet run live from GitHub.                                                                                         |
-| FRED 10-year real yield              | none                                  | Not used: the same figure now comes from Treasury, which needs no key.                                                                                    |
-| BLS consumer prices                  | none                                  | Needs a key. Sign-up steps and one request to record are on file.                                                                                         |
-| HHS poverty guidelines               | none                                  | The API refused the browser used (HTTP 403). No value entered.                                                                                            |
-| BEA regional prices, HUD rents       | none                                  | Need keys. Sign-up steps and one request to record each are on file.                                                                                      |
-| CMS Marketplace                      | none                                  | Needs a key that expires every 60 days. Optional; nothing depends on it.                                                                                  |
-| IRS, SSA and CMS yearly releases     | none                                  | Published as web pages. Read by a person using the source's prompt.                                                                                       |
-| Pension plans, treaties, place costs | none                                  | Curated. Read by a person using the source's prompt.                                                                                                      |
+| Source                               | Job                                   | How far it is proven                                                                                                                                             |
+| ------------------------------------ | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Treasury reporting rates of exchange | `treasury-fx.mjs`                     | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`).                                                                  |
+| Eurostat price level indices         | `eurostat-price-levels.mjs`           | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`). Reads the current dataset (`prc_ppp_ind_1`); see the note below. |
+| Eurostat pensioner coefficients      | `eurostat-pensioner-coefficients.mjs` | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`).                                                                  |
+| World Bank price levels              | `worldbank-price-levels.mjs`          | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`).                                                                  |
+| Treasury daily real yield curve      | `treasury-real-yield.mjs`             | Ran live from GitHub on 26 December 2026; raw replies on file (`tools/refresh/fixtures/live/`).                                                                  |
+| FRED 10-year real yield              | none                                  | Not used: the same figure now comes from Treasury, which needs no key.                                                                                           |
+| BLS consumer prices                  | none                                  | Needs a key. Sign-up steps and one request to record are on file.                                                                                                |
+| HHS poverty guidelines               | none                                  | The API refused the browser used (HTTP 403). No value entered.                                                                                                   |
+| BEA regional prices, HUD rents       | none                                  | Need keys. Sign-up steps and one request to record each are on file.                                                                                             |
+| CMS Marketplace                      | none                                  | Needs a key that expires every 60 days. Optional; nothing depends on it.                                                                                         |
+| IRS, SSA and CMS yearly releases     | none                                  | Published as web pages. Read by a person using the source's prompt. SSA refuses GitHub's runners, so no SSA job could run there.                                 |
+| Pension plans, treaties, place costs | none                                  | Curated. Read by a person using the source's prompt.                                                                                                             |
 
 The full list, with terms and keys, is generated at
 [`docs/data/sources.md`](data/sources.md).
 
-**What the first live Eurostat run will propose.** The nine European price
-levels on file for 2023 and 2024 were read from Eurostat's earlier dataset
-(`prc_ppp_ind`), which stopped at 2024. The job now reads the current one
-(`prc_ppp_ind_1`), where Eurostat has restated those years on a newer spending
-classification and added 2025. So the first run will propose 18 revisions (the
-largest is 1.6 index points, the Netherlands in 2024) and nine new 2025 values.
-Revisions always wait for a person; the full before-and-after table is in
-`tools/refresh/jobs/jobs.test.js`. Nothing in the engine uses these numbers yet.
+**What the first live Eurostat run proposed.** The nine European price levels on
+file for 2023 and 2024 had been read from Eurostat's earlier dataset
+(`prc_ppp_ind`), which stopped at 2024. The job reads the current one
+(`prc_ppp_ind_1`), where Eurostat restated those years on a newer spending
+classification and added 2025. The first run proposed 18 revisions (the largest
+1.6 index points, the Netherlands in 2024) and nine new 2025 values; a person
+merged them as data version 2026.6. Nothing in the engine uses these numbers
+yet.
 
-**Saving raw replies on the first live run.** The recordings the tests use were
-captured through a browser, and three were re-typed from what it showed
-(`tools/refresh/fixtures/README.md` says which). From a machine that can reach
-the services, with no key needed:
-
-```bash
-for id in treasury.fiscal-data-fx treasury.real-yield-curve worldbank.price-level-index \
-          eurostat.price-level-indices eurostat.pensioner-correction-coefficients; do
-  pnpm data:refresh --source "$id" --record-fixture
-done
-```
-
-Each command sends the one request listed under `probes` in that source's file,
-which is the request the job itself makes (a test keeps them the same), and
-saves the reply as received beside the existing recordings. Compare each with
-the recording on file, replace the recording, run `pnpm test`, and only then set
-that source's `job_status` to `live-tested` after its job has also run from
-GitHub.
-
-None of the workflows has run yet. They are valid files and their rules are
-tested, but the first real run on GitHub is the first live test. Run each once
-by hand (Actions tab, "Run workflow"), with "dry run" ticked for the refresh,
-and read the output before trusting the schedule.
+**Raw replies.** The recordings the job tests run against
+(`tools/refresh/fixtures/`) were captured through a browser, and three were
+re-typed from what it showed (`tools/refresh/fixtures/README.md` says which).
+The unedited replies from the live services are now on file beside them, under
+`tools/refresh/fixtures/live/`, saved by the Data recordings workflow on 26
+December 2026 (see "Recording raw replies"). The older recordings have not been
+replaced by them; the job tests still run against the older ones.
 
 ## First-time setup on GitHub
 
@@ -412,8 +405,9 @@ the base year can move:
 
 - State income tax tables are computed for 2026. Re-run
   `tools/oracles/policyengine_state.py` for 2027 once the model covers it.
-- Washington DRS early-retirement factors for 2027 have not been read.
-- The 2026 HSA limits on file were never compared with their source.
+- Washington DRS: the 2027 factors for under 30 years of service were read on 26
+  December 2026 and are on file as a 2027 line. The 2026 line was never compared
+  with DRS's 2026 workbook (see the parameter's `notes`).
 - Referee test vectors (`test/oracles/`) are for tax year 2026.
 
 ### How the yearly federal releases are noticed
@@ -424,15 +418,21 @@ prompt. Two things make sure the release is noticed:
 1. **The calendar.** Every yearly number has `next_expected`. Once that date has
    passed, the weekly health report lists it under "Publisher's next release was
    due" until the new value is entered.
-2. **The page watch.** SSA edits its bend-point and wage-base pages in place, so
-   their `url` is watched. The IRS and CMS publish a new page each year, so
-   those sources carry a `watch_url`: the IRS page that lists each tax year's
-   two releases, and Medicare's costs page. When it changes, the health report
-   says so.
+2. **The page watch, for the IRS and CMS only.** They publish a new page each
+   year, so those sources carry a `watch_url`: the IRS page that lists each tax
+   year's two releases, and Medicare's costs page. When it changes, the health
+   report says so. A GitHub runner read all of them on 26 December 2026.
+
+**Social Security has the calendar only.** SSA edits its bend-point and
+wage-base pages in place, which would suit the watch, but SSA refused the GitHub
+runner on every one of its pages (HTTP 403, 26 December 2026). Those sources are
+marked `watch: manual`. Nothing automatic will say that an SSA page changed; the
+October date in the calendar is what brings them up. See "Sources a program
+cannot read".
 
 A test (`tools/refresh/hardening.test.js`, "yearly federal releases are
-noticed") fails if a yearly number loses its date or a dated source loses its
-watch address.
+noticed") fails if a yearly number loses its date, if a dated source loses its
+watch address, or if a source is taken off the watch without a recorded reason.
 
 ## Rolling to a new year
 
@@ -469,8 +469,9 @@ us.fed.capital_gains.thresholds.single:
     2026-01-01: [49450, 545500]
 ```
 
-The example shows the shape, using a value and an address that are on file. No
-record in the registry carries an `evidence` block yet (25 December 2026).
+The example shows the shape, using a value and an address that are on file. One
+record carries an `evidence` block so far: `pension.wa-drs.erf_under_30` (26
+December 2026).
 
 - `raw-page` and `api-response` mean the publisher's own page or reply was read.
 - `screenshot` means a person captured the page.
@@ -565,8 +566,9 @@ mean:
 Three fields in a source file steer it:
 
 - `watch: manual` with `watch_reason`: for a site that refuses programs. Say
-  what happened and on which date. Today only `strs-ohio.eligibility` is marked;
-  the first real run will show which others need it.
+  what happened and on which date. Twelve sources are marked after the first
+  real run: the eight Social Security pages, the three STRS Ohio pages, and the
+  Texas TRS early-age factors. See "Sources a program cannot read".
 - `watch_url`: the address to watch when `url` is one year's release and never
   changes. The IRS and Medicare yearly sources use it (see "The release
   calendar").
@@ -576,8 +578,18 @@ A page that is reported changed three checks in a row is flagged as probably
 changing on every visit. The numbers behind all this (which answers count as
 "refused", the wording that marks a check page, three in a row) are choices in
 `data/refresh-settings.yaml` under `watch`, each with its reason. **None has
-been tuned against a real run yet.** After the first two weekly runs, read the
-"changed" list, decide which were real, and adjust.
+been tuned against a real run yet:** the first run (26 December 2026) had
+nothing to compare with, so it could not report a change. After the next two
+weekly runs, read the "changed" list, decide which were real, and adjust.
+
+**A page that answers from another address.** A site that moves a page usually
+forwards the old address for a while before switching it off. The watch follows
+the forward and reads the page, and lists it under "Answered from another
+address" with the address it ended at, every week until the source record is
+updated. A forward that only adds `www.`, a trailing slash or `https` is not
+listed. This covers each watched source's `url` or `watch_url`. It does not
+cover `docs` pages or the page a single value was read on; the link check opens
+those, and counts how many forwarded without naming them.
 
 **The link check** (`links-online.yml`) opens the pages a person would read:
 each source's `url`, `docs`, `watch_url` and sign-up page, and the page each
@@ -585,6 +597,73 @@ value was read on. The list is built by `tools/refresh/links.mjs`. API endpoints
 and addresses with a key placeholder are left out on purpose: opened bare they
 answer with an error and would be reported as broken links. The jobs exercise
 the APIs. HTTP 401, 403 and 429 count as "there, but refuses programs".
+
+## Sources a program cannot read
+
+Some publishers refuse a request that comes from a program, or from a data
+centre such as the one GitHub's runners live in. The weekly reports then say
+"could not be read" (HTTP 401, 403 or 429, or a "verify you are human" page).
+That says nothing about the page. **Do not try to get around it:** no changed
+browser name, no proxy, no mirror, no solving of the check by a program. A
+person reads the page instead, and the record says so.
+
+Which sources: every record with `watch: manual`. The weekly health report lists
+them with the reason and the date a person last read each. On 26 December 2026:
+
+| Source                                                                 | What happened                                                                                      |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Eight Social Security pages (`ssa.*`, all but the calculator)          | HTTP 403 to a GitHub runner on all eight, 26 December 2026.                                        |
+| `strs-ohio.eligibility`, `strs-ohio.cola`, `strs-ohio.social-security` | A "verify you are human" check on 25 December 2026; HTTP 403 to a GitHub runner the next day.      |
+| `tx-trs.early-age-factors`                                             | The official file's host stopped answering in December 2026; the address on file is a republisher. |
+
+Twelve other sources were refused once on 26 December 2026 (BLS average prices,
+Colorado and Mississippi revenue, two Defense Department pages, Expatistan, HHS,
+ICI, Morningstar, two OECD pages, the SEC). One refusal is not a pattern, so
+they stay on the watch. Mark one `watch: manual` when it is refused two weeks
+running.
+
+### Social Security figures, step by step
+
+What is known: SSA answered HTTP 403 to the GitHub runner on every SSA page on
+file. The same pages opened through a web fetch tool the day before, so the
+pages are up. Not tested: whether SSA answers the same program from a home or
+office network. Even if it does, the scheduled runs happen on GitHub, so no SSA
+fetch job is planned. The yearly SSA figures (bend points, wage base, full
+retirement age, the Trustees dates) are read by a person.
+
+1. **Know when.** The calendar above: October for the cost-of-living adjustment,
+   wage base and bend points; June for the Trustees report. Each yearly number
+   carries `next_expected`, and once that date passes the weekly health issue
+   lists it under "Publisher's next release was due" until the new value is
+   entered. For SSA this is the only automatic reminder.
+2. **Open the source record**, for example `data/sources/ssa.bend-points.yaml`.
+   `url` is the page; `prompt` says exactly what to find and how to report it.
+3. **Read the page.** Either open `url` in your own browser, or give the
+   `prompt` to a research assistant that can open web pages. Ask the assistant
+   whether it read the live page or a stored copy, and of what date. A stored
+   copy can be weeks old.
+4. **Compare with the registry** (`docs/data/parameters.md`, or the YAML under
+   `data/params/`). A new year's figure is a new dated line; never overwrite an
+   old one. If the page does not show the figure, enter nothing.
+5. **Record what was looked at**, on the parameter: `last_verified`, a line in
+   `notes` naming the page and how it was read, and an `evidence` block
+   (`raw-page` if you read the page yourself, `screenshot` if you saved one,
+   `summary-tool` if an assistant summarised it). On the source record:
+   `checked` and `checked_how`.
+6. **Build and check**: `pnpm data:build`, `pnpm data:docs`, `pnpm test:data`.
+   If a value changed, bump `data_version` in `data/meta.yaml`, add a section to
+   `data/CHANGELOG.md`, run `pnpm data:release`, and open a pull request.
+
+The same six steps serve any other source marked `watch: manual`.
+
+To find out later whether a site has stopped refusing: on a branch, remove
+`watch: manual` and `watch_reason` from one of its sources and run the **Data
+health** workflow on that branch (Actions, Run workflow, choose the branch). Its
+report says what the runner got.
+
+Not checked: SSA also announces the October figures in a Federal Register
+notice, and that site offers an API. Whether a GitHub runner can read it, and
+whether three numbers a year are worth a job, is open (issue 90).
 
 ## Licences and required wording
 

@@ -25,9 +25,14 @@ release_timing: Not stated on the page read.
 job: null
 status: verified
 checked: 2026-12-25
-checked_how: Read the per diem lookup page through a fetch tool (stored copy dated 2026-12-14). It offers a
+checked_how: "Read the per diem lookup page through a fetch tool (stored copy dated 2026-12-14). It offers a
   lookup by country and post and a link labelled 'Excel Versions of Foreign Per Diem'. The file was not
-  downloaded; no rate was read; what the rate covers was not stated on that page.
+  downloaded; no rate was read; what the rate covers was not stated on that page. On 2026-12-26 this address
+  timed out for the weekly link check and for the page watch, both on a GitHub runner, and a fetch tool
+  could not reach the site either. Whether the page moved was not established. A stored copy of the post
+  allowance page under the Department's other host name (aoprals.state.gov, same path) still shows the page,
+  with rates effective 04/21/2024. The address is left unchanged: look again if the next weekly reports list
+  it."
 notes: "Per diem is a travel allowance (hotel plus meals), so it describes a short business trip, not a
   household's month. It covers many more cities per country than any other official source found, which makes it
   a possible signal of how cities WITHIN a country differ. That use is untested: hotel prices can swing with

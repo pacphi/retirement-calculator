@@ -10,20 +10,26 @@ pension.wa-drs.erf_under_30:
   cadence: yearly
   next_expected: null
   review_by: 2027-06-30
-  last_verified: 2026-12-25
+  last_verified: 2026-12-26
+  evidence:
+    url: https://www.drs.wa.gov/sitemap/adminfactors/af-erf-pers-trs-and-sers-2-3/
+    captured: 2026-12-26
+    method: raw-page
+    quote: "2027 Early Retirement Factors PERS, SERS and TRS Plans 2 and 3. Years early 1, Month 0: 0.9069. Years early 10, Month 0: 0.4018."
   source:
     id: wa-drs.admin-factors
-    title: Early retirement factors for members of TRS Plans 2 and 3 (DRS table, factors effective Dec. 1, 2022)
-    url: https://www.drs.wa.gov/wp-content/uploads/2022/06/TRS-2-3-ERF.pdf
-  notes: "Read on 2026-12-25 through a web fetch tool (a summary with the figures from a stored copy, not the raw file) in DRS's
-    own table 'Early retirement factors for members of TRS Plans 2 and 3', which says 'Factors effective Dec. 1, 2022' and cites
-    WAC 415-02-320. Its column for zero months gives, for 1 to 10 whole years early: 0.9085, 0.8269, 0.7538, 0.6882, 0.6292,
-    0.5760, 0.5280, 0.4844, 0.4450, 0.4092. With normal retirement at 65 those are ages 64 down to 55 and equal the ten values
-    here. STILL IN FORCE? A search-engine excerpt of DRS's current Administrative Factors page (page modified 2026-11-17) shows
-    the same ten four-decimal factors by age, and the worked example on DRS's TRS Plan 2 and Plan 3 pages uses 40.92% at 55.
-    The fetch tool returned that page with empty tables, and the 2026 and 2027 workbooks came through as unreadable binary, so
-    the workbooks themselves were not read. WHAT THE APP LEAVES OUT: the table also has a factor for each month between whole
-    years; the app uses whole ages only. Compare the 2027 workbook at the yearly roll."
+    title: 2027 Early Retirement Factors PERS, SERS and TRS Plans 2 and 3 (DRS complete table)
+    url: https://www.drs.wa.gov/sitemap/adminfactors/af-erf-pers-trs-and-sers-2-3/
+  notes: "2027 LINE: read on 2026-12-26 in a browser on DRS's own page, the complete table titled '2027 Early Retirement
+    Factors PERS, SERS and TRS Plans 2 and 3'. Its Month 0 column for 1 to 10 years early gives 0.9069, 0.8239, 0.7497, 0.6833,
+    0.6236, 0.5698, 0.5213, 0.4775, 0.4378, 0.4018. With normal retirement at 65 those are ages 64 down to 55. DRS's
+    Administrative Factors page shows the same factors as whole percentages for TRS Plans 2 and 3 members with less than 30
+    years of service (40% at 55 up to 91% at 64) and says its 2026 workbook is 'effective through Dec. 31, 2026'; the page does
+    not print the date the 2027 table starts, so 2027-01-01 follows from that sentence. 2026 LINE: read on 2026-12-25 through a
+    web fetch tool (a summary from a stored copy) in a DRS PDF marked 'Factors effective Dec. 1, 2022', citing WAC 415-02-320:
+    0.9085, 0.8269, 0.7538, 0.6882, 0.6292, 0.5760, 0.5280, 0.4844, 0.4450, 0.4092. That PDF answered 'not found' on 2026-12-26
+    and the 2026 workbook was not opened, so the 2026 line was not compared with the 2026 workbook. WHAT THE APP LEAVES OUT: the
+    table also has a factor for each month between whole years; the app uses whole ages only."
   values:
     2026-01-01:
       {
@@ -37,6 +43,20 @@ pension.wa-drs.erf_under_30:
         "62": 0.7538,
         "63": 0.8269,
         "64": 0.9085,
+        "65": 1
+      }
+    2027-01-01:
+      {
+        "55": 0.4018,
+        "56": 0.4378,
+        "57": 0.4775,
+        "58": 0.5213,
+        "59": 0.5698,
+        "60": 0.6236,
+        "61": 0.6833,
+        "62": 0.7497,
+        "63": 0.8239,
+        "64": 0.9069,
         "65": 1
       }
 

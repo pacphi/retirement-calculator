@@ -24,9 +24,13 @@ release_timing: Updated irregularly.
 job: null
 status: documented
 checked: null
-checked_how: Not opened in this session. Search-result snippets of NBER's own pages say version 35 covers
-  federal law through 2023 and state law through 2021, that a beta covers 2024 law, and that web uploads are
-  limited to about 2,000 records.
+checked_how: "Read on 2026-12-26 through a web fetch tool (stored copy dated 2026-10-25, not the live page):
+  the page is titled 'Internet TAXSIM Version 35', says federal law is covered through 2023 and state law
+  from 1977 through 2021 (later years use the 2021 state law), and was last modified May 20, 2022. Nothing
+  in the registry comes from it, so there was nothing to compare. The weekly link check got HTTP 503 from
+  this address on 2026-12-26: a server error, not a moved page, so the address is unchanged. Earlier
+  search-result snippets also said a beta covers 2024 law and that web uploads are limited to about 2,000
+  records; neither was on the page read."
 notes: By those snippets it cannot check 2026 law. Useful only for past tax years.
 prompt: >
   You are checking one source for the Nest & Next retirement calculator.
