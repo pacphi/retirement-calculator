@@ -9,11 +9,11 @@
     "marpp-metros-line-1-trial"
   ],
   "retrieved": "2026-12-26",
-  "run": "https://github.com/pacphi/retirement-calculator/actions/runs/51983557244",
+  "run": "https://github.com/pacphi/retirement-calculator/actions/runs/51987681898",
   "recorded_by": "pnpm data:record (tools/refresh/record.mjs): the requests documented under `probes` in the source file, replies saved as received",
   "note": "Any copy of the key was replaced with REDACTED before saving. No job exists yet, so no figure was read from these replies.",
   "job_result": null,
-  "job_message": "marpp-line-codes: HTTP 503",
+  "job_message": "",
   "requests": [
     {
       "probe": "sarpp-line-codes",
@@ -22,18 +22,18 @@
       "url": "https://apps.bea.gov/api/data?UserID=REDACTED&method=GetParameterValuesFiltered&datasetname=Regional&TargetParameter=LineCode&TableName=SARPP&ResultFormat=json",
       "status": 200,
       "content_type": "application/json",
-      "characters": 531,
-      "sha256": "9de9281ec8c7d623e5e85c2ca4cbe69d21bf8bee4191e55700e77ac11f0e764d"
+      "characters": 675,
+      "sha256": "0c979000fbae043578e695bdee33a9e70ceef3d46b93cf6348c248076d04ccb1"
     },
     {
       "probe": "marpp-line-codes",
-      "file": "bea.regional-price-parities.2.xml",
+      "file": "bea.regional-price-parities.2.json",
       "method": "GET",
       "url": "https://apps.bea.gov/api/data?UserID=REDACTED&method=GetParameterValuesFiltered&datasetname=Regional&TargetParameter=LineCode&TableName=MARPP&ResultFormat=json",
-      "status": 503,
-      "content_type": "text/html; charset=us-ascii",
-      "characters": 326,
-      "sha256": "fb2d9f058c2010c57f86a05ae33d282f33e3825290c66b8b120cd177416c6bdf"
+      "status": 200,
+      "content_type": "application/json",
+      "characters": 675,
+      "sha256": "b56d3f11ee529618518af684d444d8fe36cf4f566355fa48b0a65dc78cd804d8"
     },
     {
       "probe": "sarpp-years",
@@ -42,8 +42,8 @@
       "url": "https://apps.bea.gov/api/data?UserID=REDACTED&method=GetParameterValuesFiltered&datasetname=Regional&TargetParameter=Year&TableName=SARPP&ResultFormat=json",
       "status": 200,
       "content_type": "application/json",
-      "characters": 527,
-      "sha256": "2f0e1794ae373a3048bd9e50b25c643a9ae82e08ffc8423457ae9b93dce70f71"
+      "characters": 950,
+      "sha256": "2d982910bf618c6eb8dfd42053504b4b2068fa4bb5a90e1693d515504cb48ba8"
     },
     {
       "probe": "sarpp-states-line-1-trial",
@@ -52,8 +52,8 @@
       "url": "https://apps.bea.gov/api/data?UserID=REDACTED&method=GetData&datasetname=Regional&TableName=SARPP&LineCode=1&GeoFips=STATE&Year=LAST5&ResultFormat=json",
       "status": 200,
       "content_type": "application/json",
-      "characters": 601,
-      "sha256": "851636f00fe7e66332a82b2789c86893a75c50bd8b0a27bc6ba0d9d0401a066f"
+      "characters": 36058,
+      "sha256": "2956d260a8456efb46be4a70aba1205d31394f681d33cc1581b10c24bba16bf4"
     },
     {
       "probe": "marpp-metros-line-1-trial",
@@ -62,8 +62,8 @@
       "url": "https://apps.bea.gov/api/data?UserID=REDACTED&method=GetData&datasetname=Regional&TableName=MARPP&LineCode=1&GeoFips=MSA&Year=LAST5&ResultFormat=json",
       "status": 200,
       "content_type": "application/json",
-      "characters": 599,
-      "sha256": "f197b83604a200e51b3339ecb66cb27b33d1ea3db19b18a54829c4812c7600c3"
+      "characters": 342016,
+      "sha256": "0d4c706397accdc62a9b6e722399a0918a9d2358036f2e80ffe3bf32a848b955"
     }
   ],
   "figures_read": null,
