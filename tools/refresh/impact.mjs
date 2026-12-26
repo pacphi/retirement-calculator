@@ -7,7 +7,8 @@
 //   node tools/refresh/impact.mjs --report impact.md   also save the table
 //
 // It reports. It never asserts: a data change is allowed to move results, and a reviewer
-// decides whether the movement makes sense. The households are in data/sample-households.yaml.
+// decides whether the movement makes sense. The households are in data/sample-households.yaml:
+// the app's two built-in profiles and named variations of them (tools/refresh/households.mjs).
 
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -42,7 +43,7 @@ export function impactTable(before, after) {
   const lines = [
     `## What changed for the sample households`,
     "",
-    `Data version ${before.dataVersion} → ${after.dataVersion}. These households are made up for testing (data/sample-households.yaml). This table is a report, not a test.`,
+    `Data version ${before.dataVersion} → ${after.dataVersion}. Each household is one of the app's two built-in profiles or a named variation of one (data/sample-households.yaml). This table is a report, not a test.`,
     "",
     "| Household | Money lasts (before → after) | Ending balance (before → after) | Change | Tax in first year (before → after) | Yearly income once retired (before → after) |",
     "| --- | --- | --- | --- | --- | --- |",

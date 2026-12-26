@@ -21,14 +21,15 @@ if (process.env.IMPACT_PARAMS_FILE) {
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const load = (rel) => import(pathToFileURL(join(root, rel)).href);
-const { makeDefaultPlan } = await load("src/defaultPlan.js");
+const { builtinProfile } = await load("src/profiles/builtin.js");
 const { calculatePlan } = await load("src/finance/plan.js");
 const { DATA_VERSION } = await load("src/data/registry.js");
+const { planFor } = await load("tools/refresh/households.mjs");
 
 const households = YAML.parse(readFileSync(join(root, "data", "sample-households.yaml"), "utf8"));
 const out = households.map((h) => {
   try {
-    const result = calculatePlan({ ...makeDefaultPlan(), ...h.plan });
+    const result = calculatePlan(planFor(h, builtinProfile));
     const sim = result.simChosen;
     const last = sim.rows.at(-1);
     return {

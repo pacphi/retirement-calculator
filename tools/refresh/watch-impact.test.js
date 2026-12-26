@@ -78,14 +78,14 @@ describe("impact report", () => {
       expect(after.dataVersion).toBe("synthetic");
       expect(before.households.length).toBeGreaterThanOrEqual(5);
       for (const x of before.households) expect(x.error, x.id).toBeUndefined();
-      const b = before.households.find((x) => x.id === "default-plan");
-      const a = after.households.find((x) => x.id === "default-plan");
+      const b = before.households.find((x) => x.id === "example");
+      const a = after.households.find((x) => x.id === "example");
       expect(a.firstYearTax).toBeLessThan(b.firstYearTax); // a bigger deduction means less tax
       // a single filer is not touched by the couples' deduction
-      expect(after.households.find((x) => x.id === "single-renter")).toEqual(before.households.find((x) => x.id === "single-renter"));
+      expect(after.households.find((x) => x.id === "example-one-person")).toEqual(before.households.find((x) => x.id === "example-one-person"));
       expect(impactTable(before, after)).toMatch(/\d of \d sample households moved\./);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
-  }, 60000);
+  });
 });

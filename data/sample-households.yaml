@@ -1,127 +1,70 @@
-# Sample households for the impact report (pnpm data:impact).
+# Sample households for the impact report (pnpm data:impact, and the change report).
 #
 # When data changes, the report runs each of these through the calculator before and after
 # and prints what moved. It is a report for a reviewer to read. It never passes or fails.
 #
-# These households are MADE UP for testing. They are not real people and not typical-household
-# statistics. Each one is the app's default plan with the fields under `plan` changed; any
-# field of the plan (see src/defaultPlan.js) can be set here. Keep the list short and varied:
-# the point is to see, at a glance, which kinds of plans a data change touches.
+# Each household is one of the app's two BUILT-IN profiles (src/profiles/builtin.js), or a
+# named variation of one, so a reader can open the same household in the app:
+#
+#   profile: example        the Example household the app opens on
+#   profile: sample-abroad  the built-in sample couple retiring abroad
+#
+# `changes` lists the plan fields that differ from the profile (any field of the plan, see
+# src/defaultPlan.js). A value written "=field" copies that field from the profile, so a
+# variation follows the profile when the profile changes. `shows` says, in plain words, which
+# kinds of data a change would have to touch to move this household.
+#
+# Keep the list short and varied: the point is to see, at a glance, which kinds of plans a
+# data change touches. The variations are OUR choices, made to cover different parts of the
+# calculator. They are not statistics and not typical households.
 
-- id: default-plan
-  label: The app's default plan, unchanged
-  plan: {}
+- id: example
+  label: The Example household (what the app opens on)
+  profile: example
+  changes: {}
+  shows: federal tax for a couple, Social Security worked out from pay, a renter's costs
 
-- id: single-renter
-  label: Single renter, 60, modest savings, retires in the US at 67
-  plan:
+- id: example-one-person
+  label: The Example household as one person
+  profile: example
+  changes:
     status: single
-    ageA: 60
-    ageB: 60
-    stopA: 67
-    stopB: 60
-    claimA: 67
-    claimB: 67
-    incomeA: 62000
     incomeB: 0
-    savings: 180000
-    contrib: 6000
-    ssModeA: income
-    ssModeB: income
-    ssFraA: 0
-    ssFraB: 0
-    retireLoc: US -- national average
-    relocationYear: null
-    workLoc: TX
-    housing: {tenure: rent, rent: 1500, mortgage: {principal: 0, ratePct: 0, termYears: 0, startYear: 2026}, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0.01, relocation: {action: sell, saleValue: 0}}
-    properties: []
+    stopB: "=ageB"
+  shows: the single filer's tax brackets and deduction, one Social Security benefit
 
-- id: couple-with-pension
-  label: Couple, 58 and 56, one teacher pension (Washington TRS Plan 2), staying in Washington
-  plan:
-    ageA: 58
-    ageB: 56
-    stopA: 65
-    stopB: 63
-    claimA: 67
-    claimB: 67
-    incomeA: 70000
-    incomeB: 85000
-    savings: 320000
-    contrib: 12000
+- id: example-stops-at-62
+  label: The Example household, both stopping work and claiming at 62
+  profile: example
+  changes:
+    stopA: 62
+    stopB: 62
+    claimA: 62
+    claimB: 62
+  shows: health costs before 65, the reduction for claiming early, a plan that may run short
+
+- id: example-teacher-pension
+  label: The Example household, one of them a Washington teacher (TRS Plan 2, 25 years)
+  profile: example
+  changes:
     pensionOn: true
     pensionType: drs
     plan: 2
     pYears: 25
-    afc: 85000
-    pensionAge: 63
-    retireLoc: US -- national average
-    relocationYear: null
+    afc: "=incomeA"
+    pensionAge: 65
     workLoc: WA
-    properties: []
+  shows: a public pension's formula and early-retirement factors, pension income in the tax base
 
-- id: late-saver
-  label: Couple, both 52, small savings, saving hard, retiring at 68
-  plan:
-    ageA: 52
-    ageB: 52
-    stopA: 68
-    stopB: 68
-    claimA: 68
-    claimB: 68
-    incomeA: 55000
-    incomeB: 48000
-    savings: 40000
-    contrib: 15000
-    ssModeA: income
-    ssModeB: income
-    ssFraA: 0
-    ssFraB: 0
-    retireLoc: US -- low-cost (WV/OK/MS)
-    relocationYear: null
-    workLoc: PA
-    housing: {tenure: rent, rent: 1400, mortgage: {principal: 0, ratePct: 0, termYears: 0, startYear: 2026}, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0.01, relocation: {action: sell, saleValue: 0}}
-    properties: []
+- id: sample-abroad
+  label: The built-in sample couple retiring abroad
+  profile: sample-abroad
+  changes: {}
+  shows: two homes and an inherited house, a move to another country, foreign residence tax
 
-- id: abroad-retiree
-  label: Couple, 62 and 60, retiring to Portugal in 2030
-  plan:
-    ageA: 62
-    ageB: 60
-    stopA: 65
-    stopB: 63
-    claimA: 67
-    claimB: 67
-    incomeA: 90000
-    incomeB: 60000
-    savings: 850000
-    contrib: 20000
-    retireLoc: Portugal
-    relocationYear: 2030
+- id: sample-abroad-place-costs
+  label: The built-in sample couple, spending worked out from the place's cost of living
+  profile: sample-abroad
+  changes:
     spendBasis: location
-    workLoc: CO
-    properties: []
-
-- id: thin-margin
-  label: Single renter, 61, stops work at 62 with little saved (a plan that runs short)
-  plan:
-    status: single
-    ageA: 61
-    ageB: 61
-    stopA: 62
-    stopB: 61
-    claimA: 62
-    claimB: 62
-    incomeA: 58000
-    incomeB: 0
-    savings: 90000
-    contrib: 3000
-    ssModeA: income
-    ssModeB: income
-    ssFraA: 0
-    ssFraB: 0
-    retireLoc: US -- national average
-    relocationYear: null
-    workLoc: FL
-    housing: {tenure: rent, rent: 1700, mortgage: {principal: 0, ratePct: 0, termYears: 0, startYear: 2026}, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0.01, relocation: {action: sell, saleValue: 0}}
-    properties: []
+  shows: the cost-of-living basket of a place, health costs by age

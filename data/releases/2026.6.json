@@ -3,7 +3,7 @@
  "dataVersion": "2026.6",
  "baseYear": 2026,
  "released": "2026-12-26",
- "contentHash": "d0096974891f",
+ "contentHash": "68f0ef8b151c",
  "params": {
   "econ.eu.pensioner_coefficient.at.excl_rent": {
    "label": "Austria: cost of a retired official's basket without rent, Belgium = 100 (Eurostat)",

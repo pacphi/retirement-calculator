@@ -5,6 +5,12 @@ Every change to a number in the registry, newest first. Sections are written by
 
 ## 2026.6 (2026-12-26)
 
+Later the same day, with no new version because no value changed: the five fetch
+jobs' source records gained the run that proved them, and every official series'
+bounds gained a basis and a reason. Two largest-move limits changed to what the
+rule in `data/refresh-settings.yaml` gives: the 24 World Bank price levels from
+30% to 35%, and the 9 Eurostat price levels from 15% to 10%.
+
 | Parameter | Change | Was | Now | In effect from | Source | Evidence | Approval |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Bulgaria: consumer price level, EU average = 100<br>`econ.eu.price_level.bg` | revised | `55.8` | `55.7` | 2023-01-01 | `eurostat.price-level-indices` | <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1?format=JSON&indic_ppp=PLI_EU27_2020&ppp_cat18=A01&geo=BG&geo=RO&geo=EL&geo=PT&geo=ES&geo=IT&geo=FR&geo=AT&geo=NL&sinceTimePeriod=2023> | needs review |

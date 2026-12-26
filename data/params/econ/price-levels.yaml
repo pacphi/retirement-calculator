@@ -21,7 +21,13 @@ econ.wb.price_level.bg:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -43,7 +49,13 @@ econ.wb.price_level.ro:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -65,7 +77,13 @@ econ.wb.price_level.gr:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -87,7 +105,13 @@ econ.wb.price_level.pt:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -109,7 +133,13 @@ econ.wb.price_level.es:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -131,7 +161,13 @@ econ.wb.price_level.it:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -153,7 +189,13 @@ econ.wb.price_level.fr:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -175,7 +217,13 @@ econ.wb.price_level.at:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -197,7 +245,13 @@ econ.wb.price_level.nl:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -219,7 +273,13 @@ econ.wb.price_level.us:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: "The base of the series: always 100. Reference only; not yet used by the engine."
   values:
     2021-01-01: 100
@@ -240,7 +300,13 @@ econ.wb.price_level.bs:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -262,7 +328,13 @@ econ.wb.price_level.mx:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -284,7 +356,13 @@ econ.wb.price_level.pa:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -306,7 +384,13 @@ econ.wb.price_level.cr:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -328,7 +412,13 @@ econ.wb.price_level.th:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -350,7 +440,13 @@ econ.wb.price_level.vn:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -372,7 +468,13 @@ econ.wb.price_level.my:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -394,7 +496,13 @@ econ.wb.price_level.ph:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -416,7 +524,13 @@ econ.wb.price_level.au:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -438,7 +552,13 @@ econ.wb.price_level.uy:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -460,7 +580,13 @@ econ.wb.price_level.za:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -482,7 +608,13 @@ econ.wb.price_level.co:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -504,7 +636,13 @@ econ.wb.price_level.nz:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -526,7 +664,13 @@ econ.wb.price_level.jp:
   last_verified: 2026-12-26
   source:
     id: worldbank.price-level-index
-  bounds: {min: 5, max: 300, max_change_pct: 30}
+  bounds:
+    min: 5
+    max: 300
+    max_change_pct: 35
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. One figure for the whole country and the whole population's spending; it moves
     with the exchange rate. Years after 2021 are World Bank extrapolations and can be revised.
   values:
@@ -548,7 +692,13 @@ econ.eu.pensioner_coefficient.bg.total:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -570,7 +720,13 @@ econ.eu.pensioner_coefficient.bg.excl_rent:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -592,7 +748,13 @@ econ.eu.pensioner_coefficient.ro.total:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -614,7 +776,13 @@ econ.eu.pensioner_coefficient.ro.excl_rent:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -636,7 +804,13 @@ econ.eu.pensioner_coefficient.el.total:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -657,7 +831,13 @@ econ.eu.pensioner_coefficient.el.excl_rent:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -678,7 +858,13 @@ econ.eu.pensioner_coefficient.pt.total:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -699,7 +885,13 @@ econ.eu.pensioner_coefficient.pt.excl_rent:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -720,7 +912,13 @@ econ.eu.pensioner_coefficient.es.total:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -741,7 +939,13 @@ econ.eu.pensioner_coefficient.es.excl_rent:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -762,7 +966,13 @@ econ.eu.pensioner_coefficient.it.total:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -783,7 +993,13 @@ econ.eu.pensioner_coefficient.it.excl_rent:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -804,7 +1020,13 @@ econ.eu.pensioner_coefficient.fr.total:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -825,7 +1047,13 @@ econ.eu.pensioner_coefficient.fr.excl_rent:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -846,7 +1074,13 @@ econ.eu.pensioner_coefficient.at.total:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -867,7 +1101,13 @@ econ.eu.pensioner_coefficient.at.excl_rent:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -888,7 +1128,13 @@ econ.eu.pensioner_coefficient.nl.total:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:
@@ -909,7 +1155,13 @@ econ.eu.pensioner_coefficient.nl.excl_rent:
   last_verified: 2026-12-26
   source:
     id: eurostat.pensioner-correction-coefficients
-  bounds: {min: 20, max: 250, max_change_pct: 20}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 20
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Built by Eurostat to adjust the pensions of retired EU officials. A half-year
     labelled S1 is dated 1 January here and S2 is dated 1 July.
   values:

@@ -32,6 +32,35 @@ review_window_days:
     publication. These are judgment calls; shorten one if a stale value of that kind would matter
     sooner.
 
+# How the bounds of an official data series (tier A) are worked out. A refresh may merge a new
+# value by itself only inside its bounds, so they must not be guesses where history can say.
+#
+# Series are pooled by source: every series one job feeds counts as one family, because one
+# country's or one currency's few values say little alone. A family with enough values on file
+# is "derived" by the three figures below; a family with fewer stays "judgment" and says so on
+# each parameter (bounds.basis, bounds.why). `pnpm data:bounds` prints the arithmetic, and
+# docs/data/bounds.md is the same table, rebuilt with the other data pages.
+bounds:
+  # Largest believable move between two dated values, in percent: the largest move on file
+  # anywhere in the family, times this, rounded UP to a multiple of round_step_to.
+  step_margin: 1.5
+  round_step_to: 5
+  # Lowest believable value: no higher than the family's lowest value on file divided by this.
+  # Highest believable value: no lower than the family's highest value on file times this.
+  level_margin: 2
+  # A family with fewer values on file than this is not derived.
+  min_points: 20
+  rationale: >
+    Our choices. One and a half times the largest move already seen lets a move somewhat larger
+    than any on file through without a person, and holds back one much larger; rounding up to a
+    multiple of 5 keeps the figure readable. A factor of 2 on the level catches a value in the
+    wrong unit or with a slipped decimal point while leaving room for years of drift. Twenty
+    values is a floor below which a "largest move on file" is mostly chance. The history used is
+    what is ON FILE (two to five years per series), not ten years from the publisher: when a
+    longer history is recorded, the same rule gives a better answer. A bound that is too tight
+    does no harm to the data; it only sends a real update to a person.
+
+
 # How the fetch jobs, the page watch and the fixture recorder call other sites.
 network:
   # Give up on one request after this many seconds.

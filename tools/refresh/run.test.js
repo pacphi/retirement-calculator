@@ -25,7 +25,7 @@ synthetic.rate:
   last_verified: 2026-12-02
   source:
     id: synthetic.api
-  bounds: {min: 0, max: 10, max_change_pct: 50}
+  bounds: {min: 0, max: 10, max_change_pct: 50, basis: judgment, why: "Synthetic bounds, chosen for this test only."}
   values:
     2026-12-01: 2
 

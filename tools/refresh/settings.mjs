@@ -41,12 +41,22 @@ export function validateSettings(s) {
     if (!Number.isInteger(wt.noisy_after_changes) || wt.noisy_after_changes < 2) e.push("watch.noisy_after_changes: must be a whole number, 2 or more");
     if (!wt.rationale) e.push("watch.rationale: say why (this is a choice)");
   }
+  const b = s.bounds;
+  if (!b || typeof b !== "object") e.push("bounds: must be a map (step_margin, round_step_to, level_margin, min_points, rationale)");
+  else {
+    if (typeof b.step_margin !== "number" || b.step_margin < 1) e.push("bounds.step_margin: must be a number, 1 or more");
+    if (!Number.isInteger(b.round_step_to) || b.round_step_to < 1) e.push("bounds.round_step_to: must be a whole number, 1 or more");
+    if (typeof b.level_margin !== "number" || b.level_margin < 1) e.push("bounds.level_margin: must be a number, 1 or more");
+    if (!Number.isInteger(b.min_points) || b.min_points < 2) e.push("bounds.min_points: must be a whole number, 2 or more");
+    if (!b.rationale) e.push("bounds.rationale: say why (this is a choice)");
+  }
   return e;
 }
 
 // The values used when a data folder has no settings file (a test's temporary copy). A test
 // keeps them the same as data/refresh-settings.yaml.
 export const DEFAULT_NETWORK = { timeoutSeconds: 30, userAgent: "nest-and-next-data-refresh (+https://github.com/pacphi/retirement-calculator)" };
+export const DEFAULT_BOUNDS_RULE = { stepMargin: 1.5, roundStepTo: 5, levelMargin: 2, minPoints: 20 };
 export const DEFAULT_WATCH = {
   blockedStatuses: [401, 403, 429],
   blockedMarkers: ["Verify you are human", "Just a moment...", "Attention Required!", "Access Denied"],
@@ -68,6 +78,7 @@ export function loadSettings(root = ROOT) {
     autoMergeOnWords: raw.auto_merge.on_words.map((x) => x.trim().toLowerCase()),
     reviewWindowDays,
     network: { timeoutSeconds: raw.network.timeout_seconds, userAgent: raw.network.user_agent.trim() },
+    boundsRule: { stepMargin: raw.bounds.step_margin, roundStepTo: raw.bounds.round_step_to, levelMargin: raw.bounds.level_margin, minPoints: raw.bounds.min_points },
     watch: {
       blockedStatuses: raw.watch.blocked_statuses,
       blockedMarkers: raw.watch.blocked_markers.map((x) => x.trim()),

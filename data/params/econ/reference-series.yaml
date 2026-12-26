@@ -19,7 +19,12 @@ econ.us.tips_10y_real_yield:
     id: treasury.real-yield-curve
     title: Daily Treasury Par Real Yield Curve Rates, 10-year
     url: https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics
-  bounds: {min: -3, max: 8}
+  bounds:
+    min: -3
+    max: 8
+    basis: judgment
+    why: "Our judgment, not derived: this source has too few values on file to derive from. No largest move is set, so one day's jump is never held back; the range
+      alone stops a value in another unit, such as basis points."
   notes: Reference only; not yet used by the engine. It is what the market pays above inflation for ten years with no stock risk, so
     it is a reality check on the low-risk return preset. Read from the US Treasury's own feed, which needs no key. The 2026-12-22
     line was first typed from the FRED series page; Treasury's feed shows the same 2.86 for that day. The feed is daily, but one
@@ -40,7 +45,13 @@ econ.fx.eur_per_usd:
   last_verified: 2026-12-26
   source:
     id: treasury.fiscal-data-fx
-  bounds: {min: 0.5, max: 1.5, max_change_pct: 15}
+  bounds:
+    min: 0.5
+    max: 1.5
+    max_change_pct: 15
+    basis: judgment
+    why: "Our judgment, not derived: this source has too few values on file to derive from. Wide enough for an ordinary quarter's move;
+      a slipped decimal point would fall outside. It would not catch the inverse rate, which is also near 1."
   notes: Reference only; not yet used by the engine. Place costs are stored in dollars, so this shows how far the euro has moved since
     a basket was priced. The dataset page does not say which way the rate runs; the peso figure (about 18) shows it is units of
     foreign currency per dollar.
@@ -62,7 +73,13 @@ econ.fx.mxn_per_usd:
   last_verified: 2026-12-26
   source:
     id: treasury.fiscal-data-fx
-  bounds: {min: 5, max: 60, max_change_pct: 25}
+  bounds:
+    min: 5
+    max: 60
+    max_change_pct: 25
+    basis: judgment
+    why: "Our judgment, not derived: this source has too few values on file to derive from. Wide enough for an ordinary quarter's move;
+      a slipped decimal point or the inverse rate would fall outside."
   notes: Reference only; not yet used by the engine. Shows how far the peso has moved since the Mexico basket was priced.
   values:
     2025-12-31: 17.956
@@ -82,7 +99,13 @@ econ.eu.price_level.bg:
   last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
-  bounds: {min: 20, max: 250, max_change_pct: 15}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 10
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
@@ -103,7 +126,13 @@ econ.eu.price_level.ro:
   last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
-  bounds: {min: 20, max: 250, max_change_pct: 15}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 10
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
@@ -124,7 +153,13 @@ econ.eu.price_level.el:
   last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
-  bounds: {min: 20, max: 250, max_change_pct: 15}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 10
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
@@ -145,7 +180,13 @@ econ.eu.price_level.pt:
   last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
-  bounds: {min: 20, max: 250, max_change_pct: 15}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 10
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
@@ -166,7 +207,13 @@ econ.eu.price_level.es:
   last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
-  bounds: {min: 20, max: 250, max_change_pct: 15}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 10
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
@@ -187,7 +234,13 @@ econ.eu.price_level.it:
   last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
-  bounds: {min: 20, max: 250, max_change_pct: 15}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 10
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
@@ -208,7 +261,13 @@ econ.eu.price_level.fr:
   last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
-  bounds: {min: 20, max: 250, max_change_pct: 15}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 10
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
@@ -229,7 +288,13 @@ econ.eu.price_level.at:
   last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
-  bounds: {min: 20, max: 250, max_change_pct: 15}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 10
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
@@ -250,7 +315,13 @@ econ.eu.price_level.nl:
   last_verified: 2026-12-26
   source:
     id: eurostat.price-level-indices
-  bounds: {min: 20, max: 250, max_change_pct: 15}
+  bounds:
+    min: 20
+    max: 250
+    max_change_pct: 10
+    basis: derived
+    why: Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic.
   notes: Reference only; not yet used by the engine. Eurostat's price level index for household consumption (actual individual
     consumption). The date is the start of the year the index describes. Use it to check that the place baskets rank European
     countries the way official prices do.
