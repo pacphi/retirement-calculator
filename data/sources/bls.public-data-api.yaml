@@ -40,9 +40,13 @@ attribution: null
 tier: A
 cadence: monthly
 release_timing: Monthly. The release calendar was not read in this check.
-# Tested against real replies recorded on 2026-12-26. Not yet run as a job from GitHub.
+# Tested against real replies recorded on 2026-12-26, and run as a job from GitHub the same day.
 job: tools/refresh/jobs/bls-cpi.mjs
-job_status: fixture-tested
+job_status: live-tested
+job_live_run:
+  date: 2026-12-26
+  run: https://github.com/pacphi/retirement-calculator/actions/runs/52004997791
+  result: "Ran as one of 8 jobs in a real (not dry) run; none failed or was skipped. The run confirmed 382 figures in all and changed none. Its report gives no count per source: this job reads 38 figures (two requests, one per series), and 382 is the 232 of the five earlier jobs plus the 150 of the three keyed ones."
 # What the job reads. One request per series, for the newest 20 years (the most BLS gives in one
 # request with a key). It keeps the yearly average only. `title` is what BLS's own catalog calls
 # the series: if BLS ever answers with another title for the same id, the job stops.
