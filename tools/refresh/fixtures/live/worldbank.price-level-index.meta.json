@@ -1,0 +1,28 @@
+{
+  "source": "worldbank.price-level-index",
+  "job": "tools/refresh/jobs/worldbank-price-levels.mjs",
+  "retrieved": "2026-12-26",
+  "run": "https://github.com/pacphi/retirement-calculator/actions/runs/51973541774",
+  "recorded_by": "pnpm data:record (tools/refresh/record.mjs): the job's own requests, replies saved as received",
+  "note": "This source needs no key.",
+  "job_result": "ok",
+  "job_message": "",
+  "requests": [
+    {
+      "file": "worldbank.price-level-index.1.json",
+      "method": "GET",
+      "url": "https://api.worldbank.org/v2/country/BGR;ROU;GRC;PRT;ESP;ITA;FRA;AUT;NLD;USA;BHS;MEX;PAN;CRI;THA;VNM;MYS;PHL;AUS;URY;ZAF;COL;NZL;JPN/indicator/PA.NUS.PRVT.PLI?format=json&date=2021:2026&per_page=144",
+      "status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "characters": 31597,
+      "sha256": "c5e9766a4d6cec23317b44913d42279b29f1e768ccd9499c5e2cc05674878ec3"
+    }
+  ],
+  "figures_read": 120,
+  "compared_with_values_on_file": {
+    "equal": 120,
+    "different": [],
+    "not_on_file": [],
+    "unknown_parameter": []
+  }
+}

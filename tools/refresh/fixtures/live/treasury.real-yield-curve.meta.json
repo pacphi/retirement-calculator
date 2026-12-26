@@ -1,0 +1,28 @@
+{
+  "source": "treasury.real-yield-curve",
+  "job": "tools/refresh/jobs/treasury-real-yield.mjs",
+  "retrieved": "2026-12-26",
+  "run": "https://github.com/pacphi/retirement-calculator/actions/runs/51973541774",
+  "recorded_by": "pnpm data:record (tools/refresh/record.mjs): the job's own requests, replies saved as received",
+  "note": "This source needs no key.",
+  "job_result": "ok",
+  "job_message": "",
+  "requests": [
+    {
+      "file": "treasury.real-yield-curve.1.xml",
+      "method": "GET",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value_month=202612",
+      "status": 200,
+      "content_type": "application/xml",
+      "characters": 20474,
+      "sha256": "6b1c08fe291ec99db7fe9385f5b7835689a636ffe5db826e9efbe713d7192862"
+    }
+  ],
+  "figures_read": 1,
+  "compared_with_values_on_file": {
+    "equal": 1,
+    "different": [],
+    "not_on_file": [],
+    "unknown_parameter": []
+  }
+}
