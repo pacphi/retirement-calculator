@@ -34,6 +34,7 @@
     "data:refresh": "node tools/refresh/run.mjs",
     "data:impact": "node tools/refresh/impact.mjs",
     "data:watch": "node tools/refresh/watch.mjs",
+    "data:links": "node tools/refresh/links.mjs",
     "data:delta": "node tools/refresh/delta.mjs",
     "data:release": "node tools/refresh/delta.mjs --write-release",
     "data:secrets": "node tools/refresh/secrets.mjs",

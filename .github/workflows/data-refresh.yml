@@ -39,6 +39,9 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    # Each request is given 30 seconds (data/refresh-settings.yaml, network) and the tests take
+    # a few minutes. Stop a run that hangs instead of holding the queue for six hours.
+    timeout-minutes: 45
     permissions:
       contents: write # push the refresh branch
       pull-requests: write # open the pull request

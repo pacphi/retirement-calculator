@@ -49,42 +49,101 @@ describe("treasury-fx job, against the recorded response", () => {
     const body = fixture("treasury-fx.response.json");
     expect(() => treasury.parse({ ...body, data: body.data.filter((r) => r.country !== "Mexico") }, src, ctx)).toThrow(/no rows returned for: Mexico-Peso/);
     expect(() => treasury.parse({ ...body, data: [{ ...body.data[1], exchange_rate: "n/a" }] }, src, ctx)).toThrow(/unreadable row/);
-    expect(() => treasury.parse({ error: "x" }, src, ctx)).toThrow(/no data array/);
+    expect(() => treasury.parse({ error: "x" }, src, ctx)).toThrow(/the API answered with an error: x/);
+    expect(() => treasury.parse({ rows: [] }, src, ctx)).toThrow(/no data array/);
   });
 });
 
-describe("eurostat-price-levels job, against the recorded response", () => {
+describe("eurostat-price-levels job, against the recorded response (dataset prc_ppp_ind_1)", () => {
   const src = sources[eurostat.source];
   const body = fixture("eurostat-price-levels.response.json");
   const proposals = eurostat.parse(body, src, ctx);
+  const get = (list, id, year) => list.find((p) => p.paramId === id && p.effective === `${year}-01-01`)?.value;
 
-  it("builds the request from the source record", () => {
-    expect(eurostat.requestUrl(src)).toBe(`${src.endpoint}?format=JSON&na_item=PLI_EU27_2020&ppp_cat=A01&geo=BG&geo=RO&geo=EL&geo=PT&geo=ES&geo=IT&geo=FR&geo=AT&geo=NL&sinceTimePeriod=2023`);
+  it("builds the request from the source record: the dimensions to pin are listed there, not in code", () => {
+    expect(src.endpoint.endsWith("/prc_ppp_ind_1")).toBe(true);
+    expect(eurostat.requestUrl(src)).toBe(`${src.endpoint}?format=JSON&indic_ppp=PLI_EU27_2020&ppp_cat18=A01&geo=BG&geo=RO&geo=EL&geo=PT&geo=ES&geo=IT&geo=FR&geo=AT&geo=NL&sinceTimePeriod=2023`);
   });
-  it("reads nine countries for two years", () => {
-    expect(proposals).toHaveLength(18);
+  it("reads nine countries for three years", () => {
+    expect(proposals).toHaveLength(27);
     expect(new Set(proposals.map((p) => p.paramId)).size).toBe(9);
+    expect(new Set(proposals.map((p) => p.effective))).toEqual(new Set(["2023-01-01", "2024-01-01", "2025-01-01"]));
   });
   it("finds the right cell in the flat value map (the response lists countries in its own order)", () => {
-    const get = (id, year) => proposals.find((p) => p.paramId === id && p.effective === `${year}-01-01`).value;
-    // Cross-checked by eye against the Eurostat response when it was recorded.
-    expect(get("econ.eu.price_level.bg", 2023)).toBe(55.8);
-    expect(get("econ.eu.price_level.ro", 2024)).toBe(57.4);
-    expect(get("econ.eu.price_level.at", 2024)).toBe(119.7);
-    expect(get("econ.eu.price_level.pt", 2023)).toBe(84.6);
-    expect(get("econ.eu.price_level.nl", 2023)).toBe(121.1);
+    // Read on screen from the Eurostat reply when it was recorded, and again from a screenshot.
+    expect(get(proposals, "econ.eu.price_level.bg", 2023)).toBe(55.7);
+    expect(get(proposals, "econ.eu.price_level.ro", 2025)).toBe(58.4);
+    expect(get(proposals, "econ.eu.price_level.at", 2024)).toBe(119.1);
+    expect(get(proposals, "econ.eu.price_level.pt", 2023)).toBe(83.4);
+    expect(get(proposals, "econ.eu.price_level.nl", 2025)).toBe(120.8);
+    expect(proposals[0].evidence.excerpt).toContain("dataset PRC_PPP_IND_1 updated 2026-12-17T11:00:00+0100");
   });
-  it("matches what the registry holds: every recorded value is on file", () => {
-    for (const p of proposals) expect(onFile(p.paramId)[p.effective], `${p.paramId} ${p.effective}`).toBe(p.value);
-  });
-  it("stops when the response is for a different indicator, a missing country, or not a dataset", () => {
+  it("stops when the response is for a different indicator, a missing country, another dataset, or not a dataset", () => {
     const other = structuredClone(body);
-    other.dimension.na_item.category.index = { PPP_EU27_2020: 0 };
-    expect(() => eurostat.parse(other, src, ctx)).toThrow(/expected na_item=PLI_EU27_2020/);
+    other.dimension.indic_ppp.category.index = { PPP_EU27_2020: 0 };
+    expect(() => eurostat.parse(other, src, ctx)).toThrow(/expected indic_ppp=PLI_EU27_2020, response has PPP_EU27_2020/);
     const noPt = structuredClone(body);
     delete noPt.dimension.geo.category.index.PT;
     expect(() => eurostat.parse(noPt, src, ctx)).toThrow(/no values returned for: PT/);
     expect(() => eurostat.parse({ class: "error" }, src, ctx)).toThrow(/not a JSON-stat dataset/);
+    // The earlier dataset's reply does not have the dimensions this job pins, and says who it is.
+    expect(() => eurostat.parse(fixture("eurostat-price-levels.prc_ppp_ind.response.json"), src, ctx)).toThrow(/asked for dataset PRC_PPP_IND_1, response says it is PRC_PPP_IND/);
+    expect(() => eurostat.parse(body, { ...src, job_config: { ...src.job_config, filters: undefined } }, ctx)).toThrow(/job_config.filters is missing/);
+  });
+
+  // The values on file for 2023 and 2024 were read from the EARLIER dataset (prc_ppp_ind). They
+  // were not changed when the job moved to prc_ppp_ind_1: a revision is for a person to approve.
+  // This block is the record of what the first live run will propose.
+  describe("what is on file came from the earlier dataset", () => {
+    const earlierSrc = {
+      ...src,
+      endpoint: src.endpoint.replace(/prc_ppp_ind_1$/, "prc_ppp_ind"),
+      job_config: { ...src.job_config, filters: { na_item: "PLI_EU27_2020", ppp_cat: "A01" } },
+    };
+    const earlier = eurostat.parse(fixture("eurostat-price-levels.prc_ppp_ind.response.json"), earlierSrc, ctx);
+
+    it("the earlier recording still parses with the earlier settings, and every value in it is on file", () => {
+      expect(earlier).toHaveLength(18);
+      for (const p of earlier) expect(onFile(p.paramId)[p.effective], `${p.paramId} ${p.effective}`).toBe(p.value);
+      expect(eurostat.requestUrl(earlierSrc)).toContain("/prc_ppp_ind?format=JSON&na_item=PLI_EU27_2020&ppp_cat=A01&geo=BG");
+    });
+    it("the new dataset revises all 18 of those figures and adds 2025, which is not on file", () => {
+      // [country, year, on file (earlier dataset), new dataset]
+      const table = [
+        ["bg", 2023, 55.8, 55.7], ["bg", 2024, 56.9, 57.5],
+        ["el", 2023, 82.9, 83.1], ["el", 2024, 83.0, 83.8],
+        ["es", 2023, 91.1, 90.2], ["es", 2024, 90.7, 89.9],
+        ["fr", 2023, 109.1, 109.2], ["fr", 2024, 107.9, 109.2],
+        ["it", 2023, 98.4, 98.2], ["it", 2024, 98.1, 97.7],
+        ["nl", 2023, 121.1, 119.7], ["nl", 2024, 121.0, 119.4],
+        ["at", 2023, 117.9, 117.6], ["at", 2024, 119.7, 119.1],
+        ["pt", 2023, 84.6, 83.4], ["pt", 2024, 85.0, 83.6],
+        ["ro", 2023, 54.7, 55.5], ["ro", 2024, 57.4, 57.2],
+      ];
+      for (const [cc, year, was, now] of table) {
+        const id = `econ.eu.price_level.${cc}`;
+        expect(onFile(id)[`${year}-01-01`], `${id} ${year} on file`).toBe(was);
+        expect(get(proposals, id, year), `${id} ${year} new dataset`).toBe(now);
+        expect(now).not.toBe(was);
+      }
+      const largest = Math.max(...table.map(([, , was, now]) => Math.abs(now - was)));
+      expect(Number(largest.toFixed(1))).toBe(1.6); // the Netherlands, 2024
+      for (const p of proposals.filter((x) => x.effective === "2025-01-01")) expect(onFile(p.paramId)[p.effective]).toBeUndefined();
+    });
+    it("every new figure is inside the parameter's bounds and its largest believable move", () => {
+      for (const p of proposals) {
+        const { bounds } = registry.params[p.paramId];
+        expect(p.value).toBeGreaterThanOrEqual(bounds.min);
+        expect(p.value).toBeLessThanOrEqual(bounds.max);
+      }
+      for (const cc of ["bg", "el", "es", "fr", "it", "nl", "at", "pt", "ro"]) {
+        const id = `econ.eu.price_level.${cc}`;
+        const limit = registry.params[id].bounds.max_change_pct;
+        const [a, b, c] = [2023, 2024, 2025].map((y) => get(proposals, id, y));
+        expect(Math.abs((b - a) / a) * 100).toBeLessThan(limit);
+        expect(Math.abs((c - b) / b) * 100).toBeLessThan(limit);
+      }
+    });
   });
 });
 

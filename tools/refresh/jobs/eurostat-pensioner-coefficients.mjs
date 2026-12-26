@@ -13,6 +13,8 @@
 //
 // A job only reads and proposes. It never writes a file.
 
+import { assertEurostatDataset, cellFlag, readJson } from "./shared.mjs";
+
 export const source = "eurostat.pensioner-correction-coefficients";
 
 export function requestUrl(src) {
@@ -29,9 +31,7 @@ const effectiveDate = (label) => {
 
 export function parse(body, src, { url, retrieved }) {
   const cfg = src.job_config ?? {};
-  if (!body || body.class !== "dataset" || !Array.isArray(body.id) || !Array.isArray(body.size) || !body.dimension || !body.value) {
-    throw new Error("response is not a JSON-stat dataset");
-  }
+  assertEurostatDataset(body, src);
   const dim = (name) => {
     const at = body.id.indexOf(name);
     if (at === -1) throw new Error(`response has no "${name}" dimension`);
@@ -60,7 +60,8 @@ export function parse(body, src, { url, retrieved }) {
     for (const [code, suffix] of Object.entries(cfg.series ?? {})) {
       const ci = coicop.index[code];
       for (const [label, ti] of Object.entries(time.index)) {
-        const value = body.value[String(ci * stride[coicop.at] + gi * stride[geo.at] + ti * stride[time.at])];
+        const position = ci * stride[coicop.at] + gi * stride[geo.at] + ti * stride[time.at];
+        const value = body.value[String(position)];
         if (value === undefined || value === null) continue; // Eurostat omits cells with no data
         if (typeof value !== "number") throw new Error(`unreadable cell for ${g.geo} ${label}: ${JSON.stringify(value)}`);
         any = true;
@@ -68,7 +69,7 @@ export function parse(body, src, { url, retrieved }) {
           paramId: `${g.param}.${suffix}`,
           effective: effectiveDate(label),
           value,
-          evidence: { url, retrieved, excerpt: `${body.dimension.geo.category.label?.[g.geo] ?? g.geo} ${label}: ${value} (${body.dimension.coicop.category.label?.[code] ?? code}; Belgium = 100; dataset updated ${body.updated})` },
+          evidence: { url, retrieved, excerpt: `${body.dimension.geo.category.label?.[g.geo] ?? g.geo} ${label}: ${value} (${body.dimension.coicop.category.label?.[code] ?? code}; Belgium = 100; dataset updated ${body.updated}${cellFlag(body, position) ? `; Eurostat flag "${cellFlag(body, position)}"` : ""})` },
         });
       }
     }
@@ -81,6 +82,5 @@ export function parse(body, src, { url, retrieved }) {
 export async function fetchLatest({ fetch, source: src, today }) {
   const url = requestUrl(src);
   const res = await fetch(url, { headers: { accept: "application/json" } });
-  if (!res.ok) throw new Error(`HTTP ${res.status} from ${src.endpoint}`);
-  return parse(await res.json(), src, { url, retrieved: today });
+  return parse(await readJson(res, src.endpoint), src, { url, retrieved: today });
 }

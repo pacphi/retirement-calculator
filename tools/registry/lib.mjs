@@ -26,6 +26,9 @@ export const SOURCE_KINDS = ["api", "web-page", "file", "manual"];
 // For a source with a fetch job, `job_status` says how far the job itself has been proven.
 export const SOURCE_STATUS = ["verified", "documented"];
 export const JOB_STATUS = ["live-tested", "fixture-tested", "untested"];
+// content: the page watch reads the page and compares it with last time (the default).
+// manual:  a program cannot read it; a person does, by the source's review dates.
+export const WATCH_MODES = ["content", "manual"];
 export const AUTH_TYPES = ["none", "api-key", "token"];
 // first: the owner registers this key now.  later: optional, nothing depends on it yet.
 export const SIGNUP_PRIORITY = ["first", "later"];
@@ -117,6 +120,29 @@ export function validateSource(id, rec) {
     if (typeof rec.job !== "string") err("job must be a path or null");
     if (!JOB_STATUS.includes(rec.job_status)) err(`a source with a job needs job_status: ${JOB_STATUS.join(" | ")}`);
   }
+  // Page watch (tools/refresh/watch.mjs). `watch: manual` means a program cannot read the page
+  // (the site refuses it) and a person does; it must say why and when that was seen.
+  // `watch_url` is the address to watch when `url` is a dated page that will never change.
+  if (rec.watch != null && !WATCH_MODES.includes(rec.watch)) err(`watch must be one of ${WATCH_MODES.join(", ")} (or left out, which means content)`);
+  if (rec.watch === "manual" && (typeof rec.watch_reason !== "string" || rec.watch_reason.trim().length < 20)) {
+    err("watch: manual needs a watch_reason: what happened when a program tried to read the page, and on which date");
+  }
+  if (rec.watch_reason != null && rec.watch !== "manual") err("watch_reason is only for a source with watch: manual");
+  if (rec.watch_url != null && !/^https:\/\//.test(rec.watch_url)) err("watch_url must be an https URL or left out");
+  if (rec.watch_url != null && rec.kind === "api") err("watch_url is for pages and files; an api source is exercised by its job");
+  // A cross-check: a second place the same figures can be read. The job reads it and the
+  // framework refuses a value the two do not agree on (tools/refresh/run.mjs).
+  if (rec.cross_check != null) {
+    const c = rec.cross_check;
+    if (!c || typeof c !== "object" || Array.isArray(c)) err("cross_check must be a map (what, url, tolerance_pct)");
+    else {
+      if (!c.what || typeof c.what !== "string") err("cross_check.what must say what the second source is");
+      if (!/^https:\/\//.test(c.url || "")) err("cross_check.url must be an https URL");
+      if (c.tolerance_pct != null && (typeof c.tolerance_pct !== "number" || c.tolerance_pct < 0 || c.tolerance_pct > 5)) err("cross_check.tolerance_pct must be a number from 0 to 5, or left out (exact agreement)");
+      if (c.tolerance_pct != null && c.tolerance_pct > 0 && !c.rationale) err("cross_check with a tolerance above 0 needs a rationale (why the two sources may differ)");
+      if (rec.job == null) err("cross_check is only for a source with a job");
+    }
+  }
   // A source that needs a key must tell the maintainer how to get one. Every field may be
   // null when the publisher's page did not say (never guess), but read_from must say which
   // page the steps were read on, or that the page could not be opened.
@@ -196,6 +222,13 @@ export function validateRecord(id, rec, sources = null) {
     err(`confidence "${rec.confidence}" with no source requires a rationale`);
   }
   if (rec.tier === "D" && !rec.rationale) err("tier D (assumption) requires a rationale");
+  // A number that must be confirmed by a second source before a fetch job may write it
+  // (tools/refresh: secondSourceCheck). Names a file under data/sources.
+  if (rec.second_source != null) {
+    if (typeof rec.second_source !== "string" || !rec.second_source) err("second_source must be the id of a file under data/sources");
+    else if (sources && !sources[rec.second_source]) err(`second_source "${rec.second_source}" has no file under data/sources`);
+    else if (rec.source?.id && rec.second_source === rec.source.id) err("second_source must be a different source from source.id");
+  }
 
   if (!rec.values || typeof rec.values !== "object" || Array.isArray(rec.values)) {
     err("values must be a map of YYYY-MM-DD -> value");

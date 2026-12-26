@@ -9,6 +9,10 @@ publisher: IRS
 name: Tax inflation adjustments (yearly news release and revenue procedure)
 kind: web-page
 url: https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts
+# The page watch reads this address, not `url`: `url` is one year's release and never changes. This IRS page
+# lists both yearly releases for each tax year (seen 2026-12-25 with the two 2027 releases at the top), so it
+# changes when next year's are out. The reading itself stays manual.
+watch_url: https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year
 docs: null
 endpoint: null
 auth:

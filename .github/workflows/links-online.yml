@@ -19,11 +19,26 @@ permissions:
 jobs:
   links:
     runs-on: ubuntu-latest
+    # About 120 addresses, four at a time, 30 seconds each at worst. Stop a run that hangs.
+    timeout-minutes: 30
     permissions:
       issues: write # open or update the report issue
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       # Same pinned lychee build as the CI workflow.
       - name: Install lychee
@@ -35,15 +50,26 @@ jobs:
           rm -f lychee
           lychee --version
 
-      # 403 and 429 are counted as reachable: several government and pension sites refuse
-      # automated readers but work in a browser. A 404 or a failed lookup is a real finding.
+      # The addresses to open: the pages and files a person would read (each source's url, docs,
+      # watch_url and sign-up page, and the page each value was read on). API endpoints and
+      # addresses that hold a key placeholder are left out on purpose: called bare they answer
+      # with an error and would be reported as broken. The list is built by
+      # tools/refresh/links.mjs, which has tests.
+      - name: List the source pages
+        run: node tools/refresh/links.mjs --out "$RUNNER_TEMP/links.txt" --map-out "$RUNNER_TEMP/links-map.md"
+
+      # 401, 403 and 429 are counted as reachable: several government and pension sites refuse
+      # automated readers but work in a browser (the same answers the page watch reports as
+      # "could not be read"; data/refresh-settings.yaml, watch.blocked_statuses). A 404 or a
+      # failed lookup is a real finding.
       - name: Check source links
         id: lychee
         run: |
           set +e
           lychee --no-progress --max-concurrency 4 --max-retries 2 --timeout 30 \
-            --accept "200..=299,403,429" --format markdown --output "$RUNNER_TEMP/links.md" \
-            docs/data/sources.md docs/data/parameters.md 'data/sources/*.yaml'
+            --user-agent "nest-and-next-data-refresh (+https://github.com/pacphi/retirement-calculator)" \
+            --accept "200..=299,401,403,429" --format markdown --output "$RUNNER_TEMP/links.md" \
+            "$RUNNER_TEMP/links.txt"
           echo "status=$?" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/links.md" >> "$GITHUB_STEP_SUMMARY"
 
@@ -56,6 +82,12 @@ jobs:
             echo "Updated $(date -u +%Y-%m-%d) by the Source links workflow. A broken link changes no data: find where the page moved, update the address in data/sources, and re-read the source (docs/data-operations.md)."
             echo
             cat "$RUNNER_TEMP/links.md"
+            echo
+            echo "<details><summary>Where each address is used</summary>"
+            echo
+            cat "$RUNNER_TEMP/links-map.md"
+            echo
+            echo "</details>"
           } > "$RUNNER_TEMP/body.md"
           gh label create "data:links" --color FBCA04 --description "Broken or moved source links" --force
           number="$(gh issue list --label "data:links" --state open --json number --jq '.[0].number')"

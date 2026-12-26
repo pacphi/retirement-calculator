@@ -32,6 +32,13 @@ job_config:
     - {field: TC_10YEAR, param: econ.us.tips_10y_real_yield}
   # The feed is daily; the registry keeps one line per refresh. "latest" proposes only the newest day.
   keep: latest
+# The request to send once to save a raw reply (pnpm data:refresh --source treasury.real-yield-curve --record-fixture).
+# It is the request the job itself makes for December 2026; a test keeps the two the same.
+probes:
+  - name: job-request
+    method: GET
+    url: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value_month=202612"
+    read_from: "Built by the job (tools/refresh/jobs/treasury-real-yield.mjs) from this file's endpoint and job_config; the parameters are described on the docs page above."
 status: verified
 checked: 2026-12-25
 checked_how: Read the feed documentation page and the developer notice through a web fetch tool, then opened the

@@ -72,23 +72,24 @@ us.fed.ss_benefit_tax.thresholds.married: # the id code uses to ask for this num
     1994-01-01: [32000, 44000] # effective date: value
 ```
 
-| Field           | Required | Meaning                                                                                                       |
-| --------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| id (the key)    | yes      | Lower-case words joined by dots. Never rename one without changing the code that reads it.                    |
-| `label`         | yes      | Plain words. This text is shown to users.                                                                     |
-| `unit`          | yes      | `USD`, `rate`, `share`, `age`, `year`, or a short description for tables.                                     |
-| `tier`          | yes      | `A`, `B`, `C` or `D`. Decides who must approve a change.                                                      |
-| `confidence`    | yes      | `law`, `official`, `plan-rule`, `estimate`, `assumption` or `placeholder`.                                    |
-| `indexation`    | yes      | `none`, `cpi`, `wage`, `statute` or `n/a`.                                                                    |
-| `cadence`       | yes      | `daily`, `monthly`, `quarterly`, `twice-yearly`, `yearly`, `on-law-change` or `ad-hoc`.                       |
-| `review_by`     | yes      | After this date the number is reported as stale.                                                              |
-| `values`        | yes      | A map of `YYYY-MM-DD: value`, oldest first. The app uses the last entry dated on or before the year it needs. |
-| `source`        | see note | `id` of a file in `data/sources/`. Optional `title` and `url` point at a more specific page.                  |
-| `rationale`     | see note | One or two sentences on why this value was chosen.                                                            |
-| `last_verified` | no       | Leave `null` if nobody has compared the value with its source. Do not guess a date.                           |
-| `next_expected` | no       | When the publisher is due to release the next value.                                                          |
-| `notes`         | no       | Anything a maintainer should know, such as what is not modeled.                                               |
-| `bounds`        | no       | `min`, `max`, `max_change_pct`. A value outside them fails the build or blocks an automatic refresh.          |
+| Field           | Required | Meaning                                                                                                                                      |
+| --------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| id (the key)    | yes      | Lower-case words joined by dots. Never rename one without changing the code that reads it.                                                   |
+| `label`         | yes      | Plain words. This text is shown to users.                                                                                                    |
+| `unit`          | yes      | `USD`, `rate`, `share`, `age`, `year`, or a short description for tables.                                                                    |
+| `tier`          | yes      | `A`, `B`, `C` or `D`. Decides who must approve a change.                                                                                     |
+| `confidence`    | yes      | `law`, `official`, `plan-rule`, `estimate`, `assumption` or `placeholder`.                                                                   |
+| `indexation`    | yes      | `none`, `cpi`, `wage`, `statute` or `n/a`.                                                                                                   |
+| `cadence`       | yes      | `daily`, `monthly`, `quarterly`, `twice-yearly`, `yearly`, `on-law-change` or `ad-hoc`.                                                      |
+| `review_by`     | yes      | After this date the number is reported as stale.                                                                                             |
+| `values`        | yes      | A map of `YYYY-MM-DD: value`, oldest first. The app uses the last entry dated on or before the year it needs.                                |
+| `source`        | see note | `id` of a file in `data/sources/`. Optional `title` and `url` point at a more specific page.                                                 |
+| `rationale`     | see note | One or two sentences on why this value was chosen.                                                                                           |
+| `last_verified` | no       | Leave `null` if nobody has compared the value with its source. Do not guess a date.                                                          |
+| `next_expected` | no       | When the publisher is due to release the next value.                                                                                         |
+| `notes`         | no       | Anything a maintainer should know, such as what is not modeled.                                                                              |
+| `bounds`        | no       | `min`, `max`, `max_change_pct`. A value outside them fails the build or blocks an automatic refresh.                                         |
+| `second_source` | no       | The id of a second source that must confirm this number before a fetch job may write it. See "A second source" in `docs/data-operations.md`. |
 
 Note on `source` and `rationale`: a value marked `law`, `official` or
 `plan-rule` must have a `source`. A value marked `estimate`, `assumption` or
@@ -241,34 +242,38 @@ Each file in `data/sources/` describes one place numbers come from: a web page,
 a file or an API. This is the record of every outside service the project
 touches.
 
-| Field            | Meaning                                                                                                                                                                                                                |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`             | Must match the file name. Parameters point at it.                                                                                                                                                                      |
-| `publisher`      | Who publishes it. Shown to users.                                                                                                                                                                                      |
-| `name`           | What it is called.                                                                                                                                                                                                     |
-| `kind`           | `api`, `web-page`, `file` or `manual`.                                                                                                                                                                                 |
-| `url`            | The page a person would open.                                                                                                                                                                                          |
-| `docs`           | The API's documentation page (required for an API).                                                                                                                                                                    |
-| `endpoint`       | The API address the job calls (required for an API).                                                                                                                                                                   |
-| `auth`           | `type`: `none`, `api-key` or `token`. `env`: the name of the secret. `renewal`: how often.                                                                                                                             |
-| `limits`         | Rate limits, in the publisher's words.                                                                                                                                                                                 |
-| `terms`          | Licence or terms of use.                                                                                                                                                                                               |
-| `attribution`    | Exact wording the publisher requires, if any. The app prints it.                                                                                                                                                       |
-| `tier`           | Default tier of the numbers it feeds.                                                                                                                                                                                  |
-| `cadence`        | How often it changes.                                                                                                                                                                                                  |
-| `release_timing` | When in the year it is published.                                                                                                                                                                                      |
-| `job`            | Path of the fetch job under `tools/refresh/`, or `null` when a person does the reading.                                                                                                                                |
-| `job_status`     | `live-tested`, `fixture-tested` or `untested`. Required when `job` is set.                                                                                                                                             |
-| `job_config`     | Settings the job reads: which series or countries to fetch and the parameter each one feeds.                                                                                                                           |
-| `signup`         | How to get the key. Required when `auth.type` is not `none`. See "A key, field by field".                                                                                                                              |
-| `probes`         | Optional. Documented requests to send once, to record a real response before a job is written.                                                                                                                         |
-| `paid_api`       | Optional. One plain sentence when the publisher sells an API this project does not use.                                                                                                                                |
-| `notes`          | Anything a maintainer should know: quirks, open decisions, what the source is not good for.                                                                                                                            |
-| `status`         | `verified` (read and compared on the `checked` date) or `documented` (link recorded, not read).                                                                                                                        |
-| `checked`        | Date of the last check. Required when `status` is `verified`.                                                                                                                                                          |
-| `checked_how`    | One sentence saying what was actually checked. Be exact about what was not.                                                                                                                                            |
-| `prompt`         | The instruction to give a research assistant, human or AI, when this source is reviewed.                                                                                                                               |
-| `federation`     | Optional, for cost-of-living sources: `level` (country, city, region), `coverage`, `measures`, `for_whom`, `role` (primary, cross-check, not usable) and `basket_use`. See `docs/design/cost-of-living-federation.md`. |
+| Field            | Meaning                                                                                                                                                                                                                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`             | Must match the file name. Parameters point at it.                                                                                                                                                                                                                    |
+| `publisher`      | Who publishes it. Shown to users.                                                                                                                                                                                                                                    |
+| `name`           | What it is called.                                                                                                                                                                                                                                                   |
+| `kind`           | `api`, `web-page`, `file` or `manual`.                                                                                                                                                                                                                               |
+| `url`            | The page a person would open.                                                                                                                                                                                                                                        |
+| `docs`           | The API's documentation page (required for an API).                                                                                                                                                                                                                  |
+| `endpoint`       | The API address the job calls (required for an API).                                                                                                                                                                                                                 |
+| `auth`           | `type`: `none`, `api-key` or `token`. `env`: the name of the secret. `renewal`: how often.                                                                                                                                                                           |
+| `limits`         | Rate limits, in the publisher's words.                                                                                                                                                                                                                               |
+| `terms`          | Licence or terms of use.                                                                                                                                                                                                                                             |
+| `attribution`    | Exact wording the publisher requires, if any. The app prints it.                                                                                                                                                                                                     |
+| `tier`           | Default tier of the numbers it feeds.                                                                                                                                                                                                                                |
+| `cadence`        | How often it changes.                                                                                                                                                                                                                                                |
+| `release_timing` | When in the year it is published.                                                                                                                                                                                                                                    |
+| `job`            | Path of the fetch job under `tools/refresh/`, or `null` when a person does the reading.                                                                                                                                                                              |
+| `job_status`     | `live-tested`, `fixture-tested` or `untested`. Required when `job` is set.                                                                                                                                                                                           |
+| `job_config`     | Settings the job reads: which series or countries to fetch and the parameter each one feeds.                                                                                                                                                                         |
+| `cross_check`    | Optional, only with a `job`. A second place the same figures can be read: `what`, `url`, optionally `source` (a source id) and `tolerance_pct` with a `rationale`. The job file must then export `crossCheck()`. The runner refuses a value the two do not agree on. |
+| `watch`          | Optional. `content` (the default): the weekly page watch reads the page. `manual`: a program cannot read it; a person does.                                                                                                                                          |
+| `watch_reason`   | Required with `watch: manual`: what happened when a program tried, and on which date.                                                                                                                                                                                |
+| `watch_url`      | Optional. The address the page watch reads when `url` is a dated page that never changes (one year's release).                                                                                                                                                       |
+| `signup`         | How to get the key. Required when `auth.type` is not `none`. See "A key, field by field".                                                                                                                                                                            |
+| `probes`         | Optional. Documented requests to send once, to record a real response before a job is written.                                                                                                                                                                       |
+| `paid_api`       | Optional. One plain sentence when the publisher sells an API this project does not use.                                                                                                                                                                              |
+| `notes`          | Anything a maintainer should know: quirks, open decisions, what the source is not good for.                                                                                                                                                                          |
+| `status`         | `verified` (read and compared on the `checked` date) or `documented` (link recorded, not read).                                                                                                                                                                      |
+| `checked`        | Date of the last check. Required when `status` is `verified`.                                                                                                                                                                                                        |
+| `checked_how`    | One sentence saying what was actually checked. Be exact about what was not.                                                                                                                                                                                          |
+| `prompt`         | The instruction to give a research assistant, human or AI, when this source is reviewed.                                                                                                                                                                             |
+| `federation`     | Optional, for cost-of-living sources: `level` (country, city, region), `coverage`, `measures`, `for_whom`, `role` (primary, cross-check, not usable) and `basket_use`. See `docs/design/cost-of-living-federation.md`.                                               |
 
 `job_status` says how far a job has been proven, and it must be true:
 
@@ -276,6 +281,9 @@ touches.
 - `fixture-tested`: its parser is tested against a real response saved in
   `tools/refresh/fixtures/`.
 - `untested`: neither. Do not schedule it.
+
+`job_status` is about the job. It does not move to `live-tested` because the
+service was opened in a browser, or because a recording was refreshed.
 
 To change what a job fetches, edit `job_config` in the source file, not the
 job's code. For example, to follow another currency, add its parameter under
@@ -437,10 +445,13 @@ the same pull request.
 `data/refresh-settings.yaml` holds the choices the refresh makes that are not
 facts. Each has a `rationale`; change the figure and the reason together.
 
-| Setting                | What it does                                                                                                   |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `auto_merge.on_words`  | The words that switch automatic merging on in the repository variable `DATA_AUTO_MERGE`. Anything else is off. |
-| `review_window_days.*` | Days a job-fed number may go without a successful refresh before the staleness report lists it, by cadence.    |
+| Setting                                                                                | What it does                                                                                                            |
+| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `auto_merge.on_words`                                                                  | The words that switch automatic merging on in the repository variable `DATA_AUTO_MERGE`. Anything else is off.          |
+| `review_window_days.*`                                                                 | Days a job-fed number may go without a successful refresh before the staleness report lists it, by cadence.             |
+| `network.timeout_seconds`, `network.user_agent`                                        | How long a request may take, and the name sent with every request by the jobs, the fixture recorder and the page watch. |
+| `watch.blocked_statuses`, `watch.blocked_markers`, `watch.blocked_marker_window_chars` | How the page watch tells "this site refuses a program" from "this page changed".                                        |
+| `watch.noisy_after_changes`                                                            | After this many changed checks in a row, the watch says the page probably changes on every visit.                       |
 
 Bounds are set per parameter (`bounds` on the record), not here. A test
 (`tools/refresh/settings.test.js`) requires every tier A number to have a `min`

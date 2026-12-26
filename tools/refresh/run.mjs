@@ -21,10 +21,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadParams, loadSources } from "../registry/lib.mjs";
 import {
-  applyToYaml, AUTO_MERGE_ON_WORDS, bumpMeta, changelogSection, envFor, evaluateProposal, fillProbe, isAutoMergeable, mergePlan, prependChangelog,
-  recordingExt, redact, REVIEW_WINDOW_DAYS, runReport,
+  applyToYaml, AUTO_MERGE_ON_WORDS, bumpMeta, changelogSection, conflictingProposals, envFor, evaluateProposal, fillProbe, isAutoMergeable, mergePlan,
+  prependChangelog, recordingExt, redact, REVIEW_WINDOW_DAYS, runReport, secondSourceCheck, validateProposalShape,
 } from "./lib.mjs";
-import { loadSettings, SETTINGS_FILE } from "./settings.mjs";
+import { politeFetch } from "./net.mjs";
+import { DEFAULT_NETWORK, loadSettings, SETTINGS_FILE } from "./settings.mjs";
 import { writeRelease } from "./delta.mjs";
 import { DEFAULT_FILE, parseEnvFile } from "./secrets.mjs";
 
@@ -54,20 +55,50 @@ export async function refresh({ root, today, only = null, dryRun = false, fetchI
       continue;
     }
     let proposals;
+    let check = secondSource ? (p) => secondSource(p) : null;
     try {
       const mod = await loadJob(src.job);
       if (mod.source !== id) throw new Error(`job file says it serves "${mod.source}"`);
       // A job sees only the one secret its own source record names, never the others.
-      proposals = await mod.fetchLatest({ fetch: fetchImpl, env: envFor(src, env), source: src, today });
+      const jobEnv = envFor(src, env);
+      proposals = await mod.fetchLatest({ fetch: fetchImpl, env: jobEnv, source: src, today });
       if (!Array.isArray(proposals)) throw new Error("job did not return a list of proposals");
+      const clash = conflictingProposals(proposals);
+      if (clash.length) throw new Error(`the job read two different values for the same figure (${clash.slice(0, 3).join("; ")}${clash.length > 3 ? `; and ${clash.length - 3} more` : ""})`);
+      // A second source, when the source record declares one (cross_check) and the job can
+      // read it (crossCheck). The two must be declared together, so neither is forgotten.
+      const declares = src.cross_check != null;
+      const reads = typeof mod.crossCheck === "function";
+      if (declares !== reads) {
+        throw new Error(declares
+          ? "the source record declares a cross_check but the job file has no crossCheck()"
+          : "the job file has a crossCheck() but the source record does not declare cross_check (what it is and its address)");
+      }
+      let readings = null;
+      if (reads) {
+        readings = await mod.crossCheck({ fetch: fetchImpl, env: jobEnv, source: src, today, proposals });
+        if (!Array.isArray(readings)) throw new Error("the job's crossCheck() did not return a list of readings");
+        const bad = readings.flatMap((r) => validateProposalShape(r).map((m) => `second reading for ${r?.paramId ?? "?"}: ${m}`));
+        if (bad.length) throw new Error(bad.slice(0, 3).join("; "));
+        const clash2 = conflictingProposals(readings);
+        if (clash2.length) throw new Error(`the second source gave two different values for the same figure (${clash2.slice(0, 3).join("; ")})`);
+      }
+      // Used when the caller passed no check of its own (the normal case).
+      if (!check) {
+        const bySecond = secondSourceCheck(readings, { tolerancePct: src.cross_check?.tolerance_pct ?? 0, what: src.cross_check?.what, sourceId: src.cross_check?.source ?? null });
+        check = (p) => bySecond(p, params[p?.paramId]);
+      }
     } catch (e) {
       job.status = "failed";
-      job.message = e.message;
+      // A service can repeat the key it was sent in its error text; that text ends up in a
+      // public report, so the key is removed first.
+      const key = src.auth?.type && src.auth.type !== "none" ? env[src.auth.env] : "";
+      job.message = redact(String(e?.message ?? e), key);
       continue;
     }
     for (const proposal of proposals) {
       const record = params[proposal?.paramId];
-      const decision = evaluateProposal(record, proposal, { today, sourceId: id, secondSource });
+      const decision = evaluateProposal(record, proposal, { today, sourceId: id, secondSource: check });
       job.results.push({ proposal, decision, label: record?.label ?? "", tier: record?.tier ?? null });
     }
   }
@@ -168,6 +199,8 @@ if (isMain) {
   const args = process.argv.slice(2);
   const arg = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
   const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+  // A time limit and an honest name on every request (data/refresh-settings.yaml, network).
+  const network = existsSync(join(root, SETTINGS_FILE)) ? loadSettings(root).network : DEFAULT_NETWORK;
   if (args.includes("--record-fixture")) {
     if (!arg("--source")) {
       console.error("--record-fixture needs --source <id>");
@@ -181,7 +214,7 @@ if (isMain) {
       if (existsSync(keysFile)) {
         for (const e of parseEnvFile(readFileSync(keysFile, "utf8")).entries) if (e.value && !env[e.name]) env[e.name] = e.value;
       }
-      const results = await recordFixtures({ root, sourceId: arg("--source"), today: arg("--today") ?? new Date().toISOString().slice(0, 10), fetchImpl: globalThis.fetch, env });
+      const results = await recordFixtures({ root, sourceId: arg("--source"), today: arg("--today") ?? new Date().toISOString().slice(0, 10), fetchImpl: politeFetch(globalThis.fetch, network), env });
       for (const r of results) console.log(`${r.probe}: ${r.saved ? `${r.message} -> ${r.saved}` : r.message}`);
       if (results.some((r) => r.saved)) {
         console.log("\nNext: add a row for each new file to tools/refresh/fixtures/README.md, then write the job's parser against it.");
@@ -197,7 +230,7 @@ if (isMain) {
     today: arg("--today") ?? new Date().toISOString().slice(0, 10),
     only: arg("--source"),
     dryRun: args.includes("--dry-run"),
-    fetchImpl: globalThis.fetch,
+    fetchImpl: politeFetch(globalThis.fetch, network),
     env: process.env,
     loadJob: (path) => import(pathToFileURL(join(root, path)).href),
     autoMergeSwitch: process.env.DATA_AUTO_MERGE ?? "",

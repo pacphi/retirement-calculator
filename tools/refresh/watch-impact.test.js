@@ -29,11 +29,13 @@ describe("page watch", () => {
     expect(third.report).toContain("Use the prompt in `data/sources/irs.rmd.yaml`");
     expect(JSON.parse(readFileSync(join(root, "data", ".watch", "irs.rmd.json"), "utf8"))).toMatchObject({ checked: "2027-02-15", changed: "2027-02-15" });
   });
-  it("treats an unreachable page as unreachable, not changed, and keeps the old record", async () => {
+  it("a page that cannot be reached or read is never called changed, and the old record is kept", async () => {
     await run(page("Synthetic page"));
     const before = readFileSync(join(root, "data", ".watch", "irs.rmd.json"), "utf8");
-    const r = await run(async () => ({ ok: false, status: 403 }), "2027-02-08");
-    expect(r.rows[0]).toMatchObject({ state: "unreachable", detail: "HTTP 403" });
+    const refused = await run(async () => ({ ok: false, status: 403 }), "2027-02-08");
+    expect(refused.rows[0]).toMatchObject({ state: "could-not-read", detail: "the site refused a program (HTTP 403)" });
+    const down = await run(async () => ({ ok: false, status: 503 }), "2027-02-08");
+    expect(down.rows[0]).toMatchObject({ state: "unreachable", detail: "HTTP 503" });
     expect(readFileSync(join(root, "data", ".watch", "irs.rmd.json"), "utf8")).toBe(before);
   });
   it("only watches pages and files, never APIs, and never touches data/params", async () => {

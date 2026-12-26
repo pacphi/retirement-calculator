@@ -29,13 +29,17 @@ status: verified
 checked: 2026-12-25
 checked_how: Read the Eurostat information page and the copyright notice (through a fetch tool). The page calls
   prc_ppp_ind the 'earlier dataset' and prc_ppp_ind_1 the 'new dataset' with 64 categories, household
-  consumption on COICOP 2018, introduced in December 2025 for 2022 to 2024. The endpoint above follows the
-  documented address pattern with the new dataset code; it was NOT called, so its dimension codes are unknown.
-  No job is written.
-notes: "This answers the question an earlier workstream left on eurostat.price-level-indices: the registry's
-  Eurostat job reads the EARLIER dataset. Before switching, capture a real response from this one and record its
-  category codes. The category detail (food, housing, restaurants, transport, health) is what the federation
-  needs from it."
+  consumption on COICOP 2018, introduced in December 2025 for 2022 to 2024. The endpoint was called through a
+  browser on 2026-12-25 for Bulgaria, 2024 and 2025; the reply listed five dimensions (freq, indic_ppp,
+  ppp_cat18, geo, time), nine indicators and 64 categories, and said the dataset was updated 2026-12-17. That
+  reply was read on screen and not saved as a file, so the category codes below are a reading, not a recording.
+  No job is written for the category detail.
+notes: "The country-level job (eurostat.price-level-indices) now reads this dataset for one category, A01
+  (actual individual consumption). Category codes seen in the reply of 2026-12-25, with Eurostat's labels:
+  A0101 food and non-alcoholic beverages; A0104 housing, water, electricity, gas and other fuels; A010405
+  electricity, gas and other fuels; A0106 health; A0107 transport; A010703 passenger transport services;
+  A0109 recreation, sport and culture; A0111 restaurants and accommodation services. Before a job reads
+  them, save a real reply as a file and test against it. The category detail is what the federation needs."
 federation:
   level: country
   coverage: EU, EFTA and candidate countries

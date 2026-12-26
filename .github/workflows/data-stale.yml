@@ -18,6 +18,9 @@ permissions:
 jobs:
   health:
     runs-on: ubuntu-latest
+    # The page watch gives each address 30 seconds (data/refresh-settings.yaml, network); about
+    # 80 addresses one after another is 40 minutes at the very worst. Stop a run that hangs.
+    timeout-minutes: 60
     permissions:
       contents: write # store page hashes on the data-watch-state branch
       issues: write # open or update the report issue

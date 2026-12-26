@@ -136,6 +136,60 @@ export function evaluateProposal(record, proposal, ctx) {
   return { action, reasons: [], previous: action === "revise" ? onFile : previous, needsReview: !auto, auto };
 }
 
+/**
+ * Two proposals from one job for the same parameter and date that give different values.
+ * A job that says two things about one figure is not reading its source correctly; the run
+ * stops that job instead of letting the last one win. Returns plain sentences (empty when fine).
+ */
+export function conflictingProposals(proposals) {
+  const seen = new Map();
+  const out = [];
+  for (const p of proposals) {
+    if (!p || typeof p !== "object") continue;
+    const key = `${p.paramId} ${p.effective}`;
+    if (!seen.has(key)) seen.set(key, p.value);
+    else if (!same(seen.get(key), p.value)) out.push(`${p.paramId} on ${p.effective}: ${JSON.stringify(seen.get(key))} and ${JSON.stringify(p.value)}`);
+  }
+  return out;
+}
+
+/**
+ * Build the second-source check for one job's proposals.
+ *
+ * `readings` is what the job's optional crossCheck() returned: the same figures read from a
+ * second place, as [{ paramId, effective, value, evidence }], or null when the job has none.
+ * The returned function is given a proposal and its parameter record and answers
+ *   null                       no opinion: nothing asked for a second source here
+ *   { agrees: true }           the second source gives the same value (within the tolerance)
+ *   { agrees: false, detail }  it gives another value, or it was required and is missing
+ * A parameter asks for a second source with `second_source: <source id>` in its record; then a
+ * missing second reading blocks the value. Without that field a second reading is used when
+ * the job has one and ignored when it has none.
+ * @param {Array<object>|null} readings
+ * @param {{ tolerancePct?: number, what?: string, sourceId?: string|null }} [opts]
+ */
+export function secondSourceCheck(readings, { tolerancePct = 0, what = "the second source", sourceId = null } = {}) {
+  const byKey = new Map((readings ?? []).map((r) => [`${r.paramId} ${r.effective}`, r]));
+  return (proposal, record) => {
+    const required = record?.second_source ?? null;
+    if (required && sourceId && required !== sourceId) {
+      return { agrees: false, detail: `this number must be confirmed by "${required}", but the job cross-checks against "${sourceId}"` };
+    }
+    const reading = byKey.get(`${proposal.paramId} ${proposal.effective}`);
+    if (!reading) {
+      if (!required) return null;
+      return { agrees: false, detail: readings ? `${what} has no value for ${proposal.effective}; this number must be confirmed by "${required}"` : `this number must be confirmed by a second source ("${required}") and the job read none` };
+    }
+    const a = proposal.value;
+    const b = reading.value;
+    const close = typeof a === "number" && typeof b === "number"
+      ? Math.abs(a - b) <= (Math.abs(a) * tolerancePct) / 100 + 1e-12
+      : same(a, b);
+    if (close) return { agrees: true };
+    return { agrees: false, detail: `${what} gives ${JSON.stringify(b)}, the first source gives ${JSON.stringify(a)}${reading.evidence?.url ? ` (${reading.evidence.url})` : ""}` };
+  };
+}
+
 const scalarish = (v) => v === null || ["number", "string", "boolean"].includes(typeof v);
 
 /**

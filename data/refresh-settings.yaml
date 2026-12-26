@@ -31,3 +31,40 @@ review_window_days:
     plus about three months. 400 days is one yearly release plus about a month for a late
     publication. These are judgment calls; shorten one if a stale value of that kind would matter
     sooner.
+
+# How the fetch jobs, the page watch and the fixture recorder call other sites.
+network:
+  # Give up on one request after this many seconds.
+  timeout_seconds: 30
+  # The name sent with every request, so a publisher can see who is calling and where to ask.
+  user_agent: "nest-and-next-data-refresh (+https://github.com/pacphi/retirement-calculator)"
+  rationale: >
+    Our choices, not anyone's rule. Without a time limit one site that never answers would hold a
+    scheduled run open until GitHub cancels the whole job; 30 seconds is the same limit the weekly
+    link check uses. The name is honest about what is calling. Some sites refuse programs whatever
+    name they give; the page watch then reports "could not be read" and a person opens the page.
+
+# The page watch (tools/refresh/watch.mjs): how it tells "a program may not read this page" from
+# "this page changed" and from "this page is gone".
+watch:
+  # HTTP answers that mean "refused", not "broken". The page is reported as "could not be read".
+  blocked_statuses: [401, 403, 429]
+  # Words at the top of a page that is a "prove you are human" check, not the source. Such a page
+  # is never stored or compared. Upper and lower case are treated alike.
+  blocked_markers:
+    - "Verify you are human"
+    - "Just a moment..."
+    - "Attention Required!"
+    - "Access Denied"
+  # Only this many characters at the start of the page's text are searched for those words.
+  blocked_marker_window_chars: 600
+  # After this many checks in a row that each found the page changed, the report says the page
+  # probably changes on every visit and suggests reading it by hand instead.
+  noisy_after_changes: 3
+  rationale: >
+    Judgment calls, to be tuned after the first real runs (issue 82). 401, 403 and 429 are the
+    answers the weekly link check already counts as "refused but there". "Verify you are human" is
+    the check page strsoh.org showed on 2026-12-25; the other three are wording often seen on the
+    same kind of page and were NOT observed in this project. The 600-character window keeps a
+    long, real page that merely contains one of those phrases from being mistaken for a check
+    page. Three changes in a row is a guess at "noisy"; nothing has been measured yet.

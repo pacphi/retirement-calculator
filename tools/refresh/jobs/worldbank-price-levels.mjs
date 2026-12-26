@@ -10,6 +10,8 @@
 //
 // A job only reads and proposes. It never writes a file.
 
+import { excerpt, readJson } from "./shared.mjs";
+
 export const source = "worldbank.price-level-index";
 
 export function requestUrl(src, today) {
@@ -23,11 +25,12 @@ export function requestUrl(src, today) {
 
 export function parse(body, src, { url, retrieved }) {
   const cfg = src.job_config ?? {};
-  if (!Array.isArray(body) || body.length !== 2 || !body[0] || !Array.isArray(body[1])) {
-    // An error comes back as a one-element array holding a "message".
-    throw new Error("response is not the [paging, rows] pair the Indicators API returns");
+  if (!Array.isArray(body) || body.length !== 2 || !body[0] || typeof body[0] !== "object") {
+    // Anything else (an error message, a page of text) is shown as received, not interpreted.
+    throw new Error(`response is not the [paging, rows] pair the Indicators API returns (it starts: ${excerpt(JSON.stringify(body), 160)})`);
   }
   const [paging, rows] = body;
+  if (!Array.isArray(rows)) throw new Error(`the API returned no rows (it reports a total of ${paging.total ?? "unknown"}); check the country codes, the indicator and the years in job_config`);
   if (paging.pages !== 1) throw new Error(`response has ${paging.pages} pages; this job reads one page only (raise per_page)`);
   const wanted = new Map((cfg.countries ?? []).map((c) => [c.iso3, c.param]));
   const seen = new Set();
@@ -56,6 +59,5 @@ export function parse(body, src, { url, retrieved }) {
 export async function fetchLatest({ fetch, source: src, today }) {
   const url = requestUrl(src, today);
   const res = await fetch(url, { headers: { accept: "application/json" } });
-  if (!res.ok) throw new Error(`HTTP ${res.status} from ${src.endpoint}`);
-  return parse(await res.json(), src, { url, retrieved: today });
+  return parse(await readJson(res, src.endpoint), src, { url, retrieved: today });
 }
