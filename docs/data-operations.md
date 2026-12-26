@@ -176,6 +176,19 @@ Run it:
 3. Review and merge the pull request it opens. A figure that differs from the
    file is listed; the next refresh will propose it as a revision.
 
+A source that has no job yet is recorded too, when it has documented requests
+(`probes`) in its source file and its key is set: each request is sent and every
+reply is saved, including a refusal or an error message. That is how the first
+real reply from BLS, BEA and HUD gets on file, so their parsers can be written
+against it. The run summary marks these rows "documented requests only; no job
+yet". A request whose name ends in `-trial` carries a value that was not read on
+the publisher's documentation; its `read_from` says what the guess is and which
+other reply in the same run settles it.
+
+The key is used for the call only. It is taken out of every address and reply
+before anything is saved, in any letter case, and if any copy is still found
+after that, nothing is saved for that source and the row says so.
+
 Run it again whenever a job fails with "the shape has changed", so the new reply
 is on file before the parser is touched. On a machine that can reach the
 services, `pnpm data:record` does the same without the pull request.

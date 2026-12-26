@@ -2,7 +2,10 @@ name: Data recordings
 
 # By hand only. Runs each fetch job's own requests against the live services and saves every
 # reply, unedited, under tools/refresh/fixtures/live/ with capture details beside it, then
-# opens a pull request with the files. It changes NO data: nothing under data/ is written, and
+# opens a pull request with the files. A source that has no job yet (a parser is only written
+# against a real reply) has the requests documented in its source file sent instead; that is
+# how the first reply from a service that needs a key gets on file. A key is used for the call
+# and removed from everything saved; if a copy survives, nothing is saved for that source. It changes NO data: nothing under data/ is written, and
 # nothing is merged. The build machine used to write the jobs cannot reach the services, so
 # this is how a raw reply gets on file. See docs/data-operations.md, "Recording raw replies".
 
@@ -10,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: "Record one source id only (blank = every source with a job)"
+        description: "Record one source id only (blank = every source with a job or documented requests)"
         required: false
         type: string
 
@@ -24,8 +27,8 @@ permissions:
 jobs:
   record:
     runs-on: ubuntu-latest
-    # Each request has its own time limit (data/refresh-settings.yaml, network). Five jobs make
-    # a handful of requests; stop a run that hangs.
+    # Each request has its own time limit (data/refresh-settings.yaml, network). The jobs and
+    # the documented requests add up to about twenty requests; stop a run that hangs.
     timeout-minutes: 20
     permissions:
       contents: write # push the branch that holds the recordings
