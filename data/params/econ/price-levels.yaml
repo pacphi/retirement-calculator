@@ -17,8 +17,8 @@ econ.wb.price_level.bg:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -45,8 +45,8 @@ econ.wb.price_level.ro:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -73,8 +73,8 @@ econ.wb.price_level.gr:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -101,8 +101,8 @@ econ.wb.price_level.pt:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -129,8 +129,8 @@ econ.wb.price_level.es:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -157,8 +157,8 @@ econ.wb.price_level.it:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -185,8 +185,8 @@ econ.wb.price_level.fr:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -213,8 +213,8 @@ econ.wb.price_level.at:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -241,8 +241,8 @@ econ.wb.price_level.nl:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -269,8 +269,8 @@ econ.wb.price_level.us:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -296,8 +296,8 @@ econ.wb.price_level.bs:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -324,8 +324,8 @@ econ.wb.price_level.mx:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -352,8 +352,8 @@ econ.wb.price_level.pa:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -380,8 +380,8 @@ econ.wb.price_level.cr:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -408,8 +408,8 @@ econ.wb.price_level.th:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -436,8 +436,8 @@ econ.wb.price_level.vn:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -464,8 +464,8 @@ econ.wb.price_level.my:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -492,8 +492,8 @@ econ.wb.price_level.ph:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -520,8 +520,8 @@ econ.wb.price_level.au:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -548,8 +548,8 @@ econ.wb.price_level.uy:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -576,8 +576,8 @@ econ.wb.price_level.za:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -604,8 +604,8 @@ econ.wb.price_level.co:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -632,8 +632,8 @@ econ.wb.price_level.nz:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -660,8 +660,8 @@ econ.wb.price_level.jp:
   indexation: n/a
   cadence: yearly
   next_expected: null
-  review_by: 2028-01-30
-  last_verified: 2026-12-26
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
   source:
     id: worldbank.price-level-index
   bounds:
@@ -689,7 +689,7 @@ econ.eu.pensioner_coefficient.bg.total:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -717,7 +717,7 @@ econ.eu.pensioner_coefficient.bg.excl_rent:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -745,7 +745,7 @@ econ.eu.pensioner_coefficient.ro.total:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -773,7 +773,7 @@ econ.eu.pensioner_coefficient.ro.excl_rent:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -801,7 +801,7 @@ econ.eu.pensioner_coefficient.el.total:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -828,7 +828,7 @@ econ.eu.pensioner_coefficient.el.excl_rent:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -855,7 +855,7 @@ econ.eu.pensioner_coefficient.pt.total:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -882,7 +882,7 @@ econ.eu.pensioner_coefficient.pt.excl_rent:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -909,7 +909,7 @@ econ.eu.pensioner_coefficient.es.total:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -936,7 +936,7 @@ econ.eu.pensioner_coefficient.es.excl_rent:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -963,7 +963,7 @@ econ.eu.pensioner_coefficient.it.total:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -990,7 +990,7 @@ econ.eu.pensioner_coefficient.it.excl_rent:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -1017,7 +1017,7 @@ econ.eu.pensioner_coefficient.fr.total:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -1044,7 +1044,7 @@ econ.eu.pensioner_coefficient.fr.excl_rent:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -1071,7 +1071,7 @@ econ.eu.pensioner_coefficient.at.total:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -1098,7 +1098,7 @@ econ.eu.pensioner_coefficient.at.excl_rent:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -1125,7 +1125,7 @@ econ.eu.pensioner_coefficient.nl.total:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
@@ -1152,7 +1152,7 @@ econ.eu.pensioner_coefficient.nl.excl_rent:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-12-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.pensioner-correction-coefficients
   bounds:
