@@ -83,6 +83,31 @@ function saveReplies({ root, sourceId, replies, key }) {
 }
 
 /**
+ * Send documented requests and keep every reply. Returns the replies and, for each request that
+ * failed or was answered with an error, a line saying so (with the key taken out).
+ */
+async function sendProbes(probes, key, fetchImpl) {
+  const replies = [];
+  const problems = [];
+  for (const probe of probes) {
+    const req = fillProbe(probe, key);
+    try {
+      const res = await fetchImpl(req.url, { method: req.method, headers: req.headers, body: req.body });
+      const text = typeof res.text === "function" ? await res.text() : "";
+      replies.push({ probe: probe.name, url: req.url, method: req.method, status: res.status ?? null, contentType: res.headers?.get?.("content-type") ?? null, text });
+      if (!res.ok) problems.push(`${probe.name}: HTTP ${res.status}`);
+      // HTTP 200 with an error message inside (BEA does this for a key that is not active).
+      else if (probe.error_when_contains && text.includes(probe.error_when_contains)) {
+        problems.push(`${probe.name}: the service answered with an error message (${redact(text, key).replace(/\s+/g, " ").slice(-160)})`);
+      }
+    } catch (e) {
+      problems.push(`${probe.name}: ${redact(e.message, key)}`);
+    }
+  }
+  return { replies, problems };
+}
+
+/**
  * For a source that has no job yet: send the requests documented in its source file (its
  * `probes`) and save every reply that comes back, whatever its status. A reply that says
  * "no" (a refusal, an error message) is evidence too. No figure is read and no data changes.
@@ -98,23 +123,7 @@ export async function recordProbes({ root, sourceId, today, fetchImpl, env = {},
   const key = needsKey ? env[src.auth.env] : "";
   if (needsKey && !key) return { sourceId, status: "skipped", message: `no key configured (${src.auth.env})`, files: [], meta: null };
 
-  const replies = [];
-  const problems = [];
-  for (const probe of src.probes) {
-    const req = fillProbe(probe, key);
-    try {
-      const res = await fetchImpl(req.url, { method: req.method, headers: req.headers, body: req.body });
-      const text = typeof res.text === "function" ? await res.text() : "";
-      replies.push({ probe: probe.name, url: req.url, method: req.method, status: res.status ?? null, contentType: res.headers?.get?.("content-type") ?? null, text });
-      if (!res.ok) problems.push(`${probe.name}: HTTP ${res.status}`);
-      // HTTP 200 with an error message inside (BEA does this for a key that is not active).
-      else if (probe.error_when_contains && text.includes(probe.error_when_contains)) {
-        problems.push(`${probe.name}: the service answered with an error message (${redact(text, key).replace(/\s+/g, " ").slice(-160)})`);
-      }
-    } catch (e) {
-      problems.push(`${probe.name}: ${redact(e.message, key)}`);
-    }
-  }
+  const { replies, problems } = await sendProbes(src.probes, key, fetchImpl);
   const message = problems.join("; ");
   if (!replies.length) return { sourceId, status: "failed", message: message || "no request was made", files: [], meta: null };
 
@@ -176,9 +185,16 @@ export async function recordJob({ root, sourceId, today, fetchImpl, env = {}, lo
     message = redact(e.message, key);
   }
 
+  // Requests the job does not make yet (`pending: true` in the source file): send them too, so
+  // their replies are on file before the job is extended to read them.
+  const pending = (src.probes ?? []).filter((p) => p.pending === true);
+  const extra = pending.length ? await sendProbes(pending, key, fetchImpl) : { replies: [], problems: [] };
+  replies.push(...extra.replies);
+  const pendingMessage = extra.problems.join("; ");
+
   // Nothing came back at all (the service could not be reached): there is nothing to save,
   // and an earlier recording of this source stays as it is.
-  if (!replies.length) return { sourceId, status: "failed", message: message || "the job made no request", files: [], meta: null };
+  if (!replies.length) return { sourceId, status: "failed", message: message || pendingMessage || "the job made no request", files: [], meta: null };
 
   const saved = saveReplies({ root, sourceId, replies, key });
   if (!saved) return { sourceId, status: "failed", message: KEY_SURVIVED, files: [], meta: null };
@@ -192,6 +208,7 @@ export async function recordJob({ root, sourceId, today, fetchImpl, env = {}, lo
     note: needsKey ? "Any copy of the key was replaced with REDACTED before saving." : "This source needs no key.",
     job_result: proposals ? "ok" : "failed",
     job_message: message,
+    ...(pending.length ? { pending_probes: pending.map((p) => p.name), pending_message: pendingMessage } : {}),
     requests,
     figures_read: proposals ? proposals.length : null,
     compared_with_values_on_file: proposals ? compareWithFile(proposals, buildRegistry(dataDir).params) : null,
@@ -199,7 +216,9 @@ export async function recordJob({ root, sourceId, today, fetchImpl, env = {}, lo
   const metaName = `${sourceId}.meta.json`;
   writeFileSync(join(dir, metaName), `${JSON.stringify(meta, null, 2)}\n`);
   files.push(join(LIVE_DIR, metaName));
-  return { sourceId, status: proposals ? "ok" : "failed", message, files, meta };
+  // A pending request that failed is said out loud, but the job's own result stands beside it.
+  const said = [message, pendingMessage && `pending request: ${pendingMessage}`].filter(Boolean).join("; ");
+  return { sourceId, status: proposals && !pendingMessage ? "ok" : "failed", message: said, files, meta };
 }
 
 /** The report a person reads: one row per source, then every difference. */

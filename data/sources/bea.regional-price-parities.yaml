@@ -139,6 +139,28 @@ probes:
     read_from: "API user guide, Appendix N (Regional): GetData with GeoFips=MSA (all metropolitan areas) and
       Year=LAST5. A TRIAL in the same way as sarpp-states-line-1-trial: LineCode=1 is a guess, checked
       against the marpp-line-codes reply from the same run."
+  - name: sarpp-states-rents
+    method: GET
+    url: https://apps.bea.gov/api/data?UserID={KEY}&method=GetData&datasetname=Regional&TableName=SARPP&LineCode=3&GeoFips=STATE&Year=LAST5&ResultFormat=json
+    headers: {}
+    body: null
+    error_when_contains: APIErrorCode
+    pending: true
+    read_from: "The same GetData request the job makes for line 1, with LineCode=3. BEA's own list of line codes for
+      SARPP, recorded on 2026-12-26, gives 3 as 'RPPs: Services: Rents'. Pending: the job does not read this
+      line yet; the reply (every state, last five years) is recorded first, then the job and its parameters are
+      written against it. Asked for by the owner on 2026-12-27."
+  - name: marpp-metros-rents
+    method: GET
+    url: https://apps.bea.gov/api/data?UserID={KEY}&method=GetData&datasetname=Regional&TableName=MARPP&LineCode=3&GeoFips=MSA&Year=LAST5&ResultFormat=json
+    headers: {}
+    body: null
+    error_when_contains: APIErrorCode
+    pending: true
+    read_from: "The same GetData request the job makes for line 1, with LineCode=3. BEA's own list of line codes for
+      MARPP, recorded on 2026-12-26, gives 3 as 'RPPs: Services: Rents'. Pending: the job does not read this
+      line yet; the reply (every metropolitan area, last five years) is recorded first, then the job and its parameters are
+      written against it. Asked for by the owner on 2026-12-27."
 status: verified
 checked: 2026-12-26
 checked_how: "Read the product page, the sign-up page and the API user guide, including Appendix N for the

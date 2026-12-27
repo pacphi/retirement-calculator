@@ -50,13 +50,13 @@ The rule gives: largest move 4.87% × 1.5 = 7.3%, rounded up to **10%**; lowest 
 
 ## `hud.fair-market-rents`
 
-12 series, 12 values on file, from 1048 to 3697. No series has two values yet.
+36 series, 36 values on file, from 844 to 4832. No series has two values yet.
 
-Not derived: 12 values on file is fewer than 20.
+Not derived: 36 values on file is fewer than 20, or no series has two values.
 
 | Bounds on file | Series | Status | Reason on the parameter |
 | --- | --- | --- | --- |
-| 300 to 10000; largest move 30% | 12 (`econ.us.fmr_2br.charleston-wv` … `econ.us.fmr_2br.tampa`) | our judgment (too few values on file to derive) | Our judgment, not derived: this source has one value per area on file, too few to derive from. The range is wide enough for any US rent HUD publishes and would catch a figure in the wrong unit; 30% is more than a rent usually moves in a year, and HUD can also redraw an area. |
+| 300 to 10000; largest move 30% | 36 (`econ.us.fmr_1br.charleston-wv` … `econ.us.fmr_3br.tampa`) | our judgment (too few values on file to derive) | Our judgment, not derived: this source has one value per series on file, too few to derive from. The range is wide enough for any US rent HUD publishes and would catch a figure in the wrong unit; 30% is more than a rent usually moves in a year, and HUD can also redraw an area. |
 
 ## `treasury.fiscal-data-fx`
 

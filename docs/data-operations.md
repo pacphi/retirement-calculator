@@ -196,6 +196,12 @@ yet". A request whose name ends in `-trial` carries a value that was not read on
 the publisher's documentation; its `read_from` says what the guess is and which
 other reply in the same run settles it.
 
+To extend a job that already exists (a new table, a new line), add the new
+request to the source's `probes` with `pending: true`. The workflow then sends
+it alongside the job's own requests and saves the reply, and the job is extended
+against that reply. Take the mark off once the job reads it. BEA's rents line is
+recorded this way.
+
 The key is used for the call only. It is taken out of every address and reply
 before anything is saved, in any letter case, and if any copy is still found
 after that, nothing is saved for that source and the row says so.

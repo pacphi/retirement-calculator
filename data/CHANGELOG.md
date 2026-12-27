@@ -3,6 +3,23 @@
 Every change to a number in the registry, newest first. Sections are written by
 `pnpm data:refresh`; a hand edit should add its own section in the same form.
 
+## 2026.9 (2026-12-27)
+
+24 numbers added, none changed: HUD fair market rents for one and three
+bedrooms, for the same 12 areas that already had the two-bedroom figure. The
+owner chose the three sizes on 27 December 2026. Every value was read from the
+replies recorded on 26 December 2026 (the same eight state replies), not typed.
+Nothing in the engine uses them yet.
+
+| Numbers | What | Values | Source | Evidence |
+| --- | --- | --- | --- | --- |
+| `econ.us.fmr_1br.*` (12) | HUD fair market rent, one bedroom | fiscal year 2027 (1 each) | `hud.fair-market-rents` | `tools/refresh/fixtures/hud-fmr.response.*.json` |
+| `econ.us.fmr_3br.*` (12) | HUD fair market rent, three bedrooms | fiscal year 2027 (1 each) | `hud.fair-market-rents` | `tools/refresh/fixtures/hud-fmr.response.*.json` |
+
+Also corrected, with no value changed: the notes on the 12 two-bedroom numbers
+said a next-release date was set; the refresh had cleared it, as it does for
+every number a job keeps current. Approval: needs review.
+
 ## 2026.8 (2026-12-26)
 
 34 numbers added, none changed. They are the first values from the three

@@ -209,6 +209,9 @@ export function validateSource(id, rec) {
         if (!["GET", "POST"].includes(p.method)) err(`probes[${i}].method must be GET or POST`);
         if (!/^https:\/\//.test(p.url || "")) err(`probes[${i}].url must be an https URL`);
         if (!p.read_from || typeof p.read_from !== "string") err(`probes[${i}].read_from must say where this request is documented`);
+        // `pending: true` marks a request the source's job does not make yet. The recorder sends it
+        // even though the source has a job, so the reply is on file before the job is extended.
+        if (p.pending != null && typeof p.pending !== "boolean") err(`probes[${i}].pending must be true, false or left out`);
         // Some services answer HTTP 200 with an error message inside. `error_when_contains` is the
         // text that marks such an answer, as the service's own documentation shows it.
         if (p.error_when_contains != null && (typeof p.error_when_contains !== "string" || p.error_when_contains.trim().length < 4)) {
