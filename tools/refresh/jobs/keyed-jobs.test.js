@@ -155,14 +155,28 @@ describe("hud-fmr job, against the recorded replies", () => {
     const recorded = src.probes.filter((p) => p.name.startsWith("state-data-")).map((p) => p.url).sort();
     expect(hud.statesOf(src).map((s) => hud.requestUrl(src, s)).sort()).toEqual(recorded);
   });
-  it("reads the two-bedroom rent for each area listed, in whole dollars as HUD gives it", () => {
+  it("reads the one, two and three-bedroom rent for each area listed, in whole dollars as HUD gives it", () => {
+    expect(src.job_config.sizes.map((z) => z.field)).toEqual(["One-Bedroom", "Two-Bedroom", "Three-Bedroom"]);
     const all = {};
     for (const st of hud.statesOf(src)) Object.assign(all, byParam(hud.parse(fixture(`hud-fmr.response.${st.toLowerCase()}.json`), src, st, ctx)));
-    expect(Object.keys(all)).toHaveLength(12);
+    expect(Object.keys(all)).toHaveLength(36); // 12 areas, three sizes
+    expect(all["econ.us.fmr_1br.los-angeles"]).toEqual({ "2026-10-01": 2402 });
     expect(all["econ.us.fmr_2br.los-angeles"]).toEqual({ "2026-10-01": 2964 });
     expect(all["econ.us.fmr_2br.san-francisco"]).toEqual({ "2026-10-01": 3697 });
     expect(all["econ.us.fmr_2br.charleston-wv"]).toEqual({ "2026-10-01": 1048 });
+    expect(all["econ.us.fmr_1br.dallas"]).toEqual({ "2026-10-01": 1536 });
     expect(all["econ.us.fmr_2br.dallas"]).toEqual({ "2026-10-01": 1807 });
+    expect(all["econ.us.fmr_3br.dallas"]).toEqual({ "2026-10-01": 2275 });
+    // A larger home never rents for less in these replies; a mixed-up column would show here.
+    for (const area of src.job_config.areas) {
+      const [one, two, three] = ["1br", "2br", "3br"].map((z) => all[`econ.us.fmr_${z}.${area.slug}`]["2026-10-01"]);
+      expect(one, area.slug).toBeLessThan(two);
+      expect(two, area.slug).toBeLessThan(three);
+    }
+  });
+  it("each figure's evidence names the size it was read from", () => {
+    const p = hud.parse(fixture("hud-fmr.response.tx.json"), src, "TX", ctx).find((x) => x.paramId === "econ.us.fmr_3br.dallas");
+    expect(JSON.parse(p.evidence.excerpt)).toEqual({ year: "2027", code: "METRO19100M19100", metro_name: "Dallas, TX HUD Metro FMR Area", "Three-Bedroom": 2275, "FMR Percentile": 40, smallarea_status: "1" });
   });
   it("dates fiscal year 2027 from 1 October 2026, the rule written in job_config", () => {
     expect(src.job_config.fiscal_year_starts).toBe("10-01");
@@ -182,6 +196,8 @@ describe("hud-fmr job, against the recorded replies", () => {
     expect(change((d) => { la(d).statecode = "NV"; })).toThrow(/came back under state NV/);
     expect(change((d) => { delete d.year; })).toThrow(/does not say which fiscal year/);
     expect(() => hud.parse({ error: "Unauthenticated." }, src, "CA", ctx)).toThrow(/no data.metroareas list/);
+    expect(change((d) => { la(d)["Three-Bedroom"] = 3791.5; })).toThrow(/unreadable Three-Bedroom rent/);
+    expect(() => hud.parse(good, { ...src, job_config: { ...src.job_config, sizes: [] } }, "CA", ctx)).toThrow(/lists no home size/);
   });
 });
 
@@ -218,7 +234,7 @@ describe("the three jobs through the runner", () => {
       for (const k of Object.values(env)) expect(r.report, id).not.toContain(k);
       // The report says what this job read, source by source (the first runs gave only a total).
       const n = r.jobs[0].results.length;
-      expect(n).toBe({ [bls.source]: 38, [bea.source]: 100, [hud.source]: 12 }[id]);
+      expect(n).toBe({ [bls.source]: 38, [bea.source]: 100, [hud.source]: 36 }[id]);
       expect(r.report).toContain("| Source | Result | Figures read | Confirmed | New | Revised | Rejected |");
       // Find this source's row without building a pattern from its name.
       const row = r.report.split("\n").find((l) => l.startsWith(`| \`${id}\` |`));

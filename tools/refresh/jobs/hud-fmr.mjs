@@ -1,8 +1,8 @@
 // Fetch job: HUD Fair Market Rents by metropolitan area (needs a token).
 //
 // Built and tested against real replies recorded on 2026-12-26 by the Data recordings workflow
-// (../fixtures/hud-fmr.response.*.json). Which areas, which bedroom size, and which parameter
-// each area feeds is set in data/sources/hud.fair-market-rents.yaml under job_config, not here.
+// (../fixtures/hud-fmr.response.*.json). Which areas, which home sizes, and which parameter
+// each one feeds is set in data/sources/hud.fair-market-rents.yaml under job_config, not here.
 //
 // One request per state: HUD's reply lists every metropolitan area in the state for the newest
 // fiscal year. The job keeps only the areas listed in job_config.
@@ -31,12 +31,16 @@ export function effectiveDate(src, fiscalYear) {
   return `${Number(fiscalYear) - 1}-${starts}`;
 }
 
+/** The parameter one area's rent of one size feeds: the size's prefix, then the area's short name. */
+export const paramIdFor = (size, area) => `${size.param_prefix}.${area.slug}`;
+
 /** Turn one state's reply into proposals. Throws when the reply is not the expected shape. */
 export function parse(body, src, state, { url, retrieved }) {
   const data = body?.data;
   if (!data || !Array.isArray(data.metroareas)) throw new Error(`response has no data.metroareas list (it starts: ${excerpt(JSON.stringify(body), 120)})`);
   if (!/^\d{4}$/.test(String(data.year ?? ""))) throw new Error(`response does not say which fiscal year it is for (year: ${excerpt(JSON.stringify(data.year), 20)})`);
-  const size = src.job_config?.bedrooms;
+  const sizes = src.job_config?.sizes ?? [];
+  if (!sizes.length) throw new Error("job_config.sizes lists no home size to read");
   const effective = effectiveDate(src, data.year);
   const proposals = [];
   for (const area of (src.job_config?.areas ?? []).filter((a) => a.state === state)) {
@@ -44,13 +48,15 @@ export function parse(body, src, state, { url, retrieved }) {
     if (!row) throw new Error(`no area ${area.code} (${area.name}) in the reply for ${state}; HUD may have redrawn its areas, check job_config`);
     if (row.metro_name !== area.name) throw new Error(`area ${area.code} is named "${excerpt(row.metro_name, 100)}", not "${area.name}" as job_config expects`);
     if (row.statecode !== state) throw new Error(`area ${area.code} came back under state ${excerpt(row.statecode, 10)}, not ${state}`);
-    const value = row[size];
-    // HUD sends whole dollars as numbers. Anything else is an error, never a guess.
-    if (!Number.isInteger(value) || value <= 0) throw new Error(`unreadable ${size} rent for ${area.name}: ${excerpt(JSON.stringify(row))}`);
-    proposals.push({
-      paramId: area.param, effective, value,
-      evidence: { url, retrieved, excerpt: JSON.stringify({ year: data.year, code: row.code, metro_name: row.metro_name, [size]: value, "FMR Percentile": row["FMR Percentile"], smallarea_status: row.smallarea_status }) },
-    });
+    for (const size of sizes) {
+      const value = row[size.field];
+      // HUD sends whole dollars as numbers. Anything else is an error, never a guess.
+      if (!Number.isInteger(value) || value <= 0) throw new Error(`unreadable ${size.field} rent for ${area.name}: ${excerpt(JSON.stringify(row))}`);
+      proposals.push({
+        paramId: paramIdFor(size, area), effective, value,
+        evidence: { url, retrieved, excerpt: JSON.stringify({ year: data.year, code: row.code, metro_name: row.metro_name, [size.field]: value, "FMR Percentile": row["FMR Percentile"], smallarea_status: row.smallarea_status }) },
+      });
+    }
   }
   return proposals;
 }

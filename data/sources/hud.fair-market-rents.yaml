@@ -52,25 +52,31 @@ job_live_run:
 # `name` are what HUD's reply calls each area: if a reply says otherwise, the job stops.
 # `fiscal_year_starts`: HUD's reply gives the fiscal year only; HUD's page says rents take effect
 # October 1 (see release_timing), so fiscal year 2027 is dated 2026-10-01.
-# OUR CHOICES, not HUD's: the two-bedroom rent, and which areas (the same cities as the BEA
+# `sizes`: `field` is the name HUD's reply gives a home size; a number's id is the size's
+# `param_prefix`, a dot, and the area's `slug`.
+# OUR CHOICES, not HUD's: one, two and three bedrooms (the owner's choice, 27 December 2026; the
+# reply also carries Efficiency and Four-Bedroom), and which areas (the same cities as the BEA
 # metropolitan areas on file). A HUD area is often smaller than the metropolitan area of the
 # same name. Add or remove an area here and add its parameter under data/params.
 job_config:
-  bedrooms: Two-Bedroom
+  sizes:
+    - {field: One-Bedroom, param_prefix: econ.us.fmr_1br}
+    - {field: Two-Bedroom, param_prefix: econ.us.fmr_2br}
+    - {field: Three-Bedroom, param_prefix: econ.us.fmr_3br}
   fiscal_year_starts: "10-01"
   areas:
-    - {state: CA, code: METRO31080MM4480, name: "Los Angeles-Long Beach-Glendale, CA HUD Metro FMR Area", param: econ.us.fmr_2br.los-angeles}
-    - {state: CA, code: METRO41860MM7360, name: "San Francisco, CA HUD Metro FMR Area", param: econ.us.fmr_2br.san-francisco}
-    - {state: CA, code: METRO41740M41740, name: "San Diego-Chula Vista-Carlsbad, CA MSA", param: econ.us.fmr_2br.san-diego}
-    - {state: HI, code: METRO46520M46520, name: "Urban Honolulu, HI MSA", param: econ.us.fmr_2br.honolulu}
-    - {state: NY, code: METRO35620MM5600, name: "New York, NY HUD Metro FMR Area", param: econ.us.fmr_2br.new-york}
-    - {state: TX, code: METRO26420M26420, name: "Houston-The Woodlands-Sugar Land, TX HUD Metro FMR Area", param: econ.us.fmr_2br.houston}
-    - {state: TX, code: METRO19100M19100, name: "Dallas, TX HUD Metro FMR Area", param: econ.us.fmr_2br.dallas}
-    - {state: FL, code: METRO33100MM5000, name: "Miami-Miami Beach-Kendall, FL HUD Metro FMR Area", param: econ.us.fmr_2br.miami}
-    - {state: FL, code: METRO45300M45300, name: "Tampa-St. Petersburg-Clearwater, FL MSA", param: econ.us.fmr_2br.tampa}
-    - {state: WV, code: METRO16620M16620, name: "Charleston, WV HUD Metro FMR Area", param: econ.us.fmr_2br.charleston-wv}
-    - {state: OK, code: METRO36420M36420, name: "Oklahoma City, OK HUD Metro FMR Area", param: econ.us.fmr_2br.oklahoma-city}
-    - {state: MS, code: METRO27140M27140, name: "Jackson, MS HUD Metro FMR Area", param: econ.us.fmr_2br.jackson-ms}
+    - {state: CA, code: METRO31080MM4480, name: "Los Angeles-Long Beach-Glendale, CA HUD Metro FMR Area", slug: los-angeles}
+    - {state: CA, code: METRO41860MM7360, name: "San Francisco, CA HUD Metro FMR Area", slug: san-francisco}
+    - {state: CA, code: METRO41740M41740, name: "San Diego-Chula Vista-Carlsbad, CA MSA", slug: san-diego}
+    - {state: HI, code: METRO46520M46520, name: "Urban Honolulu, HI MSA", slug: honolulu}
+    - {state: NY, code: METRO35620MM5600, name: "New York, NY HUD Metro FMR Area", slug: new-york}
+    - {state: TX, code: METRO26420M26420, name: "Houston-The Woodlands-Sugar Land, TX HUD Metro FMR Area", slug: houston}
+    - {state: TX, code: METRO19100M19100, name: "Dallas, TX HUD Metro FMR Area", slug: dallas}
+    - {state: FL, code: METRO33100MM5000, name: "Miami-Miami Beach-Kendall, FL HUD Metro FMR Area", slug: miami}
+    - {state: FL, code: METRO45300M45300, name: "Tampa-St. Petersburg-Clearwater, FL MSA", slug: tampa}
+    - {state: WV, code: METRO16620M16620, name: "Charleston, WV HUD Metro FMR Area", slug: charleston-wv}
+    - {state: OK, code: METRO36420M36420, name: "Oklahoma City, OK HUD Metro FMR Area", slug: oklahoma-city}
+    - {state: MS, code: METRO27140M27140, name: "Jackson, MS HUD Metro FMR Area", slug: jackson-ms}
 probes:
   - name: list-states
     method: GET
