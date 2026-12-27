@@ -14,7 +14,7 @@ econ.us.tips_10y_real_yield:
   cadence: daily
   next_expected: null
   review_by: 2027-03-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: treasury.real-yield-curve
     title: Daily Treasury Par Real Yield Curve Rates, 10-year
@@ -42,7 +42,7 @@ econ.fx.eur_per_usd:
   cadence: quarterly
   next_expected: null
   review_by: 2027-06-30
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: treasury.fiscal-data-fx
   bounds:
@@ -70,7 +70,7 @@ econ.fx.mxn_per_usd:
   cadence: quarterly
   next_expected: null
   review_by: 2027-06-30
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: treasury.fiscal-data-fx
   bounds:
@@ -96,7 +96,7 @@ econ.eu.price_level.bg:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.price-level-indices
   bounds:
@@ -123,7 +123,7 @@ econ.eu.price_level.ro:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.price-level-indices
   bounds:
@@ -150,7 +150,7 @@ econ.eu.price_level.el:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.price-level-indices
   bounds:
@@ -177,7 +177,7 @@ econ.eu.price_level.pt:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.price-level-indices
   bounds:
@@ -204,7 +204,7 @@ econ.eu.price_level.es:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.price-level-indices
   bounds:
@@ -231,7 +231,7 @@ econ.eu.price_level.it:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.price-level-indices
   bounds:
@@ -258,7 +258,7 @@ econ.eu.price_level.fr:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.price-level-indices
   bounds:
@@ -285,7 +285,7 @@ econ.eu.price_level.at:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.price-level-indices
   bounds:
@@ -312,7 +312,7 @@ econ.eu.price_level.nl:
   cadence: twice-yearly
   next_expected: null
   review_by: 2027-09-30
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   source:
     id: eurostat.price-level-indices
   bounds:

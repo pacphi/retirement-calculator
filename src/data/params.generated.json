@@ -2,7 +2,7 @@
  "dataVersion": "2026.9",
  "baseYear": 2026,
  "released": "2026-12-27",
- "contentHash": "be007b3c73a1",
+ "contentHash": "dbcea38c78b7",
  "sources": {
   "247wallst.part-b-premium-growth": {
    "publisher": "24/7 Wall St",
@@ -1093,7 +1093,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1138,7 +1138,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1183,7 +1183,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1232,7 +1232,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1281,7 +1281,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1326,7 +1326,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1371,7 +1371,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1416,7 +1416,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1461,7 +1461,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1506,7 +1506,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1551,7 +1551,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1596,7 +1596,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1641,7 +1641,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1686,7 +1686,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1731,7 +1731,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1776,7 +1776,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1821,7 +1821,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1870,7 +1870,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-12-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.pensioner-correction-coefficients",
     "publisher": "Eurostat",
@@ -1919,7 +1919,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-09-30",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.price-level-indices",
     "publisher": "Eurostat",
@@ -1960,7 +1960,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-09-30",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.price-level-indices",
     "publisher": "Eurostat",
@@ -2001,7 +2001,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-09-30",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.price-level-indices",
     "publisher": "Eurostat",
@@ -2042,7 +2042,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-09-30",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.price-level-indices",
     "publisher": "Eurostat",
@@ -2083,7 +2083,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-09-30",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.price-level-indices",
     "publisher": "Eurostat",
@@ -2124,7 +2124,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-09-30",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.price-level-indices",
     "publisher": "Eurostat",
@@ -2165,7 +2165,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-09-30",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.price-level-indices",
     "publisher": "Eurostat",
@@ -2206,7 +2206,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-09-30",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.price-level-indices",
     "publisher": "Eurostat",
@@ -2247,7 +2247,7 @@
    "cadence": "twice-yearly",
    "nextExpected": null,
    "reviewBy": "2027-09-30",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "eurostat.price-level-indices",
     "publisher": "Eurostat",
@@ -2288,7 +2288,7 @@
    "cadence": "quarterly",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "treasury.fiscal-data-fx",
     "publisher": "U.S. Treasury, Bureau of the Fiscal Service",
@@ -2333,7 +2333,7 @@
    "cadence": "quarterly",
    "nextExpected": null,
    "reviewBy": "2027-06-30",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "treasury.fiscal-data-fx",
     "publisher": "U.S. Treasury, Bureau of the Fiscal Service",
@@ -2378,7 +2378,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "bls.public-data-api",
     "publisher": "U.S. Bureau of Labor Statistics",
@@ -2489,7 +2489,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "bls.public-data-api",
     "publisher": "U.S. Bureau of Labor Statistics",
@@ -2600,7 +2600,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -2639,7 +2639,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -2678,7 +2678,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -2717,7 +2717,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -2756,7 +2756,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -2795,7 +2795,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -2834,7 +2834,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -2873,7 +2873,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -2912,7 +2912,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -2951,7 +2951,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -2990,7 +2990,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3029,7 +3029,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3068,7 +3068,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3107,7 +3107,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3146,7 +3146,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3185,7 +3185,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3224,7 +3224,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3263,7 +3263,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3302,7 +3302,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3341,7 +3341,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3380,7 +3380,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3419,7 +3419,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3458,7 +3458,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3497,7 +3497,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3536,7 +3536,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3575,7 +3575,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3614,7 +3614,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3653,7 +3653,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3692,7 +3692,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3731,7 +3731,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3770,7 +3770,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3809,7 +3809,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3848,7 +3848,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3887,7 +3887,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3926,7 +3926,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -3965,7 +3965,7 @@
    "cadence": "yearly",
    "nextExpected": null,
    "reviewBy": "2028-01-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "hud.fair-market-rents",
     "publisher": "U.S. Department of Housing and Urban Development (HUD User)",
@@ -5166,7 +5166,7 @@
    "cadence": "daily",
    "nextExpected": null,
    "reviewBy": "2027-03-31",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "treasury.real-yield-curve",
     "publisher": "U.S. Department of the Treasury",
@@ -5201,8 +5201,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5250,8 +5250,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5299,8 +5299,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5348,8 +5348,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5397,8 +5397,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5446,8 +5446,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5495,8 +5495,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5544,8 +5544,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5593,8 +5593,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5642,8 +5642,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5691,8 +5691,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5740,8 +5740,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5789,8 +5789,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5838,8 +5838,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5887,8 +5887,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5936,8 +5936,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -5985,8 +5985,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -6034,8 +6034,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -6083,8 +6083,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -6132,8 +6132,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -6181,8 +6181,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -6230,8 +6230,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -6279,8 +6279,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",
@@ -6328,8 +6328,8 @@
    "indexation": "n/a",
    "cadence": "yearly",
    "nextExpected": null,
-   "reviewBy": "2028-01-30",
-   "lastVerified": "2026-12-26",
+   "reviewBy": "2028-01-31",
+   "lastVerified": "2026-12-27",
    "source": {
     "id": "worldbank.price-level-index",
     "publisher": "World Bank",

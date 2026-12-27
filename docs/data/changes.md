@@ -11,7 +11,7 @@ From the release of 2026-12-26 (data version 2026.8) to the data of 2026-12-27 (
 - Values changed: 0
 - Numbers added: 24; removed: 0
 - Numbers reclassified (tier, trust level or source): 0
-- Numbers checked against their source since then: 0
+- Numbers checked against their source since then: 68
 - Numbers that passed their review-by date since then: 0
 - Sources added: 0; removed: 0; changed: 0
 
@@ -43,3 +43,76 @@ From the release of 2026-12-26 (data version 2026.8) to the data of 2026-12-27 (
 | San Diego-Chula Vista-Carlsbad, CA MSA: HUD fair market rent, three bedrooms<br>`econ.us.fmr_3br.san-diego` | `3743` | 2026-10-01 | official | `hud.fair-market-rents` | A |
 | San Francisco, CA HUD Metro FMR Area: HUD fair market rent, three bedrooms<br>`econ.us.fmr_3br.san-francisco` | `4832` | 2026-10-01 | official | `hud.fair-market-rents` | A |
 | Tampa-St. Petersburg-Clearwater, FL MSA: HUD fair market rent, three bedrooms<br>`econ.us.fmr_3br.tampa` | `2448` | 2026-10-01 | official | `hud.fair-market-rents` | A |
+
+## Checked against the source
+
+| Number | Last check before | Last check now |
+| --- | --- | --- |
+| Austria: cost of a retired official's basket without rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.at.excl_rent` | 2026-12-26 | 2026-12-27 |
+| Austria: cost of a retired official's basket with rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.at.total` | 2026-12-26 | 2026-12-27 |
+| Bulgaria: cost of a retired official's basket without rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.bg.excl_rent` | 2026-12-26 | 2026-12-27 |
+| Bulgaria: cost of a retired official's basket with rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.bg.total` | 2026-12-26 | 2026-12-27 |
+| Greece: cost of a retired official's basket without rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.el.excl_rent` | 2026-12-26 | 2026-12-27 |
+| Greece: cost of a retired official's basket with rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.el.total` | 2026-12-26 | 2026-12-27 |
+| Spain: cost of a retired official's basket without rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.es.excl_rent` | 2026-12-26 | 2026-12-27 |
+| Spain: cost of a retired official's basket with rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.es.total` | 2026-12-26 | 2026-12-27 |
+| France: cost of a retired official's basket without rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.fr.excl_rent` | 2026-12-26 | 2026-12-27 |
+| France: cost of a retired official's basket with rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.fr.total` | 2026-12-26 | 2026-12-27 |
+| Italy: cost of a retired official's basket without rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.it.excl_rent` | 2026-12-26 | 2026-12-27 |
+| Italy: cost of a retired official's basket with rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.it.total` | 2026-12-26 | 2026-12-27 |
+| Netherlands: cost of a retired official's basket without rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.nl.excl_rent` | 2026-12-26 | 2026-12-27 |
+| Netherlands: cost of a retired official's basket with rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.nl.total` | 2026-12-26 | 2026-12-27 |
+| Portugal: cost of a retired official's basket without rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.pt.excl_rent` | 2026-12-26 | 2026-12-27 |
+| Portugal: cost of a retired official's basket with rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.pt.total` | 2026-12-26 | 2026-12-27 |
+| Romania: cost of a retired official's basket without rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.ro.excl_rent` | 2026-12-26 | 2026-12-27 |
+| Romania: cost of a retired official's basket with rent, Belgium = 100 (Eurostat)<br>`econ.eu.pensioner_coefficient.ro.total` | 2026-12-26 | 2026-12-27 |
+| Austria: consumer price level, EU average = 100<br>`econ.eu.price_level.at` | 2026-12-26 | 2026-12-27 |
+| Bulgaria: consumer price level, EU average = 100<br>`econ.eu.price_level.bg` | 2026-12-26 | 2026-12-27 |
+| Greece: consumer price level, EU average = 100<br>`econ.eu.price_level.el` | 2026-12-26 | 2026-12-27 |
+| Spain: consumer price level, EU average = 100<br>`econ.eu.price_level.es` | 2026-12-26 | 2026-12-27 |
+| France: consumer price level, EU average = 100<br>`econ.eu.price_level.fr` | 2026-12-26 | 2026-12-27 |
+| Italy: consumer price level, EU average = 100<br>`econ.eu.price_level.it` | 2026-12-26 | 2026-12-27 |
+| Netherlands: consumer price level, EU average = 100<br>`econ.eu.price_level.nl` | 2026-12-26 | 2026-12-27 |
+| Portugal: consumer price level, EU average = 100<br>`econ.eu.price_level.pt` | 2026-12-26 | 2026-12-27 |
+| Romania: consumer price level, EU average = 100<br>`econ.eu.price_level.ro` | 2026-12-26 | 2026-12-27 |
+| Euros per one US dollar (Treasury reporting rate)<br>`econ.fx.eur_per_usd` | 2026-12-26 | 2026-12-27 |
+| Mexican pesos per one US dollar (Treasury reporting rate)<br>`econ.fx.mxn_per_usd` | 2026-12-26 | 2026-12-27 |
+| US consumer prices, all items: yearly average of the index (CPI-U, U.S. city average, not seasonally adjusted)<br>`econ.us.cpi_u.all_items` | 2026-12-26 | 2026-12-27 |
+| US consumer prices, medical care: yearly average of the index (CPI-U, U.S. city average, not seasonally adjusted)<br>`econ.us.cpi_u.medical_care` | 2026-12-26 | 2026-12-27 |
+| Charleston, WV HUD Metro FMR Area: HUD fair market rent, two bedrooms<br>`econ.us.fmr_2br.charleston-wv` | 2026-12-26 | 2026-12-27 |
+| Dallas, TX HUD Metro FMR Area: HUD fair market rent, two bedrooms<br>`econ.us.fmr_2br.dallas` | 2026-12-26 | 2026-12-27 |
+| Urban Honolulu, HI MSA: HUD fair market rent, two bedrooms<br>`econ.us.fmr_2br.honolulu` | 2026-12-26 | 2026-12-27 |
+| Houston-The Woodlands-Sugar Land, TX HUD Metro FMR Area: HUD fair market rent, two bedrooms<br>`econ.us.fmr_2br.houston` | 2026-12-26 | 2026-12-27 |
+| Jackson, MS HUD Metro FMR Area: HUD fair market rent, two bedrooms<br>`econ.us.fmr_2br.jackson-ms` | 2026-12-26 | 2026-12-27 |
+| Los Angeles-Long Beach-Glendale, CA HUD Metro FMR Area: HUD fair market rent, two bedrooms<br>`econ.us.fmr_2br.los-angeles` | 2026-12-26 | 2026-12-27 |
+| Miami-Miami Beach-Kendall, FL HUD Metro FMR Area: HUD fair market rent, two bedrooms<br>`econ.us.fmr_2br.miami` | 2026-12-26 | 2026-12-27 |
+| New York, NY HUD Metro FMR Area: HUD fair market rent, two bedrooms<br>`econ.us.fmr_2br.new-york` | 2026-12-26 | 2026-12-27 |
+| Oklahoma City, OK HUD Metro FMR Area: HUD fair market rent, two bedrooms<br>`econ.us.fmr_2br.oklahoma-city` | 2026-12-26 | 2026-12-27 |
+| San Diego-Chula Vista-Carlsbad, CA MSA: HUD fair market rent, two bedrooms<br>`econ.us.fmr_2br.san-diego` | 2026-12-26 | 2026-12-27 |
+| San Francisco, CA HUD Metro FMR Area: HUD fair market rent, two bedrooms<br>`econ.us.fmr_2br.san-francisco` | 2026-12-26 | 2026-12-27 |
+| Tampa-St. Petersburg-Clearwater, FL MSA: HUD fair market rent, two bedrooms<br>`econ.us.fmr_2br.tampa` | 2026-12-26 | 2026-12-27 |
+| Yield on a 10-year inflation-protected US Treasury bond<br>`econ.us.tips_10y_real_yield` | 2026-12-26 | 2026-12-27 |
+| Austria: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.at` | 2026-12-26 | 2026-12-27 |
+| Australia: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.au` | 2026-12-26 | 2026-12-27 |
+| Bulgaria: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.bg` | 2026-12-26 | 2026-12-27 |
+| Bahamas: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.bs` | 2026-12-26 | 2026-12-27 |
+| Colombia: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.co` | 2026-12-26 | 2026-12-27 |
+| Costa Rica: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.cr` | 2026-12-26 | 2026-12-27 |
+| Spain: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.es` | 2026-12-26 | 2026-12-27 |
+| France: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.fr` | 2026-12-26 | 2026-12-27 |
+| Greece: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.gr` | 2026-12-26 | 2026-12-27 |
+| Italy: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.it` | 2026-12-26 | 2026-12-27 |
+| Japan: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.jp` | 2026-12-26 | 2026-12-27 |
+| Mexico: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.mx` | 2026-12-26 | 2026-12-27 |
+| Malaysia: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.my` | 2026-12-26 | 2026-12-27 |
+| Netherlands: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.nl` | 2026-12-26 | 2026-12-27 |
+| New Zealand: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.nz` | 2026-12-26 | 2026-12-27 |
+| Panama: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.pa` | 2026-12-26 | 2026-12-27 |
+| Philippines: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.ph` | 2026-12-26 | 2026-12-27 |
+| Portugal: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.pt` | 2026-12-26 | 2026-12-27 |
+| Romania: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.ro` | 2026-12-26 | 2026-12-27 |
+| Thailand: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.th` | 2026-12-26 | 2026-12-27 |
+| United States: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.us` | 2026-12-26 | 2026-12-27 |
+| Uruguay: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.uy` | 2026-12-26 | 2026-12-27 |
+| Vietnam: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.vn` | 2026-12-26 | 2026-12-27 |
+| South Africa: price level of household spending, United States = 100 (World Bank)<br>`econ.wb.price_level.za` | 2026-12-26 | 2026-12-27 |

@@ -3,7 +3,7 @@
  "dataVersion": "2026.9",
  "baseYear": 2026,
  "released": "2026-12-27",
- "contentHash": "be007b3c73a1",
+ "contentHash": "dbcea38c78b7",
  "params": {
   "econ.eu.pensioner_coefficient.at.excl_rent": {
    "label": "Austria: cost of a retired official's basket without rent, Belgium = 100 (Eurostat)",
@@ -11,7 +11,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -38,7 +38,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -65,7 +65,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -96,7 +96,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -127,7 +127,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -154,7 +154,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -181,7 +181,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -208,7 +208,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -235,7 +235,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -262,7 +262,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -289,7 +289,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -316,7 +316,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -343,7 +343,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -370,7 +370,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -397,7 +397,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -424,7 +424,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -451,7 +451,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -482,7 +482,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.pensioner-correction-coefficients",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-12-31",
    "values": [
     [
@@ -513,7 +513,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.price-level-indices",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-09-30",
    "values": [
     [
@@ -536,7 +536,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.price-level-indices",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-09-30",
    "values": [
     [
@@ -559,7 +559,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.price-level-indices",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-09-30",
    "values": [
     [
@@ -582,7 +582,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.price-level-indices",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-09-30",
    "values": [
     [
@@ -605,7 +605,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.price-level-indices",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-09-30",
    "values": [
     [
@@ -628,7 +628,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.price-level-indices",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-09-30",
    "values": [
     [
@@ -651,7 +651,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.price-level-indices",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-09-30",
    "values": [
     [
@@ -674,7 +674,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.price-level-indices",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-09-30",
    "values": [
     [
@@ -697,7 +697,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "eurostat.price-level-indices",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-09-30",
    "values": [
     [
@@ -720,7 +720,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "treasury.fiscal-data-fx",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-06-30",
    "values": [
     [
@@ -747,7 +747,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "treasury.fiscal-data-fx",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-06-30",
    "values": [
     [
@@ -774,7 +774,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "bls.public-data-api",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -861,7 +861,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "bls.public-data-api",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -948,7 +948,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -963,7 +963,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -978,7 +978,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -993,7 +993,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1008,7 +1008,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1023,7 +1023,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1038,7 +1038,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1053,7 +1053,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1068,7 +1068,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1083,7 +1083,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1098,7 +1098,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1113,7 +1113,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1128,7 +1128,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1143,7 +1143,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1158,7 +1158,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1173,7 +1173,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1188,7 +1188,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1203,7 +1203,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1218,7 +1218,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1233,7 +1233,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1248,7 +1248,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1263,7 +1263,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1278,7 +1278,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1293,7 +1293,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1308,7 +1308,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1323,7 +1323,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1338,7 +1338,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1353,7 +1353,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1368,7 +1368,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1383,7 +1383,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1398,7 +1398,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1413,7 +1413,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1428,7 +1428,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1443,7 +1443,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1458,7 +1458,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -1473,7 +1473,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "hud.fair-market-rents",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2028-01-31",
    "values": [
     [
@@ -2138,7 +2138,7 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "treasury.real-yield-curve",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "reviewBy": "2027-03-31",
    "values": [
     [
@@ -2157,8 +2157,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2188,8 +2188,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2219,8 +2219,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2250,8 +2250,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2281,8 +2281,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2312,8 +2312,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2343,8 +2343,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2374,8 +2374,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2405,8 +2405,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2436,8 +2436,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2467,8 +2467,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2498,8 +2498,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2529,8 +2529,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2560,8 +2560,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2591,8 +2591,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2622,8 +2622,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2653,8 +2653,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2684,8 +2684,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2715,8 +2715,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2746,8 +2746,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2777,8 +2777,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2808,8 +2808,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2839,8 +2839,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
@@ -2870,8 +2870,8 @@
    "confidence": "official",
    "indexation": "n/a",
    "source": "worldbank.price-level-index",
-   "lastVerified": "2026-12-26",
-   "reviewBy": "2028-01-30",
+   "lastVerified": "2026-12-27",
+   "reviewBy": "2028-01-31",
    "values": [
     [
      "2021-01-01",
