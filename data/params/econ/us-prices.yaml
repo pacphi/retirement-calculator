@@ -19,7 +19,7 @@ econ.us.cpi_u.all_items:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://api.bls.gov/publicAPI/v2/timeseries/data/
     captured: 2026-12-26
@@ -69,7 +69,7 @@ econ.us.cpi_u.medical_care:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://api.bls.gov/publicAPI/v2/timeseries/data/
     captured: 2026-12-26
@@ -121,7 +121,7 @@ econ.us.rpp.state.ca:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -157,7 +157,7 @@ econ.us.rpp.state.hi:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -193,7 +193,7 @@ econ.us.rpp.state.ny:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -229,7 +229,7 @@ econ.us.rpp.state.tx:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -265,7 +265,7 @@ econ.us.rpp.state.fl:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -301,7 +301,7 @@ econ.us.rpp.state.wv:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -337,7 +337,7 @@ econ.us.rpp.state.ok:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -373,7 +373,7 @@ econ.us.rpp.state.ms:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -409,7 +409,7 @@ econ.us.rpp.metro.los-angeles:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -446,7 +446,7 @@ econ.us.rpp.metro.san-francisco:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -483,7 +483,7 @@ econ.us.rpp.metro.san-diego:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -520,7 +520,7 @@ econ.us.rpp.metro.honolulu:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -557,7 +557,7 @@ econ.us.rpp.metro.new-york:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -594,7 +594,7 @@ econ.us.rpp.metro.houston:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -631,7 +631,7 @@ econ.us.rpp.metro.dallas:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -668,7 +668,7 @@ econ.us.rpp.metro.miami:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -705,7 +705,7 @@ econ.us.rpp.metro.tampa:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -742,7 +742,7 @@ econ.us.rpp.metro.charleston-wv:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -779,7 +779,7 @@ econ.us.rpp.metro.oklahoma-city:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -816,7 +816,7 @@ econ.us.rpp.metro.jackson-ms:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-26
@@ -858,7 +858,8 @@ econ.us.rpp_rents.state.ca:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"06000\",\"GeoName\":\"California\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"153.761\"}"
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"06000\",\"GeoName\":\"California\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT\
+      _MULT\":\"0\",\"DataValue\":\"153.761\"}"
   source:
     id: bea.regional-price-parities
     title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
@@ -870,8 +871,8 @@ econ.us.rpp_rents.state.ca:
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
-  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
-    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country,
+    which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
   values:
     2021-01-01: 164.984
     2022-01-01: 160.12
@@ -893,7 +894,8 @@ econ.us.rpp_rents.state.hi:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"15000\",\"GeoName\":\"Hawaii\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"124.976\"}"
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"15000\",\"GeoName\":\"Hawaii\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\
+      \":\"0\",\"DataValue\":\"124.976\"}"
   source:
     id: bea.regional-price-parities
     title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
@@ -905,8 +907,8 @@ econ.us.rpp_rents.state.hi:
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
-  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
-    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country,
+    which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
   values:
     2021-01-01: 140.317
     2022-01-01: 132.252
@@ -928,7 +930,8 @@ econ.us.rpp_rents.state.ny:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"36000\",\"GeoName\":\"New York\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"121.834\"}"
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"36000\",\"GeoName\":\"New
+      York\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"121.834\"}"
   source:
     id: bea.regional-price-parities
     title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
@@ -940,8 +943,8 @@ econ.us.rpp_rents.state.ny:
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
-  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
-    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country,
+    which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
   values:
     2021-01-01: 131.471
     2022-01-01: 124.713
@@ -963,7 +966,8 @@ econ.us.rpp_rents.state.tx:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"48000\",\"GeoName\":\"Texas\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"96.836\"}"
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"48000\",\"GeoName\":\"Texas\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\
+      \":\"0\",\"DataValue\":\"96.836\"}"
   source:
     id: bea.regional-price-parities
     title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
@@ -975,8 +979,8 @@ econ.us.rpp_rents.state.tx:
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
-  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
-    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country,
+    which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
   values:
     2021-01-01: 95.58
     2022-01-01: 97
@@ -998,7 +1002,8 @@ econ.us.rpp_rents.state.fl:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"12000\",\"GeoName\":\"Florida\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"122.000\"}"
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"12000\",\"GeoName\":\"Florida\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MU\
+      LT\":\"0\",\"DataValue\":\"122.000\"}"
   source:
     id: bea.regional-price-parities
     title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
@@ -1010,8 +1015,8 @@ econ.us.rpp_rents.state.fl:
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
-  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
-    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country,
+    which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
   values:
     2021-01-01: 112.941
     2022-01-01: 116.3
@@ -1033,7 +1038,8 @@ econ.us.rpp_rents.state.wv:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"54000\",\"GeoName\":\"West Virginia\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"54.408\"}"
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"54000\",\"GeoName\":\"West
+      Virginia\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"54.408\"}"
   source:
     id: bea.regional-price-parities
     title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
@@ -1045,8 +1051,8 @@ econ.us.rpp_rents.state.wv:
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
-  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
-    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country,
+    which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
   values:
     2021-01-01: 59.144
     2022-01-01: 53.828
@@ -1068,7 +1074,8 @@ econ.us.rpp_rents.state.ok:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"40000\",\"GeoName\":\"Oklahoma\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"62.737\"}"
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"40000\",\"GeoName\":\"Oklahoma\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_M\
+      ULT\":\"0\",\"DataValue\":\"62.737\"}"
   source:
     id: bea.regional-price-parities
     title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
@@ -1080,8 +1087,8 @@ econ.us.rpp_rents.state.ok:
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
-  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
-    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country,
+    which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
   values:
     2021-01-01: 63.894
     2022-01-01: 63.167
@@ -1103,7 +1110,8 @@ econ.us.rpp_rents.state.ms:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"28000\",\"GeoName\":\"Mississippi\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"56.861\"}"
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"28000\",\"GeoName\":\"Mississippi\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNI\
+      T_MULT\":\"0\",\"DataValue\":\"56.861\"}"
   source:
     id: bea.regional-price-parities
     title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
@@ -1115,8 +1123,8 @@ econ.us.rpp_rents.state.ms:
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
-  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
-    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country,
+    which the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
   values:
     2021-01-01: 56.144
     2022-01-01: 56.79
@@ -1138,7 +1146,8 @@ econ.us.rpp_rents.metro.los-angeles:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"31080\",\"GeoName\":\"Los Angeles-Long Beach-Anaheim, CA (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"170.486\"}"
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"31080\",\"GeoName\":\"Los Angeles-Long Beach-Anaheim, CA (Metropolitan Statistical
+      Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"170.486\"}"
   source:
     id: bea.regional-price-parities
     title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
@@ -1174,7 +1183,8 @@ econ.us.rpp_rents.metro.san-francisco:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"41860\",\"GeoName\":\"San Francisco-Oakland-Fremont, CA (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"194.810\"}"
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"41860\",\"GeoName\":\"San Francisco-Oakland-Fremont, CA (Metropolitan Statistical
+      Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"194.810\"}"
   source:
     id: bea.regional-price-parities
     title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
@@ -1210,7 +1220,8 @@ econ.us.rpp_rents.metro.san-diego:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"41740\",\"GeoName\":\"San Diego-Chula Vista-Carlsbad, CA (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"179.303\"}"
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"41740\",\"GeoName\":\"San Diego-Chula Vista-Carlsbad, CA (Metropolitan Statistical
+      Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"179.303\"}"
   source:
     id: bea.regional-price-parities
     title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
@@ -1246,7 +1257,8 @@ econ.us.rpp_rents.metro.honolulu:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"46520\",\"GeoName\":\"Urban Honolulu, HI (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"135.859\"}"
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"46520\",\"GeoName\":\"Urban Honolulu, HI (Metropolitan Statistical
+      Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"135.859\"}"
   source:
     id: bea.regional-price-parities
     title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
@@ -1282,7 +1294,8 @@ econ.us.rpp_rents.metro.new-york:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"35620\",\"GeoName\":\"New York-Newark-Jersey City, NY-NJ (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"148.777\"}"
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"35620\",\"GeoName\":\"New York-Newark-Jersey City, NY-NJ (Metropolitan Statistical
+      Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"148.777\"}"
   source:
     id: bea.regional-price-parities
     title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
@@ -1318,7 +1331,8 @@ econ.us.rpp_rents.metro.houston:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"26420\",\"GeoName\":\"Houston-Pasadena-The Woodlands, TX (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"104.498\"}"
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"26420\",\"GeoName\":\"Houston-Pasadena-The Woodlands, TX (Metropolitan Statistical
+      Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"104.498\"}"
   source:
     id: bea.regional-price-parities
     title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
@@ -1354,7 +1368,8 @@ econ.us.rpp_rents.metro.dallas:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"19100\",\"GeoName\":\"Dallas-Fort Worth-Arlington, TX (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"117.928\"}"
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"19100\",\"GeoName\":\"Dallas-Fort Worth-Arlington, TX (Metropolitan Statistical
+      Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"117.928\"}"
   source:
     id: bea.regional-price-parities
     title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
@@ -1390,7 +1405,8 @@ econ.us.rpp_rents.metro.miami:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"33100\",\"GeoName\":\"Miami-Fort Lauderdale-West Palm Beach, FL (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"155.627\"}"
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"33100\",\"GeoName\":\"Miami-Fort Lauderdale-West Palm Beach, FL (Metropolitan
+      Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"155.627\"}"
   source:
     id: bea.regional-price-parities
     title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
@@ -1426,7 +1442,8 @@ econ.us.rpp_rents.metro.tampa:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"45300\",\"GeoName\":\"Tampa-St. Petersburg-Clearwater, FL (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"125.745\"}"
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"45300\",\"GeoName\":\"Tampa-St. Petersburg-Clearwater, FL (Metropolitan Statistical
+      Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"125.745\"}"
   source:
     id: bea.regional-price-parities
     title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
@@ -1462,7 +1479,8 @@ econ.us.rpp_rents.metro.charleston-wv:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"16620\",\"GeoName\":\"Charleston, WV (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"51.732\"}"
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"16620\",\"GeoName\":\"Charleston, WV (Metropolitan Statistical
+      Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"51.732\"}"
   source:
     id: bea.regional-price-parities
     title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
@@ -1498,7 +1516,8 @@ econ.us.rpp_rents.metro.oklahoma-city:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"36420\",\"GeoName\":\"Oklahoma City, OK (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"73.908\"}"
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"36420\",\"GeoName\":\"Oklahoma City, OK (Metropolitan Statistical
+      Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"73.908\"}"
   source:
     id: bea.regional-price-parities
     title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
@@ -1534,7 +1553,8 @@ econ.us.rpp_rents.metro.jackson-ms:
     url: https://apps.bea.gov/api/data
     captured: 2026-12-27
     method: api-response
-    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"27140\",\"GeoName\":\"Jackson, MS (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"65.361\"}"
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"27140\",\"GeoName\":\"Jackson, MS (Metropolitan Statistical
+      Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"65.361\"}"
   source:
     id: bea.regional-price-parities
     title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
@@ -1565,12 +1585,13 @@ econ.us.fmr_1br.los-angeles:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO31080MM4480\",\"metro_name\":\"Los Angeles-Long Beach-Glendale, CA HUD Metro FMR Area\",\"One-Bedroom\":2402,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO31080MM4480\",\"metro_name\":\"Los Angeles-Long Beach-Glendale, CA HUD Metro FMR
+      Area\",\"One-Bedroom\":2402,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO31080MM4480"
@@ -1586,7 +1607,8 @@ econ.us.fmr_1br.los-angeles:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 2402
 
@@ -1599,12 +1621,13 @@ econ.us.fmr_1br.san-francisco:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO41860MM7360\",\"metro_name\":\"San Francisco, CA HUD Metro FMR Area\",\"One-Bedroom\":3003,\"FMR Percentile\":40,\"smallarea_status\":\"0\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO41860MM7360\",\"metro_name\":\"San Francisco, CA HUD Metro FMR
+      Area\",\"One-Bedroom\":3003,\"FMR Percentile\":40,\"smallarea_status\":\"0\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO41860MM7360"
@@ -1620,7 +1643,8 @@ econ.us.fmr_1br.san-francisco:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 3003
 
@@ -1633,12 +1657,13 @@ econ.us.fmr_1br.san-diego:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO41740M41740\",\"metro_name\":\"San Diego-Chula Vista-Carlsbad, CA MSA\",\"One-Bedroom\":2335,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO41740M41740\",\"metro_name\":\"San Diego-Chula Vista-Carlsbad, CA
+      MSA\",\"One-Bedroom\":2335,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO41740M41740"
@@ -1654,7 +1679,8 @@ econ.us.fmr_1br.san-diego:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 2335
 
@@ -1667,12 +1693,13 @@ econ.us.fmr_1br.honolulu:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO46520M46520\",\"metro_name\":\"Urban Honolulu, HI MSA\",\"One-Bedroom\":1951,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO46520M46520\",\"metro_name\":\"Urban Honolulu, HI MSA\",\"One-Bedroom\":1951,\"FMR
+      Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO46520M46520"
@@ -1688,7 +1715,8 @@ econ.us.fmr_1br.honolulu:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 1951
 
@@ -1701,12 +1729,13 @@ econ.us.fmr_1br.new-york:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO35620MM5600\",\"metro_name\":\"New York, NY HUD Metro FMR Area\",\"One-Bedroom\":2729,\"FMR Percentile\":40,\"smallarea_status\":\"0\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO35620MM5600\",\"metro_name\":\"New York, NY HUD Metro FMR
+      Area\",\"One-Bedroom\":2729,\"FMR Percentile\":40,\"smallarea_status\":\"0\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO35620MM5600"
@@ -1722,7 +1751,8 @@ econ.us.fmr_1br.new-york:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 2729
 
@@ -1735,12 +1765,13 @@ econ.us.fmr_1br.houston:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO26420M26420\",\"metro_name\":\"Houston-The Woodlands-Sugar Land, TX HUD Metro FMR Area\",\"One-Bedroom\":1261,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO26420M26420\",\"metro_name\":\"Houston-The Woodlands-Sugar Land, TX HUD Metro FMR
+      Area\",\"One-Bedroom\":1261,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO26420M26420"
@@ -1756,7 +1787,8 @@ econ.us.fmr_1br.houston:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 1261
 
@@ -1769,12 +1801,13 @@ econ.us.fmr_1br.dallas:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO19100M19100\",\"metro_name\":\"Dallas, TX HUD Metro FMR Area\",\"One-Bedroom\":1536,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO19100M19100\",\"metro_name\":\"Dallas, TX HUD Metro FMR Area\",\"One-Bedroom\":1536,\"FMR
+      Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO19100M19100"
@@ -1790,7 +1823,8 @@ econ.us.fmr_1br.dallas:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 1536
 
@@ -1803,12 +1837,13 @@ econ.us.fmr_1br.miami:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO33100MM5000\",\"metro_name\":\"Miami-Miami Beach-Kendall, FL HUD Metro FMR Area\",\"One-Bedroom\":2121,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO33100MM5000\",\"metro_name\":\"Miami-Miami Beach-Kendall, FL HUD Metro FMR
+      Area\",\"One-Bedroom\":2121,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO33100MM5000"
@@ -1824,7 +1859,8 @@ econ.us.fmr_1br.miami:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 2121
 
@@ -1837,12 +1873,13 @@ econ.us.fmr_1br.tampa:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO45300M45300\",\"metro_name\":\"Tampa-St. Petersburg-Clearwater, FL MSA\",\"One-Bedroom\":1648,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO45300M45300\",\"metro_name\":\"Tampa-St. Petersburg-Clearwater, FL
+      MSA\",\"One-Bedroom\":1648,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO45300M45300"
@@ -1858,7 +1895,8 @@ econ.us.fmr_1br.tampa:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 1648
 
@@ -1871,12 +1909,13 @@ econ.us.fmr_1br.charleston-wv:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO16620M16620\",\"metro_name\":\"Charleston, WV HUD Metro FMR Area\",\"One-Bedroom\":844,\"FMR Percentile\":40,\"smallarea_status\":\"0\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO16620M16620\",\"metro_name\":\"Charleston, WV HUD Metro FMR
+      Area\",\"One-Bedroom\":844,\"FMR Percentile\":40,\"smallarea_status\":\"0\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO16620M16620"
@@ -1892,7 +1931,8 @@ econ.us.fmr_1br.charleston-wv:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 844
 
@@ -1905,12 +1945,13 @@ econ.us.fmr_1br.oklahoma-city:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO36420M36420\",\"metro_name\":\"Oklahoma City, OK HUD Metro FMR Area\",\"One-Bedroom\":1040,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO36420M36420\",\"metro_name\":\"Oklahoma City, OK HUD Metro FMR
+      Area\",\"One-Bedroom\":1040,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO36420M36420"
@@ -1926,7 +1967,8 @@ econ.us.fmr_1br.oklahoma-city:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 1040
 
@@ -1939,12 +1981,13 @@ econ.us.fmr_1br.jackson-ms:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO27140M27140\",\"metro_name\":\"Jackson, MS HUD Metro FMR Area\",\"One-Bedroom\":1105,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO27140M27140\",\"metro_name\":\"Jackson, MS HUD Metro FMR
+      Area\",\"One-Bedroom\":1105,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO27140M27140"
@@ -1960,7 +2003,8 @@ econ.us.fmr_1br.jackson-ms:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the one-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 1105
 
@@ -1973,7 +2017,7 @@ econ.us.fmr_2br.los-angeles:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
@@ -1995,7 +2039,8 @@ econ.us.fmr_2br.los-angeles:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 2964
 
@@ -2008,7 +2053,7 @@ econ.us.fmr_2br.san-francisco:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
@@ -2030,7 +2075,8 @@ econ.us.fmr_2br.san-francisco:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 3697
 
@@ -2043,7 +2089,7 @@ econ.us.fmr_2br.san-diego:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
@@ -2065,7 +2111,8 @@ econ.us.fmr_2br.san-diego:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 2823
 
@@ -2078,7 +2125,7 @@ econ.us.fmr_2br.honolulu:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
@@ -2100,7 +2147,8 @@ econ.us.fmr_2br.honolulu:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 2542
 
@@ -2113,7 +2161,7 @@ econ.us.fmr_2br.new-york:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
@@ -2135,7 +2183,8 @@ econ.us.fmr_2br.new-york:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 2971
 
@@ -2148,7 +2197,7 @@ econ.us.fmr_2br.houston:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
@@ -2170,7 +2219,8 @@ econ.us.fmr_2br.houston:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 1497
 
@@ -2183,7 +2233,7 @@ econ.us.fmr_2br.dallas:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
@@ -2205,7 +2255,8 @@ econ.us.fmr_2br.dallas:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 1807
 
@@ -2218,7 +2269,7 @@ econ.us.fmr_2br.miami:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
@@ -2240,7 +2291,8 @@ econ.us.fmr_2br.miami:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 2564
 
@@ -2253,7 +2305,7 @@ econ.us.fmr_2br.tampa:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
@@ -2275,7 +2327,8 @@ econ.us.fmr_2br.tampa:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 1917
 
@@ -2288,7 +2341,7 @@ econ.us.fmr_2br.charleston-wv:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
@@ -2310,7 +2363,8 @@ econ.us.fmr_2br.charleston-wv:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 1048
 
@@ -2323,7 +2377,7 @@ econ.us.fmr_2br.oklahoma-city:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
@@ -2345,7 +2399,8 @@ econ.us.fmr_2br.oklahoma-city:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 1264
 
@@ -2358,7 +2413,7 @@ econ.us.fmr_2br.jackson-ms:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
@@ -2380,7 +2435,8 @@ econ.us.fmr_2br.jackson-ms:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the two-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area
+    of the same name."
   values:
     2026-10-01: 1289
 
@@ -2393,12 +2449,13 @@ econ.us.fmr_3br.los-angeles:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO31080MM4480\",\"metro_name\":\"Los Angeles-Long Beach-Glendale, CA HUD Metro FMR Area\",\"Three-Bedroom\":3760,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO31080MM4480\",\"metro_name\":\"Los Angeles-Long Beach-Glendale, CA HUD Metro FMR
+      Area\",\"Three-Bedroom\":3760,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO31080MM4480"
@@ -2414,7 +2471,8 @@ econ.us.fmr_3br.los-angeles:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan
+    area of the same name."
   values:
     2026-10-01: 3760
 
@@ -2427,12 +2485,13 @@ econ.us.fmr_3br.san-francisco:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO41860MM7360\",\"metro_name\":\"San Francisco, CA HUD Metro FMR Area\",\"Three-Bedroom\":4832,\"FMR Percentile\":40,\"smallarea_status\":\"0\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO41860MM7360\",\"metro_name\":\"San Francisco, CA HUD Metro FMR
+      Area\",\"Three-Bedroom\":4832,\"FMR Percentile\":40,\"smallarea_status\":\"0\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO41860MM7360"
@@ -2448,7 +2507,8 @@ econ.us.fmr_3br.san-francisco:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan
+    area of the same name."
   values:
     2026-10-01: 4832
 
@@ -2461,12 +2521,13 @@ econ.us.fmr_3br.san-diego:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO41740M41740\",\"metro_name\":\"San Diego-Chula Vista-Carlsbad, CA MSA\",\"Three-Bedroom\":3743,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO41740M41740\",\"metro_name\":\"San Diego-Chula Vista-Carlsbad, CA
+      MSA\",\"Three-Bedroom\":3743,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO41740M41740"
@@ -2482,7 +2543,8 @@ econ.us.fmr_3br.san-diego:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan
+    area of the same name."
   values:
     2026-10-01: 3743
 
@@ -2495,12 +2557,13 @@ econ.us.fmr_3br.honolulu:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO46520M46520\",\"metro_name\":\"Urban Honolulu, HI MSA\",\"Three-Bedroom\":3520,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO46520M46520\",\"metro_name\":\"Urban Honolulu, HI MSA\",\"Three-Bedroom\":3520,\"FMR
+      Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO46520M46520"
@@ -2516,7 +2579,8 @@ econ.us.fmr_3br.honolulu:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan
+    area of the same name."
   values:
     2026-10-01: 3520
 
@@ -2529,12 +2593,13 @@ econ.us.fmr_3br.new-york:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO35620MM5600\",\"metro_name\":\"New York, NY HUD Metro FMR Area\",\"Three-Bedroom\":3760,\"FMR Percentile\":40,\"smallarea_status\":\"0\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO35620MM5600\",\"metro_name\":\"New York, NY HUD Metro FMR
+      Area\",\"Three-Bedroom\":3760,\"FMR Percentile\":40,\"smallarea_status\":\"0\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO35620MM5600"
@@ -2550,7 +2615,8 @@ econ.us.fmr_3br.new-york:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan
+    area of the same name."
   values:
     2026-10-01: 3760
 
@@ -2563,12 +2629,13 @@ econ.us.fmr_3br.houston:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO26420M26420\",\"metro_name\":\"Houston-The Woodlands-Sugar Land, TX HUD Metro FMR Area\",\"Three-Bedroom\":2017,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO26420M26420\",\"metro_name\":\"Houston-The Woodlands-Sugar Land, TX HUD Metro FMR
+      Area\",\"Three-Bedroom\":2017,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO26420M26420"
@@ -2584,7 +2651,8 @@ econ.us.fmr_3br.houston:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan
+    area of the same name."
   values:
     2026-10-01: 2017
 
@@ -2597,12 +2665,13 @@ econ.us.fmr_3br.dallas:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO19100M19100\",\"metro_name\":\"Dallas, TX HUD Metro FMR Area\",\"Three-Bedroom\":2275,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO19100M19100\",\"metro_name\":\"Dallas, TX HUD Metro FMR
+      Area\",\"Three-Bedroom\":2275,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO19100M19100"
@@ -2618,7 +2687,8 @@ econ.us.fmr_3br.dallas:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan
+    area of the same name."
   values:
     2026-10-01: 2275
 
@@ -2631,12 +2701,13 @@ econ.us.fmr_3br.miami:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO33100MM5000\",\"metro_name\":\"Miami-Miami Beach-Kendall, FL HUD Metro FMR Area\",\"Three-Bedroom\":3277,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO33100MM5000\",\"metro_name\":\"Miami-Miami Beach-Kendall, FL HUD Metro FMR
+      Area\",\"Three-Bedroom\":3277,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO33100MM5000"
@@ -2652,7 +2723,8 @@ econ.us.fmr_3br.miami:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan
+    area of the same name."
   values:
     2026-10-01: 3277
 
@@ -2665,12 +2737,13 @@ econ.us.fmr_3br.tampa:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO45300M45300\",\"metro_name\":\"Tampa-St. Petersburg-Clearwater, FL MSA\",\"Three-Bedroom\":2448,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO45300M45300\",\"metro_name\":\"Tampa-St. Petersburg-Clearwater, FL
+      MSA\",\"Three-Bedroom\":2448,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO45300M45300"
@@ -2686,7 +2759,8 @@ econ.us.fmr_3br.tampa:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan
+    area of the same name."
   values:
     2026-10-01: 2448
 
@@ -2699,12 +2773,13 @@ econ.us.fmr_3br.charleston-wv:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO16620M16620\",\"metro_name\":\"Charleston, WV HUD Metro FMR Area\",\"Three-Bedroom\":1324,\"FMR Percentile\":40,\"smallarea_status\":\"0\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO16620M16620\",\"metro_name\":\"Charleston, WV HUD Metro FMR
+      Area\",\"Three-Bedroom\":1324,\"FMR Percentile\":40,\"smallarea_status\":\"0\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO16620M16620"
@@ -2720,7 +2795,8 @@ econ.us.fmr_3br.charleston-wv:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan
+    area of the same name."
   values:
     2026-10-01: 1324
 
@@ -2733,12 +2809,13 @@ econ.us.fmr_3br.oklahoma-city:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO36420M36420\",\"metro_name\":\"Oklahoma City, OK HUD Metro FMR Area\",\"Three-Bedroom\":1713,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO36420M36420\",\"metro_name\":\"Oklahoma City, OK HUD Metro FMR
+      Area\",\"Three-Bedroom\":1713,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO36420M36420"
@@ -2754,7 +2831,8 @@ econ.us.fmr_3br.oklahoma-city:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan
+    area of the same name."
   values:
     2026-10-01: 1713
 
@@ -2767,12 +2845,13 @@ econ.us.fmr_3br.jackson-ms:
   cadence: yearly
   next_expected: null
   review_by: 2028-01-31
-  last_verified: 2026-12-26
+  last_verified: 2026-12-27
   evidence:
     url: https://www.huduser.gov/hudapi/public/fmr
     captured: 2026-12-26
     method: api-response
-    quote: "{\"year\":\"2027\",\"code\":\"METRO27140M27140\",\"metro_name\":\"Jackson, MS HUD Metro FMR Area\",\"Three-Bedroom\":1536,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
+    quote: "{\"year\":\"2027\",\"code\":\"METRO27140M27140\",\"metro_name\":\"Jackson, MS HUD Metro FMR
+      Area\",\"Three-Bedroom\":1536,\"FMR Percentile\":40,\"smallarea_status\":\"1\"}"
   source:
     id: hud.fair-market-rents
     title: "Fair Market Rents, fiscal year 2027, area METRO27140M27140"
@@ -2788,6 +2867,7 @@ econ.us.fmr_3br.jackson-ms:
   notes: "Reference only; not yet used by the engine. HUD's page calls a fair market rent an estimate of the 40th percentile gross
     rent, so it includes utilities and sits below the middle of the market; the page does not say the period, which is taken to be a
     month. HUD's reply says fiscal year 2027; the line is dated 2026-10-01 because HUD's page says a fiscal year's rents take effect
-    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan area of the same name."
+    October 1. OUR CHOICES: the three-bedroom size and this area. The area is HUD's own and can be smaller than the metropolitan
+    area of the same name."
   values:
     2026-10-01: 1536
