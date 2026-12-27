@@ -10,13 +10,13 @@ The history used is what is on file, not ten years from the publisher. A refresh
 
 ## `bea.regional-price-parities`
 
-20 series, 100 values on file, from 86.41 to 119.864. Largest move between two dated values: 3.14% (`econ.us.rpp.metro.san-diego`, 2022-01-01 to 2023-01-01).
+40 series, 200 values on file, from 51.436 to 213.487. Largest move between two dated values: 9.26% (`econ.us.rpp_rents.metro.charleston-wv`, 2021-01-01 to 2022-01-01).
 
-The rule gives: largest move 3.14% × 1.5 = 4.71%, rounded up to **5%**; lowest value at most 86.41 ÷ 2 = **43.2**; highest value at least 119.864 × 2 = **239.73**.
+The rule gives: largest move 9.26% × 1.5 = 13.89%, rounded up to **15%**; lowest value at most 51.436 ÷ 2 = **25.72**; highest value at least 213.487 × 2 = **426.97**.
 
 | Bounds on file | Series | Status | Reason on the parameter |
 | --- | --- | --- | --- |
-| 40 to 250; largest move 5% | 20 (`econ.us.rpp.metro.charleston-wv` … `econ.us.rpp.state.wv`) | as the rule gives | Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together; docs/data/bounds.md shows the arithmetic. |
+| 25 to 450; largest move 15% | 40 (`econ.us.rpp.metro.charleston-wv` … `econ.us.rpp_rents.state.wv`) | as the rule gives | Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together; docs/data/bounds.md shows the arithmetic. |
 
 ## `bls.public-data-api`
 

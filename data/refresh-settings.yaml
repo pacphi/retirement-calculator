@@ -67,11 +67,19 @@ network:
   timeout_seconds: 30
   # The name sent with every request, so a publisher can see who is calling and where to ask.
   user_agent: "nest-and-next-data-refresh (+https://github.com/pacphi/retirement-calculator)"
+  # When a service answers 502, 503 or 504 ("busy, ask again"), wait this long and ask this many
+  # more times. Nothing else is retried: not a refusal, not a missing page, not a timeout.
+  retries: 1
+  retry_wait_seconds: 5
   rationale: >
     Our choices, not anyone's rule. Without a time limit one site that never answers would hold a
     scheduled run open until GitHub cancels the whole job; 30 seconds is the same limit the weekly
     link check uses. The name is honest about what is calling. Some sites refuse programs whatever
     name they give; the page watch then reports "could not be read" and a person opens the page.
+    One more try after five seconds: BEA answered 503 to one request in a run on two of the first
+    two days (26 and 27 December 2026) and answered the next request normally; a run that fails on
+    that has to be re-read by a person for no reason. One try, so a service that is really down
+    still fails the job quickly, and a refusal is never asked twice.
 
 # The page watch (tools/refresh/watch.mjs): how it tells "a program may not read this page" from
 # "this page changed" and from "this page is gone".

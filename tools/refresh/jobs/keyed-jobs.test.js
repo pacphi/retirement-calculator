@@ -34,6 +34,8 @@ const SHA256 = {
   "bls-cpi.response.all-items.json": "3a03103e981dbde1e7de57f6e9f642134356594100ad3f224f59083a1c690ae8",
   "bls-cpi.response.medical-care.json": "94ab2a83b3e3ac1e5fe129edf37ecdfb6b9f580115e134f3e1523e729c0ec6cf",
   "bea-rpp.response.metros.json": "0d4c706397accdc62a9b6e722399a0918a9d2358036f2e80ffe3bf32a848b955",
+  "bea-rpp.response.states-rents.json": "6ec443268ab16a86ba625aaab821c92a100439f45f5aa76db865deab28ca4ea8",
+  "bea-rpp.response.metros-rents.json": "4e94bb9939a5926a86985c3a8f5fcddda3313493ed1d96c26e8eade6c283449a",
   "bea-rpp.response.states.json": "2956d260a8456efb46be4a70aba1205d31394f681d33cc1581b10c24bba16bf4",
   "hud-fmr.response.ca.json": "44d612eaf7111f43cc76dcbe916e99b4443d76e9c4488997916867f65642b83a",
   "hud-fmr.response.fl.json": "d46551d92cef2a0e78bbbc1c7fb5209d0c02e96ef23d7bc0bcde3641c2159d5e",
@@ -103,7 +105,7 @@ describe("bls-cpi job, against the recorded replies", () => {
 
 describe("bea-rpp job, against the recorded replies", () => {
   const src = sources[bea.source];
-  const [states, metros] = src.job_config.tables;
+  const [states, metros, stateRents, metroRents] = src.job_config.tables;
 
   it("is the job its source record names, and sends the requests that were recorded", () => {
     expect(src.job).toBe("tools/refresh/jobs/bea-rpp.mjs");
@@ -121,6 +123,22 @@ describe("bea-rpp job, against the recorded replies", () => {
     expect(m["econ.us.rpp.metro.san-francisco"]["2021-01-01"]).toBe(119.864);
     expect(m["econ.us.rpp.metro.honolulu"]["2025-01-01"]).toBe(110.757);
     for (const v of Object.values({ ...s, ...m })) expect(Object.keys(v)).toHaveLength(5);
+  });
+  it("reads the rents line the same way, from the replies recorded on 27 December 2026", () => {
+    const probe = (name) => src.probes.find((p) => p.name === name);
+    expect(bea.requestUrl(src, stateRents, "{KEY}")).toBe(probe("sarpp-states-rents").url);
+    expect(bea.requestUrl(src, metroRents, "{KEY}")).toBe(probe("marpp-metros-rents").url);
+    expect(src.probes.some((p) => p.pending)).toBe(false); // the job reads them now
+    const s = byParam(bea.parse(fixture("bea-rpp.response.states-rents.json"), stateRents, ctx));
+    expect(Object.keys(s)).toHaveLength(8);
+    expect(s["econ.us.rpp_rents.state.ca"]).toEqual({ "2021-01-01": 164.984, "2022-01-01": 160.12, "2023-01-01": 157.847, "2024-01-01": 154.374, "2025-01-01": 153.761 });
+    const m = byParam(bea.parse(fixture("bea-rpp.response.metros-rents.json"), metroRents, ctx));
+    expect(Object.keys(m)).toHaveLength(12);
+    for (const v of Object.values({ ...s, ...m })) expect(Object.keys(v)).toHaveLength(5);
+    for (const name of ["bea-rpp.response.states-rents.json", "bea-rpp.response.metros-rents.json"]) expect(fixture(name).BEAAPI.Results.Statistic).toBe("RPPs: Services: Rents");
+    // The all-items reply under the rents settings, and the other way round: the line check stops both.
+    expect(() => bea.parse(fixture("bea-rpp.response.states.json"), stateRents, ctx)).toThrow(/line 3 of SARPP is "RPPs: All items"/);
+    expect(() => bea.parse(fixture("bea-rpp.response.states-rents.json"), states, ctx)).toThrow(/line 1 of SARPP is "RPPs: Services: Rents"/);
   });
   it("the reply names line 1 as the all-items parity in both tables, which is what job_config says", () => {
     for (const [name, table] of [["bea-rpp.response.states.json", states], ["bea-rpp.response.metros.json", metros]]) {
@@ -218,7 +236,7 @@ describe("the three jobs through the runner", () => {
     const fetchImpl = async (url, init = {}) => {
       sent.push({ url: String(url), init });
       if (String(url).startsWith("https://api.bls.gov/")) return reply(JSON.parse(init.body).seriesid[0] === "CUUR0000SA0" ? "bls-cpi.response.all-items.json" : "bls-cpi.response.medical-care.json");
-      if (String(url).startsWith("https://apps.bea.gov/")) return reply(String(url).includes("TableName=SARPP") ? "bea-rpp.response.states.json" : "bea-rpp.response.metros.json");
+      if (String(url).startsWith("https://apps.bea.gov/")) return reply(`bea-rpp.response.${String(url).includes("TableName=SARPP") ? "states" : "metros"}${String(url).includes("LineCode=3") ? "-rents" : ""}.json`);
       const st = String(url).match(/statedata\/([A-Z]{2})$/)?.[1];
       if (st) return reply(`hud-fmr.response.${st.toLowerCase()}.json`);
       throw new Error(`unexpected request to ${url}`);
@@ -234,7 +252,7 @@ describe("the three jobs through the runner", () => {
       for (const k of Object.values(env)) expect(r.report, id).not.toContain(k);
       // The report says what this job read, source by source (the first runs gave only a total).
       const n = r.jobs[0].results.length;
-      expect(n).toBe({ [bls.source]: 38, [bea.source]: 100, [hud.source]: 36 }[id]);
+      expect(n).toBe({ [bls.source]: 38, [bea.source]: 200, [hud.source]: 36 }[id]);
       expect(r.report).toContain("| Source | Result | Figures read | Confirmed | New | Revised | Rejected |");
       // Find this source's row without building a pattern from its name.
       const row = r.report.split("\n").find((l) => l.startsWith(`| \`${id}\` |`));
@@ -244,7 +262,7 @@ describe("the three jobs through the runner", () => {
       expect(cells[7]).toBe("0"); // rejected
       expect(Number(cells[4]) + Number(cells[5]) + Number(cells[6])).toBe(n); // confirmed + new + revised
     }
-    expect(sent).toHaveLength(2 + 2 + 8);
+    expect(sent).toHaveLength(2 + 4 + 8);
     // Each service got only its own key, in the place that service takes it.
     for (const s of sent) {
       const all = JSON.stringify(s);
@@ -264,7 +282,7 @@ describe("the three jobs through the runner", () => {
     made.push(at);
     cpSync(join(root, "data"), join(at, "data"), { recursive: true });
     const versionBefore = currentSnapshot(at).dataVersion;
-    const fetchImpl = async (url) => ({ ok: true, status: 200, headers: { get: () => "application/json" }, text: async () => text(String(url).includes("TableName=SARPP") ? "bea-rpp.response.states.json" : "bea-rpp.response.metros.json") });
+    const fetchImpl = async (url) => ({ ok: true, status: 200, headers: { get: () => "application/json" }, text: async () => text(`bea-rpp.response.${String(url).includes("TableName=SARPP") ? "states" : "metros"}${String(url).includes("LineCode=3") ? "-rents" : ""}.json`) });
     // A later day, so the dates have somewhere to move to.
     const r = await refresh({ root: at, today: "2027-02-01", only: bea.source, dryRun: false, fetchImpl, env: { BEA_API_KEY: "BEA0MADE-UP00-0000-0000-000000000000" }, loadJob: (path) => import(pathToFileURL(join(root, path)).href) });
     expect(r.jobs[0].status).toBe("ok");

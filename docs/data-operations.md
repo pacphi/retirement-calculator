@@ -199,8 +199,8 @@ other reply in the same run settles it.
 To extend a job that already exists (a new table, a new line), add the new
 request to the source's `probes` with `pending: true`. The workflow then sends
 it alongside the job's own requests and saves the reply, and the job is extended
-against that reply. Take the mark off once the job reads it. BEA's rents line is
-recorded this way.
+against that reply. Take the mark off once the job reads it. BEA's rents line
+was added this way on 27 December 2026.
 
 The key is used for the call only. It is taken out of every address and reply
 before anything is saved, in any letter case, and if any copy is still found
@@ -557,6 +557,14 @@ Only write a job when you hold a **real response** from the service.
    GitHub.
 
 ## When something goes wrong
+
+**A service that is busy.** When a service answers 502, 503 or 504, the request
+is sent once more after five seconds (`network.retries` and
+`network.retry_wait_seconds` in `data/refresh-settings.yaml`). BEA did this to
+one request in a run on 26 and again on 27 December 2026 and answered the next
+one normally. If the second try is refused too, the job fails as before and the
+run's pull request waits for a person. Nothing else is retried: not a refusal,
+not a missing page, not a request that got no answer in time.
 
 | What you see                                                      | What it means                                                            | What to do                                                                                                                                    |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
