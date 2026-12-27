@@ -30,6 +30,8 @@ export function validateSettings(s) {
   else {
     if (!Number.isInteger(n.timeout_seconds) || n.timeout_seconds < 1 || n.timeout_seconds > 300) e.push("network.timeout_seconds: must be a whole number from 1 to 300");
     if (typeof n.user_agent !== "string" || !n.user_agent.trim()) e.push("network.user_agent: say who is calling");
+    if (n.retries != null && (!Number.isInteger(n.retries) || n.retries < 0 || n.retries > 3)) e.push("network.retries: must be a whole number from 0 to 3, or left out (0)");
+    if (n.retry_wait_seconds != null && (!Number.isInteger(n.retry_wait_seconds) || n.retry_wait_seconds < 0 || n.retry_wait_seconds > 60)) e.push("network.retry_wait_seconds: must be a whole number from 0 to 60, or left out (0)");
     if (!n.rationale) e.push("network.rationale: say why (this is a choice)");
   }
   const wt = s.watch;
@@ -55,7 +57,7 @@ export function validateSettings(s) {
 
 // The values used when a data folder has no settings file (a test's temporary copy). A test
 // keeps them the same as data/refresh-settings.yaml.
-export const DEFAULT_NETWORK = { timeoutSeconds: 30, userAgent: "nest-and-next-data-refresh (+https://github.com/pacphi/retirement-calculator)" };
+export const DEFAULT_NETWORK = { timeoutSeconds: 30, userAgent: "nest-and-next-data-refresh (+https://github.com/pacphi/retirement-calculator)", retries: 1, retryWaitSeconds: 5 };
 export const DEFAULT_BOUNDS_RULE = { stepMargin: 1.5, roundStepTo: 5, levelMargin: 2, minPoints: 20 };
 export const DEFAULT_WATCH = {
   blockedStatuses: [401, 403, 429],
@@ -66,7 +68,7 @@ export const DEFAULT_WATCH = {
 
 /**
  * @returns {{ autoMergeOnWords: string[], reviewWindowDays: Record<string, number>,
- *   network: { timeoutSeconds: number, userAgent: string },
+ *   network: { timeoutSeconds: number, userAgent: string, retries: number, retryWaitSeconds: number },
  *   watch: { blockedStatuses: number[], blockedMarkers: string[], blockedMarkerWindowChars: number, noisyAfterChanges: number } }}
  */
 export function loadSettings(root = ROOT) {
@@ -77,7 +79,7 @@ export function loadSettings(root = ROOT) {
   return {
     autoMergeOnWords: raw.auto_merge.on_words.map((x) => x.trim().toLowerCase()),
     reviewWindowDays,
-    network: { timeoutSeconds: raw.network.timeout_seconds, userAgent: raw.network.user_agent.trim() },
+    network: { timeoutSeconds: raw.network.timeout_seconds, userAgent: raw.network.user_agent.trim(), retries: raw.network.retries ?? 0, retryWaitSeconds: raw.network.retry_wait_seconds ?? 0 },
     boundsRule: { stepMargin: raw.bounds.step_margin, roundStepTo: raw.bounds.round_step_to, levelMargin: raw.bounds.level_margin, minPoints: raw.bounds.min_points },
     watch: {
       blockedStatuses: raw.watch.blocked_statuses,

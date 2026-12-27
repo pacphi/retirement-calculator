@@ -4,11 +4,11 @@
 # NOTHING in this file is used by the engine yet. These are official figures to set beside the
 # app's own assumptions: how fast prices have risen, how a state or a city compares with the
 # country, and what a home rents for. Every value was read from a reply of the publisher's own
-# API recorded on 2026-12-26 (tools/refresh/fixtures/), not typed from a page.
+# API recorded on 2026-12-26 or 2026-12-27 (tools/refresh/fixtures/), not typed from a page.
 #
 # OUR CHOICES, labeled as such in each source record's job_config: which states and which
-# metropolitan areas, and the one, two and three-bedroom sizes for rents. The figures themselves
-# are official.
+# metropolitan areas, the two BEA lines (all items, and rents), and the one, two and three-bedroom
+# sizes for HUD rents. The figures themselves are official.
 
 econ.us.cpi_u.all_items:
   label: "US consumer prices, all items: yearly average of the index (CPI-U, U.S. city average, not seasonally adjusted)"
@@ -133,9 +133,9 @@ econ.us.rpp.state.ca:
     title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -169,9 +169,9 @@ econ.us.rpp.state.hi:
     title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -205,9 +205,9 @@ econ.us.rpp.state.ny:
     title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -241,9 +241,9 @@ econ.us.rpp.state.tx:
     title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -277,9 +277,9 @@ econ.us.rpp.state.fl:
     title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -313,9 +313,9 @@ econ.us.rpp.state.wv:
     title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -349,9 +349,9 @@ econ.us.rpp.state.ok:
     title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -385,9 +385,9 @@ econ.us.rpp.state.ms:
     title: "SARPP Regional price parities by state, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -421,9 +421,9 @@ econ.us.rpp.metro.los-angeles:
     title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -458,9 +458,9 @@ econ.us.rpp.metro.san-francisco:
     title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -495,9 +495,9 @@ econ.us.rpp.metro.san-diego:
     title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -532,9 +532,9 @@ econ.us.rpp.metro.honolulu:
     title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -569,9 +569,9 @@ econ.us.rpp.metro.new-york:
     title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -606,9 +606,9 @@ econ.us.rpp.metro.houston:
     title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -643,9 +643,9 @@ econ.us.rpp.metro.dallas:
     title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -680,9 +680,9 @@ econ.us.rpp.metro.miami:
     title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -717,9 +717,9 @@ econ.us.rpp.metro.tampa:
     title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -754,9 +754,9 @@ econ.us.rpp.metro.charleston-wv:
     title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -791,9 +791,9 @@ econ.us.rpp.metro.oklahoma-city:
     title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -828,9 +828,9 @@ econ.us.rpp.metro.jackson-ms:
     title: "MARPP Regional price parities by MSA, line 1 (RPPs: All items)"
     url: https://bea.gov/products/regional-price-parities-state-and-metro-area
   bounds:
-    min: 40
-    max: 250
-    max_change_pct: 5
+    min: 25
+    max: 450
+    max_change_pct: 15
     basis: derived
     why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
       docs/data/bounds.md shows the arithmetic."
@@ -843,6 +843,718 @@ econ.us.rpp.metro.jackson-ms:
     2023-01-01: 89.87
     2024-01-01: 89.351
     2025-01-01: 90.183
+
+econ.us.rpp_rents.state.ca:
+  label: "California: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"06000\",\"GeoName\":\"California\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"153.761\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
+    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  values:
+    2021-01-01: 164.984
+    2022-01-01: 160.12
+    2023-01-01: 157.847
+    2024-01-01: 154.374
+    2025-01-01: 153.761
+
+econ.us.rpp_rents.state.hi:
+  label: "Hawaii: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"15000\",\"GeoName\":\"Hawaii\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"124.976\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
+    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  values:
+    2021-01-01: 140.317
+    2022-01-01: 132.252
+    2023-01-01: 128.704
+    2024-01-01: 125.417
+    2025-01-01: 124.976
+
+econ.us.rpp_rents.state.ny:
+  label: "New York: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"36000\",\"GeoName\":\"New York\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"121.834\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
+    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  values:
+    2021-01-01: 131.471
+    2022-01-01: 124.713
+    2023-01-01: 121.975
+    2024-01-01: 122.162
+    2025-01-01: 121.834
+
+econ.us.rpp_rents.state.tx:
+  label: "Texas: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"48000\",\"GeoName\":\"Texas\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"96.836\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
+    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  values:
+    2021-01-01: 95.58
+    2022-01-01: 97
+    2023-01-01: 97.466
+    2024-01-01: 96.533
+    2025-01-01: 96.836
+
+econ.us.rpp_rents.state.fl:
+  label: "Florida: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"12000\",\"GeoName\":\"Florida\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"122.000\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
+    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  values:
+    2021-01-01: 112.941
+    2022-01-01: 116.3
+    2023-01-01: 123.185
+    2024-01-01: 122.145
+    2025-01-01: 122
+
+econ.us.rpp_rents.state.wv:
+  label: "West Virginia: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"54000\",\"GeoName\":\"West Virginia\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"54.408\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
+    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  values:
+    2021-01-01: 59.144
+    2022-01-01: 53.828
+    2023-01-01: 56.208
+    2024-01-01: 54.273
+    2025-01-01: 54.408
+
+econ.us.rpp_rents.state.ok:
+  label: "Oklahoma: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"40000\",\"GeoName\":\"Oklahoma\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"62.737\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
+    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  values:
+    2021-01-01: 63.894
+    2022-01-01: 63.167
+    2023-01-01: 64.99
+    2024-01-01: 62.828
+    2025-01-01: 62.737
+
+econ.us.rpp_rents.state.ms:
+  label: "Mississippi: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"SARPP-3\",\"GeoFips\":\"28000\",\"GeoName\":\"Mississippi\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"56.861\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "SARPP Regional price parities by state, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the state against the whole country, which
+    the same reply gives as 100.000. BEA revises earlier years with each December release; a revision waits for a person."
+  values:
+    2021-01-01: 56.144
+    2022-01-01: 56.79
+    2023-01-01: 54.93
+    2024-01-01: 56.458
+    2025-01-01: 56.861
+
+econ.us.rpp_rents.metro.los-angeles:
+  label: "Los Angeles-Long Beach-Anaheim, CA metropolitan area: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"31080\",\"GeoName\":\"Los Angeles-Long Beach-Anaheim, CA (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"170.486\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the metropolitan area against the whole
+    country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the reply says areas
+    follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 181.46
+    2022-01-01: 176.886
+    2023-01-01: 172.997
+    2024-01-01: 170.448
+    2025-01-01: 170.486
+
+econ.us.rpp_rents.metro.san-francisco:
+  label: "San Francisco-Oakland-Fremont, CA metropolitan area: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"41860\",\"GeoName\":\"San Francisco-Oakland-Fremont, CA (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"194.810\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the metropolitan area against the whole
+    country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the reply says areas
+    follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 213.487
+    2022-01-01: 206.312
+    2023-01-01: 200.143
+    2024-01-01: 194.743
+    2025-01-01: 194.81
+
+econ.us.rpp_rents.metro.san-diego:
+  label: "San Diego-Chula Vista-Carlsbad, CA metropolitan area: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"41740\",\"GeoName\":\"San Diego-Chula Vista-Carlsbad, CA (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"179.303\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the metropolitan area against the whole
+    country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the reply says areas
+    follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 189.97
+    2022-01-01: 183.851
+    2023-01-01: 185.799
+    2024-01-01: 179.289
+    2025-01-01: 179.303
+
+econ.us.rpp_rents.metro.honolulu:
+  label: "Urban Honolulu, HI metropolitan area: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"46520\",\"GeoName\":\"Urban Honolulu, HI (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"135.859\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the metropolitan area against the whole
+    country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the reply says areas
+    follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 155.293
+    2022-01-01: 148.611
+    2023-01-01: 143.434
+    2024-01-01: 135.766
+    2025-01-01: 135.859
+
+econ.us.rpp_rents.metro.new-york:
+  label: "New York-Newark-Jersey City, NY-NJ metropolitan area: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"35620\",\"GeoName\":\"New York-Newark-Jersey City, NY-NJ (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"148.777\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the metropolitan area against the whole
+    country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the reply says areas
+    follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 160.489
+    2022-01-01: 154.29
+    2023-01-01: 149.673
+    2024-01-01: 148.684
+    2025-01-01: 148.777
+
+econ.us.rpp_rents.metro.houston:
+  label: "Houston-Pasadena-The Woodlands, TX metropolitan area: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"26420\",\"GeoName\":\"Houston-Pasadena-The Woodlands, TX (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"104.498\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the metropolitan area against the whole
+    country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the reply says areas
+    follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 105.604
+    2022-01-01: 107.833
+    2023-01-01: 106.269
+    2024-01-01: 104.552
+    2025-01-01: 104.498
+
+econ.us.rpp_rents.metro.dallas:
+  label: "Dallas-Fort Worth-Arlington, TX metropolitan area: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"19100\",\"GeoName\":\"Dallas-Fort Worth-Arlington, TX (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"117.928\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the metropolitan area against the whole
+    country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the reply says areas
+    follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 114.269
+    2022-01-01: 116.267
+    2023-01-01: 117.852
+    2024-01-01: 117.907
+    2025-01-01: 117.928
+
+econ.us.rpp_rents.metro.miami:
+  label: "Miami-Fort Lauderdale-West Palm Beach, FL metropolitan area: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"33100\",\"GeoName\":\"Miami-Fort Lauderdale-West Palm Beach, FL (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"155.627\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the metropolitan area against the whole
+    country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the reply says areas
+    follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 143.712
+    2022-01-01: 147.231
+    2023-01-01: 156.631
+    2024-01-01: 155.614
+    2025-01-01: 155.627
+
+econ.us.rpp_rents.metro.tampa:
+  label: "Tampa-St. Petersburg-Clearwater, FL metropolitan area: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"45300\",\"GeoName\":\"Tampa-St. Petersburg-Clearwater, FL (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"125.745\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the metropolitan area against the whole
+    country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the reply says areas
+    follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 111.334
+    2022-01-01: 118.556
+    2023-01-01: 123.471
+    2024-01-01: 125.89
+    2025-01-01: 125.745
+
+econ.us.rpp_rents.metro.charleston-wv:
+  label: "Charleston, WV metropolitan area: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"16620\",\"GeoName\":\"Charleston, WV (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"51.732\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the metropolitan area against the whole
+    country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the reply says areas
+    follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 60.278
+    2022-01-01: 54.698
+    2023-01-01: 52.888
+    2024-01-01: 51.436
+    2025-01-01: 51.732
+
+econ.us.rpp_rents.metro.oklahoma-city:
+  label: "Oklahoma City, OK metropolitan area: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"36420\",\"GeoName\":\"Oklahoma City, OK (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"73.908\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the metropolitan area against the whole
+    country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the reply says areas
+    follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 75.186
+    2022-01-01: 74.475
+    2023-01-01: 78.079
+    2024-01-01: 74.009
+    2025-01-01: 73.908
+
+econ.us.rpp_rents.metro.jackson-ms:
+  label: "Jackson, MS metropolitan area: regional price parity, rents (United States = 100)"
+  unit: index
+  tier: A
+  confidence: official
+  indexation: n/a
+  cadence: yearly
+  next_expected: null
+  review_by: 2028-01-31
+  last_verified: 2026-12-27
+  evidence:
+    url: https://apps.bea.gov/api/data
+    captured: 2026-12-27
+    method: api-response
+    quote: "{\"Code\":\"MARPP-3\",\"GeoFips\":\"27140\",\"GeoName\":\"Jackson, MS (Metropolitan Statistical Area)\",\"TimePeriod\":\"2025\",\"CL_UNIT\":\"Index\",\"UNIT_MULT\":\"0\",\"DataValue\":\"65.361\"}"
+  source:
+    id: bea.regional-price-parities
+    title: "MARPP Regional price parities by MSA, line 3 (RPPs: Services: Rents)"
+    url: https://bea.gov/products/regional-price-parities-state-and-metro-area
+  bounds:
+    min: 25
+    max: 450
+    max_change_pct: 15
+    basis: derived
+    why: "Worked out by the rule in data/refresh-settings.yaml (bounds) from every series of this source pooled together;
+      docs/data/bounds.md shows the arithmetic."
+  notes: "Reference only; not yet used by the engine. BEA's measure of the level of rents in the metropolitan area against the whole
+    country (100). OUR CHOICE of area: one of the largest in a state the app's US places name. BEA's note on the reply says areas
+    follow the federal definitions of July 2023."
+  values:
+    2021-01-01: 64.435
+    2022-01-01: 67.349
+    2023-01-01: 65.65
+    2024-01-01: 64.748
+    2025-01-01: 65.361
 
 econ.us.fmr_1br.los-angeles:
   label: "Los Angeles-Long Beach-Glendale, CA HUD Metro FMR Area: HUD fair market rent, one bedroom"

@@ -202,6 +202,34 @@ describe("network: a time limit and an honest name on every request", () => {
     const down = politeFetch(async () => { throw Object.assign(new TypeError("fetch failed"), { cause: { code: "ENOTFOUND" } }); }, { timeoutSeconds: 30, userAgent: "x" });
     await expect(down("https://example.org")).rejects.toThrow("fetch failed (ENOTFOUND)");
   });
+  it("asks once more when a service says it is busy (502, 503, 504), and never for a refusal, a missing page or a timeout", async () => {
+    const waits = [];
+    const sleep = async (seconds) => { waits.push(seconds); };
+    const answers = (...codes) => { let i = 0; const calls = []; const f = politeFetch(async (url) => { calls.push(url); const status = codes[Math.min(i++, codes.length - 1)]; return { ok: status < 400, status }; }, { timeoutSeconds: 5, userAgent: "synthetic-agent", retries: 1, retryWaitSeconds: 5, sleep }); return { f, calls }; };
+    // What BEA did on 27 December 2026: busy once, then fine.
+    const busyOnce = answers(503, 200);
+    expect((await busyOnce.f("https://example.org/a")).status).toBe(200);
+    expect(busyOnce.calls).toHaveLength(2);
+    expect(waits).toEqual([5]);
+    // Still busy: one more try, then the busy answer is handed back and the job fails as before.
+    const stillBusy = answers(503, 503, 200);
+    expect((await stillBusy.f("https://example.org/a")).status).toBe(503);
+    expect(stillBusy.calls).toHaveLength(2);
+    for (const code of [401, 403, 404, 429, 500]) {
+      const once = answers(code, 200);
+      expect((await once.f("https://example.org/a")).status, String(code)).toBe(code);
+      expect(once.calls, String(code)).toHaveLength(1);
+    }
+    let tries = 0;
+    const slow = politeFetch(async () => { tries += 1; throw Object.assign(new Error("timeout"), { name: "TimeoutError" }); }, { timeoutSeconds: 30, userAgent: "x", retries: 1, retryWaitSeconds: 5, sleep });
+    await expect(slow("https://example.org/a")).rejects.toThrow(/no answer within 30 seconds/);
+    expect(tries).toBe(1);
+    // Left out of the options: no retry at all.
+    let n = 0;
+    const plain = politeFetch(async () => { n += 1; return { ok: false, status: 503 }; }, { timeoutSeconds: 5, userAgent: "x" });
+    expect((await plain("https://example.org/a")).status).toBe(503);
+    expect(n).toBe(1);
+  });
   it("really stops a request that never answers", async () => {
     const never = (_url, init) => new Promise((_resolve, reject) => { init.signal.addEventListener("abort", () => reject(init.signal.reason)); });
     await expect(politeFetch(never, { timeoutSeconds: 0.05, userAgent: "x" })("https://example.org")).rejects.toThrow("no answer within 0.05 seconds");

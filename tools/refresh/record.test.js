@@ -144,15 +144,19 @@ describe("recordJob: the job's own requests, replies saved as received", () => {
   it("a request the job does not make yet (pending) is sent as well, and its reply saved beside the job's", async () => {
     const at = copyOfData();
     const id = "bea.regional-price-parities";
+    // No source has a pending request today (BEA's rents line was the first, and the job reads it
+    // now), so mark one in the copy: the request for BEA's list of years.
+    const file = join(at, "data", "sources", `${id}.yaml`);
+    writeFileSync(file, readFileSync(file, "utf8").replace("  - name: sarpp-years\n", "  - name: sarpp-years\n    pending: true\n"));
     const src = loadSources(join(at, "data")).sources[id];
     const pending = src.probes.filter((p) => p.pending === true);
     expect(src.job).toBeTruthy();
-    expect(pending.length).toBeGreaterThan(0); // BEA's rents line, until the job reads it
+    expect(pending.map((p) => p.name)).toEqual(["sarpp-years"]);
     const KEY = "BEA0MADE-UP00-0000-0000-000000000000";
     const asked = [];
     const fetchImpl = async (url) => {
       asked.push(String(url));
-      if (String(url).includes("LineCode=1")) return reply(fixture(String(url).includes("TableName=SARPP") ? "bea-rpp.response.states.json" : "bea-rpp.response.metros.json"));
+      if (String(url).includes("method=GetData")) return reply(fixture(`bea-rpp.response.${String(url).includes("TableName=SARPP") ? "states" : "metros"}${String(url).includes("LineCode=3") ? "-rents" : ""}.json`));
       return reply(`{"BEAAPI":{"Results":{"Statistic":"made up for this test","echo":"${KEY}"}}}`);
     };
     const r = await recordJob({ root: at, sourceId: id, today: "2026-12-27", env: { BEA_API_KEY: KEY }, loadJob, fetchImpl });
@@ -164,7 +168,7 @@ describe("recordJob: the job's own requests, replies saved as received", () => {
     expect(meta.job_result).toBe("ok"); // the job's own result is not touched by the extra requests
     for (const f of readdirSync(join(at, LIVE_DIR))) expect(readFileSync(join(at, LIVE_DIR, f), "utf8"), f).not.toContain(KEY);
     // A pending request that is refused is said out loud; the job's result still stands in the record.
-    const refused = async (url) => (String(url).includes("LineCode=1") ? fetchImpl(url) : reply('{"BEAAPI":{"Results":{"Error":{"APIErrorCode":"40","APIErrorDescription":"made up"}}}}'));
+    const refused = async (url) => (String(url).includes("method=GetData") ? fetchImpl(url) : reply('{"BEAAPI":{"Results":{"Error":{"APIErrorCode":"40","APIErrorDescription":"made up"}}}}'));
     const bad = await recordJob({ root: at, sourceId: id, today: "2026-12-27", env: { BEA_API_KEY: KEY }, loadJob, fetchImpl: refused });
     expect(bad.status).toBe("failed");
     expect(bad.message).toMatch(/^pending request: .*the service answered with an error message/);

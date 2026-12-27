@@ -3,6 +3,25 @@
 Every change to a number in the registry, newest first. Sections are written by
 `pnpm data:refresh`; a hand edit should add its own section in the same form.
 
+## 2026.10 (2026-12-27)
+
+20 numbers added, none changed: BEA's regional price parity for rents, for the
+same 8 states and 12 metropolitan areas that already had the all-items figure.
+The owner asked for the rents line on 27 December 2026. Every value was read
+from replies recorded that day on a GitHub runner (Data recordings run
+52136227443), not typed. Nothing in the engine uses them yet.
+
+| Numbers | What | Values | Source | Evidence |
+| --- | --- | --- | --- | --- |
+| `econ.us.rpp_rents.state.*` (8) | Regional price parity, rents (United States = 100), by state | 2021 to 2025 (5 each) | `bea.regional-price-parities` | `tools/refresh/fixtures/bea-rpp.response.states-rents.json` |
+| `econ.us.rpp_rents.metro.*` (12) | Regional price parity, rents (United States = 100), by metropolitan area | 2021 to 2025 (5 each) | `bea.regional-price-parities` | `tools/refresh/fixtures/bea-rpp.response.metros-rents.json` |
+
+A bound changed on 20 numbers with no value changed. Bounds for an official
+series are worked out from every series of its source pooled together. Rents
+move more than the all-items figure (the largest step on file is 9.3%, against
+3.1%), so the largest move allowed for all 40 BEA series is now 15% (was 5%),
+and the range is 25 to 450 (was 40 to 250). Approval: needs review.
+
 ## 2026.9 (2026-12-27)
 
 24 numbers added, none changed: HUD fair market rents for one and three
