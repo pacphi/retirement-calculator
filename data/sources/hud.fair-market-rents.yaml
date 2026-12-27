@@ -41,13 +41,13 @@ tier: A
 cadence: yearly
 release_timing: Each federal fiscal year. Rents take effect October 1 and must be posted at least 30 days
   earlier; some areas are revised mid-year.
-# Tested against real replies recorded on 2026-12-26, and run as a job from GitHub the same day.
+# Tested against real replies recorded from GitHub, and run as a job from GitHub (see job_live_run).
 job: tools/refresh/jobs/hud-fmr.mjs
 job_status: live-tested
 job_live_run:
-  date: 2026-12-26
-  run: https://github.com/pacphi/retirement-calculator/actions/runs/52004997791
-  result: "Ran as one of 8 jobs in a real (not dry) run; none failed or was skipped. The run confirmed 382 figures in all and changed none. Its report gives no count per source: this job reads 12 figures (eight requests, one per state), and 382 is the 232 of the five earlier jobs plus the 150 of the three keyed ones."
+  date: 2026-12-27
+  run: https://github.com/pacphi/retirement-calculator/actions/runs/52159088663
+  result: "A real (not dry) run of all 8 jobs, none failed or skipped. This job read 36 figures (eight requests, one per state; three home sizes for each of 12 areas); all 36 equal the values on file. The run's pull request (156) merged by itself once the quality check passed. An earlier run, 52004997791 on 2026-12-26, was the first to run this job from GitHub."
 # What the job reads. One request per state; the job keeps the areas listed here. `code` and
 # `name` are what HUD's reply calls each area: if a reply says otherwise, the job stops.
 # `fiscal_year_starts`: HUD's reply gives the fiscal year only; HUD's page says rents take effect

@@ -42,13 +42,13 @@ attribution: null
 tier: A
 cadence: yearly
 release_timing: December. The product page showed the current release as December 10, 2026 and the next as December 15, 2027.
-# Tested against real replies recorded on 2026-12-26, and run as a job from GitHub the same day.
+# Tested against real replies recorded from GitHub, and run as a job from GitHub (see job_live_run).
 job: tools/refresh/jobs/bea-rpp.mjs
 job_status: live-tested
 job_live_run:
-  date: 2026-12-26
-  run: https://github.com/pacphi/retirement-calculator/actions/runs/52004997791
-  result: "Ran as one of 8 jobs in a real (not dry) run; none failed or was skipped. The run confirmed 382 figures in all and changed none. Its report gives no count per source: this job reads 100 figures (two requests, one per table), and 382 is the 232 of the five earlier jobs plus the 150 of the three keyed ones."
+  date: 2026-12-27
+  run: https://github.com/pacphi/retirement-calculator/actions/runs/52159088663
+  result: "A real (not dry) run of all 8 jobs, none failed or skipped. This job read 200 figures (four requests: two tables, each for the all-items line and the rents line); all 200 equal the values on file. The run's pull request (156) merged by itself once the quality check passed. An earlier run, 52004997791 on 2026-12-26, was the first to run this job from GitHub."
 # What the job reads. One request per table (every state, or every metropolitan area, for the
 # last five years); the job keeps the areas listed here. `public_table`, `statistic` and each
 # area's `name` are what BEA's reply calls them: if a reply says otherwise, the job stops.

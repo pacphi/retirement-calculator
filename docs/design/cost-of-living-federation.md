@@ -464,9 +464,13 @@ sound.
 
 ## 12. Decisions for the owner
 
-1. Pick a scope: A, B or C.
+1. Pick a scope: A, B or C. **Decided 27 December 2026: B, official sources.**
 2. Send the Numbeo question, or decide not to use Numbeo.
 3. Register the BEA and HUD keys (already planned); phase 3 waits on them.
+   **Done 26 December 2026**, with BLS. Their jobs run from GitHub and 78
+   reference numbers are on file (`data/params/econ/us-prices.yaml`): BEA price
+   parities for all items and for rents, HUD rents for one, two and three
+   bedrooms, and two BLS price indexes. Nothing in the app reads them yet.
 4. Say whether a range and a grade on screen are acceptable in place of a single
    figure.
 5. Say whether baskets may switch from hand-built to built one place at a time,
