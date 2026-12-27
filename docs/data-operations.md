@@ -105,12 +105,17 @@ run, so you can see what a run would have done before you switch anything on.
 Switch it on only after two clean runs done by hand. The words that count as
 "on" (`on`, `true`, `1`, `yes`) are listed in `data/refresh-settings.yaml`.
 
+**On this repository the switch is on** (set by the owner on 27 December 2026,
+after the settings below were in place).
+
 **What the workflow does when the answer is "auto".** It opens the pull request,
 then asks GitHub to merge it once the branch's requirements are met
 (`gh pr merge --auto --squash`). If GitHub has nothing to wait for, it merges
 straight away; the workflow has already run the data checks and the logic tests
-before opening the pull request. If GitHub will not merge, the workflow leaves a
-comment on the pull request and it waits for a person.
+before opening the pull request. On this repository there is something to wait
+for: the ruleset on main requires the `quality` check, so the pull request
+merges only after its own CI has passed. If GitHub will not merge, the workflow
+leaves a comment on the pull request and it waits for a person.
 
 **Repository settings this needs.** None of these can be set from a file.
 
@@ -137,6 +142,23 @@ comment on the pull request and it waits for a person.
 
 What to expect if a setting is missing: the pull request is still opened and
 labeled. It simply does not merge, and the workflow run says why.
+
+**How this repository is set (27 December 2026).** Set by the owner; the ruleset
+and "Allow auto-merge" were read back through GitHub's API, the variable and the
+secret were seen on the settings pages.
+
+| Setting                                 | Value                                                                                             |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Repository variable `DATA_AUTO_MERGE`   | `on`                                                                                              |
+| Secret `DATA_REFRESH_TOKEN`             | Set: the owner's fine-grained token. Pull requests from the workflows are opened as the owner.    |
+| Allow auto-merge                        | On                                                                                                |
+| Actions may create pull requests        | On                                                                                                |
+| Ruleset `main` (active, default branch) | Requires the `quality` check; not "up to date before merging"; blocks deletions and force pushes. |
+| Required review, or a code-owner rule   | None, so item 4 above does not apply.                                                             |
+
+Order matters when setting these up from nothing: the token first, then "Allow
+auto-merge" and the ruleset, and the variable last. With the variable on and no
+required check, a qualifying pull request merges the moment it is opened.
 
 First runs, 26 December 2026 (UTC). A dry run by hand reached all five services
 with no failure: 203 values confirmed, 29 proposed (18 revised and 9 new
@@ -168,9 +190,18 @@ jobs, which is the run recorded on the BLS, BEA and HUD source records. The run
 report now has one row per source (figures read, confirmed, new, revised,
 rejected); the first runs gave a total only.
 
-Still not proven on GitHub: a merge by itself (the switch has never been on),
-and a page watch that reports a change (the first run had nothing to compare
-with).
+27 December 2026. With the token, the ruleset and the switch in place, the first
+refresh run of the day was held: BEA answered HTTP 503 to one request, its job
+failed, and the rule sent the pull request to a person (it was closed unmerged).
+A request answered 502, 503 or 504 is now sent once more after five seconds. The
+next run was the **first automatic merge**: eight jobs, none failed, 506 figures
+confirmed, none changed; the pull request was opened as the owner, GitHub held
+it while `quality` ran, and merged it once `quality` passed, with no person
+involved.
+
+Still not seen on GitHub: a change held because a value is out of bounds or
+revises a value on file, and a page watch that reports a change (the first run
+had nothing to compare with).
 
 ### Recording raw replies
 
@@ -298,7 +329,7 @@ still read by a person (see "The release calendar").
 
 ## What is automated today, and what is not
 
-This table is the honest state on 26 December 2026. "Recorded response" means a
+This table is the honest state on 27 December 2026. "Recorded response" means a
 real reply from the service, saved under `tools/refresh/fixtures/`, that the
 job's tests run against.
 
@@ -365,25 +396,28 @@ Do these once, in this order.
    Nothing fails.
 
 3. **Record a real response for each new key**, so a fetch job can be written
-   against it (a job is never written against a guessed response):
+   against it (a job is never written against a guessed response). Run the
+   **Data recordings** workflow (Actions, Run workflow, "source" blank). It
+   sends the requests listed under `probes` in each keyed source's file from a
+   GitHub runner and opens a pull request with the replies, the key replaced by
+   `REDACTED`. It changes no data. This is how BLS, BEA and HUD were done (see
+   "Recording raw replies"). The same can be done from your own computer with
+   the keys in `.env.data-keys`:
 
    ```bash
    pnpm data:refresh --source bls.public-data-api --record-fixture
-   pnpm data:refresh --source bea.regional-price-parities --record-fixture
-   pnpm data:refresh --source hud.fair-market-rents --record-fixture
    ```
 
-   Each command reads the key from `.env.data-keys`, sends the request(s) listed
-   under `probes` in that source's file, and saves the reply under
-   `tools/refresh/fixtures/` with the key replaced by `REDACTED`. It changes no
-   data. Commit the recordings; the job's parser and tests are written next (see
-   "Adding a fetch job").
+   A key that was just issued may need activating first: BEA sends an email with
+   a link, and answers "This UserId is not active" until it is clicked.
 
 4. **Allow the workflow to open pull requests.** Settings, Actions, General:
    "Allow GitHub Actions to create and approve pull requests".
 5. **Decide on automatic merging** and set the repository settings listed under
-   "Automatic merging" above. Every change waits for you until you set the
-   repository variable `DATA_AUTO_MERGE` to `on`.
+   "Automatic merging" above, in the order given there: the token, "Allow
+   auto-merge", a ruleset on main that requires the `quality` check, and only
+   then the repository variable `DATA_AUTO_MERGE` set to `on`. Every change
+   waits for you until that variable is on.
 6. **Run each workflow once by hand** (Actions tab, "Run workflow"), the refresh
    with "dry run" ticked, and read the output.
 
