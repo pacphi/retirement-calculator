@@ -26,7 +26,7 @@ Most retirement calculators give you one number and a leap of faith. Nest & Next
 - 👫 **Built for two** — models Social Security for both partners, including spousal benefits, plus a pension from one of eight public systems (Washington DRS, federal FERS, CalSTRS, CalPERS, Texas TRS, NYSTRS, Ohio STRS, military) or one you enter yourself.
 - 🏠 **Your home is part of the plan** — inherited real estate you can sell, rent, or live in, with the trade-offs made explicit.
 - 🌍 **Where you live changes everything** — compare cost of living across 27 places side by side. The cost figures are estimates, and each one says so.
-- 🧾 **Real tax math** — one 2026 federal tax engine drives both projections and headline income, with age-65 deductions applied only when they actually apply.
+- 🧾 **Real tax math** — one federal tax engine, on the current tax year's figures, drives both projections and headline income, with age-65 deductions applied only when they actually apply.
 - ⚠️ **Stress-tested** — built-in Social Security funding-cut scenarios so you can plan for the downside, not just the brochure.
 - 🎲 **Odds, not just averages** — a what-if run of 1,000 made-up futures reports how often savings lasted, with its give-or-take range, and a p10/p50/p90 spread for both sustainable spending and depletion age. Risk rises with the share in stocks.
 - 💸 **Costs and health care counted** — yearly investment costs come off the return, and health and long-term care costs can rise faster than prices. Both start from a sourced figure, are labeled as assumptions, and can be changed or set to zero.

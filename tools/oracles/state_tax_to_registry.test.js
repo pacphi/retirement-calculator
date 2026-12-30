@@ -1,9 +1,9 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { buildStateTaxFiles, compactTable, deriveSummary, renderStateTaxFile } from "./state_tax_to_registry.mjs";
+import { buildStateTaxFiles, compactTable, deriveSummary, readModelOutputs, renderStateTaxFile } from "./state_tax_to_registry.mjs";
 
 const root = `${process.cwd()}/`;
-const model = JSON.parse(readFileSync(`${root}test/oracles/state-tax/model-output.json`, "utf8"));
+const models = readModelOutputs();
 
 // A made-up state, NOT any real state's figures, small enough to check by eye.
 const grid = {
@@ -79,7 +79,7 @@ describe("compactTable: repeats become \"=name\" pointers and nothing is lost", 
 });
 
 describe("the committed state files are exactly what the model output produces", () => {
-  const files = buildStateTaxFiles(model);
+  const files = buildStateTaxFiles(models);
   it("every generated file is up to date (run `pnpm data:state-tax` if not)", () => {
     for (const [path, file] of Object.entries(files)) {
       expect(existsSync(path), path).toBe(true);
@@ -89,5 +89,50 @@ describe("the committed state files are exactly what the model output produces",
   it("no state file exists that the model output does not account for", () => {
     const want = new Set(Object.keys(files).map((p) => p.split("/").pop()));
     for (const name of readdirSync(`${root}data/params/us/states`)) expect(want.has(name), name).toBe(true);
+  });
+});
+
+describe("one table per tax year, and the last one is carried forward", () => {
+  // Two made-up runs: "AA" is filled in both years, "BB" only in the first.
+  const run = (taxYear, codes, grid2 = {}) => ({
+    taxYear,
+    computedOn: `${taxYear - 1}-12-25`,
+    outputVariable: "state_income_tax",
+    packages: { "policyengine-us": "9.9.9", "policyengine-core": "9.9.9" },
+    grid: { ...grid, incomeTypes: { wages: { label: "Pay" } }, socialSecurityMinEffect: 25, ...grid2,
+      referenceHouseholds: Object.fromEntries(Object.entries(grid.referenceHouseholds).map(([k, v]) => [k, { ...v, label: k }])) },
+    coverage: {
+      AA: { name: "Aland", newestRuleYear: taxYear, status: "model", why: `The model's files for this state carry a rule dated ${taxYear}.` },
+      BB: codes.includes("BB")
+        ? { name: "Beland", newestRuleYear: taxYear, status: "model", why: `The model's files for this state carry a rule dated ${taxYear}.` }
+        : { name: "Beland", newestRuleYear: taxYear - 1, status: "not-filled", why: "The newest dated rule is too old and nobody has confirmed it." },
+    },
+    states: Object.fromEntries(codes.map((c) => [c, { ...state, name: c === "AA" ? "Aland" : "Beland" }])),
+  });
+  const files = buildStateTaxFiles([run(2031, ["AA"]), run(2030, ["AA", "BB"])]); // any order
+  const rec = (code) => Object.values(Object.entries(files).find(([p]) => p.endsWith(`/${code}.yaml`))[1].doc)[0];
+  const shared = Object.values(Object.entries(files).find(([p]) => p.endsWith("state-tax-model.yaml"))[1].doc)[0];
+
+  it("a state filled in both years has a dated table for each", () => {
+    expect(Object.keys(rec("aa").values)).toEqual(["2030-01-01", "2031-01-01"]);
+    expect(rec("aa").values["2031-01-01"].model.taxYear).toBe(2031);
+    expect(rec("aa").rationale).toMatch(/for tax year 2031/);
+    expect(rec("aa").rationale).not.toMatch(/stays in use/);
+  });
+  it("a state not filled in the newest year keeps only its earlier table and says why", () => {
+    expect(Object.keys(rec("bb").values)).toEqual(["2030-01-01"]);
+    expect(rec("bb").rationale).toMatch(/for tax year 2030/);
+    expect(rec("bb").rationale).toMatch(/Not filled for tax year 2031, so the 2030 table stays in use: The newest dated rule is too old/);
+    expect(rec("bb").review_by).toBe("2030-12-25"); // a year after ITS run, not the newest one
+  });
+  it("the shared description lists it as carried, in the newest year only", () => {
+    expect(Object.keys(shared.values)).toEqual(["2030-01-01", "2031-01-01"]);
+    expect(shared.values["2031-01-01"].filled).toEqual(["AA"]);
+    expect(Object.keys(shared.values["2031-01-01"].notFilled)).toEqual(["BB"]);
+    expect(shared.values["2031-01-01"].carried).toEqual({ BB: { name: "Beland", taxYear: 2030, newestRuleYear: 2030, why: "The newest dated rule is too old and nobody has confirmed it." } });
+    expect(shared.values["2030-01-01"].carried).toBeUndefined();
+  });
+  it("refuses to mix years whose households differ, because the app reads every table one way", () => {
+    expect(() => buildStateTaxFiles([run(2030, ["AA", "BB"]), run(2031, ["AA"], { incomeLevels: [50000, 120000] })])).toThrow(/households in the 2030 model output differ from those in 2031/);
   });
 });

@@ -8,14 +8,24 @@ import {
 } from "../../src/finance/pension.js";
 import { FERS_MRA } from "../../src/pensionData.js";
 import { benefits } from "../../src/finance/simulate.js";
+import { param } from "../../src/data/registry.js";
 import doc from "./pensions/published.json" with { type: "json" };
 
 describe("Washington DRS (TRS Plan 2)", () => {
   for (const ex of doc.waDrs.examples) {
     it(`${ex.id}: age ${ex.age}, ${ex.years} years, $${ex.monthlyAfc} average pay gives $${ex.monthlyBenefit} a month`, () => {
-      expect(pensionERF(ex.age, ex.years, ex.plan)).toBe(ex.factor);
       const b = benefits({ pensionOn: true, pensionType: "drs", plan: ex.plan, pensionAge: ex.age, pYears: ex.years, afc: ex.monthlyAfc * 12, claimA: 67, claimB: 67 });
-      expect(b.pension / 12).toBeCloseTo(ex.monthlyBenefit, 2);
+      const appFactor = pensionERF(ex.age, ex.years, ex.plan);
+      if (ex.factorYear) {
+        // DRS changes the under-30-years factors each year and the page's example keeps an
+        // earlier year's. Check the registry holds that year's factor, then the app's formula
+        // (2% x years x average pay) with the page's factor in place of the base year's.
+        expect(param("pension.wa-drs.erf_under_30", ex.factorYear)[ex.age]).toBe(ex.factor);
+        expect((b.pension / 12 / appFactor) * ex.factor).toBeCloseTo(ex.monthlyBenefit, 2);
+      } else {
+        expect(appFactor).toBe(ex.factor);
+        expect(b.pension / 12).toBeCloseTo(ex.monthlyBenefit, 2);
+      }
     });
   }
   it("the 30-or-more-years early-retirement table equals the plan's table at every age", () => {

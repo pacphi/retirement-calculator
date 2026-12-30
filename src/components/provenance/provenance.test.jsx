@@ -59,7 +59,7 @@ describe("WhereFrom", () => {
     expect(button).toHaveAttribute("aria-expanded", "true");
     const panel = screen.getByRole("region", { name: "Where this number comes from" });
     const meta = paramMeta("us.fed.std_deduction.single");
-    expect(within(panel).getByText(/Standard deduction \(single\): \$16,100/)).toBeInTheDocument();
+    expect(within(panel).getByText(/Standard deduction \(single\): \$16,600/)).toBeInTheDocument(); // the base year's (2027)
     expect(within(panel).getByText("Set by law.")).toBeInTheDocument();
     expect(within(panel).getByRole("link", { name: /IRS/ })).toHaveAttribute("href", meta.source.url);
     expect(within(panel).getByText(fmtDate(meta.lastVerified))).toBeInTheDocument();

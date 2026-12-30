@@ -1,21 +1,36 @@
 // State income tax tables. PolicyEngine US (open-source tax model) is the SOURCE of these
 // figures, not an outside referee: the tables in the registry were computed by
-// tools/oracles/policyengine_state.py (answers in state-tax/model-output.json, never edited
-// by hand). So this file does not show the tables are right. It checks three narrower things:
+// tools/oracles/policyengine_state.py (answers in state-tax/model-output.<tax year>.json, one
+// file per tax year, never edited by hand). A state the model was not trusted for in the
+// newest year keeps the table from the last year it was ("carried"). So this file does not show the tables are right. It checks three narrower things:
 //   1. the registry holds exactly what the model said;
 //   2. the app returns the model's own figure at every table point;
 //   3. how far the app's reading BETWEEN points lands from the model, on 1,840 households
 //      with mixed income that are not on the table (the "accuracy check" households).
 import { describe, expect, it } from "vitest";
 import { residenceTaxForYear, stateTaxFromTable, STATE_TAX_INCOME_TYPES } from "../../src/finance/residenceTax.js";
-import { STATE_TAX_MODEL, US_STATE_TAX, US_STATES_WITHOUT_PROFILE } from "../../src/retirementData.js";
-import model from "./state-tax/model-output.json" with { type: "json" };
+import { readdirSync, readFileSync } from "node:fs";
+import { STATE_TAX_MODEL, TAX_YEAR, US_STATE_TAX, US_STATES_WITHOUT_PROFILE } from "../../src/retirementData.js";
 
+const dir = `${process.cwd()}/test/oracles/state-tax/`;
+const models = readdirSync(dir)
+  .filter((name) => /^model-output\.\d{4}\.json$/.test(name))
+  .sort()
+  .map((name) => JSON.parse(readFileSync(dir + name, "utf8")));
+// The run the registry's base year points at, and for each state the newest run that filled it.
+const model = models.find((m) => m.taxYear === STATE_TAX_MODEL.model.taxYear);
+const sourceOf = (code) => models.filter((m) => m.taxYear <= model.taxYear && m.states[code]).at(-1);
 const filled = Object.keys(model.states);
+const withTable = [...new Set(models.filter((m) => m.taxYear <= model.taxYear).flatMap((m) => Object.keys(m.states)))].sort();
+const carried = withTable.filter((code) => !filled.includes(code));
 const bands = Object.keys(model.grid.ages);
 const levels = model.grid.incomeLevels;
 
 describe(`state income tax tables from ${model.model} ${model.packages["policyengine-us"]} (tax year ${model.taxYear})`, () => {
+  it("the newest run is for the base year", () => {
+    expect(model.taxYear).toBe(TAX_YEAR);
+  });
+
   it("records which model, which version and when", () => {
     expect(model.packages["policyengine-us"]).toMatch(/^\d+\.\d+\.\d+$/);
     expect(model.computedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -35,19 +50,29 @@ describe(`state income tax tables from ${model.model} ${model.packages["policyen
     expect(Object.keys(STATE_TAX_MODEL.notFilled).sort()).toEqual(Object.keys(model.coverage).filter((c) => !filled.includes(c)).sort());
   });
 
-  it("a state that was not filled has no model profile: it keeps a hand-set one or is not offered", () => {
+  it("a state that was not filled keeps its last table (labeled with that table's year), keeps a hand-set profile, or is not offered", () => {
+    expect(Object.keys(STATE_TAX_MODEL.carried).sort()).toEqual(carried);
     for (const code of Object.keys(STATE_TAX_MODEL.notFilled)) {
       const p = US_STATE_TAX[code];
-      if (p) expect(p.basis, code).toBe("curated");
+      if (carried.includes(code)) {
+        expect(p.basis, code).toBe("model");
+        expect(p.model.taxYear, code).toBe(sourceOf(code).taxYear);
+        expect(p.model.taxYear, code).toBeLessThan(model.taxYear);
+        expect(STATE_TAX_MODEL.carried[code].taxYear, code).toBe(p.model.taxYear);
+        expect(STATE_TAX_MODEL.carried[code].why.length, code).toBeGreaterThan(20);
+      } else if (p) expect(p.basis, code).toBe("curated");
       else expect(US_STATES_WITHOUT_PROFILE[code], code).toBeTruthy();
     }
-    for (const code of filled) expect(US_STATE_TAX[code].basis, code).toBe("model");
+    for (const code of filled) {
+      expect(US_STATE_TAX[code].basis, code).toBe("model");
+      expect(US_STATE_TAX[code].model.taxYear, code).toBe(model.taxYear);
+    }
   });
 
   it("the app returns the model's own figure at every table point (never below zero)", () => {
     let checked = 0;
-    for (const code of filled) {
-      const st = model.states[code];
+    for (const code of withTable) {
+      const st = sourceOf(code).states[code];
       for (const status of ["single", "married"]) {
         for (const band of bands) {
           const age = model.grid.ages[band].modeled_at;
@@ -71,7 +96,7 @@ describe(`state income tax tables from ${model.model} ${model.packages["policyen
   });
 
   it("the example households shown on screen are the model's exact answers", () => {
-    for (const code of filled) expect(US_STATE_TAX[code].examples, code).toEqual(model.states[code].examples);
+    for (const code of withTable) expect(US_STATE_TAX[code].examples, code).toEqual(sourceOf(code).states[code].examples);
   });
 });
 
@@ -90,9 +115,15 @@ describe("sanity checks on the model's answers", () => {
   });
 
   it("Mississippi taxes each extra dollar of wages at 4% in 2026 (the audit's figure)", () => {
-    const row = model.states.MS.table.single.under55.wages[0];
+    const row = models.find((m) => m.taxYear === 2026).states.MS.table.single.under55.wages[0];
     const top = levels.length - 1;
     expect((row[top] - row[top - 1]) / (levels[top] - levels[top - 1])).toBeCloseTo(0.04, 4);
+  });
+
+  it("and at 3.75% in 2027 (the rate on the state revenue department's own page)", () => {
+    const row = models.find((m) => m.taxYear === 2027).states.MS.table.single.under55.wages[0];
+    const top = levels.length - 1;
+    expect((row[top] - row[top - 1]) / (levels[top] - levels[top - 1])).toBeCloseTo(0.0375, 4);
   });
 
   it("Colorado: Social Security adds almost nothing at 65 or older, and real tax at 62 to 64", () => {
@@ -117,7 +148,9 @@ describe("sanity checks on the model's answers", () => {
 
 describe("how close the app's reading between table points is to the model", () => {
   const cols = model.holdout.columns;
-  const results = model.holdout.rows.map((r) => {
+  // Each state's check households come from the run its table came from.
+  const rows = models.flatMap((m) => m.holdout.rows.filter((r) => sourceOf(r[0]) === m));
+  const results = rows.map((r) => {
     const o = Object.fromEntries(cols.map((c, k) => [c, r[k]]));
     const ages = o.ageB == null ? [o.ageA] : [o.ageA, o.ageB];
     const income = Object.fromEntries(STATE_TAX_INCOME_TYPES.map((t) => [t, o[t]]));
@@ -136,7 +169,8 @@ describe("how close the app's reading between table points is to the model", () 
   const within = (limit) => results.filter((r) => r.share <= limit).length / results.length;
 
   it("uses the fixed set of mixed-income households", () => {
-    expect(results.length).toBe(filled.length * 40);
+    expect(results.length).toBe(withTable.length * 40);
+    for (const m of models) expect(m.holdout.columns).toEqual(cols);
     expect(model.holdout.seed).toBe(20261225);
   });
 

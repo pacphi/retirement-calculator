@@ -4,7 +4,7 @@
 
 Each entry is one calculation the app performs: what it does in plain words, where the rule comes from, what it leaves out, and whether an outside referee has checked it. A **referee** is an independent calculator or a published worked example. "Not verified" means nobody has compared the code with its rule source on a recorded date.
 
-Data version **2026.10**, base year **2026**, released 2026-12-27.
+Data version **2027.1**, base year **2027**, released 2026-12-30.
 
 33 calculations. Referee run: 13. Partly run: 6. Not run: 1. No referee exists: 13. Verified on a recorded date: 18. Known issues still open: 2.
 
@@ -533,7 +533,7 @@ For a US state the app looks up your state income tax in a table. The table was 
 - Inputs: state or country before and after the move; filing status and each person's age; wages; pension, and what kind it is (state or local government, federal, military, private); Social Security; pre-tax withdrawals; rental income and realized investment gains
 - Reads 3 registry values: `us.state.tax_model`, `us.state.property_tax_rates`, `places.index`
 - Referee: **None exists** (None independent. PolicyEngine US is now the source of the state figures, so it cannot also referee them.). The test checks the app's reading of the table against the model's own answers for mixed households. That measures the reading error, not whether the model is right. An independent check would be each state revenue department's own worksheet or tax calculator, worked for a few households; none has been done. No referee exists for the foreign rates.
-- Referee answers: `test/oracles/state-tax/model-output.json`, checked by `test/oracles/state-tax.test.js`
+- Referee answers: `test/oracles/state-tax/model-output.2027.json`, checked by `test/oracles/state-tax.test.js`
 - Tests: `src/finance/residenceTax.test.js`, `src/finance/stateTaxTable.test.js`, `src/finance/jurisdiction.test.js`, `src/finance/plan.wave2.test.js`, `test/oracles/state-tax.test.js`, `tools/oracles/state_tax_to_registry.test.js`, `src/components/stateTaxText.test.js`
 - Not verified against its rule source on a recorded date.
 

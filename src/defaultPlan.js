@@ -48,14 +48,18 @@ export const DEFAULT_PLAN = {
   // (sale-net, rent yield, carrying cost, local rent) derive from each property's `place` via
   // inheritanceRulesForPlace(). Default: the inherited Klagenfurt (Austria) home is lived in;
   // the Texas home is present but inactive (Skip) so it contributes nothing until included.
+  // Dates in this household are counted from the base year (TAX_YEAR + n), like its ages,
+  // which are ages today. Written as fixed years they would arrive a year earlier in these
+  // people's lives each time the base year rolls, and move every pinned result for a reason
+  // that has nothing to do with the rules. Our choice, made at the 2027 roll.
   properties: [
-    { id:"prop-klagenfurt", label:"Klagenfurt home", place:"Austria", value:324000, year:2040, strategy:"live", on:true },
-    { id:"prop-texas", label:"Texas home", place:"US -- Texas / Florida", value:790000, year:2038, strategy:"rent", on:false },
+    { id:"prop-klagenfurt", label:"Klagenfurt home", place:"Austria", value:324000, year:TAX_YEAR + 14, strategy:"live", on:true },
+    { id:"prop-texas", label:"Texas home", place:"US -- Texas / Florida", value:790000, year:TAX_YEAR + 12, strategy:"rent", on:false },
   ],
   travel: { ...DEFAULT_TRAVEL },
   events: DEFAULT_LIFE_EVENTS.map((e) => ({ ...e })),
   life: { ...DEFAULT_LIFE },
-  survivor: { on:false, year:2055, pensionPct:0 },
+  survivor: { on:false, year:TAX_YEAR + 29, pensionPct:0 },
   ltc: { on:false, startAge:80, years:3, annual:null },
   horizonAge: 95,
   stateRate: null,
@@ -63,7 +67,7 @@ export const DEFAULT_PLAN = {
   returnPreset: "balanced", volatility: null, showStress: false,
   spendingShape: { mode: "flat", earlyDecline: 0.01, upturnAge: 85, lateUpturn: 0.01 },
   lifestyleSteps: [],
-  workLoc: "WA", relocationYear: 2035, stateCode: null,
+  workLoc: "WA", relocationYear: TAX_YEAR + 9, stateCode: null,
   housing: { tenure: "rent", rent: 3800, mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: TAX_YEAR }, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0.01, relocation: { action: "sell", saleValue: 0 } },
   retireHousing: null,
   contribMode: "simple",

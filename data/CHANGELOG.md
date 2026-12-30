@@ -3,6 +3,58 @@
 Every change to a number in the registry, newest first. Sections are written by
 `pnpm data:refresh`; a hand edit should add its own section in the same form.
 
+## 2027.1 (2026-12-30)
+
+The base year is now 2027. No number was typed for this: every 2027 value was
+already on file as a dated line (added in December 2026: the audit pull
+request, then data versions 2026.5 and 2026.7) and comes into
+use because the app now reads the 2027 lines. The part of the version before the
+dot is the base year, so the count starts again at 1.
+
+What the app now uses, and where each was read:
+
+| Numbers | 2026 | 2027 | Source |
+| --- | --- | --- | --- |
+| `us.fed.std_deduction.*`, `us.fed.std_deduction.senior_addon.*` | $16,100 / $32,200; add-on $2,050 / $1,650 | $16,600 / $33,200; add-on $2,100 / $1,700 | IRS Rev. Proc. 2026-35 |
+| `us.fed.income_tax.brackets.*` | 12% from $12,400 / $24,800 | 12% from $12,800 / $25,600 (all seven lines moved) | IRS Rev. Proc. 2026-35 |
+| `us.fed.capital_gains.thresholds.*` | 0% to $49,450 / $98,900 | 0% to $51,050 / $102,100 | IRS Rev. Proc. 2026-35 |
+| `us.ret.limits.401k`, `us.ret.roth_ira_phaseout`, `us.ret.high_earner_roth_catchup_wage_floor` | 401(k) $24,500; Roth IRA range from $153,000 / $242,000 | 401(k) $25,500; Roth IRA range from $158,000 / $250,000 | IRS Notice 2026-66 |
+| `us.ret.limits.hsa_self`, `us.ret.limits.hsa_family` | $4,400 / $8,750 | $4,500 / $9,000 | IRS Rev. Proc. 2026-24 |
+| `us.ss.pia.bend_points`, `us.ss.wage_base` | $1,286 and $7,749; $184,500 | $1,340 and $8,077; $192,300 | Social Security Administration |
+| `us.health.medicare.part_b_premium` | $202.90 | $209.40 | CMS |
+| `pension.wa-drs.erf_under_30` | 40.92% at 55 | 40.18% at 55 | Washington DRS |
+| `model.withdrawal.base_rate_30y` | 3.9% | 4.1% | Morningstar (an estimate, not a rule) |
+
+State income tax tables (generated, not typed). The model was run again for tax
+year 2027 with the same households (PolicyEngine US 2.276.19, 30 December 2026).
+The rule in `tools/oracles/state_tax_grid.yaml` fills a state only when the
+model's own files carry a rule dated at least the tax year:
+
+- 33 states have a 2027 table: the 7 with no income tax, and AZ, CA, CO, DC, DE,
+  GA, HI, IA, ID, IN, MA, ME, MI, MN, MS, MT, NC, NE, NJ, NY, OR, RI, VA, VT, WA,
+  WI. Their 2026 tables stay on file as history.
+- 13 states keep their 2026 table, labeled as 2026 in the app: AR, CT, KY, LA,
+  MD, MO, ND, NM, OH, OK, SC, UT, WV. The newest dated rule in the model's files
+  for each is 2026. That may only mean the law has not changed, but nobody has
+  confirmed it. `us.state.tax_model` lists them under `carried`.
+- AL, IL, KS, NH and PA are as before (no table from the model).
+
+Assumptions and gaps, stated plainly:
+
+- A 2027 state table is the model's answer for 2027 on 30 December 2026. States
+  that index their brackets publish the 2027 figures during 2027, so for those
+  the model's 2027 lines are its own projection, not the state's.
+- Morningstar's 35-year rate (3.5%) and flexible-spending rate (5.7%) are still
+  the figures for people retiring in 2026: the 2027 figures were not found on
+  Morningstar's own pages on 30 December 2026. The 30-year rate is the 2027 one.
+- Washington DRS's survivor factors and its 30-or-more-years table have no 2027
+  line; the 2026 lines stay in use.
+- The Social Security Trustees figures are from the 2026 report (the next is
+  due in mid-2027).
+
+Notes changed on 2 numbers with no value changed (the two Morningstar records
+above). Approval: needs review.
+
 ## 2026.10 (2026-12-27)
 
 20 numbers added, none changed: BEA's regional price parity for rents, for the

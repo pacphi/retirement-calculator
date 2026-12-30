@@ -359,12 +359,20 @@ describe("audit claim 16: Colorado, Mississippi and Portugal figures", () => {
     expect(residenceTaxForYear(flat, { ...base, ssExemptShare: 0.75 })).toBeCloseTo(10000 * 0.04, 6);
   });
 
-  it("Mississippi's rate is 4% for 2026 (4.4% in 2025)", () => {
-    const ms = US_STATE_TAX.MS;
+  // Mississippi Department of Revenue, "General Information" (dor.ms.gov/general-information,
+  // read in a search excerpt on 2026-12-30): income over $10,000 is taxed at 4.4% for tax year
+  // 2025, 4% for 2026 and 3.75% for 2027.
+  it("Mississippi's rate is 4% for 2026 (4.4% in 2025) and 3.75% for 2027", () => {
+    const ms = US_STATE_TAX.MS; // the base year's table
     expect(ms.basis).toBe("model");
-    // Each extra dollar of wages at the top of the table is taxed at 4%.
-    const at = (wages) => residenceTaxForYear(ms, { status: "single", ages: [50], wages });
-    expect((at(250000) - at(150000)) / 100000).toBeCloseTo(0.04, 4);
+    // Each extra dollar of wages at the top of the table is taxed at the year's rate.
+    const top = (profile) => {
+      const at = (wages) => residenceTaxForYear(profile, { status: "single", ages: [50], wages });
+      return (at(250000) - at(150000)) / 100000;
+    };
+    expect(top(param("us.state.ms.tax_profile", 2026))).toBeCloseTo(0.04, 4);
+    expect(ms.model.taxYear).toBe(2027);
+    expect(top(ms)).toBeCloseTo(0.0375, 4);
     // The hand-set 2025 figure (4.4%) is kept on record with the other retired profiles.
     expect(oldCuratedProfiles.states.MS.datedValues["2025-01-01"].wageRate).toBe(0.044);
     expect(oldCuratedProfiles.states.MS.datedValues["2026-01-01"].wageRate).toBe(0.04);
@@ -553,30 +561,33 @@ describe("audit issue 4: health and care costs can rise faster than prices", () 
 describe("audit issue 7: growth taken out of a taxable account is a capital gain", () => {
   // IRS Rev. Proc. 2025-32, section 4.03 (Internal Revenue Bulletin 2025-45): for 2026 the 0%
   // rate ends at $49,450 (single) / $98,900 (joint) of taxable income and the 15% rate at
-  // $545,500 / $613,700.
-  it("holds the 2026 lines and rates", () => {
-    expect(CAPITAL_GAINS.thresholds.single).toEqual([49450, 545500]);
-    expect(CAPITAL_GAINS.thresholds.married).toEqual([98900, 613700]);
+  // $545,500 / $613,700. Rev. Proc. 2026-35 gives the 2027 lines: $51,050 / $102,100 and
+  // $563,200 / $633,600. The engine uses the base year's (2027).
+  it("holds the 2026 and 2027 lines and the rates", () => {
+    expect(param("us.fed.capital_gains.thresholds.single", 2026)).toEqual([49450, 545500]);
+    expect(param("us.fed.capital_gains.thresholds.married", 2026)).toEqual([98900, 613700]);
+    expect(CAPITAL_GAINS.thresholds.single).toEqual([51050, 563200]);
+    expect(CAPITAL_GAINS.thresholds.married).toEqual([102100, 633600]);
     expect(CAPITAL_GAINS.rates).toEqual([0, 0.15, 0.2]);
     expect(paramMeta("us.fed.capital_gains.thresholds.married").lastVerified).toBe("2026-12-25");
   });
 
   it("stacks gains on top of ordinary taxable income", () => {
-    // $50,000 of ordinary taxable income leaves $48,900 of room at 0% for a couple.
-    expect(capitalGainsTax(60000, 50000, "married")).toBeCloseTo((60000 - 48900) * 0.15, 6);
+    // $50,000 of ordinary taxable income leaves $52,100 of room at 0% for a couple.
+    expect(capitalGainsTax(60000, 50000, "married")).toBeCloseTo((60000 - 52100) * 0.15, 6);
     expect(capitalGainsTax(40000, 0, "married")).toBe(0);
-    expect(capitalGainsTax(100000, 600000, "married")).toBeCloseTo(13700 * 0.15 + 86300 * 0.2, 6);
+    expect(capitalGainsTax(100000, 600000, "married")).toBeCloseTo(33600 * 0.15 + 66400 * 0.2, 6); // 15% up to $633,600
     expect(capitalGainsTax(0, 600000, "married")).toBe(0);
   });
 
   it("uses leftover standard deduction against gains, and counts gains in the Social Security test", () => {
     const onlyGains = calculateFederalTaxYear({ status: "married", ageA: 60, ageB: 60, capitalGains: 30000, year: TAX_YEAR });
     expect(onlyGains.agi).toBe(30000);
-    expect(onlyGains.taxableGains).toBe(0); // inside the $32,200 deduction
+    expect(onlyGains.taxableGains).toBe(0); // inside the $33,200 deduction
     expect(onlyGains.federalTax).toBe(0);
     const big = calculateFederalTaxYear({ status: "married", ageA: 60, ageB: 60, capitalGains: 150000, year: TAX_YEAR });
     expect(big.taxableGains).toBe(150000 - STD.married);
-    expect(big.federalTax).toBeCloseTo((150000 - STD.married - 98900) * 0.15, 6);
+    expect(big.federalTax).toBeCloseTo((150000 - STD.married - 102100) * 0.15, 6);
     const noGains = calculateFederalTaxYear({ status: "married", ageA: 67, ageB: 67, socialSecurity: 40000, year: TAX_YEAR });
     const withGains = calculateFederalTaxYear({ status: "married", ageA: 67, ageB: 67, socialSecurity: 40000, capitalGains: 50000, year: TAX_YEAR });
     expect(noGains.taxableSocialSecurity).toBe(0);
@@ -783,9 +794,12 @@ describe("audit issue 14: the what-if result is reported with its sampling range
 describe("audit claim 11: the withdrawal rate follows the plan's length", () => {
   // Morningstar, The State of Retirement Income: 3.9% for 30 years at a 90% chance of success
   // (people retiring in 2026); 3.5% when the plan runs 35 years; up to 5.7% with flexible
-  // spending; 4.1% for people retiring in 2027.
+  // spending; 4.1% for people retiring in 2027. The 35-year and flexible figures for 2027
+  // were not read on Morningstar's own pages, so they stay at the 2026 figures (a gap the
+  // parameter notes and issue 148 record).
   it("holds Morningstar's figures, dated by retirement year, as estimates", () => {
-    expect(WITHDRAWAL_RATES).toEqual({ base30: 0.039, base35: 0.035, flexible30: 0.057 });
+    expect(WITHDRAWAL_RATES).toEqual({ base30: 0.041, base35: 0.035, flexible30: 0.057 });
+    expect(param("model.withdrawal.base_rate_30y", 2026)).toBe(0.039);
     expect(param("model.withdrawal.base_rate_30y", 2027)).toBe(0.041);
     expect(paramMeta("model.withdrawal.base_rate_30y").confidence).toBe("estimate");
     expect(paramMeta("model.withdrawal.base_rate_30y").rationale).toMatch(/not a rule/);
@@ -798,15 +812,15 @@ describe("audit claim 11: the withdrawal rate follows the plan's length", () => 
 
   it("a 30-year plan uses the 30-year figure; a longer plan uses the 35-year figure", () => {
     expect(planDrawdownYears(s)).toBe(30);
-    expect(resolveWithdrawalRate(s)).toEqual({ rate: 0.039, mode: "auto", basis: "30-year", years: 30 });
+    expect(resolveWithdrawalRate(s)).toEqual({ rate: 0.041, mode: "auto", basis: "30-year", years: 30 });
     expect(resolveWithdrawalRate({ ...s, horizonAge: 100 })).toEqual({ rate: 0.035, mode: "auto", basis: "35-year", years: 35 });
     expect(resolveWithdrawalRate({ ...s, stopA: 60, stopB: 51 }).rate).toBe(0.035);
-    expect(buildPlanInputs(s).swr).toBe(0.039);
+    expect(buildPlanInputs(s).swr).toBe(0.041);
     expect(buildPlanInputs({ ...s, horizonAge: 100 }).swr).toBe(0.035);
   });
 
   it("the flexible-spending figure is offered only when guardrails are on", () => {
-    expect(resolveWithdrawalRate({ ...s, swrMode: "flexible" }).rate).toBe(0.039);
+    expect(resolveWithdrawalRate({ ...s, swrMode: "flexible" }).rate).toBe(0.041);
     expect(resolveWithdrawalRate({ ...s, swrMode: "flexible", spendingStrategy: "guardrails" })).toMatchObject({ rate: 0.057, basis: "flexible" });
   });
 

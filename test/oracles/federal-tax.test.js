@@ -3,7 +3,7 @@
 // never edited by hand. This file compares the app's federal tax code with them.
 import { describe, expect, it } from "vitest";
 import { calculateFederalTaxYear } from "../../src/finance/tax.js";
-import { FED, PROV, SENIOR_ADDON_MARRIED_PER_PERSON, SENIOR_ADDON_SINGLE, SENIOR_BONUS, SENIOR_BONUS_PHASEOUT, SENIOR_BONUS_PHASEOUT_RATE, STD } from "../../src/retirementData.js";
+import { FED, PROV, SENIOR_ADDON_MARRIED_PER_PERSON, SENIOR_ADDON_SINGLE, SENIOR_BONUS, SENIOR_BONUS_PHASEOUT, SENIOR_BONUS_PHASEOUT_RATE, STD, TAX_YEAR } from "../../src/retirementData.js";
 import doc from "./federal-tax/vectors.json" with { type: "json" };
 
 const TOLERANCE = 1; // dollars. Neither side rounds; this only absorbs floating-point noise.
@@ -76,10 +76,16 @@ describe(`federal income tax vs ${doc.referee} ${doc.packageVersion} (tax year $
   });
 });
 
-// A second-source check on the DATA: the referee's own 2026 parameters, read from its
+// A second-source check on the DATA: the referee's own parameters for the tax year, read from its
 // parameter files by the generator, against the values in this project's registry.
-describe("registry values agree with the referee's 2026 parameters", () => {
-  const p = doc.policyengineParameters2026;
+describe(`registry values agree with the referee's ${doc.taxYear} parameters`, () => {
+  const p = doc.policyengineParameters;
+  // The app taxes with the base year's lines, so the referee must have been asked for the
+  // same year. When the base year rolls, re-run the two generators in tools/oracles/.
+  it("the referee was asked for the base year", () => {
+    expect(doc.taxYear).toBe(TAX_YEAR);
+    expect(gainsDoc.taxYear).toBe(TAX_YEAR);
+  });
   it("tax brackets", () => {
     expect(FED.single.map((b) => b[1])).toEqual(p.bracketRates);
     expect(FED.married.map((b) => b[1])).toEqual(p.bracketRates);
@@ -132,8 +138,8 @@ describe(`long-term capital gains vs ${gainsDoc.referee} ${gainsDoc.packageVersi
     }
   });
 
-  it("the registry's capital gains lines and rates equal PolicyEngine's own 2026 parameters", () => {
-    const p = gainsDoc.policyengineParameters2026;
+  it("the registry's capital gains lines and rates equal PolicyEngine's own parameters for the tax year", () => {
+    const p = gainsDoc.policyengineParameters;
     expect(CAPITAL_GAINS.thresholds.single).toEqual([p.zeroRateMaxSingle, p.fifteenRateMaxSingle]);
     expect(CAPITAL_GAINS.thresholds.married).toEqual([p.zeroRateMaxJoint, p.fifteenRateMaxJoint]);
     expect(CAPITAL_GAINS.rates).toEqual(p.rates);

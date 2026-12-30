@@ -59,9 +59,14 @@ import {
   travelSpendForYear,
   yearReturn,
 } from "./calculatorCore.js";
-import { LOCATIONS, SINGLE_COST_FACTOR, HOME_SELL_NET, INTL_TAX, inheritanceRulesForPlace, isGovernmentServicePensionType } from "./retirementData.js";
+import { TAX_YEAR, LOCATIONS, SINGLE_COST_FACTOR, HOME_SELL_NET, INTL_TAX, inheritanceRulesForPlace, isGovernmentServicePensionType } from "./retirementData.js";
 import { remainingBalance } from "./finance/housing.js";
 import { makeDefaultPlan } from "./defaultPlan.js";
+
+// The first simulated year. Tests name calendar years relative to it, so rolling the base
+// year does not move them. Years fixed by law (the 2028 end of the senior deduction) stay
+// written as years.
+const Y0 = TAX_YEAR;
 
 const baseState = {
   ageA:45, ageB:45, stopA:62, stopB:60, claimA:67, claimB:67, pensionAge:65,
@@ -76,14 +81,15 @@ const baseState = {
 };
 
 describe("federal tax", () => {
-  it("uses 2026 married brackets", () => {
-    expect(fedTax(100800, "married")).toBeCloseTo(11600, 2);
+  it("uses the base year's married brackets", () => {
+    // 2027: 10% of the first $25,600, then 12% of the next $75,200 = $2,560 + $9,024.
+    expect(fedTax(100800, "married")).toBeCloseTo(11584, 2);
   });
 
   it("gates senior deductions by actual age", () => {
-    expect(standardDeduction({ status:"married", ageA:64, ageB:64, agi:100000 })).toBe(32200);
-    expect(standardDeduction({ status:"married", ageA:65, ageB:64, agi:100000 })).toBe(39850);
-    expect(standardDeduction({ status:"married", ageA:65, ageB:65, agi:100000 })).toBe(47500);
+    expect(standardDeduction({ status:"married", ageA:64, ageB:64, agi:100000 })).toBe(33200); // 2027 standard deduction, married
+    expect(standardDeduction({ status:"married", ageA:65, ageB:64, agi:100000 })).toBe(40900); // + $1,700 age-65 add-on + $6,000 senior deduction
+    expect(standardDeduction({ status:"married", ageA:65, ageB:65, agi:100000 })).toBe(48600);
   });
 
   it("calculates taxable Social Security with the federal provisional-income cap", () => {
@@ -100,7 +106,7 @@ describe("federal tax", () => {
       tradFrac:1,
       socialSecurity:20000,
     });
-    expect(tax.deduction).toBe(32200);
+    expect(tax.deduction).toBe(33200);
   });
 });
 
@@ -126,12 +132,12 @@ describe("Social Security", () => {
       pensionOn:false,
       ssMode:"custom",
       ssHaircut:0,
-      ssCutYear:2030,
+      ssCutYear:Y0 + 4,
       tx:{ ...baseState.tx, on:false },
       at:{ ...baseState.at, on:false },
     });
-    const firstClaimYear = plan.simChosen.rows.find((r) => r.cal === 2028);
-    const cutYear = plan.simChosen.rows.find((r) => r.cal === 2030);
+    const firstClaimYear = plan.simChosen.rows.find((r) => r.cal === Y0 + 2);
+    const cutYear = plan.simChosen.rows.find((r) => r.cal === Y0 + 4);
     expect(firstClaimYear.ssA + firstClaimYear.ssB).toBeGreaterThan(0);
     expect(cutYear.ssA + cutYear.ssB).toBe(0);
   });
@@ -149,7 +155,7 @@ describe("Social Security", () => {
 
 describe("WA DRS pension", () => {
   it("uses current DRS early-retirement factors and eligibility guards", () => {
-    expect(pensionERF(55, 20, 2)).toBe(0.4092);
+    expect(pensionERF(55, 20, 2)).toBe(0.4018); // DRS table for retirements in 2027
     expect(pensionERF(55, 19, 2)).toBe(0);
     expect(pensionERF(62, 30, 2)).toBe(0.85);
   });
@@ -254,9 +260,9 @@ describe("life events in simulation", () => {
   });
 
   it("adds recurring travel spend during the travel window", () => {
-    const withTravel = { ...retired, events: [], travel: { on: true, amount: 15000, startYear: 2026, slowYear: 2036, endYear: 2040, taper: true, slowPct: 50 } };
+    const withTravel = { ...retired, events: [], travel: { on: true, amount: 15000, startYear: Y0, slowYear: 2036, endYear: 2040, taper: true, slowPct: 50 } };
     const sim = simulate(withTravel, { haircut: 1, cutYear: 9999 });
-    const firstRetYear = sim.rows.find((r) => r.cal === 2026); // ageA 65 == stopA 65 -> retired now
+    const firstRetYear = sim.rows.find((r) => r.cal === Y0); // ageA 65 == stopA 65 -> retired now
     expect(firstRetYear.extraSpend).toBe(15000);
   });
 });
@@ -277,8 +283,8 @@ describe("headline reconciliation", () => {
   });
 
   it("includes active travel spend in the steady-state need", () => {
-    const noTravel = calculatePlan({ ...baseState, travel: { on: false, amount: 15000, startYear: 2026, endYear: 2090, taper: false }, events: [] });
-    const withTravel = calculatePlan({ ...baseState, travel: { on: true, amount: 15000, startYear: 2026, endYear: 2090, taper: false }, events: [] });
+    const noTravel = calculatePlan({ ...baseState, travel: { on: false, amount: 15000, startYear: Y0, endYear: 2090, taper: false }, events: [] });
+    const withTravel = calculatePlan({ ...baseState, travel: { on: true, amount: 15000, startYear: Y0, endYear: 2090, taper: false }, events: [] });
     expect(withTravel.steady.modeledSpend).toBeGreaterThan(noTravel.steady.modeledSpend);
   });
 });
@@ -350,15 +356,15 @@ describe("life expectancy", () => {
     travel: { on: false }, events: [], survivor: { on: false, year: 9999, pensionPct: 0 },
     horizonAge: 95,
   };
-  // A dies 2026+(80-65)=2041; B dies 2026+(90-60)=2056 -> B (younger) survives.
+  // A dies in year Y0+(80-65) = Y0+15; B dies in year Y0+(90-60) = Y0+30 -> B (younger) survives.
   const bSurvives = { ...base, life: { on: true, deathAgeA: 80, deathAgeB: 90, pensionPct: 0 } };
-  // A dies 2026+(95-65)=2056; B dies 2026+(75-60)=2041 -> A survives, pension-holder B dies first.
+  // A dies in year Y0+30; B dies in year Y0+15 -> A survives, pension-holder B dies first.
   const aSurvives = { ...base, life: { on: true, deathAgeA: 95, deathAgeB: 75, pensionPct: 50 } };
 
   it("triggers the survivor transition at the first death and keeps the larger SS", () => {
     const sim = simulate(bSurvives, { haircut: 1, cutYear: 9999 });
-    const before = sim.rows.find((r) => r.cal === 2040);
-    const after = sim.rows.find((r) => r.cal === 2041);
+    const before = sim.rows.find((r) => r.cal === Y0 + 14);
+    const after = sim.rows.find((r) => r.cal === Y0 + 15);
     expect(before.survivor).toBe(false);
     expect(after.survivor).toBe(true);
     expect(after.ssA + after.ssB).toBeCloseTo(Math.max(before.ssA, before.ssB), 0);
@@ -366,27 +372,27 @@ describe("life expectancy", () => {
 
   it("stops the projection at the last death (here capped below the horizon)", () => {
     const sim = simulate(bSurvives, { haircut: 1, cutYear: 9999 });
-    expect(sim.rows[sim.rows.length - 1].cal).toBe(2056); // B's death year, not horizon age 95
+    expect(sim.rows[sim.rows.length - 1].cal).toBe(Y0 + 30); // B's death year, not horizon age 95
   });
 
   it("keeps the pension whole when the pension-holder (spouse B) is the survivor", () => {
     const sim = simulate(bSurvives, { haircut: 1, cutYear: 9999 });
-    const before = sim.rows.find((r) => r.cal === 2040);
-    const after = sim.rows.find((r) => r.cal === 2045); // after A's death, B still alive
+    const before = sim.rows.find((r) => r.cal === Y0 + 14);
+    const after = sim.rows.find((r) => r.cal === Y0 + 19); // after A's death, B still alive
     expect(after.pens).toBeCloseTo(before.pens, 0);
     expect(after.pens).toBeGreaterThan(0);
   });
 
   it("reduces the pension to the elected percentage when the pension-holder dies first", () => {
     const sim = simulate(aSurvives, { haircut: 1, cutYear: 9999 });
-    const before = sim.rows.find((r) => r.cal === 2040);
-    const after = sim.rows.find((r) => r.cal === 2045); // after B's death, A survives
+    const before = sim.rows.find((r) => r.cal === Y0 + 14);
+    const after = sim.rows.find((r) => r.cal === Y0 + 19); // after B's death, A survives
     expect(after.survivor).toBe(true);
     expect(after.pens).toBeCloseTo(before.pens * 0.5, 0);
     // And the pre-death benefit itself carries the J&S price (member 5 yrs younger).
     const noElection = simulate({ ...aSurvives, life: { ...aSurvives.life, pensionPct: 0 } }, { haircut: 1, cutYear: 9999 });
     const j50 = survivorOptionFactor(50, aSurvives.ageB - aSurvives.ageA);
-    expect(before.pens).toBeCloseTo(noElection.rows.find((r) => r.cal === 2040).pens * j50, 0);
+    expect(before.pens).toBeCloseTo(noElection.rows.find((r) => r.cal === Y0 + 14).pens * j50, 0);
   });
 });
 
@@ -417,12 +423,12 @@ describe("DRS joint-survivor option pricing", () => {
   };
 
   it("restores the single-life benefit when the beneficiary dies first (pop-up)", () => {
-    // A (beneficiary) dies 2041; B (member) lives to 2056 with a 100% election.
+    // A (beneficiary) dies in year Y0+15; B (member) lives to Y0+30 with a 100% election.
     const sim = simulate({ ...priced, life: { on: true, deathAgeA: 80, deathAgeB: 90, pensionPct: 100 } }, { haircut: 1, cutYear: 9999 });
     const noElect = simulate({ ...priced, life: { on: true, deathAgeA: 80, deathAgeB: 90, pensionPct: 0 } }, { haircut: 1, cutYear: 9999 });
     const j100 = survivorOptionFactor(100, priced.ageB - priced.ageA);
-    const before = (s2) => s2.rows.find((r) => r.cal === 2040).pens;
-    const after = (s2) => s2.rows.find((r) => r.cal === 2045).pens;
+    const before = (s2) => s2.rows.find((r) => r.cal === Y0 + 14).pens;
+    const after = (s2) => s2.rows.find((r) => r.cal === Y0 + 19).pens;
     expect(before(sim)).toBeCloseTo(before(noElect) * j100, 0); // priced while both alive
     expect(after(sim)).toBeCloseTo(after(noElect), 0);          // pop-up after A's death
   });
@@ -434,7 +440,7 @@ describe("DRS joint-survivor option pricing", () => {
   it("pays the RCW 41.32.895 survivor annuity when the member dies before her pension starts", () => {
     // 30 service years -> early-eligible at 58: annuity = 2% x 30 x AFC x ERF(58) x j100.
     const sim = simulate({ ...preDeath, life: { on: true, deathAgeA: 95, deathAgeB: 58, pensionPct: 0 } }, { haircut: 1, cutYear: 9999 });
-    const deathCal = 2026 + (58 - preDeath.ageB);
+    const deathCal = Y0 + (58 - preDeath.ageB);
     const rowBefore = sim.rows.find((r) => r.cal === deathCal - 1);
     const rowAfter = sim.rows.find((r) => r.cal === deathCal);
     const expected = 0.02 * 30 * preDeath.afc * pensionERF(58, 30, 2) * survivorOptionFactor(100, preDeath.ageB - preDeath.ageA);
@@ -450,7 +456,7 @@ describe("DRS joint-survivor option pricing", () => {
     // survivor annuity starts unreduced when the member would have turned 65.
     const few = { ...preDeath, pYears: 15, pensionAge: 65, life: { on: true, deathAgeA: 95, deathAgeB: 58, pensionPct: 0 } };
     const sim = simulate(few, { haircut: 1, cutYear: 9999 });
-    const would65 = 2026 + (65 - few.ageB);
+    const would65 = Y0 + (65 - few.ageB);
     const expected = 0.02 * 15 * few.afc * 1 * survivorOptionFactor(100, few.ageB - few.ageA);
     expect(sim.rows.find((r) => r.cal === would65 - 1).pens).toBe(0);
     expect(sim.rows.find((r) => r.cal === would65).pens).toBeCloseTo(expected, 0);
@@ -461,8 +467,8 @@ describe("DRS joint-survivor option pricing", () => {
     // golden pin re-baselined for pension-location-data phase 2: DEFAULT_PLAN.pensionOn
     // flipped true→false (see defaultPlan.js and docs/research/pension-systems-data.md §1).
     // Re-baselined for the December 2026 audit fixes; see src/defaultPlan.test.js for every
-    // cause, in order (data versions 2026.2 and 2026.3).
-    expect(Math.round(steady.net)).toBe(82037);
+    // cause, in order (data versions 2026.2, 2026.3 and the 2027 base year, 2027.1).
+    expect(Math.round(steady.net)).toBe(83226);
   });
 });
 
@@ -663,7 +669,7 @@ describe("numeric guards (mutation hardening)", () => {
 
   // --- socialSecurity.js ---
   it("piaFromIncome caps at the wage base and rises across bend segments", () => {
-    expect(piaFromIncome(400000)).toBeCloseTo(piaFromIncome(184500), 6); // cap enforced
+    expect(piaFromIncome(400000)).toBeCloseTo(piaFromIncome(192300), 6); // cap enforced
     expect(piaFromIncome(50000)).toBeGreaterThan(piaFromIncome(10000));  // monotone up
   });
 
@@ -893,7 +899,7 @@ describe("numeric guards (mutation hardening)", () => {
       ...baseState, ageA: 65, ageB: 65, stopA: 65, stopB: 65, claimA: 65, claimB: 65,
       pensionOn: true, pensionType: "generic", pensionAge: 65, genericPensionMonthly: 3000,
     };
-    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === 2026);
+    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === Y0);
     expect(row.pens).toBeCloseTo(36000, 0);
   });
 
@@ -902,7 +908,7 @@ describe("numeric guards (mutation hardening)", () => {
       ...baseState, ageA: 62, ageB: 62, stopA: 62, stopB: 62, claimA: 62, claimB: 62,
       pensionOn: true, pensionType: "fers", pensionAge: 62, pYears: 20, afc: 100000,
     };
-    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === 2026);
+    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === Y0);
     expect(row.pens).toBeCloseTo(0.011 * 20 * 100000, 0); // 22,000 -- not the DRS 2%x20x100000
   });
 
@@ -942,7 +948,7 @@ describe("numeric guards (mutation hardening)", () => {
       ...baseState, ageA: 60, ageB: 60, stopA: 60, stopB: 60, claimA: 62, claimB: 62,
       pensionOn: true, pensionType: "calstrs", calstrsTier: "2at60", pensionAge: 60, pYears: 25, afc: 100000,
     };
-    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === 2026);
+    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === Y0);
     expect(row.pens).toBeCloseTo(0.02 * 25 * 100000, 0); // 50,000
   });
 
@@ -951,7 +957,7 @@ describe("numeric guards (mutation hardening)", () => {
       ...baseState, ageA: 55, ageB: 55, stopA: 55, stopB: 55, claimA: 62, claimB: 62,
       pensionOn: true, pensionType: "calpers", calpersTier: "classic2at55", pensionAge: 55, pYears: 20, afc: 100000,
     };
-    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === 2026);
+    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === Y0);
     expect(row.pens).toBeCloseTo(0.02 * 20 * 100000, 0); // 40,000
   });
 
@@ -965,7 +971,7 @@ describe("numeric guards (mutation hardening)", () => {
       pensionOn: true, pensionType: "calpers", calstrsTier: "2at62", calpersTier: "pepra2at62",
       pensionAge: 62, pYears: 20, afc: 100000,
     };
-    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === 2026);
+    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === Y0);
     expect(row.pens).toBeCloseTo(calpersPensionAnnual(62, 20, 100000, "pepra2at62"), 0);
   });
 
@@ -974,7 +980,7 @@ describe("numeric guards (mutation hardening)", () => {
       ...baseState, ageA: 65, ageB: 65, stopA: 65, stopB: 65, claimA: 65, claimB: 65,
       pensionOn: true, pensionType: "txtrs", pensionAge: 65, pYears: 25, afc: 80000,
     };
-    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === 2026);
+    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === Y0);
     expect(row.pens).toBeCloseTo(0.023 * 25 * 80000, 0); // 46,000
   });
 
@@ -983,7 +989,7 @@ describe("numeric guards (mutation hardening)", () => {
       ...baseState, ageA: 63, ageB: 63, stopA: 63, stopB: 63, claimA: 65, claimB: 65,
       pensionOn: true, pensionType: "nystrs", pensionAge: 63, pYears: 25, afc: 90000,
     };
-    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === 2026);
+    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === Y0);
     expect(row.pens).toBeCloseTo((0.35 + 5 * 0.02) * 90000, 0); // 40,500, unreduced at 63
   });
 
@@ -992,11 +998,11 @@ describe("numeric guards (mutation hardening)", () => {
       ...baseState, ageA: 65, ageB: 65, stopA: 65, stopB: 65, claimA: 65, claimB: 65,
       pensionOn: true, pensionType: "ohiostrs", pensionAge: 65, pYears: 20, afc: 80000,
     };
-    const row = simulate(eligible, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === 2026);
+    const row = simulate(eligible, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === Y0);
     expect(row.pens).toBeCloseTo(0.022 * 20 * 80000, 0); // 35,200
 
     const reducedOnly = { ...eligible, ageA: 60, ageB: 60, stopA: 60, stopB: 60, pensionAge: 60, pYears: 27 };
-    const row2 = simulate(reducedOnly, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === 2026);
+    const row2 = simulate(reducedOnly, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === Y0);
     expect(row2.pens).toBe(0); // reduced path deliberately not modeled -- no published reduction table
   });
 
@@ -1005,11 +1011,11 @@ describe("numeric guards (mutation hardening)", () => {
       ...baseState, ageA: 45, ageB: 45, stopA: 45, stopB: 45, claimA: 62, claimB: 62,
       pensionOn: true, pensionType: "military", militaryPlan: "highThree", pensionAge: 45, pYears: 20, afc: 100000,
     };
-    const row = simulate(highThree, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === 2026);
+    const row = simulate(highThree, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === Y0);
     expect(row.pens).toBeCloseTo(0.50 * 100000, 0); // 50,000
 
     const belowCliff = { ...highThree, pYears: 19 };
-    const row2 = simulate(belowCliff, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === 2026);
+    const row2 = simulate(belowCliff, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === Y0);
     expect(row2.pens).toBe(0);
   });
 
@@ -1023,7 +1029,7 @@ describe("numeric guards (mutation hardening)", () => {
       inher: [], incomeHH: 0, hcPre: 2450, hcPost: 1000, ltcAnnual: 129000,
       travel: { on: false }, events: [], survivor: { on: false, year: 9999, pensionPct: 0 }, ltc: { on: false },
     };
-    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === 2026);
+    const row = simulate(i, { haircut: 1, cutYear: 9999 }).rows.find((r) => r.cal === Y0);
     expect(row.pens).toBeCloseTo(0.02 * 20 * 78000, 0);                       // 31,200/yr, not /12 or *12
     expect(row.ssA).toBeCloseTo(2000 * (1 - 24 * (5 / 9) / 100) * 12, 0);     // FRA 24k, claim 65 reduction, annualized
   });
@@ -1071,8 +1077,8 @@ describe("Social Security lower-bound guards", () => {
 
 describe("pensionERF age rounding", () => {
   it("floors fractional ages so 64.5 maps to the age-64 factor, not full benefit", () => {
-    expect(pensionERF(64.5, 20, 2)).toBe(0.9085);
-    expect(pensionERF(64.9, 20, 2)).toBe(0.9085);
+    expect(pensionERF(64.5, 20, 2)).toBe(0.9069);
+    expect(pensionERF(64.9, 20, 2)).toBe(0.9069);
     expect(pensionERF(65, 20, 2)).toBe(1);
   });
 });
@@ -1131,7 +1137,7 @@ describe("senior bonus 2028 sunset", () => {
   });
 
   it("keeps the bonus when no year is supplied (backward compatible)", () => {
-    expect(standardDeduction({ status: "married", ageA: 65, ageB: 65, agi: 100000 })).toBe(47500);
+    expect(standardDeduction({ status: "married", ageA: 65, ageB: 65, agi: 100000 })).toBe(48600);
   });
 });
 
@@ -1219,7 +1225,7 @@ describe("live-in inheritance timing", () => {
     // delta between renting (i.housing) and owning (carrying cost of homeValue=0).
     const baseHousing = {
       tenure: "rent", rent: 1000, // $12k/yr
-      mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: 2026 },
+      mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: Y0 },
       homeValue: 0, insuranceAnnual: 0, maintenancePct: 0.01,
     };
     const i = {
@@ -1259,7 +1265,7 @@ describe("inherited live-in switches housing to owned carrying cost (Task 5)", (
       ltc: { on: false }, horizonAge: 95,
       housing: {
         tenure: "rent", rent: 1650, // $1,650/mo = $19,800/yr
-        mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: 2026 },
+        mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: Y0 },
         homeValue: 0, insuranceAnnual: 0, maintenancePct: 0.01,
       },
       // Austria home via inher directly (bypasses buildInheritanceInputs for isolation)
@@ -1306,14 +1312,14 @@ describe("inherited live-in switches housing to owned carrying cost (Task 5)", (
     };
     const withHome = {
       ...common,
-      housing: { tenure: "rent", rent: 1650, mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: 2026 }, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0.01 },
+      housing: { tenure: "rent", rent: 1650, mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: Y0 }, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0.01 },
       inher: [{ type: "live", year: 2040, live: 0, homeValue, ownRate }],
     };
     // A baseline with zero housing + no inheritance isolates the non-housing need, so
     // (owned-year need − baseline need) equals the inherited home's carrying cost.
     const zeroHousing = {
       ...common,
-      housing: { tenure: "rent", rent: 0, mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: 2026 }, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0 },
+      housing: { tenure: "rent", rent: 0, mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: Y0 }, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0 },
       inher: [],
     };
     // Act
@@ -1340,7 +1346,7 @@ describe("inherited live-in switches housing to owned carrying cost (Task 5)", (
       ltc: { on: false }, horizonAge: 95,
       housing: {
         tenure: "rent", rent: 1650,
-        mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: 2026 },
+        mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: Y0 },
         homeValue: 0, insuranceAnnual: 0, maintenancePct: 0.01,
       },
       at: { on: false }, tx: { on: false },
@@ -1396,7 +1402,7 @@ describe("required minimum distributions", () => {
     expect(requiredMinimum(500000, 73)).toBeCloseTo(18867.92, 2);
   });
 
-  // Age 75 in 2026 (born 1951), retired, guaranteed income covers the spending need so
+  // Age 75 in the first year, retired, guaranteed income covers the spending need so
   // the need-based draw is zero. Zero real return isolates the RMD's effect on balance.
   const rmdBase = {
     ...baseState,
@@ -1408,20 +1414,20 @@ describe("required minimum distributions", () => {
     travel: { on: false }, events: [], horizonAge: 80,
     // Wave 2 Task 4: zero out housing so guaranteed income still covers the need
     // and the RMD mechanics remain the sole focus of these tests.
-    housing: { tenure: "rent", rent: 0, mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: 2026 }, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0 },
+    housing: { tenure: "rent", rent: 0, mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: Y0 }, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0 },
   };
 
   it("leaves the timeline untouched when there is no pre-tax balance", () => {
     const rows = calculatePlan({ ...rmdBase, tradFrac: 0 }).simChosen.rows;
     expect(rows.every((r) => r.rmd === 0 && r.forcedRmd === 0)).toBe(true);
-    expect(rows.find((r) => r.cal === 2026).wd).toBe(0); // guaranteed income covers the need
+    expect(rows.find((r) => r.cal === Y0).wd).toBe(0); // guaranteed income covers the need
   });
 
   it("forces a taxable draw once the RMD exceeds the need-based withdrawal", () => {
     const withDeferred = calculatePlan({ ...rmdBase, tradFrac: 1 }).simChosen.rows;
     const noDeferred = calculatePlan({ ...rmdBase, tradFrac: 0 }).simChosen.rows;
-    const r1 = withDeferred.find((r) => r.cal === 2026);
-    const r0 = noDeferred.find((r) => r.cal === 2026);
+    const r1 = withDeferred.find((r) => r.cal === Y0);
+    const r0 = noDeferred.find((r) => r.cal === Y0);
     expect(r1.forcedRmd).toBeGreaterThan(0);
     expect(r1.wd).toBeGreaterThan(r0.wd);
     expect(r1.tax).toBeGreaterThan(r0.tax);
@@ -1430,7 +1436,7 @@ describe("required minimum distributions", () => {
   });
 
   it("reinvests the after-tax remainder of a forced RMD into the taxable portfolio", () => {
-    const r = calculatePlan({ ...rmdBase, tradFrac: 1 }).simChosen.rows.find((r) => r.cal === 2026);
+    const r = calculatePlan({ ...rmdBase, tradFrac: 1 }).simChosen.rows.find((r) => r.cal === Y0);
     // With zero real return the year opens at the full $1M balance. If the forced RMD's
     // after-tax cash were discarded the balance would drop by the entire gross draw;
     // reinvestment keeps it above that floor (only the incremental tax leaves the plan).
@@ -1438,20 +1444,20 @@ describe("required minimum distributions", () => {
   });
 
   it("exposes the after-tax RMD recycling as rmdReinvest on the row", () => {
-    const r = calculatePlan({ ...rmdBase, tradFrac: 1 }).simChosen.rows.find((r) => r.cal === 2026);
+    const r = calculatePlan({ ...rmdBase, tradFrac: 1 }).simChosen.rows.find((r) => r.cal === Y0);
     // The recycled amount is the forced gross minus its incremental tax: positive,
     // never more than the forced draw itself.
     expect(r.rmdReinvest).toBeGreaterThan(0);
     expect(r.rmdReinvest).toBeLessThanOrEqual(r.forcedRmd);
     // No forced RMD -> nothing recycled.
-    const r0 = calculatePlan({ ...rmdBase, tradFrac: 0 }).simChosen.rows.find((r) => r.cal === 2026);
+    const r0 = calculatePlan({ ...rmdBase, tradFrac: 0 }).simChosen.rows.find((r) => r.cal === Y0);
     expect(r0.rmdReinvest).toBe(0);
   });
 
   it("exposes the bucket and flow fields the investments chart reads", () => {
     // annualFee: 0 keeps this a true zero-return case (the default yearly cost would show as
     // a small negative growth).
-    const r = calculatePlan({ ...rmdBase, tradFrac: 1, annualFee: 0 }).simChosen.rows.find((r) => r.cal === 2026);
+    const r = calculatePlan({ ...rmdBase, tradFrac: 1, annualFee: 0 }).simChosen.rows.find((r) => r.cal === Y0);
     // Total draw splits into the spending portion plus the forced RMD.
     expect(r.wd).toBe(r.wdSpend + r.forcedRmd);
     // The tax-deferred bucket is tracked and never exceeds the total balance.
@@ -1513,9 +1519,9 @@ describe("monthly breakdown (year-by-year navigator)", () => {
       ssModeA: "statement", ssModeB: "statement", ssFraA: 50000, ssFraB: 22000,
       tx: { on: false }, at: { on: false },
       travel: { on: false }, events: [], horizonAge: 97,
-      housing: { tenure: "rent", rent: 1200, mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: 2026 }, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0 },
+      housing: { tenure: "rent", rent: 1200, mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: Y0 }, homeValue: 0, insuranceAnnual: 0, maintenancePct: 0 },
     };
-    const row = calculatePlan({ ...rmdBase, tradFrac: 1 }).simChosen.rows.find((r) => r.cal === 2026);
+    const row = calculatePlan({ ...rmdBase, tradFrac: 1 }).simChosen.rows.find((r) => r.cal === Y0);
     expect(row.forcedRmd).toBeGreaterThan(0); // sanity: RMD forcing is actually exercised
     expect(row.wdSpend).toBe(0); // guaranteed income covers the spending need
     expect(row.taxExRmd).toBeLessThan(row.tax); // the RMD added incremental tax on top
@@ -2031,7 +2037,7 @@ describe("location property tax into housing (Wave 2 Task 7)", () => {
       maintenancePct: 0.01,
       insuranceAnnual: 0,
       rent: null,
-      mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: 2026 },
+      mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: Y0 },
     },
   };
 
@@ -2074,7 +2080,7 @@ describe("Task 8 — work-vs-retire two-location jurisdiction split", () => {
     housing: {
       tenure: "rent",
       rent: 2000,
-      mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: 2026 },
+      mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: Y0 },
       homeValue: 0, insuranceAnnual: 0, maintenancePct: 0.01,
     },
   };
@@ -2100,7 +2106,7 @@ describe("Task 8 — work-vs-retire two-location jurisdiction split", () => {
         insuranceAnnual: 1200,
         maintenancePct: 0.01,
         rent: null,
-        mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: 2026 },
+        mortgage: { principal: 0, ratePct: 0, termYears: 0, startYear: Y0 },
         relocation: { action: "sell", saleValue: 500000 },
       },
     };
@@ -2123,7 +2129,7 @@ describe("Task 8 — work-vs-retire two-location jurisdiction split", () => {
         insuranceAnnual: 1200,
         maintenancePct: 0.01,
         rent: null,
-        mortgage: { principal: 400000, ratePct: 6, termYears: 30, startYear: 2026 },
+        mortgage: { principal: 400000, ratePct: 6, termYears: 30, startYear: Y0 },
         relocation: { action: "sell", saleValue: 500000 },
       },
     };
@@ -2142,7 +2148,7 @@ describe("Task 8 — work-vs-retire two-location jurisdiction split", () => {
       insuranceAnnual: 1200,
       maintenancePct: 0.01,
       rent: null,
-      mortgage: { principal: 400000, ratePct: 6, termYears: 30, startYear: 2026 },
+      mortgage: { principal: 400000, ratePct: 6, termYears: 30, startYear: Y0 },
       relocation: { action: "sell", saleValue: 500000 },
     };
     const sell = calculatePlan({ ...relocBase, relocationYear: 2046, housing: sellHousing });
@@ -2170,7 +2176,7 @@ describe("Task 8 — work-vs-retire two-location jurisdiction split", () => {
   // C1: pre-65 ACA healthcare bridge must NOT fire while a person is still working
   // (employer-insured); it fires once they retire and are still under 65.
   it("pre-65 healthcare bridge is gated OFF while working and ON once retired", () => {
-    // Spouse A retires at 60 (stopA:60), so 2026 (age 58, working) vs a retired pre-65 year.
+    // Spouse A retires at 60 (stopA:60), so the first year (age 58, working) vs a retired pre-65 year.
     // Compare the same-age person working vs not working via stopA.
     const working = calculatePlan({
       ...baseState,
@@ -2188,8 +2194,8 @@ describe("Task 8 — work-vs-retire two-location jurisdiction split", () => {
       tx: { ...baseState.tx, on: false }, at: { ...baseState.at, on: false },
       travel: { on: false }, events: [],
     });
-    const wRow = working.simChosen.rows.find((r) => r.cal === 2026); // age 58, BOTH working
-    const rRow = retired.simChosen.rows.find((r) => r.cal === 2026); // age 58, BOTH retired
+    const wRow = working.simChosen.rows.find((r) => r.cal === Y0); // age 58, BOTH working
+    const rRow = retired.simChosen.rows.find((r) => r.cal === Y0); // age 58, BOTH retired
     // Same ages, same income basis: the only difference is the pre-65 bridge gating.
     // Working → no bridge; retired pre-65 → bridge present, so retired need is higher.
     expect(rRow.need).toBeGreaterThan(wRow.need);

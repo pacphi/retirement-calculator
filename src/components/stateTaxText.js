@@ -70,8 +70,14 @@ export function retireStateLines(profile, model = STATE_TAX_MODEL) {
 }
 
 /** Where the model's figures for this profile come from, in one short sentence. */
-export function modelCreditLine(profile) {
+export function modelCreditLine(profile, model = STATE_TAX_MODEL) {
   if (profile?.basis !== "model") return null;
   const m = profile.model;
-  return `Computed with ${m.name} ${m.version} for tax year ${m.taxYear}. An estimate, not the state's own worksheet.`;
+  // A state the model was not trusted for in its newest run keeps its last table (the
+  // registry lists these under us.state.tax_model `carried`). Say which year is on screen.
+  const newest = model?.model?.taxYear;
+  const kept = Number.isFinite(newest) && m.taxYear < newest
+    ? ` The model was not used for this state for ${newest}, so the ${m.taxYear} table is still in use.`
+    : "";
+  return `Computed with ${m.name} ${m.version} for tax year ${m.taxYear}. An estimate, not the state's own worksheet.${kept}`;
 }

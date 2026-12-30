@@ -18,6 +18,7 @@ not be expected to match.
 
 import json
 import platform
+import re
 import sys
 from datetime import date
 from importlib.metadata import version
@@ -25,8 +26,21 @@ from pathlib import Path
 
 from policyengine_us import CountryTaxBenefitSystem, Simulation
 
-YEAR = 2026
-OUT = Path(__file__).resolve().parents[2] / "test" / "oracles" / "federal-tax" / "capital-gains-vectors.json"
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def base_year():
+    """The tax year to ask for: the registry's base year (data/meta.yaml), so the answers
+    are for the same year the app treats as today. Re-run this script when the base year
+    rolls; test/oracles/federal-tax.test.js fails until the two agree."""
+    m = re.search(r"^base_year:\s*(\d{4})\s*$", (ROOT / "data" / "meta.yaml").read_text(), re.M)
+    if not m:
+        sys.exit("data/meta.yaml has no base_year line")
+    return int(m.group(1))
+
+
+YEAR = base_year()
+OUT = ROOT / "test" / "oracles" / "federal-tax" / "capital-gains-vectors.json"
 
 HOUSEHOLDS = [
     ("single", (60,)),
@@ -92,7 +106,7 @@ def build_situation():
 
 
 def parameter_snapshot():
-    """PolicyEngine's own 2026 capital gains values, read from its parameter files."""
+    """PolicyEngine's own capital gains values for the tax year, read from its parameter files."""
     cg = CountryTaxBenefitSystem().parameters.gov.irs.capital_gains
     day = f"{YEAR}-01-01"
     return {
@@ -134,7 +148,7 @@ def main():
             "Every case has zero net investment income tax and zero alternative minimum tax; the generator stops otherwise.",
             "Do not edit by hand. Re-run the generator.",
         ],
-        "policyengineParameters2026": parameter_snapshot(),
+        "policyengineParameters": parameter_snapshot(),
         "cases": cases,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

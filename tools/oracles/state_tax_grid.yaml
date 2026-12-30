@@ -8,7 +8,7 @@
 # Everything here is a CHOICE, not a fact. Each choice is listed in the output's
 # "assumptions" so the app and docs/data/formulas.md can show it.
 
-tax_year: 2026
+tax_year: 2027
 
 # --- Which states to trust the model for ------------------------------------------------
 # For every state the script records the newest dated rule in the model's own files. A state
@@ -19,7 +19,7 @@ tax_year: 2026
 # change is in the model. An older date does not prove the model is wrong either: many state
 # rules are fixed dollars that have not changed. So an older state can be accepted here, but
 # only with a written reason and the official page that was checked.
-require_rule_year: 2026
+require_rule_year: 2027
 accepted_older: {}
 #  XX:
 #    reason: What was confirmed, in one sentence.
