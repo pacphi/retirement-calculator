@@ -456,7 +456,7 @@ model.withdrawal.base_rate_35y:
     id: morningstar.state-of-retirement-income
     title: "The State of Retirement Income"
   rationale: "Morningstar's research estimate for people retiring in 2026: stretching the plan from 30 to 35 years lowers the starting rate from 3.9% to 3.5%. The app uses it for any plan longer than 30 years."
-  notes: "Read in the December 2026 audit and again on 2026-12-25 in a search-result excerpt of Morningstar's own page, not on the page itself, so it is not marked verified. No 2027 figure and no 40-year figure were found; plans longer than 35 years still use this rate and it may be too generous for them."
+  notes: "Read in the December 2026 audit and again on 2026-12-25 in a search-result excerpt of Morningstar's own page, not on the page itself, so it is not marked verified. No 2027 figure and no 40-year figure were found; plans longer than 35 years still use this rate and it may be too generous for them. Checked again on 2026-12-30 after the base year moved to 2027: Morningstar's own page on its 2027 research gives 4.1% for 30 years and no figure for a longer plan, so this stays at the figure for people retiring in 2026 while the 30-year rate is the 2027 one. The two are from different years' studies."
   bounds: {min: 0.02, max: 0.07}
   values:
     2026-01-01: 0.035
@@ -475,7 +475,7 @@ model.withdrawal.flexible_rate_30y:
     id: morningstar.state-of-retirement-income
     title: "The State of Retirement Income"
   rationale: "Morningstar's research estimate for people retiring in 2026: flexible spending methods supported a starting rate of up to 5.7%. It applies only to people who really do cut spending after bad years, so the app offers it only when spending guardrails are on."
-  notes: "Read in the December 2026 audit and again on 2026-12-25 in search-result excerpts of Morningstar's own report and pages, not on the pages themselves, so it is not marked verified. Morningstar tested several flexible methods; the app's simple guardrails are not the same as any one of them. No 2027 figure was found."
+  notes: "Read in the December 2026 audit and again on 2026-12-25 in search-result excerpts of Morningstar's own report and pages, not on the pages themselves, so it is not marked verified. Morningstar tested several flexible methods; the app's simple guardrails are not the same as any one of them. No 2027 figure was found. Checked again on 2026-12-30 after the base year moved to 2027: Morningstar's own page on its 2027 research gives no flexible-spending rate (other sites quote up to 6.0% from the report, which is not Morningstar's page), so this stays at the figure for people retiring in 2026 while the 30-year rate is the 2027 one. The two are from different years' studies."
   bounds: {min: 0.02, max: 0.08}
   values:
     2026-01-01: 0.057

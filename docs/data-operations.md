@@ -457,22 +457,25 @@ releases found.
 | November  | IRS tax adjustments and plan limits (13 Nov 2025); Medicare Part B premium (17 Nov 2026)              | `us.fed.*`, `us.ret.limits.*`; then roll the base year          | By hand                                     |
 | December  | BEA regional price parities (10 Dec 2026; next 15 Dec 2027); Eurostat                                 | `econ.eu.price_level.*`; `econ.us.rpp.*`                        | Jobs for Eurostat and BEA (BEA needs a key) |
 
-As of 25 December 2026 the registry holds the 2027 figures as dated lines next
-to the 2026 ones (data version 2026.5): federal brackets, standard deduction and
-age add-ons, capital-gains thresholds, 401(k), IRA and HSA limits, the Roth IRA
-income range, the Roth catch-up wage threshold, the Social Security bend points
-and wage base, and the Medicare Part B premium. Each was read on its publisher's
-page; the parameter's `notes` says which page and how.
+The base year moved to 2027 on 30 December 2026 (data version 2027.1). The 2027
+figures had been on file as dated lines since 25 and 26 December: federal
+brackets, standard deduction and age add-ons, capital-gains thresholds, 401(k),
+IRA and HSA limits, the Roth IRA income range, the Roth catch-up wage threshold,
+the Social Security bend points and wage base, the Medicare Part B premium, and
+Washington DRS's factors for under 30 years of service. Each was read on its
+publisher's page; the parameter's `notes` says which page and how.
 
-The base year is still 2026, so the app does not use them yet. Still open before
-the base year can move:
+Left at an earlier year on purpose, each with its reason on the record:
 
-- State income tax tables are computed for 2026. Re-run
-  `tools/oracles/policyengine_state.py` for 2027 once the model covers it.
-- Washington DRS: the 2027 factors for under 30 years of service were read on 26
-  December 2026 and are on file as a 2027 line. The 2026 line was never compared
-  with DRS's 2026 workbook (see the parameter's `notes`).
-- Referee test vectors (`test/oracles/`) are for tax year 2026.
+- **13 state income tax tables** are still the 2026 ones. See "Rolling to a new
+  year", step 5.
+- **Morningstar's 35-year and flexible-spending rates** are the figures for
+  people retiring in 2026; the 2027 figures were not found on Morningstar's own
+  pages. The 30-year rate is the 2027 one (4.1%).
+- **Washington DRS** survivor factors and the 30-or-more-years table have no
+  2027 line. The 2026 under-30 line was never compared with DRS's 2026 workbook
+  (see the parameter's `notes`).
+- **The Trustees figures** are from the 2026 report; the next is due in June.
 
 ### How the yearly federal releases are noticed
 
@@ -500,20 +503,79 @@ watch address, or if a source is taken off the watch without a recorded reason.
 
 ## Rolling to a new year
 
-Do this once the IRS and SSA have both published (usually by late November).
+Do this once the IRS and SSA have both published (usually by late November). The
+steps below are what the 2027 roll took (pull request for issue 76); each says
+what moved, so the next one can be checked against it.
 
-1. Run `pnpm data:stale`. The list under "Publisher's next release was due" is
-   your work list.
-2. For each item, open its source file, give the `prompt` to a research
-   assistant (or read the page yourself), and add the new year's dated line to
-   the parameter. Set `last_verified`.
-3. Change `base_year` in `data/meta.yaml` and bump `data_version`.
-4. Run `pnpm data:build`, `pnpm data:docs`, `pnpm test:data`, then
+1. **Enter the new year's values.** Run `pnpm data:stale`. The list under
+   "Publisher's next release was due" is your work list. For each item, open its
+   source file, give the `prompt` to a research assistant (or read the page
+   yourself), and add the new year's dated line to the parameter. Set
+   `last_verified`. Do this in its own pull request: nothing changes in the app
+   while the base year is the old one.
+2. **Move the base year.** In `data/meta.yaml` set `base_year` and set
+   `data_version` to `<new year>.1` (the part before the dot is the base year).
+   Run `pnpm data:build`.
+3. **Re-run the federal referee.** Both scripts read the tax year from
+   `base_year`:
+
+   ```bash
+   ~/.venvs/nest-oracles/bin/python tools/oracles/policyengine_federal.py
+   ~/.venvs/nest-oracles/bin/python tools/oracles/policyengine_capital_gains.py
+   ```
+
+   The test "registry values agree with the referee's parameters" then shows
+   whether the model carries the new year's law: its brackets, deduction and
+   capital-gains lines must equal the registry's. If they do not, the model has
+   not caught up. Put the old answers back, say so in
+   `test/oracles/federal-tax/README.md`, and leave the "referee was asked for
+   the base year" test failing in the pull request so the gap is seen.
+
+4. **Replace the published examples that belong to one year.** SSA's two worked
+   examples (`test/oracles/social-security/published.json`) use that year's bend
+   points; read the new edition on the same two pages. A plan's own example may
+   lag its table: Washington DRS's page still showed a 2026 factor in its
+   example after the 2027 table was out, so that example carries `factorYear`
+   and is compared with the registry's line for that year.
+5. **Re-run the state tables.** In `tools/oracles/state_tax_grid.yaml` set
+   `tax_year` and `require_rule_year` to the new year, then:
+
+   ```bash
+   ~/.venvs/nest-oracles/bin/python tools/oracles/policyengine_state.py   # a few minutes
+   pnpm data:state-tax
+   ```
+
+   The run writes `test/oracles/state-tax/model-output.<year>.json` and keeps
+   earlier years. A state whose newest dated rule in the model is older than the
+   tax year gets no numbers for the new year and **keeps its last table**; the
+   app shows that table's own year, and `us.state.tax_model` lists the state
+   under `carried`. In 2027 that was 13 states. To move one of them, confirm at
+   its revenue department that nothing changed, record it under
+   `accepted_older`, and re-run. Do not edit the grid's households in the same
+   change: every year on file must use the same ones.
+
+6. **Re-freeze and re-baseline.** Run `pnpm data:release`, `pnpm data:freeze`,
+   `pnpm data:docs`, then `pnpm test`. Update each pinned result in the same
+   pull request and write the cause beside it. To find the causes, apply the new
+   year one group of numbers at a time (base year alone, then tax lines, then
+   Social Security, and so on) and note what each step moves. In 2027:
+
+   | Cause                                  | Sample household (net at 74) | Example household (net at 67) |
+   | -------------------------------------- | ---------------------------- | ----------------------------- |
+   | Base year alone                        | no change                    | no change                     |
+   | Federal tax lines                      | $82,037 to $82,201           | no change (pays no tax)       |
+   | Social Security bend points            | no change (statement figure) | $50,814 to $51,462            |
+   | Limits, Part B premium, DRS factors    | no change                    | no change                     |
+   | Morningstar 30-year rate, 3.9% to 4.1% | $82,201 to $83,226           | $51,462 to $52,116            |
+
+   Tests name calendar years relative to the base year (`TAX_YEAR + n`), and the
+   built-in households count their dates the same way, so the base year alone
+   moves nothing. Keep it that way: a pinned result should move only for a
+   reason in the data.
+
+7. **Write it down.** Add a section to `data/CHANGELOG.md`: what the app now
+   uses, what stayed at an earlier year and why. Run `pnpm test:data` and
    `pnpm data:impact`.
-5. Run `pnpm data:freeze` and update the golden test expectations. Do this in
-   the same pull request, so the review shows the data change and the result
-   change together.
-6. Add a section to `data/CHANGELOG.md` for the hand-entered values.
 
 ## Recording what was looked at (evidence)
 

@@ -76,7 +76,7 @@ tests:
 referee:
   name: None independent. PolicyEngine US is now the source of the state figures, so it cannot also referee them.
   status: none-exists
-  vectors: test/oracles/state-tax/model-output.json
+  vectors: test/oracles/state-tax/model-output.2027.json
   test: test/oracles/state-tax.test.js
   note: The test checks the app's reading of the table against the model's own answers for mixed households. That
     measures the reading error, not whether the model is right. An independent check would be each state revenue

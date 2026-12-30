@@ -1,26 +1,27 @@
 import { describe, it, expect } from "vitest";
 import { vehicleLimit, rothIraAllowed, contributionPlan, realRaiseFactor } from "./contributions.js";
 
-describe("2026 contribution limits", () => {
-  it("401k base under 50", () => expect(vehicleLimit("401k", 49)).toBe(24500));
-  it("401k with 50+ catch-up", () => expect(vehicleLimit("401k", 55)).toBe(32500));
-  it("401k super catch-up 60-63", () => expect(vehicleLimit("401k", 61)).toBe(35750));
-  it("401k reverts to standard catch-up at 64", () => expect(vehicleLimit("401k", 64)).toBe(32500));
+// The base year's limits (2027 figures; data/params/us/retirement-accounts.yaml).
+describe("base-year contribution limits", () => {
+  it("401k base under 50", () => expect(vehicleLimit("401k", 49)).toBe(25500));
+  it("401k with 50+ catch-up", () => expect(vehicleLimit("401k", 55)).toBe(34000));
+  it("401k super catch-up 60-63", () => expect(vehicleLimit("401k", 61)).toBe(37250));
+  it("401k reverts to standard catch-up at 64", () => expect(vehicleLimit("401k", 64)).toBe(34000));
   it("IRA base + catch-up", () => {
     expect(vehicleLimit("ira", 40)).toBe(7500);
     expect(vehicleLimit("ira", 50)).toBe(8600);
   });
   it("HSA family + 55 catch-up", () => {
-    expect(vehicleLimit("hsaFamily", 40)).toBe(8750);
-    expect(vehicleLimit("hsaFamily", 55)).toBe(9750);
+    expect(vehicleLimit("hsaFamily", 40)).toBe(9000);
+    expect(vehicleLimit("hsaFamily", 55)).toBe(10000);
   });
 });
 
 describe("Roth IRA phase-out", () => {
   it("fully allowed below MFJ floor", () => expect(rothIraAllowed(200000, "married").allowed).toBe(true));
-  it("disallowed above MFJ ceiling", () => expect(rothIraAllowed(260000, "married").allowed).toBe(false));
+  it("disallowed above MFJ ceiling", () => expect(rothIraAllowed(270000, "married").allowed).toBe(false));
   it("partial in the band", () => {
-    const r = rothIraAllowed(247000, "married"); // midpoint of 242k–252k
+    const r = rothIraAllowed(255000, "married"); // midpoint of 250k–260k (2027)
     expect(r.phaseFrac).toBeCloseTo(0.5, 2);
   });
 });

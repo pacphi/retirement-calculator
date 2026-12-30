@@ -19,6 +19,19 @@ describe("state tax wording", () => {
     expect(modelCreditLine(withTax)).toMatch(/An estimate, not the state's own worksheet/);
   });
 
+  it("says so when a state's table is from an earlier tax year than the model's newest run", () => {
+    const current = STATE_TAX_MODEL.model.taxYear;
+    expect(modelCreditLine(withTax, { ...STATE_TAX_MODEL, model: { ...STATE_TAX_MODEL.model, taxYear: withTax.model.taxYear } })).not.toMatch(/still in use/);
+    const older = { ...withTax, model: { ...withTax.model, taxYear: current - 1 } };
+    const line = modelCreditLine(older);
+    expect(line).toContain(`for tax year ${current - 1}`);
+    expect(line).toContain(`The model was not used for this state for ${current}, so the ${current - 1} table is still in use.`);
+    // Every state the registry lists as carried reads that way, and no other state does.
+    for (const [code, p] of Object.entries(US_STATE_TAX).filter(([, x]) => x.basis === "model")) {
+      expect(/still in use/.test(modelCreditLine(p)), code).toBe(Boolean(STATE_TAX_MODEL.carried?.[code]));
+    }
+  });
+
   it("says what Social Security adds, as an amount, never as a yes-or-no label", () => {
     for (const p of Object.values(US_STATE_TAX).filter((x) => x.basis === "model" && x.hasIncomeTax)) {
       const text = retireStateLines(p).join(" ");

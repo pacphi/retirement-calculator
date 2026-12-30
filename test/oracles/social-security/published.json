@@ -1,8 +1,8 @@
 {
  "kind": "published",
  "about": "Numbers the Social Security Administration prints on its own pages, transcribed so the app's Social Security formulas can be compared with them. These are not generated: change a value only by re-reading the page it came from.",
- "readOn": "2026-12-25",
- "readHow": "Web fetch and web search of ssa.gov on the date above. The fetch tool returns a transcription of the page, not the raw file, so each table is also checked for internal consistency by the test.",
+ "readOn": "2026-12-30",
+ "readHow": "Web fetch of ssa.gov. The early-claiming table and the delayed credit were read on 2026-12-25; the two worked examples for 2027 were read on 2026-12-30. The fetch tool returns a transcription of the page, not the raw file, so each table is also checked for internal consistency by the test.",
  "earlyRetirementTable": {
   "source": "SSA, Retirement Planner: Benefits By Year Of Birth (born 1960 or later)",
   "url": "https://www.ssa.gov/benefits/retirement/planner/1960.html",
@@ -379,33 +379,33 @@
  },
  "primaryInsuranceAmountExamples": [
   {
-   "id": "ssa-2026-case-a",
-   "source": "SSA, Benefit Calculation Examples for Workers Retiring in 2026 (case A)",
+   "id": "ssa-2027-case-a",
+   "source": "SSA, Benefit Calculation Examples for Workers Retiring in 2027 (case A)",
    "url": "https://www.ssa.gov/oact/progdata/retirebenefit2.html",
-   "quote": ".9(1286) + .32(5825 - 1286) = $2,609.88",
-   "quote2": "the case-A PIA is the case A amount computed above truncated to the next lower dime, or $2,609.80",
-   "note": "Read from the search engine's copy of the 2026 edition. By 25 Dec 2026 the live page had moved on to the 2027 edition (case A: AIME $6,072, bend points $1,340 and $8,077), which uses a different year's formula and is not comparable with a 2026 base year.",
-   "aime": 5825,
+   "quote": ".9(1340) + .32(6072 - 1340) = $2,720.24",
+   "quote2": "The page gives the case-A full benefit as that amount truncated to the next lower dime, $2,720.20 (reported by the fetch tool in its own words: the sentence was longer than it would quote).",
+   "note": "Read on 2026-12-30 from the live page, which had moved on to the 2027 edition. The 2026 case A used before the base year rolled (average earnings $5,825, bend points $1,286 and $7,749, full benefit $2,609.80) is in this file's history.",
+   "aime": 6072,
    "bendPoints": [
-    1286,
-    7749
+    1340,
+    8077
    ],
-   "formulaResult": 2609.88,
-   "pia": 2609.8
+   "formulaResult": 2720.24,
+   "pia": 2720.2
   }
  ],
  "maximumEarnerExamples": [
   {
-   "id": "ssa-max-2026-age62",
-   "source": "SSA, Workers with Maximum-Taxable Earnings (retirement in January 2026 at age 62)",
+   "id": "ssa-max-2027-age62",
+   "source": "SSA, Workers with Maximum-Taxable Earnings (retirement in January 2027 at age 62)",
    "url": "https://www.ssa.gov/OACT/cola/examplemax.html",
-   "quote": "2026 | 14,358 | 2,969",
-   "footnote": "Retirement at age 62 is assumed to be at exact age 62 and 1 month.",
-   "aime": 14358,
+   "quote": "2027 | 14,966 | 3,094",
+   "footnote": "Retirement at age 62 is assumed here to be at exact age 62 and 1 month.",
+   "aime": 14966,
    "claimAgeYears": 62,
    "claimAgeMonths": 1,
-   "monthlyBenefit": 2969,
-   "note": "SSA rounds the benefit down to a whole dollar; the app does not round. Only the age-62 column is comparable: the other ages in that row belong to people who first became eligible in earlier years and so use earlier years' bend points plus cost-of-living increases the app does not model."
+   "monthlyBenefit": 3094,
+   "note": "Read on 2026-12-30. The fetch tool gave the row's values in order, not as one quoted line. SSA rounds the benefit down to a whole dollar; the app does not round. Only the age-62 column is comparable: the other ages in that row belong to people who first became eligible in earlier years and so use earlier years' bend points plus cost-of-living increases the app does not model."
   }
  ],
  "delayedRetirementCredit": {

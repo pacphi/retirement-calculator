@@ -367,7 +367,7 @@ describe("Strategy & assumptions controls update the projection", () => {
     const before = headlineText();
     await editInputs(user);
     await gotoStep(user, /assumptions/i);
-    // The default is the research estimate for the plan's length (3.9% for 30 years); "My own"
+    // The default is the research estimate for the plan's length (4.1% for 30 years in 2027); "My own"
     // switches to the user's own rate, which starts at 4%. The 5.7% flexible-spending figure
     // is not offered unless spending guardrails are on (audit claim 11).
     expect(screen.queryByRole("button", { name: /Flexible spending/ })).not.toBeInTheDocument();
@@ -435,7 +435,7 @@ describe("Strategy & assumptions controls update the projection", () => {
     const user = userEvent.setup();
     renderSample();
     await gotoStep(user, /assumptions/i);
-    expect(screen.getByRole("button", { name: "Research estimate 3.9%" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Research estimate 4.1%" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("button", { name: "My own" })).toHaveAttribute("aria-pressed", "false");
   });
 });

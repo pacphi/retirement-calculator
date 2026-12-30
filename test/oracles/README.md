@@ -19,14 +19,14 @@ also run as part of `pnpm test`.
 
 | Calculation                         | Referee                                                  | Kind      | Status                                                                                   |
 | ----------------------------------- | -------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------- |
-| Federal income tax and deductions   | PolicyEngine US 2.276.19                                 | generated | Run: 204 households. 186 match; 18 are audit issue 1 and sit behind `it.fails`.          |
+| Federal income tax and deductions   | PolicyEngine US 2.276.19                                 | generated | Run: all 204 households match (tax year 2027). 18 were audit issue 1, since fixed.       |
 | Taxable Social Security             | PolicyEngine US 2.276.19                                 | generated | Run: all 204 households match.                                                           |
 | Claiming early (worker and spouse)  | SSA table for people born 1960 or later                  | published | Run: all 61 monthly ages match, both columns.                                            |
-| Social Security benefit formula     | SSA worked examples for 2026                             | published | Partly run: 2 published cases reproduce.                                                 |
+| Social Security benefit formula     | SSA worked examples for 2027                             | published | Partly run: 2 published cases reproduce.                                                 |
 | Social Security, full work history  | SSA Detailed Calculator (AnyPIA)                         | —         | Not run: a Windows program that could not be fetched or run on the build machine.        |
 | Required withdrawals                | 26 CFR 1.401(a)(9)-9, Uniform Lifetime Table             | published | Run: all 29 registry rows match the regulation.                                          |
 | Washington DRS pension              | Examples and tables on the DRS TRS Plan 2 page           | published | Run: 2 examples and the 30-year table match.                                             |
-| NYSTRS Tier 6 pension               | Age factor table and examples on NYSTRS's Tier 6 page    | published | Run: the early-retirement factors fail (audit claim 4) and sit behind `it.fails`.        |
+| NYSTRS Tier 6 pension               | Age factor table and examples on NYSTRS's Tier 6 page    | published | Run: the factor table and examples match (audit claim 4, since fixed).                   |
 | Texas TRS pension                   | Worked examples printed by Texas TRS                     | published | Partly run: the unreduced formula only.                                                  |
 | CalSTRS pension                     | "The Age Factor" and presentation slides                 | published | Run: 3 examples and 6 age factors match.                                                 |
 | CalPERS pension                     | Worked example in CalPERS PERSpective                    | published | Partly run: 1 example.                                                                   |

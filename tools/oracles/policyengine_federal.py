@@ -2,7 +2,7 @@
 """Generate federal income tax test vectors with PolicyEngine US.
 
 PolicyEngine US is an open-source tax and benefit model (https://policyengine.org/us,
-PyPI: policyengine-us). This script asks it for the 2026 federal income tax of a fixed
+PyPI: policyengine-us). This script asks it for the base year's federal income tax of a fixed
 grid of retiree households and writes the answers to test/oracles/federal-tax/vectors.json.
 The app's own tax code (src/finance/tax.js) is then compared with these answers by
 test/oracles/federal-tax.test.js.
@@ -23,6 +23,7 @@ Rules:
 
 import json
 import platform
+import re
 import sys
 from datetime import date
 from importlib.metadata import version
@@ -30,8 +31,21 @@ from pathlib import Path
 
 from policyengine_us import CountryTaxBenefitSystem, Simulation
 
-YEAR = 2026
-OUT = Path(__file__).resolve().parents[2] / "test" / "oracles" / "federal-tax" / "vectors.json"
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def base_year():
+    """The tax year to ask for: the registry's base year (data/meta.yaml), so the answers
+    are for the same year the app treats as today. Re-run this script when the base year
+    rolls; test/oracles/federal-tax.test.js fails until the two agree."""
+    m = re.search(r"^base_year:\s*(\d{4})\s*$", (ROOT / "data" / "meta.yaml").read_text(), re.M)
+    if not m:
+        sys.exit("data/meta.yaml has no base_year line")
+    return int(m.group(1))
+
+
+YEAR = base_year()
+OUT = ROOT / "test" / "oracles" / "federal-tax" / "vectors.json"
 
 # (filing status, ages). The first person holds all the income.
 HOUSEHOLDS = [
@@ -120,7 +134,7 @@ def scale(s):
 
 
 def parameter_snapshot():
-    """PolicyEngine's own 2026 values, read from its parameter files, so a reader can see
+    """PolicyEngine's own values for the tax year, read from its parameter files, so a reader can see
     which rules the answers rest on without installing anything."""
     irs = CountryTaxBenefitSystem().parameters.gov.irs
     day = f"{YEAR}-01-01"
@@ -171,7 +185,7 @@ def main():
             "No capital gains, credits, itemized deductions, self-employment or dependants.",
             "Do not edit by hand. Re-run the generator.",
         ],
-        "policyengineParameters2026": parameter_snapshot(),
+        "policyengineParameters": parameter_snapshot(),
         "cases": cases,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

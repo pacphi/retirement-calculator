@@ -216,17 +216,22 @@ pnpm test                                                              # include
 ```
 
 The first command needs Python and the `policyengine-us` package (see the
-script's header). It writes `test/oracles/state-tax/model-output.json`, the
-model's raw answers. The second turns that file into the state files. A test
-fails if the two ever disagree.
+script's header). It writes
+`test/oracles/state-tax/model-output.<tax year>.json`, the model's raw answers
+for the `tax_year` in the grid file. One file is kept per tax year. The second
+command turns all of them into the state files: a state gets one dated table for
+each year it was filled. A test fails if the files and the model output ever
+disagree.
 
 **Which states are filled.** For each state the script records the newest dated
 rule in the model's own files. A state is filled only when that year is at least
 `require_rule_year` (today: the tax year). States with no income tax are always
-filled; the model returns zero. Any other state gets no numbers. To accept an
-older state, confirm at that state's revenue department that the law has not
-changed, write the reason, date and page under `accepted_older` in the grid
-file, and re-run.
+filled; the model returns zero. Any other state gets no numbers for that year.
+If an earlier year filled it, it keeps that table: the app shows the table's own
+tax year beside the figures, and `us.state.tax_model` lists the state under
+`carried` with the reason. For 2027 that is 13 states. To accept an older state,
+confirm at that state's revenue department that the law has not changed, write
+the reason, date and page under `accepted_older` in the grid file, and re-run.
 
 **What the table cannot do.** It is an estimate of an estimate. The list is in
 `data/formulas/tax.residence.yaml` and on the "How we calculate" page. The
@@ -332,12 +337,13 @@ name), `method` (`GET` or `POST`), `url` (`https://`), optional `headers` and
 `body`, and `read_from` (where the request shape was read). Write `{KEY}` where
 the key goes. Optional `error_when_contains`: the text that marks an error
 answer for a service that replies HTTP 200 with an error message inside (BEA's
-`APIErrorCode`); the recording is then reported as failed, and still saved. Optional
-`pending: true`: a request the source's job does not make yet. The recorder
-sends it even though the source has a job, so the reply is on file before the
-job is extended; take the mark off once the job reads it. `pnpm data:refresh --source <id> --record-fixture` sends each
-probe with your local key and saves the reply under `tools/refresh/fixtures/`
-with the key replaced by `REDACTED`. It changes no data.
+`APIErrorCode`); the recording is then reported as failed, and still saved.
+Optional `pending: true`: a request the source's job does not make yet. The
+recorder sends it even though the source has a job, so the reply is on file
+before the job is extended; take the mark off once the job reads it.
+`pnpm data:refresh --source <id> --record-fixture` sends each probe with your
+local key and saves the reply under `tools/refresh/fixtures/` with the key
+replaced by `REDACTED`. It changes no data.
 
 To load keys into GitHub: copy `.env.data-keys.example` to `.env.data-keys`
 (ignored by git), fill in the values, run `chmod 600 .env.data-keys`, then
@@ -514,10 +520,16 @@ roll it:
 
 1. Add the new year's dated values for every yearly parameter (`pnpm data:stale`
    lists them).
-2. Change `base_year` and bump `data_version`.
+2. Change `base_year` and set `data_version` to `<new year>.1` (the part before
+   the dot is the base year).
 3. Run `pnpm data:build`. Run `pnpm test:data`.
-4. Run `pnpm data:freeze` and update the golden test expectations in the same
+4. Re-run the outside calculators for the new year and run
+   `pnpm data:state-tax`.
+5. Run `pnpm data:freeze` and update the golden test expectations in the same
    pull request.
+
+The full list, with what moved at the 2027 roll, is in `docs/data-operations.md`
+("Rolling to a new year").
 
 ## Commands
 

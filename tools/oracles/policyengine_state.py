@@ -4,7 +4,8 @@
 PolicyEngine US is an open-source tax and benefit model (https://policyengine.org/us,
 PyPI: policyengine-us). This script asks it for the state income tax of the standard
 households defined in tools/oracles/state_tax_grid.yaml, for every state and DC, and
-writes the model's answers to test/oracles/state-tax/model-output.json.
+writes the model's answers to test/oracles/state-tax/model-output.<tax year>.json (one
+file per tax year; earlier years are kept).
 
 A second step (tools/oracles/state_tax_to_registry.mjs, run by `pnpm data:state-tax`)
 turns that file into the registry parameters under data/params/us/states/.
@@ -17,12 +18,13 @@ Run (PyPI must be reachable the first time; the run itself takes a few minutes):
     pnpm data:state-tax
 
 Rules:
-  * Never edit model-output.json by hand. Re-run this script and commit what it writes.
+  * Never edit a model-output file by hand. Re-run this script and commit what it writes.
   * Nothing is random except the accuracy-check households, and those use a fixed seed,
     so two runs with the same PolicyEngine version and grid give the same numbers.
   * A state is filled only when the model's own files carry a dated rule at least as new as
     `require_rule_year` in the grid file, or the grid file accepts it with a written reason.
-    Any other state gets NO numbers from this script.
+    Any other state gets NO numbers from this run. If an earlier year's file filled it, the
+    registry keeps that earlier table, labeled with its own tax year.
 """
 
 import glob
@@ -43,7 +45,7 @@ from policyengine_us import CountryTaxBenefitSystem, Simulation
 
 ROOT = Path(__file__).resolve().parents[2]
 GRID_FILE = ROOT / "tools" / "oracles" / "state_tax_grid.yaml"
-OUT = ROOT / "test" / "oracles" / "state-tax" / "model-output.json"
+OUT_DIR = ROOT / "test" / "oracles" / "state-tax"
 
 STATE_NAMES = {
     "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California",
@@ -286,6 +288,9 @@ def main():
             "rows": holdout_rows,
         },
     }
+    # One file per tax year. Earlier years stay on file: a state the model is not trusted for
+    # in a later year keeps the table from the last year it was.
+    OUT = OUT_DIR / f"model-output.{year}.json"
     OUT.parent.mkdir(parents=True, exist_ok=True)
     # One line per state table / holdout row keeps the file readable in a diff.
     text = json.dumps(doc, indent=1)

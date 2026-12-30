@@ -107,39 +107,43 @@ describe("the Example household", () => {
 });
 
 describe("Example household - golden headline", () => {
-  it("pins the headline the app opens on (data version 2026.3)", () => {
+  it("pins the headline the app opens on (base year 2027, data version 2027.1)", () => {
     const plan = makeExamplePlan();
     const { steady, simChosen, simFull } = calculatePlan(plan);
     // How these numbers come about, in the order the engine builds them:
     //  1. Pay: $87,460 (Census median household income for 2025), split evenly, $43,730 each.
-    //  2. Social Security, income estimate: $43,730 a year gives a benefit of about $1,912 a
-    //     month at the full age of 67, or $22,944 a year each. Both claim at 67.
+    //  2. Social Security, income estimate: $43,730 a year gives a benefit of about $1,943 a
+    //     month at the full age of 67 with the 2027 formula lines ($1,340 and $8,077; it was
+    //     $1,912 with 2026's $1,286 and $7,749), or $23,321 a year each. Both claim at 67.
     //  3. Funding scenario "trustees": 83% payable from 2034 (2026 Trustees report), so each
-    //     person's modeled benefit is $19,044 and the household's is $38,087.
+    //     person's modeled benefit is $19,356 and the household's is $38,711.
     //  4. Savings: $106,000 today (Federal Reserve median among families that have a retirement
     //     account) plus $5,000 a year, at the Balanced preset (4.6% above inflation, less 0.4% a
-    //     year of costs) for 17 years: $326,317 at age 67.
+    //     year of costs) for 17 years. The engine reads the balance at the end of the first retired
+    //     year, after that year's draw: $326,941 (it was $326,317; $624 more Social Security
+    //     means $624 less drawn that year).
     //  5. Withdrawal: the plan draws for 28 years, so the 30-year research estimate applies,
-    //     3.9% of $326,317 = $12,726 a year.
-    //  6. Income at 67: $38,087 + $12,726 = $50,814. Federal tax is $0 at this income (the
+    //     4.1% of $326,941 = $13,405 a year (Morningstar's figure for people retiring in 2027;
+    //     3.9% for 2026).
+    //  6. Income at 67: $38,711 + $13,405 = $52,116. Federal tax is $0 at this income (the
     //     standard deduction and the Social Security tax lines cover it), and the place's 3%
     //     modeled state rate has nothing to apply to.
     //  7. Need: 60% of pay is $52,476; health costs rising 2.8% a year faster than prices add
     //     the rest by age 67: $59,670.
-    // So the Example opens SHORT of its goal by about $8,900 a year, and its savings run out at
-    // 84 (92 if Social Security were paid in full). Nothing was tuned to make it pass or fail.
-    expect(Math.round(piaFromIncome(plan.incomeA))).toBe(1912);
+    // So the Example opens SHORT of its goal by about $7,600 a year, and its savings run out at
+    // 84 (93 if Social Security were paid in full; it was 92 before the 2027 figures). Nothing was tuned to make it pass or fail.
+    expect(Math.round(piaFromIncome(plan.incomeA))).toBe(1943);
     expect(SS_PAYABLE_SHARE).toBe(0.83);
-    expect(Math.round(steady.ssA)).toBe(19044);
-    expect(Math.round(steady.ssHouse)).toBe(38087);
-    expect(Math.round(steady.FV)).toBe(326317);
-    expect(Math.round(steady.wd)).toBe(12726);
+    expect(Math.round(steady.ssA)).toBe(19356);
+    expect(Math.round(steady.ssHouse)).toBe(38711);
+    expect(Math.round(steady.FV)).toBe(326941);
+    expect(Math.round(steady.wd)).toBe(13405);
     expect(Math.round(steady.tax)).toBe(0);
-    expect(Math.round(steady.net)).toBe(50814);
+    expect(Math.round(steady.net)).toBe(52116);
     expect(Math.round(steady.targetNeed)).toBe(59670);
     expect(steady.startAgeA).toBe(67);
     expect(steady.net).toBeLessThan(steady.targetNeed);
     expect(simChosen.depAge).toBe(84);
-    expect(simFull.depAge).toBe(92);
+    expect(simFull.depAge).toBe(93);
   });
 });

@@ -23,7 +23,9 @@ describe("parameter registry", () => {
   });
 
   it("falls back to the first entry for a year before any value", () => {
-    expect(paramEntry("us.fed.std_deduction.single", 1900).effective).toBe(paramEntry("us.fed.std_deduction.single", BASE_YEAR).effective);
+    // The first dated line on file is 2026; the base year has since moved on to a later line.
+    expect(paramEntry("us.fed.std_deduction.single", 1900).effective).toBe("2026-01-01");
+    expect(paramEntry("us.fed.std_deduction.single", BASE_YEAR).effective).toBe(`${BASE_YEAR}-01-01`);
   });
 
   it("throws on an unknown id instead of returning a made-up value", () => {

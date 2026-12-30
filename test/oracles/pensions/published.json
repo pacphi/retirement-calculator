@@ -9,6 +9,8 @@
   "examples": [
    {
     "id": "drs-trs2-under30",
+    "factorYear": 2026,
+    "note": "The plan page still printed this example on 2026-12-30 (fetch tool, stored copy of 2026-12-21). Its 40.92% is the factor for retirements in 2026; DRS's table for 2027 gives 40.18% at 55. So the example is compared with the registry's 2026 line, not with the base year's. The page's whole-percent table (40%, 44%, 48%, 52%, 57%, 62%, 68%, 75%, 82%, 91%) already matches the 2027 factors rounded.",
     "quote": "= 2% x 22 years x $3,600 x 40.92%",
     "quote2": "= $648.17 per month",
     "plan": 2,

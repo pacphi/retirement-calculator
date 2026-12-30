@@ -25,11 +25,13 @@ release_timing: Released often. Re-run the state tables once a year after states
   and pin the version each time.
 job: null
 status: verified
-checked: 2026-12-25
+checked: 2026-12-30
 checked_how: "Installed policyengine-us 2.276.19 (policyengine-core 3.50.3) from the Python package index and
   ran it locally on 2026-12-25. It computed federal tax for 204 and 64 test households
   (test/oracles/federal-tax) and state income tax for about 107,000 standard households in 46 states
-  (test/oracles/state-tax/model-output.json). For each state the newest dated rule in the package's own
+  (test/oracles/state-tax/model-output.2026.json). Run again on 2026-12-30 for tax year 2027: the same
+  federal households, and about 77,000 state households in the 33 states it was trusted for that year
+  (test/oracles/state-tax/model-output.2027.json). For each state the newest dated rule in the package's own
   parameter files was recorded. NOT done: no state's result was compared with that state's own forms or tax
   calculator, the project's website and licence page were not opened, and the model's state rules were not
   read line by line."

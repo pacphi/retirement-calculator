@@ -39,9 +39,20 @@ describe("default plan — golden headline", () => {
     //  8. Claim 11: the withdrawal rate follows the plan's length. This plan draws for 30
     //     years, so 3.9% (was a fixed 4%). 82548 → 82037; FV unchanged.
     // Issues 10 and 13 do not touch this plan (one earner; simple savings mode).
-    expect(Math.round(steady.net)).toBe(82037);
+    // Base year 2027 (data version 2027.1). Causes, applied in order (net / FV):
+    //  9. The base year itself: no change. This household's dates are counted from the base
+    //     year (see defaultPlan.js), so its people are the same ages at every event.
+    // 10. 2027 federal tax lines (Rev. Proc. 2026-35: wider brackets, standard deduction
+    //     $33,200 for a couple). Tax at age 74 falls from $3,017 to $2,924.
+    //     82037 → 82201 / 668150 → 669949.
+    // 11. Morningstar's 30-year withdrawal rate for people retiring in 2027 is 4.1% (3.9%
+    //     for 2026). 82201 → 83226; FV unchanged.
+    // The 2027 Social Security formula lines, contribution limits, Part B premium and DRS
+    // factors do not touch this plan (statement benefits, simple savings, no pension).
+    // targetNeed and startAgeA are unchanged.
+    expect(Math.round(steady.net)).toBe(83226);
     expect(Math.round(steady.targetNeed)).toBe(78314);
-    expect(Math.round(steady.FV)).toBe(668150);
+    expect(Math.round(steady.FV)).toBe(669949);
     expect(steady.startAgeA).toBe(74);
   });
 });
