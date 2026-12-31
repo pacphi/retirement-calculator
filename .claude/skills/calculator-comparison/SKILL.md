@@ -48,7 +48,7 @@ what we actually model:
 - `src/finance/pension.js` — WA DRS pension and early-retirement factors.
 - `src/finance/monteCarlo.js` — success probability, balance fan, depletion age.
 - `src/finance/events.js` and `plan.js` — travel/LTC/life events, plan assembly.
-- `CLAUDE.md` — the calculation rules and product framing ("planning-grade, not
+- `AGENTS.md` — the calculation rules and product framing ("planning-grade, not
   advice-grade"). Honor these when describing what we do and why.
 
 Capture our position on each comparison dimension (see the dimension list below)

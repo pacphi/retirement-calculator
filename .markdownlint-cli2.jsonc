@@ -1,5 +1,5 @@
 {
-  "globs": ["README.md", "CLAUDE.md", "docs/**/*.md"],
+  "globs": ["README.md", "AGENTS.md", "docs/**/*.md"],
   "ignores": ["node_modules/**", "docs/archive/**"],
   "config": {
     "MD013": false,

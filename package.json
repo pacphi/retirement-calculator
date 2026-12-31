@@ -17,7 +17,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
-    "links": "SSL_CERT_FILE=${SSL_CERT_FILE:-/etc/ssl/cert.pem} lychee --offline --scheme file --include-fragments --no-progress README.md CLAUDE.md 'docs/**/*.md'",
+    "links": "SSL_CERT_FILE=${SSL_CERT_FILE:-/etc/ssl/cert.pem} lychee --offline --scheme file --include-fragments --no-progress README.md AGENTS.md 'docs/**/*.md'",
     "format:md": "prettier --write '**/*.md'",
     "lint:md": "markdownlint-cli2",
     "lint:md:fix": "markdownlint-cli2 --fix",

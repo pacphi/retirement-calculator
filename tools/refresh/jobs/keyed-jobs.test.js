@@ -4,7 +4,7 @@
 // 2026-12-26 (run 51987681898), copied byte for byte from ../fixtures/live/ so that a later
 // recording cannot move these tests. No test here calls a service or needs a key.
 //
-// Nothing here compares a recording with the live data folder (see CLAUDE.md): the expected
+// Nothing here compares a recording with the live data folder (see AGENTS.md): the expected
 // figures are written out below, as read in the recordings.
 import { createHash } from "node:crypto";
 import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";

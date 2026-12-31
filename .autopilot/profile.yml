@@ -14,7 +14,7 @@ commands:
 # Also available, not wired as a gate command but useful during phase implementation:
 #   pnpm typecheck   — tsc --noEmit
 #   pnpm lint:md     — markdownlint-cli2 (this effort is docs/data-heavy — run per phase)
-#   pnpm links       — lychee link checker over README/CLAUDE.md/docs/**/*.md
+#   pnpm links       — lychee link checker over README/AGENTS.md/docs/**/*.md
 #   pnpm check       — aggregate: lint + typecheck + lint:md + links + test
 
 conventions: |
